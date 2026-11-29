@@ -43,7 +43,10 @@ const KNOWN_UNPREFIXED_ROOTS = new Set([
   'privacy',
   'corrections',
   'partners',
+  'sign-in',
+  'account',
   'inquiries',
+  'contact',
   // The B2B wholesale portal. A bare /b2b request (no locale prefix) is a
   // real page, so it redirects to the default locale like every other
   // root instead of 404ing.

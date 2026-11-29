@@ -23,7 +23,7 @@
 
 import type { Article, ArticleKind, ArticleSource } from '../data/articles/types.ts';
 import { seed } from './data.ts';
-import { articles } from '../data/articles/index.ts';
+import { articles, pendingArabicReviewSlugs } from '../data/articles/index.ts';
 import { REVIEWER_REGISTER, namedReviewerDisplay } from './reviewer-register.ts';
 
 export type { Article, ArticleKind, ArticleSource, ArticleSection, ArticleRelated } from '../data/articles/types.ts';
@@ -276,7 +276,7 @@ export const ARABIC_HUMAN_REVIEW_COMPLETE = true;
  */
 export function isIndexableInLocale(article: Article | null, locale: string): boolean {
   if (!isIndexable(article)) return false;
-  if (locale === 'ar') return ARABIC_HUMAN_REVIEW_COMPLETE;
+  if (locale === 'ar') return ARABIC_HUMAN_REVIEW_COMPLETE && !pendingArabicReviewSlugs.has(article!.slug);
   return true;
 }
 

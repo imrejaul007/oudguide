@@ -4,6 +4,7 @@ import {
   ARABIC_HUMAN_REVIEW_COMPLETE,
   articlePath,
   listReviewedArticles,
+  isIndexableInLocale,
 } from '@/lib/articles';
 import { isPublishedPath, normalizePath } from '@/lib/route-resolver';
 
@@ -46,6 +47,8 @@ const STATIC_PAGES: string[] = [
   '/en/rfq',
   '/en/membership',
   '/en/for-businesses',
+  '/en/for-businesses/perfume-manufacturing',
+  '/en/contact',
   // The public market-data surface: the visual face of the price-observation
   // baseline. It is a real, static page (not a dynamic route), so it is
   // indexable and belongs in the sitemap alongside the other shells.
@@ -96,6 +99,8 @@ const ARABIC_STATIC_PAGES: string[] = [
   '/ar/rfq',
   '/ar/membership',
   '/ar/for-businesses',
+  '/ar/for-businesses/perfume-manufacturing',
+  '/ar/contact',
   // The Arabic market-data surface, mirroring the English shell.
   '/ar/market',
   // The B2B wholesale portal's public pages, mirroring the English tree.
@@ -141,7 +146,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const businesses = publishableBusinesses.filter((business) => business.publishable && business.isDirectoryRecord);
   for (const locale of locales) {
     for (const article of articles) {
-      push(articlePath(locale, article.slug), article.reviewedOn);
+      if (isIndexableInLocale(article, locale)) push(articlePath(locale, article.slug), article.reviewedOn);
     }
     for (const business of businesses) {
       push(`/${locale}/directory/${business.slug}`);

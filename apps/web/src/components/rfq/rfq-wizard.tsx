@@ -319,7 +319,7 @@ export function RfqWizard({
           type="button"
           onClick={() => navigateStage(stageIndex - 1)}
           disabled={stageIndex === 0}
-          className="btn btn-outline btn-sm"
+          className="btn btn-outline btn-sm rfq-nav-back"
         >
           <ChevronLeft size={14} className="icon-dir-flip" />
           {isAr ? 'السابق' : 'Back'}
@@ -335,7 +335,7 @@ export function RfqWizard({
         </div>
 
         {isLast ? (
-          <button type="submit" disabled={submitting} className="btn btn-primary btn-lg">
+          <button type="submit" disabled={submitting} className="btn btn-primary btn-lg rfq-nav-submit">
             {submitting ? <Loader2 size={16} className="spin" /> : <ShieldCheck size={16} />}
             {isAr ? 'إرسال الطلب ←' : 'Submit inquiry →'}
           </button>
