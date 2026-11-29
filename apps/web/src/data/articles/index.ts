@@ -1,3 +1,4 @@
+import { englishAdditions } from './english-additions.ts';
 import type { Article } from './types.ts';
 import { basicsArticles } from './basics.ts';
 import { qualityArticles } from './quality.ts';
@@ -181,4 +182,12 @@ export const articles: Article[] = [
   ...productionTradeArticles,
   ...usingFragranceArticles,
   ...fragranceSourcingArticles,
-].map(withRequiredSections);
+].map(withRequiredSections).map((article) => {
+  const addition = englishAdditions[article.slug];
+  if (!addition) return article;
+  return {
+    ...article,
+    sections: [...article.sections, addition.section],
+    sourceIds: [...new Set([...article.sourceIds, ...(addition.sourceIds ?? [])])],
+  };
+});

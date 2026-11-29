@@ -58,6 +58,8 @@ export interface ArticleSource {
 }
 
 export interface ArticleSection {
+  /** An English editorial addition that has not been localized. */
+  englishOnly?: true;
   heading: string;
   headingAr?: string;
   /** Paragraphs. */

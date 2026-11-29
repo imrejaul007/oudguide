@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { articles } from '../apps/web/src/data/articles/index.ts';
 import { SOURCE_REGISTRY, resolveSources } from '../apps/web/src/data/articles/sources.ts';
 import {
+  articleSections,
   bodyFingerprint,
   getArticle,
   hubChildren,
@@ -254,7 +255,7 @@ describe('OG-A13 — Arabic content is translated, not Arabic chrome', () => {
         `${a.slug}: has an Arabic title but no Arabic h1`
       );
 
-      for (const [i, section] of a.sections.entries()) {
+      for (const [i, section] of articleSections(a, 'ar').entries()) {
         assert.ok(
           section.headingAr?.trim(),
           `${a.slug} section ${i} ("${section.heading}"): missing Arabic heading`

@@ -19,6 +19,25 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  AGARWOOD_ODORANTS_BALDOVINI: {
+    id: 'AGARWOOD_ODORANTS_BALDOVINI',
+    label: 'The Chemistry of Agarwood Odorants',
+    publisher: 'Progress in the Chemistry of Organic Natural Products',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/35416517/',
+    retrievedOn: '2026-11-29',
+    scope: 'Nicolas Baldovini’s 2022 review discusses the odorants of agarwood oil and the smoke from heated wood. It cannot establish the provenance of a commercial sample.',
+    kind: 'tertiary',
+  },
+  AGARWOOD_DENSITY_METABOLOMICS_2026: {
+    id: 'AGARWOOD_DENSITY_METABOLOMICS_2026',
+    label: 'Unraveling the science of “sinking and dark-colored” superior agarwood',
+    publisher: 'RSC Advances',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13001647/',
+    retrievedOn: '2026-11-29',
+    scope: 'Yuan and colleagues compared density, colour and chemical profiles in their study samples. The study does not authenticate commercial lots.',
+    kind: 'primary',
+  },
+
   IFRA_CERT: {
     id: 'IFRA_CERT',
     label: 'Certification of IFRA Standards',
