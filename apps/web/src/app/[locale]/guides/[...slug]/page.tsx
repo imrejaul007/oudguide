@@ -66,13 +66,14 @@ export async function generateMetadata({
   const article = getArticle(fullSlug);
 
   if (article) {
+    const otherLocale = locale === 'ar' ? 'en' : 'ar';
     return buildMetadata({
       path: `/${locale}/guides/${fullSlug}`,
       title: articleTitle(article, locale),
       description: articleSummary(article, locale),
       locale,
       type: 'article',
-      alternateLocalePath: `/${locale === 'ar' ? 'en' : 'ar'}/guides/${fullSlug}`,
+      alternateLocalePath: isIndexableInLocale(article, otherLocale) ? `/${otherLocale}/guides/${fullSlug}` : undefined,
       noindex: !isIndexableInLocale(article, locale),
     });
   }

@@ -27,7 +27,7 @@ export async function generateMetadata({
       ? 'قارن الموردين المحفوظين جنباً إلى جنب حسب أصناف المواد والحد الأدنى للطلب وتوفر العينات. محفوظة في متصفحك فقط.'
       : 'Compare saved suppliers side by side on material families, minimum order quantities and sample availability. Held in your browser only.',
     locale,
-    alternateLocalePath: `/${locale === 'ar' ? 'en' : 'ar'}/shortlist`,
+    noindex: true,
   });
 }
 

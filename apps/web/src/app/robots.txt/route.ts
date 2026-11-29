@@ -13,6 +13,7 @@ export function GET() {
     'Disallow: /*/admin',
     'Disallow: /*/admin/',
     'Disallow: /*/b2b/quote/',
+    'Disallow: /*/b2b/supplier$',
     'Disallow: /*/b2b/supplier/',
     'Content-Signal: search=yes, ai-train=no',
     `Sitemap: ${siteUrl}/sitemap.xml`,

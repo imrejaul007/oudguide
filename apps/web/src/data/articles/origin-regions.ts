@@ -336,29 +336,6 @@ const SPECIES: Record<string, RegionSpecies[]> = {
  * supports. `evidence` is the specific record that distinguishes this
  * region from the others in its country.
  */
-interface RegionFacts {
-  name: string;
-  nameAr: string;
-  country: string;
-  countryAr: string;
-  countrySlug: string;
-  kind: string;
-  kindAr: string;
-  role: string;
-  roleAr: string;
-  evidence: string;
-  evidenceAr: string;
-  terminology: string;
-  terminologyAr: string;
-  businesses: string;
-  businessesAr: string;
-  questions: string[];
-  questionsAr: string[];
-  related: { slug: string; label: string; labelAr?: string }[];
-  sourceIds: string[];
-}
-
-
 /**
  * The per-sub-division facts.
  *

@@ -13,11 +13,13 @@
  * the server secret.
  */
 
-const ADMIN_KEY = process.env.OUDGUIDE_ADMIN_KEY || 'oudguide-operator';
+export function getOperatorKey(): string | undefined {
+  return process.env.OUDGUIDE_ADMIN_KEY;
+}
 export const OPERATOR_COOKIE = 'og_admin_session';
 
 export function hex(buffer: ArrayBuffer): string {
-  return Array.from(new Uint8Buffer(buffer))
+  return Array.from(new Uint8Array(buffer))
     .map((b) => b.toString(16).padStart(2, '0'))
     .join('');
 }
@@ -46,7 +48,8 @@ export function safeEqual(a: string, b: string): boolean {
 export async function hasOperatorSession(
   cookieValue: string | undefined | null
 ): Promise<boolean> {
-  if (!cookieValue) return false;
-  const expected = await digest(ADMIN_KEY);
+  const key = getOperatorKey();
+  if (!cookieValue || !key) return false;
+  const expected = await digest(key);
   return safeEqual(cookieValue, expected);
 }

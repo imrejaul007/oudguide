@@ -128,6 +128,19 @@ function withRequiredSections(article: Article): Article {
   return { ...article, workedExample, sections };
 }
 
+const articlesPendingArabicReview: Article[] = [
+  ...commercialCutsArticles,
+  ...microTerroirArticles,
+  ...gccLocalMarketsArticles,
+  ...sampleEvaluationArticles,
+  ...lifestyleAndCompoundingArticles,
+  ...topicalAuthorityArticles,
+  ...connoisseurAndTerroirArticles,
+  ...measurementArticles,
+];
+
+export const pendingArabicReviewSlugs = new Set(articlesPendingArabicReview.map((article) => article.slug));
+
 export const articles: Article[] = [
   ...sectionIndexArticles,
   ...gradeLadderArticles,
@@ -158,14 +171,7 @@ export const articles: Article[] = [
   ...boyaAndFatOudArticles,
   ...vintageAndBurningArticles,
   ...shelfLifeAndDurabilityArticles,
-  ...commercialCutsArticles,
-  ...microTerroirArticles,
-  ...gccLocalMarketsArticles,
-  ...sampleEvaluationArticles,
-  ...lifestyleAndCompoundingArticles,
-  ...topicalAuthorityArticles,
-  ...connoisseurAndTerroirArticles,
-  ...measurementArticles,
+  ...articlesPendingArabicReview,
   ...basicsArticles,
   ...hubArticles,
   ...qualityArticles,

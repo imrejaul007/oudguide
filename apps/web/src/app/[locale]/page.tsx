@@ -19,6 +19,7 @@ import { MarketPreview } from '@/components/market/MarketPreview';
 import {
   List,
   BookOpen,
+  BarChart3,
   Globe,
   Package,
   ScrollText,
@@ -40,21 +41,11 @@ import type { Metadata } from 'next';
 import { buildMetadata, SITE_URL } from '@/lib/metadata';
 import { websiteSchema, organizationSchema } from '@/lib/jsonld';
 
-/**
- * The WebSite/Organization JSON-LD for the home page, as a script body.
- *
- * Emitted on the English home only, in English only. The Arabic tree is
- * noindexed pending its human editorial review, and a SearchAction that
- * tells a crawler where to send searches must not point that crawler at
- * a noindexed tree: the only indexable surface this site has is the
- * English one, so the schema lives with it and says nothing about any
- * other. The root layout deliberately carries no schema — there is no
- * <html> to hang one on there, and a page that serves two languages
- * should not share one structured-data payload.
- */
-function homeSchemaScript(): string {
-  const graph = [websiteSchema(SITE_URL, 'en'), organizationSchema(SITE_URL)];
-  return JSON.stringify(graph.length === 1 ? graph[0] : { '@context': 'https://schema.org', '@graph': graph });
+function homeSchemaScript(locale: string): string {
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [websiteSchema(SITE_URL, locale), organizationSchema(SITE_URL)],
+  });
 }
 
 export async function generateMetadata({
@@ -175,29 +166,20 @@ export default async function HomePage({
 
   return (
     <>
-      {/* =============================================================
-          JSON-LD — WebSite + Organization, English home only.
-
-          The Arabic home renders nothing here: see homeSchemaScript,
-          which documents why the SearchAction must not point a
-          crawler at the noindexed tree.
-          ============================================================== */}
-      {!isAr && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: homeSchemaScript() }}
-        />
-      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: homeSchemaScript(locale) }}
+      />
 
       {/* ==============================================================
           1. ASYMMETRIC B2B PORTAL HERO — Command Masthead & Live Dossier
           ============================================================== */}
-      <section className="hero" style={{ padding: 'clamp(40px, 6vw, 76px) 0' }}>
+      <section className="hero" style={{ padding: 'clamp(24px, 6vw, 76px) 0' }}>
         <div className="container">
           <div className="hero-split-layout">
             {/* Left Column: Command Editorial Masthead */}
             <div className="hero-main-column">
-              <div className="hero-tag" style={{ marginBottom: 18, alignSelf: 'flex-start' }}>
+              <div className="hero-tag" style={{ marginBottom: 12, alignSelf: 'flex-start' }}>
                 <Compass size={12} />
                 <span>
                   {isAr
@@ -206,19 +188,30 @@ export default async function HomePage({
                 </span>
               </div>
 
-              <h1 className="hero-title" style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.2rem)', lineHeight: 1.15, marginBottom: 18 }}>
+              <h1 className="hero-title" style={{ fontSize: 'clamp(1.85rem, 4vw, 3.2rem)', lineHeight: 1.15, marginBottom: 18 }}>
                 {isAr
                   ? 'السجل المستقل لمصادقة العود الطبيعي والتقطير التراثي.'
                   : 'The independent authority for authentic agarwood & artisan distillates.'}
               </h1>
 
-              <p className="hero-lead" style={{ marginBottom: 28, maxWidth: '54ch' }}>
+              <p className="hero-lead" style={{ maxWidth: '54ch' }}>
                 {isAr
                   ? 'دليل منتجين محكَّم، موسوعة معارف راجعة، سجل أقاليم، وبروتوكول مطابقة محايد لحماية بيانات المشترين.'
                   : 'Documented distillers, reviewed botanical references, territory registers, and a neutral matching protocol engineered for wholesale procurement.'}
               </p>
 
-              {/* Qogita-Style Marketplace Category Pills */}
+              <div className="home-directory-search">
+                <HeroSearch locale={locale} />
+              </div>
+
+              <nav className="home-quick-links" aria-label={isAr ? 'أقسام دليل العود' : 'Explore OudGuide'}>
+                <Link href={`/${locale}/directory`}><List size={18} />{isAr ? 'الموردون' : 'Suppliers'}</Link>
+                <Link href={`/${locale}/guides`}><BookOpen size={18} />{isAr ? 'الأدلة' : 'Guides'}</Link>
+                <Link href={`/${locale}/market`}><BarChart3 size={18} />{isAr ? 'أسعار السوق' : 'Market prices'}</Link>
+                <Link href={`/${locale}/rfq`}><FileText size={18} />{isAr ? 'طلب توريد' : 'Request a quote'}</Link>
+              </nav>
+
+              {/* Product categories */}
               <div className="qogita-category-strip">
                 <Link href={`/${locale}/products/oud-wood`} className="qogita-category-pill">
                   <TreePine size={14} style={{ color: "var(--green-700)" }} />
@@ -245,12 +238,8 @@ export default async function HomePage({
                   <span>{isAr ? 'المصانع المعتمدة' : 'Verified Distillers'}</span>
                 </Link>
               </div>
-              <div style={{ maxWidth: 640, marginBottom: 24 }}>
-                <HeroSearch locale={locale} />
-              </div>
-
               {/* Fast 1-Minute RFQ Dock (Tradeling Pattern) */}
-              <div className="fast-rfq-hero-dock">
+              <div className="fast-rfq-hero-dock home-rfq-dock">
                 <div className="cluster" style={{ gap: 10 }}>
                   <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--green-50)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--green-700)' }}>
                     <FileText size={16} />
@@ -288,7 +277,7 @@ export default async function HomePage({
             </div>
 
             {/* Right Column: Tradeling-Style Quick RFQ Engine */}
-            <div>
+            <div className="home-quick-rfq-form">
               <HeroQuickRfq locale={locale} isAr={isAr} />
             </div>
           </div>

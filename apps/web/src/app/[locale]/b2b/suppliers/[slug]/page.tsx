@@ -209,7 +209,7 @@ export default async function B2bSupplierStorefrontPage({
               </p>
             </div>
           ) : (
-            <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))' }}>
+            <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))' }}>
               {listings.map((listing) => (
                 <div key={listing.id} className="card-frame" style={{ padding: 18 }}>
                   <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--ink-500)' }}>{listing.product_family}</p>

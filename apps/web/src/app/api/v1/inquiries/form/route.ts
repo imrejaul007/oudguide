@@ -2,7 +2,7 @@ import { domain } from '@/lib/data';
 import { NextResponse } from 'next/server';
 import { inquiryCookieHeader, type PersistedInquiry } from '@/lib/inquiry-store';
 
-import type { RfqFormValues } from '../../../../../../../packages/contracts/src/rfq-fields.ts';
+import type { RfqFormValues } from '../../../../../../../../packages/contracts/src/rfq-fields.ts';
 
 /**
  * RFQ intake endpoint.
@@ -17,7 +17,7 @@ import type { RfqFormValues } from '../../../../../../../packages/contracts/src/
  */
 export async function POST(request: Request) {
   const formData = await request.formData();
-  const locale = formData.get('locale') || 'en';
+  const locale = formData.get('locale') === 'ar' ? 'ar' : 'en';
   const channel = (formData.get('preferred_contact_channel') as string) || 'email';
 
   // Collect every submitted value that is not a server-owned control.
@@ -97,10 +97,9 @@ export async function POST(request: Request) {
     };
   }
 
-  const response = NextResponse.redirect(
-    new URL(`/${locale}/inquiries/${result.inquiry_id}`, request.url),
-    303
-  );
+  const response = request.headers.get('accept')?.includes('application/json')
+    ? NextResponse.json({ inquiry_id: result.inquiry_id }, { status: 201 })
+    : NextResponse.redirect(new URL(`/${locale}/inquiries/${result.inquiry_id}`, request.url), 303);
 
   if (persisted) {
     response.headers.append('Set-Cookie', inquiryCookieHeader(persisted));

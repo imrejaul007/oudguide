@@ -5,6 +5,7 @@ import {
   articleSummary,
   articleTitle,
   listReviewedArticles,
+  type Article,
 } from '../../lib/articles.ts';
 
 export const dynamic = 'force-static';
@@ -65,7 +66,7 @@ const SECTIONS: Array<{ key: string; heading: string }> = [
   { key: 'origins', heading: 'Origins — countries and documented regions' },
 ];
 
-function entry(article: { slug: string; title?: string }, locale: string): string {
+function entry(article: Article, locale: string): string {
   const url = `${SITE_URL}${articlePath(locale, article.slug)}`;
   return `- [${articleTitle(article, locale)}](${url}) — ${articleSummary(article, locale)}`;
 }
@@ -115,7 +116,7 @@ export function GET() {
   // appears in exactly one of its section's block (or in the catch-all
   // below if it belongs to no known section), so the map is exhaustive and
   // stays that way as the corpus grows.
-  const bySection = new Map<string, Array<{ slug: string }>>();
+  const bySection = new Map<string, Article[]>();
   for (const a of reviewed) {
     const key = a.slug.split('/')[0];
     (bySection.get(key) ?? bySection.set(key, []).get(key)).push(a);

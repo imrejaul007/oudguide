@@ -115,7 +115,7 @@ export async function generateMetadata({
     title,
     description,
     locale,
-    type: 'article',
+    noindex: !businessSummaryBySlug[slug]?.publishable,
     alternateLocalePath,
   });
 }
@@ -318,7 +318,7 @@ export default async function BusinessProfilePage({
         </div>
 
         {/* EDITORIAL SPLIT — Description + Verification */}
-        <div className="profile-editorial-split">
+        <div className="directory-profile-layout">
           <article className="card-frame" style={{ padding: 36 }}>
             <span className="eyebrow" style={{ marginBottom: 12, display: 'block' }}>
               {isAr ? 'نبذة عن الشركة' : 'About the Producer'}
@@ -512,7 +512,7 @@ export default async function BusinessProfilePage({
               </Link>
             </div>
 
-            <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))' }}>
+            <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))' }}>
               {listings.map((l) => (
                 <div key={l.id} className="card-frame" style={{ padding: 20, display: 'flex', flexDirection: 'column' }}>
                   <span className="badge badge-emerald" style={{ alignSelf: 'flex-start', marginBottom: 8, fontSize: '0.72rem' }}>
