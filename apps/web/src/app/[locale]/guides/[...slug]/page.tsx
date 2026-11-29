@@ -10,6 +10,7 @@ import {
   articleLimitations,
   articleReviewer,
   articleReviewMethod,
+  articleSections,
   articleSummary,
   articleTitle,
   hubChildren,
@@ -262,7 +263,7 @@ function ReviewedArticle({
 
       {/* BODY */}
       <div className="text-body" style={{ fontSize: '1rem' }}>
-        {article.sections.map((section, index) => (
+        {articleSections(article, locale).map((section, index) => (
           <section key={index}>
             <h2 style={{ marginTop: index === 0 ? 0 : 44, marginBottom: 14 }}>
               {isAr && section.headingAr ? section.headingAr : section.heading}
@@ -847,7 +848,7 @@ function ArticleJsonLd({
         ? {
             name: articleTitle(article, locale),
             description: articleSummary(article, locale),
-            steps: article.sections.map((section) =>
+            steps: articleSections(article, locale).map((section) =>
               locale === 'ar' && section.headingAr ? section.headingAr : section.heading
             ),
           }

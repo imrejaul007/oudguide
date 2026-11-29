@@ -283,6 +283,12 @@ export function isIndexableInLocale(article: Article | null, locale: string): bo
 /**
  * The locale-aware title of an article.
  */
+export function articleSections(article: Article, locale: string) {
+  return locale === 'ar'
+    ? article.sections.filter((section) => !section.englishOnly)
+    : article.sections;
+}
+
 export function articleTitle(article: Article, locale: string): string {
   if (locale === 'ar' && article.titleAr) return article.titleAr;
   return article.title;
