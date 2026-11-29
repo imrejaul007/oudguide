@@ -1,10 +1,12 @@
 # OudGuide encyclopedia editorial drafts
 
-The first 20 priorities in the 1,000-topic roadmap are covered by 16 English drafts. Overlapping priorities share a draft. Each batch lists its assignments and the existing or proposed page that should own the subject.
+The first 20 priorities in the 1,000-topic roadmap are covered by 16 English drafts. Three additional drafts cover the distillation and extraction cluster. Overlapping priorities share a draft. Each batch lists its assignments and the existing or proposed page that should own the subject.
 
 1. [Oud and fragrance fundamentals](01-oud-and-fragrance-fundamentals.md) covers assignments 1–7 and 15–17.
 2. [Oil evidence and provenance](02-oud-oil-evidence-and-provenance.md) covers assignments 8–12.
 3. [Trade, prices and procurement](03-trade-prices-and-procurement.md) covers assignments 13–14 and 18–20.
+
+4. [Distillation and extraction](04-distillation-and-extraction.md) expands three production guides.
 
 ## Editorial handoff
 
