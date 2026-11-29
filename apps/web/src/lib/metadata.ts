@@ -29,13 +29,6 @@ export interface PageMetaInput {
   noindex?: boolean;
 }
 
-/**
- * Build a complete Metadata object for a page.
- *
- * The description is clamped to the 70-160 character range that search
- * engines display, and the title to 65 characters, so a long or empty
- * source string cannot produce a truncated or padded result.
- */
 export function buildMetadata({
   path,
   title,
@@ -45,76 +38,32 @@ export function buildMetadata({
   alternateLocalePath,
   noindex = false,
 }: PageMetaInput): Metadata {
-  /**
-   * The Arabic tree is not yet indexable.
-   *
-   * The editorial runbook's bilingual_review gate requires a human
-   * editorial review of the Arabic before public indexation, and that
-   * review has not been carried out. The gate is enforced here, in the
-   * one place every page's metadata is built, rather than in each
-   * renderer — a noindex that lives in exactly one file is easy to lose
-   * in the next refactor, and a page reached by an internal link is
-   * indexable on its own regardless of what the sitemap says.
-   */
   const localeNotIndexable = locale === 'ar' && !ARABIC_HUMAN_REVIEW_COMPLETE;
   const cleanPath = path.replace(/\/$/, '');
   const canonical = `${SITE_URL}${cleanPath}`;
+  const indexable = !noindex && !localeNotIndexable;
 
-  const trimmedTitle = title.length > 65 ? `${title.slice(0, 62).trimEnd()}…` : title;
-  const trimmedDesc =
-    description.length > 160
-      ? `${description.slice(0, 157).trimEnd()}…`
-      : description.length < 70
-        ? description
-        : description;
-
-  /**
-   * The hreflang pair.
-   *
-   * The two languages must point at their own pages. The previous
-   * implementation derived the sibling from the alternate path by a
-   * string replacement, which meant the English page declared its
-   * alternate as the Arabic page AND declared the Arabic page as
-   * Arabic — both entries pointed at the same URL, so a crawler was
-   * told the two pages were the same page in two languages.
-   *
-   * The sibling is now derived by swapping the locale prefix, and the
-   * alternate path is used only for the language it actually names.
-   */
-  const languages: Record<string, string> = {};
-  if (alternateLocalePath) {
-    const alt = alternateLocalePath.replace(/\/$/, '') || '/';
-    const isAltAr = alt === '/ar' || alt.startsWith('/ar/');
-    const altLocale = isAltAr ? 'ar' : 'en';
-    const sibling = isAltAr
-      ? (alt === '/ar' ? '/en' : alt.replace(/^\/ar\//, '/en/'))
-      : (alt === '/en' ? '/ar' : alt.replace(/^\/en\//, '/ar/'));
-
-    languages[locale] = `${SITE_URL}${cleanPath}`;
-    languages[altLocale] = `${SITE_URL}${alt}`;
-    // Both entries are present only when the sibling is a genuinely
-    // different URL; otherwise a single self-referential entry would
-    // tell a crawler the page is its own alternate.
-    if (sibling !== cleanPath) {
-      languages[altLocale === 'en' ? 'ar' : 'en'] = `${SITE_URL}${sibling}`;
-    }
-    // The English page is the default audience: x-default points at the
-    // English version of THIS page (not the home), so a crawler with no
-    // language signal lands on the equivalent English content.
-    languages['x-default'] =
-      `${SITE_URL}${cleanPath.replace(/^\/(en|ar)(?=\/|$)/, '/en')}`;
-  }
+  const alternate = alternateLocalePath?.replace(/\/$/, '');
+  const otherLocale = locale === 'ar' ? 'en' : 'ar';
+  const hasAlternate = indexable && alternate &&
+    (otherLocale !== 'ar' || ARABIC_HUMAN_REVIEW_COMPLETE) &&
+    (alternate === `/${otherLocale}` || alternate.startsWith(`/${otherLocale}/`));
+  const languages = hasAlternate ? {
+    [locale]: canonical,
+    [otherLocale]: `${SITE_URL}${alternate}`,
+    'x-default': locale === 'en' ? canonical : `${SITE_URL}${alternate}`,
+  } : undefined;
 
   return {
-    title: trimmedTitle,
-    description: trimmedDesc,
+    title,
+    description,
     alternates: {
       canonical,
-      ...(Object.keys(languages).length ? { languages } : {}),
+      ...(languages ? { languages } : {}),
     },
     openGraph: {
-      title: trimmedTitle,
-      description: trimmedDesc,
+      title,
+      description,
       url: canonical,
       siteName: SITE_NAME,
       type,
@@ -130,11 +79,11 @@ export function buildMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: trimmedTitle,
-      description: trimmedDesc,
+      title,
+      description,
       images: [`${SITE_URL}/og-image.png`],
     },
-    ...(noindex || localeNotIndexable
+    ...(!indexable
       ? { robots: { index: false, follow: false } }
       : {}),
   };

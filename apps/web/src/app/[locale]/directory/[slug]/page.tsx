@@ -115,7 +115,7 @@ export async function generateMetadata({
     title,
     description,
     locale,
-    type: 'article',
+    noindex: !businessSummaryBySlug[slug]?.publishable,
     alternateLocalePath,
   });
 }

@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { seed } from '@/lib/data';
+import { publishableBusinesses, seed } from '@/lib/data';
 import {
   ARABIC_HUMAN_REVIEW_COMPLETE,
   articlePath,
@@ -44,7 +44,6 @@ const STATIC_PAGES: string[] = [
   '/en/world',
   '/en/sourcing',
   '/en/rfq',
-  '/en/shortlist',
   '/en/membership',
   '/en/for-businesses',
   // The public market-data surface: the visual face of the price-observation
@@ -95,7 +94,6 @@ const ARABIC_STATIC_PAGES: string[] = [
   '/ar/world',
   '/ar/sourcing',
   '/ar/rfq',
-  '/ar/shortlist',
   '/ar/membership',
   '/ar/for-businesses',
   // The Arabic market-data surface, mirroring the English shell.
@@ -125,62 +123,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const urls: MetadataRoute.Sitemap = [];
   const seen = new Set<string>();
 
-  /**
-   * The last-modified date. Static pages carry no per-page review date, so
-   * they fall back to the corpus's publication date. Articles carry their
-   * own `reviewedOn`, and the sitemap reports that date rather than a single
-   * hard-coded value, so a page the team re-reviews shows a real, current
-   * date instead of a stale one that lies about freshness.
-   */
-  const fallbackLastModified = new Date('2026-10-20');
-
-  const push = (
-    path: string,
-    priority: number,
-    changeFrequency: 'weekly' | 'monthly',
-    lastModified: Date = fallbackLastModified
-  ) => {
+  function push(path: string, reviewedOn?: string) {
     const clean = normalizePath(path);
-    if (!clean || seen.has(clean)) return;
-    if (!isPublishedPath(clean)) return;
+    if (!clean || seen.has(clean) || !isPublishedPath(clean)) return;
     seen.add(clean);
     urls.push({
       url: `${siteUrl}${clean}`,
-      lastModified,
-      changeFrequency,
-      priority,
+      ...(reviewedOn ? { lastModified: reviewedOn } : {}),
     });
-  };
-
-  // The home page and the utility pages.
-  for (const path of STATIC_PAGES) {
-    push(path, path === '/en' ? 0.9 : 0.7, 'monthly');
   }
 
-  // The published articles. The path comes from the article record's own
-  // section, so a glossary term is published at /en/glossary/{term} and a
-  // product family at /en/products/{family} — the paths the manifest
-  // declares — rather than everything being forced under /en/guides. The
-  // last-modified date is the article's own review date, not a constant.
-  for (const article of listReviewedArticles()) {
-    const reviewedOn = article.reviewedOn
-      ? new Date(article.reviewedOn)
-      : fallbackLastModified;
-    push(articlePath('en', article.slug), 0.8, 'weekly', reviewedOn);
-  }
+  const locales = ARABIC_HUMAN_REVIEW_COMPLETE ? ['en', 'ar'] : ['en'];
+  STATIC_PAGES.forEach((path) => push(path));
+  if (ARABIC_HUMAN_REVIEW_COMPLETE) ARABIC_STATIC_PAGES.forEach((path) => push(path));
 
-  // The Arabic tree is published and readable, but the editorial
-  // runbook's bilingual_review gate asks for a human editorial review
-  // before public indexation, and that review has not been carried out.
-  // The Arabic pages therefore carry a noindex directive and stay out
-  // of the sitemap until a human editor has signed them off. They
-  // remain reachable and linked from the Arabic navigation.
-  if (ARABIC_HUMAN_REVIEW_COMPLETE) {
-    for (const article of listReviewedArticles()) {
-      push(articlePath('ar', article.slug), 0.6, 'weekly');
+  const articles = listReviewedArticles();
+  const businesses = publishableBusinesses.filter((business) => business.publishable && business.isDirectoryRecord);
+  for (const locale of locales) {
+    for (const article of articles) {
+      push(articlePath(locale, article.slug), article.reviewedOn);
     }
-    for (const path of ARABIC_STATIC_PAGES) {
-      push(path, 0.6, 'monthly');
+    for (const business of businesses) {
+      push(`/${locale}/directory/${business.slug}`);
+      push(`/${locale}/b2b/suppliers/${business.slug}`);
     }
   }
 

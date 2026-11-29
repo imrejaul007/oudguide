@@ -437,7 +437,7 @@ export function DirectoryBrowser({
           <div className="cluster" style={{ gap: 8 }}>
             <span className="badge badge-emerald" style={{ fontWeight: 600 }}>
               <Filter size={12} />
-              {filtered.length} {isAr ? 'مورد موثق' : 'Verified Suppliers'}
+              {filtered.length} {isAr ? 'مورد مدرج' : 'Listed suppliers'}
             </span>
             {hasFilters && (
               <button onClick={resetFilters} className="btn btn-ghost btn-sm" style={{ padding: '4px 8px' }}>
