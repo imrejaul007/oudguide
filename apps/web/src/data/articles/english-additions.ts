@@ -38,4 +38,51 @@ export const englishAdditions: Readonly<Record<string, EnglishAddition>> = {
       ],
     },
   },
+  'quality/aged-vintage-dehn-al-oud': {
+    sourceIds: ['ESSENTIAL_OIL_STABILITY_REVIEW'],
+    section: {
+      englishOnly: true,
+      heading: 'Which date does the vintage claim describe?',
+      body: [
+        'An old distillate, a recent distillate made from stored wood and a blend containing older oil are different purchases. Ask for the distillation date, the bottling date and the first opening date if recorded. A vial distilled in 2012 and filled in 2025 leaves an important question: how was the oil stored and handled between those dates?',
+        'Ask whether the oil moved between containers or was blended before filling. Research on essential-oil stability identifies oxygen, light and temperature as factors that can affect composition. It does not predict whether you will prefer a particular older oud oil.',
+        'Compare coded samples on separate blotters and note your impressions before looking at the dates. If the oils come from different wood or different runs, record a preference between those two samples. To attribute a change to storage, you would need evidence from the same batch over time.',
+      ],
+    },
+  },
+  'using-oud/oud-shelf-life-and-longevity': {
+    sourceIds: ['ESSENTIAL_OIL_STABILITY_REVIEW'],
+    section: {
+      englishOnly: true,
+      heading: 'What would support a shelf-life claim?',
+      body: [
+        'Look for a claim that names the product, its packaging and the storage conditions it covers. Ask whether the period starts at filling or first opening. General essential-oil studies explain why storage matters. They cannot assign an expiry date to a particular vial, a jar of prepared bakhoor or a bag of chips.',
+        'When opening a bottle, record the date, lot and condition of the closure. For raw wood, note the packaging and any dampness. For prepared bakhoor, keep the maker’s label because the materials in the mixture can vary. A clear record makes it easier to explain what changed when you contact a supplier.',
+        'Set aside material if you see signs of contamination or the package has leaked. A familiar aroma cannot establish safety or remaining shelf life. Ask the maker for guidance on the specific lot.',
+      ],
+    },
+  },
+  'quality/lab-report-reading': {
+    sourceIds: ['NIST_GC_MS_REFERENCE_DATA'],
+    section: {
+      englishOnly: true,
+      heading: 'Worked example: what does 18 percent peak area mean?',
+      body: [
+        'Imagine a report lists “18% area, library match only” next to a peak. The percentage describes a share of the reported instrument signal under that method. Different compounds can produce different responses, so the figure does not establish that 18% of the vial is the named compound by weight. Ask whether the laboratory calibrated the measurement before relying on a mass claim.',
+        'A library match proposes an identity. Retention information and a comparison with an appropriate reference standard can provide further support. The wording “library match only” should remain visible when you summarize the report to another buyer.',
+        'Before using even a well-explained result, match the lab sample ID to the supplier lot on your quote. If the supplier says the same report proves geographic origin, ask for the reference samples and method that support that separate conclusion.',
+      ],
+    },
+  },
+  'origins/india/assam': {
+    section: {
+      englishOnly: true,
+      heading: 'Which part of the batch history does Assam describe?',
+      body: [
+        'Ask the seller whether Assam refers to where the wood grew or where someone bought, distilled or shipped it. For oil, match the wood intake lot to the distillation run and then to the vial. For chips, ask for the lot reference behind the sourcing declaration.',
+        'Suppose a label says “Assam Hindi” and gives an Assam address. That address could identify the merchant rather than the source trees. A supplier may have records showing that the wood grew in Assam and the oil was distilled elsewhere. Those statements can both be accurate if the records connect the two steps.',
+        'Use “Hindi oud” as a term to clarify with the seller. A sensory impression can help you pick a sample, while a location statement requires records for that lot. If the merchant knows the distillation location but has no record of the growing location, record the latter as unknown.',
+      ],
+    },
+  },
 };
