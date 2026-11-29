@@ -25,6 +25,7 @@ export default function robots(): MetadataRoute.Robots {
           '/*/b2b/quote/',
           // The supplier console and its sign-in are gated by their own
           // session; they are the B2B equivalent of /inquiries/.
+          '/*/b2b/supplier$',
           '/*/b2b/supplier/',
         ],
       },

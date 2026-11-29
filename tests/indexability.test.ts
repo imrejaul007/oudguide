@@ -7,7 +7,7 @@ import {
   isIndexableInLocale,
   listReviewedArticles,
 } from '../apps/web/src/lib/articles.ts';
-import { buildMetadata } from '../apps/web/src/lib/metadata.ts';
+import { buildMetadata, SITE_URL } from '../apps/web/src/lib/metadata.ts';
 import { getArticle } from '../apps/web/src/lib/articles.ts';
 
 /**
@@ -101,6 +101,29 @@ describe('The indexable set matches the published set', () => {
         `${article.slug} is published and must be indexable in English`
       );
     }
+  });
+
+  test('hreflang uses the supplied English counterpart when locale slugs differ', () => {
+    const ar = buildMetadata({
+      path: '/ar/guides/ancient-oud',
+      title: 'عنوان عربي',
+      description: 'وصف عربي',
+      locale: 'ar',
+      alternateLocalePath: '/en/guides/aged-oud',
+    });
+    assert.equal(ar.alternates?.languages?.en, `${SITE_URL}/en/guides/aged-oud`);
+    assert.equal(ar.alternates?.languages?.['x-default'], `${SITE_URL}/en/guides/aged-oud`);
+  });
+
+  test('a non-indexable page does not advertise hreflang alternates', () => {
+    const privatePage = buildMetadata({
+      path: '/en/shortlist',
+      title: 'Saved suppliers',
+      description: 'The suppliers saved in this browser.',
+      alternateLocalePath: '/ar/shortlist',
+      noindex: true,
+    });
+    assert.equal(privatePage.alternates?.languages, undefined);
   });
 
   test('the Arabic canonical points at the Arabic page, and the English at the English page', () => {

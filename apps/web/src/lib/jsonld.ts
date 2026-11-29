@@ -608,7 +608,7 @@ export function jsonLdScript(
 }
 
 /**
- * The WebSite and SearchAction schema for the home page.
+ * The WebSite schema for the home page.
  */
 export function websiteSchema(siteUrl: string, locale = 'en'): Record<string, unknown> {
   return {
@@ -616,14 +616,10 @@ export function websiteSchema(siteUrl: string, locale = 'en'): Record<string, un
     '@type': 'WebSite',
     name: 'OudGuide',
     url: siteUrl,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${siteUrl}/${locale}/directory?search={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
+    '@id': `${siteUrl}/#website`,
+    inLanguage: ['en', 'ar'],
+    publisher: { '@id': `${siteUrl}/#organization` },
+    ...(locale === 'ar' ? { alternateName: 'دليل العود' } : {}),
   };
 }
 
@@ -667,6 +663,7 @@ export function organizationSchema(siteUrl: string): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${siteUrl}/#organization`,
     name: 'OudGuide',
     url: siteUrl,
     logo: `${siteUrl}/icon.png`,

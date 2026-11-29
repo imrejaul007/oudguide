@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef } from 'react';
 import {
   PUBLIC_FIELD_LIST,
   PUBLIC_FIELD_EXTRA_KEYS,
@@ -12,7 +12,6 @@ import {
   type PublicField,
 } from '../../../../../packages/contracts/src/rfq-public-schema.ts';
 import { isFieldVisibleByKey } from '../../../../../packages/contracts/src/rfq-visibility.ts';
-import { useDebounce } from '@/lib/hooks';
 import {
   ChevronRight,
   ChevronLeft,
@@ -21,7 +20,6 @@ import {
   ShieldCheck,
   Info,
   Lock,
-  CircleCheck,
 } from 'lucide-react';
 
 /**
@@ -93,7 +91,8 @@ export function RfqWizard({
   });
   const [stageIndex, setStageIndex] = useState(0);
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const stageHeading = useRef<HTMLHeadingElement>(null);
   const [error, setError] = useState<string | null>(null);
 
   // Which stages have any visible field right now?
@@ -134,8 +133,21 @@ export function RfqWizard({
 
   const isRequired = (f: PublicField) => f.required;
 
+  const isLast = stageIndex >= visibleStages.length - 1;
+
+  function navigateStage(index: number) {
+    if (index === stageIndex || (index > stageIndex && !formRef.current?.reportValidity())) return;
+    setStageIndex(index);
+    setError(null);
+    requestAnimationFrame(() => stageHeading.current?.focus());
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isLast) {
+      navigateStage(stageIndex + 1);
+      return;
+    }
     setError(null);
 
     // Consent controls must be affirmatively ticked (Q55).
@@ -172,31 +184,20 @@ export function RfqWizard({
 
       const res = await fetch('/api/v1/inquiries/form', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          Accept: 'application/json',
+        },
         body: body.toString(),
-        redirect: 'manual',
       });
 
-      if (res.status >= 300 && res.status < 400) {
-        const location = res.headers.get('location');
-        if (location) {
-          window.location.href = location;
-          return;
-        }
-      }
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || typeof data.inquiry_id !== 'string') {
         setError(data.error || (isAr ? 'تعذّر إرسال الطلب.' : 'Could not submit the request.'));
         return;
       }
 
-      const data = await res.json().catch(() => ({}));
-      if (data.inquiry_id) {
-        window.location.href = `/${locale}/inquiries/${data.inquiry_id}`;
-        return;
-      }
-      setSubmitted(true);
+      window.location.assign(`/${locale}/inquiries/${encodeURIComponent(data.inquiry_id)}`);
     } catch {
       setError(isAr ? 'تعذّر الاتصال بالخدمة. يرجى المحاولة بعد قليل.' : 'Could not reach the service. Please try again shortly.');
     } finally {
@@ -204,29 +205,19 @@ export function RfqWizard({
     }
   };
 
-  if (submitted) {
-    return (
-      <div className="card-frame text-center" style={{ padding: 48 }}>
-        <CircleCheck size={36} style={{ color: 'var(--green-600)', margin: '0 auto 14px' }} />
-        <h2 className="h3">{isAr ? 'تم استلام طلبك' : 'Your inquiry has been received'}</h2>
-      </div>
-    );
-  }
-
   const stageNumber = visibleStages.indexOf(currentStage) + 1;
-  const isLast = stageIndex >= visibleStages.length - 1;
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="rfq-wizard" ref={formRef} onSubmit={handleSubmit}>
       {/* PROGRESS */}
-      <div style={{ marginBottom: 32 }}>
+      <div className="rfq-progress">
         <div className="row-between" style={{ marginBottom: 12 }}>
           <span className="meta" style={{ textTransform: 'none', letterSpacing: '0.02em' }}>
             {isAr
               ? `المرحلة ${stageNumber} من ${visibleStages.length}`
               : `Stage ${stageNumber} of ${visibleStages.length}`}
           </span>
-          <span className="meta" style={{ textTransform: 'none', letterSpacing: '0.02em' }}>
+          <span className="meta rfq-field-total" style={{ textTransform: 'none', letterSpacing: '0.02em' }}>
             {isAr
               ? `${totalVisible} حقلاً منطبقاً على إجاباتك`
               : `${totalVisible} fields apply to your answers`}
@@ -250,12 +241,14 @@ export function RfqWizard({
           />
         </div>
         {/* Stage chips */}
-        <div className="filter-chip-row" style={{ marginTop: 14 }}>
+        <div className="filter-chip-row rfq-stage-tabs" style={{ marginTop: 14 }}>
           {visibleStages.map((s, i) => (
             <button
               key={s}
               type="button"
-              onClick={() => setStageIndex(i)}
+              onClick={() => navigateStage(i)}
+              disabled={i > stageIndex}
+              aria-current={i === stageIndex ? 'step' : undefined}
               className={`filter-chip ${i === stageIndex ? 'active' : ''}`}
               style={{ fontSize: '0.72rem', padding: '5px 11px' }}
             >
@@ -267,9 +260,9 @@ export function RfqWizard({
       </div>
 
       {/* STAGE CARD */}
-      <section className="card-frame" style={{ marginBottom: 20 }}>
+      <section className="card-frame rfq-stage-card">
         <div className="row-between" style={{ marginBottom: 22 }}>
-          <h2 className="h3" style={{ margin: 0 }}>
+          <h2 className="h3" ref={stageHeading} tabIndex={-1} style={{ margin: 0 }}>
             {isAr ? STAGE_LABELS[currentStage]?.ar ?? currentStage : STAGE_LABELS[currentStage]?.en ?? currentStage}
           </h2>
           <span className="badge badge-locked">
@@ -321,18 +314,18 @@ export function RfqWizard({
       )}
 
       {/* NAVIGATION */}
-      <div className="row-between">
+      <div className="rfq-stage-actions">
         <button
           type="button"
-          onClick={() => setStageIndex((i) => Math.max(0, i - 1))}
+          onClick={() => navigateStage(stageIndex - 1)}
           disabled={stageIndex === 0}
           className="btn btn-outline btn-sm"
         >
-          <ChevronLeft size={14} />
+          <ChevronLeft size={14} className="icon-dir-flip" />
           {isAr ? 'السابق' : 'Back'}
         </button>
 
-        <div className="cluster" style={{ gap: 8 }}>
+        <div className="rfq-privacy-note">
           <span className="meta" style={{ textTransform: 'none', letterSpacing: '0.02em' }}>
             <Lock size={11} style={{ display: 'inline', verticalAlign: 'middle', marginInlineEnd: 4 }} />
             {isAr
@@ -349,11 +342,14 @@ export function RfqWizard({
         ) : (
           <button
             type="button"
-            onClick={() => setStageIndex((i) => Math.min(visibleStages.length - 1, i + 1))}
+            onClick={(event) => {
+              event.preventDefault();
+              navigateStage(stageIndex + 1);
+            }}
             className="btn btn-primary btn-lg"
           >
             {isAr ? 'التالي' : 'Continue'}
-            <ChevronRight size={15} />
+            <ChevronRight size={15} className="icon-dir-flip" />
           </button>
         )}
       </div>
