@@ -16,15 +16,18 @@ import { inquiryCookieHeader } from '@/lib/inquiry-store';
  */
 export async function POST(request: Request) {
   const formData = await request.formData();
-  const locale = formData.get('locale') || 'en';
-  const inquiryId = formData.get('inquiry_id') || '';
+  const locale = formData.get('locale') === 'ar' ? 'ar' : 'en';
+  const inquiryId = formData.get('inquiry_id');
+  if (typeof inquiryId !== 'string' || !inquiryId) {
+    return NextResponse.json({ error: 'Inquiry ID is required' }, { status: 400 });
+  }
   const targetBusinessId = (formData.get('target_business_id') || '').toString();
   const supplierName = formData.get('target_business_name') || 'Approved Supplier';
 
   const loaded = await loadInquiry(inquiryId);
   if (!loaded) {
     return NextResponse.redirect(
-      new URL(`/${locale}/inquiries/${inquiryId}?error=Inquiry+not+found`, request.url),
+      new URL(`/${locale}/inquiries/${encodeURIComponent(inquiryId)}?error=Inquiry+not+found`, request.url),
       303
     );
   }
@@ -33,7 +36,7 @@ export async function POST(request: Request) {
   if (!approval.success) {
     return NextResponse.redirect(
       new URL(
-        `/${locale}/inquiries/${inquiryId}?error=${encodeURIComponent(approval.error || 'Approval refused')}`,
+        `/${locale}/inquiries/${encodeURIComponent(inquiryId)}?error=${encodeURIComponent(approval.error || 'Approval refused')}`,
         request.url
       ),
       303
@@ -46,7 +49,7 @@ export async function POST(request: Request) {
   const updated = await loadInquiry(inquiryId);
   const response = NextResponse.redirect(
     new URL(
-      `/${locale}/inquiries/${inquiryId}?verified=true&approved=${encodeURIComponent(String(supplierName))}`,
+      `/${locale}/inquiries/${encodeURIComponent(inquiryId)}?verified=true&approved=${encodeURIComponent(String(supplierName))}`,
       request.url
     ),
     303

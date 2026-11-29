@@ -1,19 +1,13 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 
-const ADMIN_KEY = process.env.OUDGUIDE_ADMIN_KEY || 'oudguide-operator';
-const COOKIE_NAME = 'og_admin_session';
-
-function hex(buffer: ArrayBuffer): string {
-  return Array.from(new Uint8Array(buffer))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-}
-
-async function digest(value: string): Promise<string> {
-  const data = new TextEncoder().encode(value);
-  return hex(await crypto.subtle.digest('SHA-256', data));
-}
+import {
+  digest,
+  getOperatorKey,
+  hasOperatorSession,
+  OPERATOR_COOKIE,
+  safeEqual,
+} from '../../../../../../../../packages/permissions/src/operator-session.ts';
 
 /**
  * Operator session endpoint.
@@ -23,22 +17,27 @@ async function digest(value: string): Promise<string> {
  * GET  /api/v1/admin/session                      -> reports whether a session is live
  */
 export async function POST(request: Request) {
-  let body: { key?: string };
+  const key = getOperatorKey();
+  if (!key) {
+    return NextResponse.json({ error: 'Operator sign-in is not configured' }, { status: 503 });
+  }
+
+  let body: { key?: string } | null;
   try {
     body = await request.json();
   } catch {
     return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
   }
 
-  const supplied = (body.key ?? '').toString();
-  if (!supplied) {
+  const supplied = body?.key;
+  if (typeof supplied !== 'string' || !supplied) {
     return NextResponse.json({ error: 'An operator key is required' }, { status: 400 });
   }
 
-  const expected = await digest(ADMIN_KEY);
+  const expected = await digest(key);
   const actual = await digest(supplied);
 
-  if (expected !== actual) {
+  if (!safeEqual(expected, actual)) {
     return NextResponse.json(
       { error: 'That operator key was not recognised' },
       { status: 401 }
@@ -46,7 +45,7 @@ export async function POST(request: Request) {
   }
 
   const cookieStore = await cookies();
-  cookieStore.set(COOKIE_NAME, expected, {
+  cookieStore.set(OPERATOR_COOKIE, expected, {
     httpOnly: true,
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
@@ -59,13 +58,12 @@ export async function POST(request: Request) {
 
 export async function DELETE() {
   const cookieStore = await cookies();
-  cookieStore.delete(COOKIE_NAME);
+  cookieStore.delete(OPERATOR_COOKIE);
   return NextResponse.json({ success: true, authenticated: false });
 }
 
 export async function GET() {
   const cookieStore = await cookies();
-  const session = cookieStore.get(COOKIE_NAME)?.value;
-  const expected = await digest(ADMIN_KEY);
-  return NextResponse.json({ authenticated: !!session && session === expected });
+  const session = cookieStore.get(OPERATOR_COOKIE)?.value;
+  return NextResponse.json({ authenticated: await hasOperatorSession(session) });
 }

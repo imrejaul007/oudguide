@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import * as Dialog from '@radix-ui/react-dialog';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Search, Menu, X, ArrowRight, ChevronDown, Clock, MapPin, Compass, BookOpen, Crown, Leaf, Globe, Lock, Sparkles, Map as MapIcon, ShieldCheck } from 'lucide-react';
@@ -27,6 +28,7 @@ export function Header({ locale }: HeaderProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const searchTrigger = useRef<HTMLButtonElement>(null);
   const hoverTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const navGroups = getNavGroups(locale);
@@ -35,35 +37,34 @@ export function Header({ locale }: HeaderProps) {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      if (!isMenuOpen && (e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
         setIsSearchOpen((prev) => !prev);
       }
       if (e.key === 'Escape') {
-        setIsSearchOpen(false);
-        setIsMenuOpen(false);
         setOpenGroup(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
-  // Lock body scroll when mobile drawer is open
-  useEffect(() => {
-    if (isMenuOpen) {
-      const originalOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-      return () => {
-        document.body.style.overflow = originalOverflow;
-      };
-    }
   }, [isMenuOpen]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1320px)');
+    const closeMenuOnDesktop = () => {
+      if (desktop.matches) setIsMenuOpen(false);
+    };
+    desktop.addEventListener('change', closeMenuOnDesktop);
+    return () => desktop.removeEventListener('change', closeMenuOnDesktop);
+  }, []);
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem('oudguide_recent_searches');
-      if (saved) setRecentSearches(JSON.parse(saved));
+      const parsed: unknown = saved ? JSON.parse(saved) : null;
+      if (Array.isArray(parsed)) {
+        setRecentSearches(parsed.filter((item): item is string => typeof item === 'string').slice(0, 5));
+      }
     } catch {}
   }, []);
 
@@ -139,7 +140,7 @@ export function Header({ locale }: HeaderProps) {
           </Link>
 
           {/* Primary nav with mega menu */}
-          <nav className="primary-nav hidden-mobile">
+          <nav className="primary-nav" aria-label={isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
             {primaryNav.map((item) => {
               const group = item.groupKey ? navGroups.find((g) => g.key === item.groupKey) : undefined;
               if (!group) {
@@ -191,147 +192,135 @@ export function Header({ locale }: HeaderProps) {
           <div className="header-cta">
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="search-trigger hidden-mobile"
-              title="Search"
-              aria-label="Open search"
+              ref={searchTrigger}
+              className="search-trigger"
+              aria-haspopup="dialog"
+              aria-label={isAr ? 'فتح البحث' : 'Open search'}
             >
               <Search size={14} />
               <span>{isAr ? 'بحث' : 'Search'}</span>
               <kbd>⌘K</kbd>
             </button>
 
-            <Link href={`/${otherLocale}`} className="lang-pill hidden-mobile" title="Switch language">
+            <Link href={`/${otherLocale}`} className="lang-pill header-desktop-action" title="Switch language">
               {otherLocale === 'ar' ? 'العربية' : 'EN'}
             </Link>
 
-            <Link href={`/${locale}/rfq`} className="btn btn-primary btn-sm hidden-mobile">
+            <Link href={`/${locale}/rfq`} className="btn btn-primary btn-sm header-desktop-action">
               {isAr ? 'طلب توريد' : 'Start RFQ'}
             </Link>
 
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="nav-toggle icon-button"
-              aria-label={isMenuOpen ? (isAr ? 'إغلاق القائمة' : 'Close menu') : (isAr ? 'فتح القائمة' : 'Open menu')}
-              aria-expanded={isMenuOpen}
-              aria-controls="mobile-navigation-drawer"
-            >
-              {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
+            <Dialog.Root open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+              <Dialog.Trigger className="nav-toggle icon-button" aria-label={isAr ? 'فتح القائمة' : 'Open menu'}>
+                <Menu size={20} />
+              </Dialog.Trigger>
+              <Dialog.Portal>
+                <Dialog.Overlay className="mobile-drawer-backdrop" />
+                <Dialog.Content className="mobile-drawer" aria-describedby={undefined}>
+                  <Dialog.Title className="sr-only">{isAr ? 'قائمة التنقل' : 'Navigation menu'}</Dialog.Title>
+                  <div className="mobile-drawer-head">
+                    <div className="brand" style={{ gap: 10 }}>
+                      <div className="brand-mark" style={{ width: 32, height: 32 }}>
+                        <img
+                          src="/logo.png"
+                          alt="OudGuide"
+                          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                        />
+                      </div>
+                      <span className="brand-name" style={{ fontSize: '1.2rem' }}>OudGuide</span>
+                    </div>
+                    <Dialog.Close className="icon-button" aria-label={isAr ? 'إغلاق القائمة' : 'Close menu'}>
+                      <X size={18} />
+                    </Dialog.Close>
+                  </div>
+
+                  <nav className="mobile-drawer-nav">
+                    {primaryNav.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        <span>{item.label}</span>
+                        <ChevronDown size={14} className="icon-dir-flip" style={{ transform: 'rotate(-90deg)', opacity: 0.4 }} />
+                      </Link>
+                    ))}
+                    <Link href={`/${locale}/sourcing`} onClick={() => setIsMenuOpen(false)}>
+                      <span className="cluster" style={{ gap: 8 }}>
+                        <Sparkles size={15} style={{ color: 'var(--green-600)' }} />
+                        {isAr ? 'مساعد التوريد' : 'Sourcing Assistant'}
+                      </span>
+                      <ChevronDown size={14} className="icon-dir-flip" style={{ transform: 'rotate(-90deg)', opacity: 0.4 }} />
+                    </Link>
+                    <Link href={`/${locale}/directory/map`} onClick={() => setIsMenuOpen(false)}>
+                      <span className="cluster" style={{ gap: 8 }}>
+                        <MapIcon size={15} style={{ color: 'var(--green-600)' }} />
+                        {isAr ? 'خريطة المنتجين' : 'Producer Map'}
+                      </span>
+                      <ChevronDown size={14} className="icon-dir-flip" style={{ transform: 'rotate(-90deg)', opacity: 0.4 }} />
+                    </Link>
+                  </nav>
+
+                  <div className="mobile-drawer-footer">
+                    <Link
+                      href={`/${otherLocale}`}
+                      className="btn btn-outline btn-sm"
+                      style={{ justifyContent: 'center' }}
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      <Globe size={14} />
+                      <span>{otherLocaleLabel}</span>
+                    </Link>
+                    <Link
+                      href={`/${locale}/rfq`}
+                      className="btn btn-primary btn-sm"
+                      style={{ justifyContent: 'center' }}
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      <span>{isAr ? 'طلب توريد بالجملة' : 'Start Wholesale RFQ'}</span>
+                      <ArrowRight size={14} className="icon-dir-flip" />
+                    </Link>
+                  </div>
+                </Dialog.Content>
+              </Dialog.Portal>
+            </Dialog.Root>
           </div>
         </div>
-
-        {/* Off-canvas mobile navigation drawer */}
-        {isMenuOpen && (
-          <>
-            <div
-              className="mobile-drawer-backdrop"
-              onClick={() => setIsMenuOpen(false)}
-              aria-hidden="true"
-            />
-            <aside
-              id="mobile-navigation-drawer"
-              className="mobile-drawer"
-              role="dialog"
-              aria-modal="true"
-              aria-label={isAr ? 'قائمة التنقل' : 'Navigation menu'}
-            >
-              <div className="mobile-drawer-head">
-                <div className="brand" style={{ gap: 10 }}>
-                  <div className="brand-mark" style={{ width: 32, height: 32 }}>
-                    <img
-                      src="/logo.png"
-                      alt="OudGuide"
-                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                    />
-                  </div>
-                  <span className="brand-name" style={{ fontSize: '1.2rem' }}>OudGuide</span>
-                </div>
-                <button
-                  onClick={() => setIsMenuOpen(false)}
-                  className="icon-button"
-                  aria-label={isAr ? 'إغلاق' : 'Close'}
-                >
-                  <X size={18} />
-                </button>
-              </div>
-
-              <nav className="mobile-drawer-nav">
-                {primaryNav.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    <span>{item.label}</span>
-                    <ChevronDown size={14} className="icon-dir-flip" style={{ transform: 'rotate(-90deg)', opacity: 0.4 }} />
-                  </Link>
-                ))}
-                <Link href={`/${locale}/sourcing`} onClick={() => setIsMenuOpen(false)}>
-                  <span className="cluster" style={{ gap: 8 }}>
-                    <Sparkles size={15} style={{ color: 'var(--green-600)' }} />
-                    {isAr ? 'مساعد التوريد' : 'Sourcing Assistant'}
-                  </span>
-                  <ChevronDown size={14} className="icon-dir-flip" style={{ transform: 'rotate(-90deg)', opacity: 0.4 }} />
-                </Link>
-                <Link href={`/${locale}/directory/map`} onClick={() => setIsMenuOpen(false)}>
-                  <span className="cluster" style={{ gap: 8 }}>
-                    <MapIcon size={15} style={{ color: 'var(--green-600)' }} />
-                    {isAr ? 'خريطة المنتجين' : 'Producer Map'}
-                  </span>
-                  <ChevronDown size={14} className="icon-dir-flip" style={{ transform: 'rotate(-90deg)', opacity: 0.4 }} />
-                </Link>
-              </nav>
-
-              <div className="mobile-drawer-footer">
-                <Link
-                  href={`/${otherLocale}`}
-                  className="btn btn-outline btn-sm"
-                  style={{ justifyContent: 'center' }}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <Globe size={14} />
-                  <span>{otherLocaleLabel}</span>
-                </Link>
-                <Link
-                  href={`/${locale}/rfq`}
-                  className="btn btn-primary btn-sm"
-                  style={{ justifyContent: 'center' }}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <span>{isAr ? 'طلب توريد بالجملة' : 'Start Wholesale RFQ'}</span>
-                  <ArrowRight size={14} className="icon-dir-flip" />
-                </Link>
-              </div>
-            </aside>
-          </>
-        )}
       </header>
 
-      {/* 3. Search dialog */}
-      {isSearchOpen && (
-        <div className="mihrab-modal" onClick={() => setIsSearchOpen(false)}>
-          <div className="mihrab-modal-content" onClick={(e) => e.stopPropagation()}>
+      <Dialog.Root open={isSearchOpen} onOpenChange={setIsSearchOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="header-search-overlay" />
+          <Dialog.Content
+            className="mihrab-modal-content header-search-dialog"
+            aria-describedby={undefined}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              searchTrigger.current?.focus();
+            }}
+          >
+            <Dialog.Title className="sr-only">{isAr ? 'بحث في الدليل' : 'Search the directory'}</Dialog.Title>
             <div className="mihrab-modal-header">
-              <div className="cluster" style={{ gap: 14 }}>
-                <Search size={19} style={{ color: 'var(--green-600)', flexShrink: 0 }} />
+              <form className="header-search-form" onSubmit={(event) => {
+                event.preventDefault();
+                handleSearchSubmit(searchQuery);
+              }}>
                 <input
-                  type="text"
+                  type="search"
+                  aria-label={isAr ? 'اسم المورد أو الصنف' : 'Supplier or material'}
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') handleSearchSubmit(searchQuery);
-                  }}
-                  placeholder={isAr
-                    ? 'ابحث عن المقطرين، الأقاليم، الأخشاب، أو الأدلة...'
-                    : 'Search distillers, terroirs, wood grades, guides...'}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  placeholder={isAr ? 'ابحث عن مورد أو صنف' : 'Supplier or material'}
                   className="form-input"
-                  style={{ border: 'none', padding: 0, fontSize: '1.05rem', background: 'transparent' }}
-                  autoFocus
+                  maxLength={160}
                 />
-                <button onClick={() => setIsSearchOpen(false)} className="icon-button" aria-label="Close">
-                  <X size={18} />
+                <button type="submit" className="icon-button" aria-label={isAr ? 'بحث' : 'Search'}>
+                  <Search size={18} />
                 </button>
-              </div>
+                <Dialog.Close className="icon-button" aria-label={isAr ? 'إغلاق البحث' : 'Close search'}>
+                  <X size={18} />
+                </Dialog.Close>
+              </form>
             </div>
 
             <div className="mihrab-modal-body">
@@ -386,9 +375,9 @@ export function Header({ locale }: HeaderProps) {
                 </Link>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </>
   );
 }

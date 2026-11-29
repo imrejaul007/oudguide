@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { digest, hasOperatorSession, OPERATOR_COOKIE } from '../../../packages/permissions/src/operator-session.ts';
 
 /**
  * OudGuide edge middleware.
@@ -14,8 +15,6 @@ import { NextResponse, type NextRequest } from 'next/server';
  * reversed into the server secret. The digest is compared in constant time.
  */
 
-const ADMIN_KEY = process.env.OUDGUIDE_ADMIN_KEY || 'oudguide-operator';
-const COOKIE_NAME = 'og_admin_session';
 const LOCALES = ['en', 'ar'];
 
 /**
@@ -65,27 +64,6 @@ const KNOWN_UNPREFIXED_ROOTS = new Set([
   'how-supplier-matching-works',
 ]);
 
-function hex(buffer: ArrayBuffer): string {
-  return Array.from(new Uint8Array(buffer))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-}
-
-async function digest(value: string): Promise<string> {
-  const data = new TextEncoder().encode(value);
-  return hex(await crypto.subtle.digest('SHA-256', data));
-}
-
-/** Constant-time string comparison — avoids leaking the digest byte by byte. */
-function safeEqual(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) {
-    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  }
-  return diff === 0;
-}
-
 function isAdminPath(pathname: string): boolean {
   return LOCALES.some(
     (locale) =>
@@ -118,10 +96,9 @@ export async function middleware(request: NextRequest) {
   // 1. Admin gating ---------------------------------------------------
   const needsGate = isAdminPath(pathname) || isAdminApi(pathname);
   if (needsGate && !isExemptPath(pathname)) {
-    const session = request.cookies.get(COOKIE_NAME)?.value;
-    const expected = await digest(ADMIN_KEY);
+    const session = request.cookies.get(OPERATOR_COOKIE)?.value;
 
-    if (!session || !safeEqual(session, expected)) {
+    if (!(await hasOperatorSession(session))) {
       if (isAdminApi(pathname)) {
         return NextResponse.json(
           { error: 'Operator authentication required' },
@@ -194,4 +171,4 @@ export const config = {
   ],
 };
 
-export { digest as __digestForTests, COOKIE_NAME as __cookieNameForTests };
+export { digest as __digestForTests, OPERATOR_COOKIE as __cookieNameForTests };

@@ -122,7 +122,7 @@ const ARABIC_STATIC_PAGES: string[] = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const urls: MetadataRoute.Sitemap[] = [];
+  const urls: MetadataRoute.Sitemap = [];
   const seen = new Set<string>();
 
   /**

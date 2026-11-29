@@ -55,6 +55,7 @@ export function seedData() {
   console.log(`[Seed] Loaded ${links.length} proposed internal links (expected 1553)`);
 
   // Initial seed businesses for directory and matching journeys
+  /** @type {import('../packages/permissions/src/contact-policy.ts').RawBusinessProfile[]} */
   const initialBusinesses = [
     {
       id: 'biz_almutalib_01',

@@ -114,7 +114,7 @@ export interface Lead {
   locale: string;
   status: LeadStatus;
   requirement: LeadRequirement;
-  contact: LeadContact;
+  contact?: LeadContact;
   /** True when the buyer agreed to be contacted by matched suppliers. */
   consent_to_contact: boolean;
   /** True when the buyer agreed to receive a quote. */

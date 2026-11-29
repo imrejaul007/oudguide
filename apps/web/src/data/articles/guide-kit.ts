@@ -30,15 +30,7 @@ export interface SimpleGuideSpec {
   directAnswer: string;
   directAnswerAr: string;
   /** Section headings and bodies, in order. */
-  sections: Array<{
-    heading: string;
-    headingAr: string;
-    body: string[];
-    bodyAr: string[];
-    list?: string[];
-    listAr?: string[];
-    callout?: { title: string; titleAr: string; body: string; bodyAr: string };
-  }>;
+  sections: ArticleSection[];
   sourceIds: string[];
   workedExample?: WorkedExample;
   /**
@@ -74,16 +66,6 @@ export interface SimpleGuideSpec {
 }
 
 export function simpleGuide(spec: SimpleGuideSpec): Article {
-  const sections: ArticleSection[] = spec.sections.map((s) => ({
-    heading: s.heading,
-    headingAr: s.headingAr,
-    body: s.body,
-    bodyAr: s.bodyAr,
-    list: s.list,
-    listAr: s.listAr,
-    callout: s.callout,
-  }));
-
   return {
     slug: spec.slug,
     kind: spec.kind ?? 'guide',
@@ -96,7 +78,7 @@ export function simpleGuide(spec: SimpleGuideSpec): Article {
     summaryAr: spec.summaryAr,
     directAnswer: spec.directAnswer,
     directAnswerAr: spec.directAnswerAr,
-    sections,
+    sections: spec.sections,
     sourceIds: spec.sourceIds,
     // A worked example is looked up by slug so that the example lives in
     // one table rather than being duplicated into each article.
