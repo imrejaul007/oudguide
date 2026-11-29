@@ -2,7 +2,7 @@ import { domain } from '@/lib/data';
 import { NextResponse } from 'next/server';
 import { inquiryCookieHeader, type PersistedInquiry } from '@/lib/inquiry-store';
 
-import type { RfqFormValues } from '../../../../../../../packages/contracts/src/rfq-fields.ts';
+import type { RfqFormValues } from '../../../../../../../../packages/contracts/src/rfq-fields.ts';
 
 /**
  * RFQ intake endpoint.

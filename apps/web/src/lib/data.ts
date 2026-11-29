@@ -12,7 +12,7 @@ import { OudGuideDomainService } from '../../../../packages/domain/src/index.ts'
 import { InMemoryLeadStore } from '../../../../packages/db/src/in-memory-lead-store.ts';
 import { PostgresLeadStore } from '../../../../packages/db/src/postgres-lead-store.ts';
 import { ensureB2bDemo } from './b2b-demo-seed.ts';
-import type { RawBusinessProfile, VerificationState } from '../../../permissions/src/contact-policy.ts';
+import type { RawBusinessProfile, VerificationState } from '../../../../packages/permissions/src/contact-policy.ts';
 
 /**
  * Business records.

@@ -116,6 +116,12 @@ export const shelfLifeAndDurabilityArticles: Article[] = [
       'This page states a chemistry reading and practical on-hand checks for whether stored oud has stayed good. It does not measure the shelf life of any specific product, does not establish a storage standard or a discard deadline, and does not replace the supplier’s own conditions on a given lot. The checks are screening observations, not laboratory or safety determinations.',
     limitationsAr:
       'تقرر هذه الصفحة قراءة كيميائية وفحوصات ملموسة لمعرفة هل بقي العود المحفوظ صالحاً. ولا تقيس عمر تخزين منتج بعينه، ولا تضع معيار تخزين أو مهلة رمي، ولا تحل محل شروط المورد الخاصة على دفعة بعينها. والفحوصات ملاحظات فحصية لا تحديداً مخبرياً ولا قرار سلامة.',
+    nextSteps: [
+      'Record each batch and its storage conditions, and compare an older sample with its original notes.',
+    ],
+    nextStepsAr: [
+      'سجّل كل دفعة وظروف تخزينها، وقارن العينة القديمة بالملاحظات المدونة عند شرائها.',
+    ],
     related: [
       { slug: 'quality/aged-vintage-dehn-al-oud', label: 'The science and value of aged Dehn Al Oud' },
       { slug: 'collecting/aging-and-storage-care', label: 'Proper storage and aging care for oud collections' },

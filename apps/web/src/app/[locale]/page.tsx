@@ -192,12 +192,12 @@ export default async function HomePage({
       {/* ==============================================================
           1. ASYMMETRIC B2B PORTAL HERO — Command Masthead & Live Dossier
           ============================================================== */}
-      <section className="hero" style={{ padding: 'clamp(40px, 6vw, 76px) 0' }}>
+      <section className="hero" style={{ padding: 'clamp(24px, 6vw, 76px) 0' }}>
         <div className="container">
           <div className="hero-split-layout">
             {/* Left Column: Command Editorial Masthead */}
             <div className="hero-main-column">
-              <div className="hero-tag" style={{ marginBottom: 18, alignSelf: 'flex-start' }}>
+              <div className="hero-tag" style={{ marginBottom: 12, alignSelf: 'flex-start' }}>
                 <Compass size={12} />
                 <span>
                   {isAr
@@ -206,17 +206,21 @@ export default async function HomePage({
                 </span>
               </div>
 
-              <h1 className="hero-title" style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.2rem)', lineHeight: 1.15, marginBottom: 18 }}>
+              <h1 className="hero-title" style={{ fontSize: 'clamp(1.85rem, 4vw, 3.2rem)', lineHeight: 1.15, marginBottom: 18 }}>
                 {isAr
                   ? 'السجل المستقل لمصادقة العود الطبيعي والتقطير التراثي.'
                   : 'The independent authority for authentic agarwood & artisan distillates.'}
               </h1>
 
-              <p className="hero-lead" style={{ marginBottom: 28, maxWidth: '54ch' }}>
+              <p className="hero-lead" style={{ maxWidth: '54ch' }}>
                 {isAr
                   ? 'دليل منتجين محكَّم، موسوعة معارف راجعة، سجل أقاليم، وبروتوكول مطابقة محايد لحماية بيانات المشترين.'
                   : 'Documented distillers, reviewed botanical references, territory registers, and a neutral matching protocol engineered for wholesale procurement.'}
               </p>
+
+              <div style={{ maxWidth: 640, marginBottom: 12 }}>
+                <HeroSearch locale={locale} />
+              </div>
 
               {/* Qogita-Style Marketplace Category Pills */}
               <div className="qogita-category-strip">
@@ -245,10 +249,6 @@ export default async function HomePage({
                   <span>{isAr ? 'المصانع المعتمدة' : 'Verified Distillers'}</span>
                 </Link>
               </div>
-              <div style={{ maxWidth: 640, marginBottom: 24 }}>
-                <HeroSearch locale={locale} />
-              </div>
-
               {/* Fast 1-Minute RFQ Dock (Tradeling Pattern) */}
               <div className="fast-rfq-hero-dock">
                 <div className="cluster" style={{ gap: 10 }}>

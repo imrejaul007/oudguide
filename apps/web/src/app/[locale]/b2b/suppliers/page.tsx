@@ -54,10 +54,13 @@ export default async function B2bSuppliersPage({
               <span className="accent"> · {suppliers.length}</span>
             </h1>
             <p className="hero-lead">{pick(locale, portalCopy.supplierIndexSubtitle)}</p>
+            <Link href={`/${locale}/b2b/quote`} className="btn btn-primary">
+              {isAr ? 'اطلب عرض سعر بالجملة' : 'Request a wholesale quote'}
+            </Link>
           </div>
         </section>
 
-        <div className="supplier-grid" style={{ marginTop: 24, display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+        <div className="supplier-grid" style={{ marginTop: 24, display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))' }}>
           {suppliers.map((supplier) => (
             <Link
               key={supplier.id}

@@ -48,9 +48,9 @@ export async function readPersistedInquiries(): Promise<PersistedInquiry[]> {
 
   const out: PersistedInquiry[] = [];
   try {
-    for (const [name, value] of store.entries()) {
+    for (const { name, value } of store.getAll()) {
       if (!name.startsWith(COOKIE_PREFIX)) continue;
-      const decoded = decodeInquiry(value.value);
+      const decoded = decodeInquiry(value);
       if (decoded) out.push(decoded);
     }
   } catch {
