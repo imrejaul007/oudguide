@@ -19,6 +19,25 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  ESSENTIAL_OIL_STABILITY_REVIEW: {
+    id: 'ESSENTIAL_OIL_STABILITY_REVIEW',
+    label: 'Stability of Essential Oils: A Review',
+    publisher: 'Comprehensive Reviews in Food Science and Food Safety',
+    url: 'https://doi.org/10.1111/1541-4337.12006',
+    retrievedOn: '2026-11-29',
+    scope: 'Turek and Stintzing review the effects of factors such as light, oxygen and temperature. This review does not assign a shelf life to a specific oud product.',
+    kind: 'tertiary',
+  },
+  NIST_GC_MS_REFERENCE_DATA: {
+    id: 'NIST_GC_MS_REFERENCE_DATA',
+    label: 'Mass Spectral Library and GC Retention Index Database',
+    publisher: 'National Institute of Standards and Technology',
+    url: 'https://www.nist.gov/programs-projects/electron-ionization-library-component-nistepanih-mass-spectral-library-and-nist-gc',
+    retrievedOn: '2026-11-29',
+    scope: 'Describes reference spectra and retention index data used in chemical identification. It does not certify the composition of a particular oil.',
+    kind: 'primary',
+  },
+
   AGARWOOD_ODORANTS_BALDOVINI: {
     id: 'AGARWOOD_ODORANTS_BALDOVINI',
     label: 'The Chemistry of Agarwood Odorants',
