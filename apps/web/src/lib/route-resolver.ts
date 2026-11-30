@@ -184,7 +184,7 @@ export const DIRECTORY_FILTER_SHAPES: RegExp[] = [
  * pattern, because a quarantined fixture must resolve to null rather
  * than to a page.
  */
-export const BUSINESS_PROFILE_SHAPE = /^\/(en|ar)\/directory\/(?!map$)[a-z0-9-]+(\/verification)?$/;
+export const BUSINESS_PROFILE_SHAPE = /^\/(en|ar)\/directory\/(?!(?:map|brands)$)[a-z0-9-]+(\/verification)?$/;
 
 /* -------------------------------------------------------------------------
  * Resolution
@@ -272,6 +272,7 @@ export function isPublishedPath(path: string): boolean {
     '',
     'directory',
     'directory/map',
+    'directory/brands',
     'world',
     'brands',
     'guides',
@@ -465,6 +466,7 @@ export function publishedPaths(): string[] {
     '/en',
     '/en/directory',
     '/en/directory/map',
+    '/en/directory/brands',
     '/en/world',
     '/en/guides',
     '/en/glossary',

@@ -292,6 +292,9 @@ export default async function DirectoryPage({
             </p>
 
             <div className="cluster" style={{ marginTop: 24, gap: 10 }}>
+              <Link href={`/${locale}/directory/brands`} className="btn btn-outline btn-sm">
+                {isAr ? 'دليل علامات العود' : 'Oud brand directory'}
+              </Link>
               <Link href={`/${locale}/directory/map`} className="btn btn-primary btn-sm">
                 <MapIcon size={14} />
                 {isAr ? 'خريطة المنتجين' : 'Producer map'}

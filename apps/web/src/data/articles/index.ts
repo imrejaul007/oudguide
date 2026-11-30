@@ -56,6 +56,7 @@ import { lifestyleAndCompoundingArticles } from './lifestyle-and-compounding-gui
 import { topicalAuthorityArticles } from './topical-authority-guides.ts';
 import { connoisseurAndTerroirArticles } from './connoisseur-and-terroir-guides.ts';
 import { measurementArticles } from './measurement-guides.ts';
+import { aromaSouqOudBrandGuides } from './aroma-souq-oud-brand-guides.ts';
 
 /**
  * The reviewed content layer.
@@ -138,6 +139,7 @@ const articlesPendingArabicReview: Article[] = [
   ...topicalAuthorityArticles,
   ...connoisseurAndTerroirArticles,
   ...measurementArticles,
+  ...aromaSouqOudBrandGuides,
 ];
 
 export const pendingArabicReviewSlugs = new Set(articlesPendingArabicReview.map((article) => article.slug));

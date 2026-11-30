@@ -25,6 +25,7 @@ import { SITE_URL } from '@/lib/metadata';
 import { editorialCopy } from '@/lib/copy/policy';
 import { pick } from '@/lib/copy/policy';
 import { resolveSources } from '@/data/articles/sources';
+import { oudBrands } from '@/data/oud-brands';
 import {
   lineageFor,
   newestCompiledOn,
@@ -138,6 +139,7 @@ function ReviewedArticle({
   locale: string;
   isAr: boolean;
 }) {
+  const relatedBrands = oudBrands.filter((brand) => brand.guide === article.slug);
   const sources = resolveSources(article.sourceIds);
   const breadcrumbs = articleBreadcrumbs(article, locale);
   const related = resolvedRelated(article, locale);
@@ -494,6 +496,19 @@ function ReviewedArticle({
           </ul>
         </section>
       ) : null}
+
+      {relatedBrands.length > 0 && (
+        <section style={{ marginTop: 32 }}>
+          <h2 className="h3">{isAr ? 'العلامات المذكورة في الدليل' : 'Brands covered in this guide'}</h2>
+          <ul>
+            {relatedBrands.map((brand) => (
+              <li key={brand.slug}>
+                <Link href={`/${locale}/directory/brands#${brand.slug}`}><bdi>{brand.name}</bdi></Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* RELATED — resolved against the content layer, so no broken targets */}
       {related.length > 0 && (

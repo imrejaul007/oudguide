@@ -19,6 +19,51 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "AROMA_SOUQ_OUD_COLLECTION": {
+    "id": "AROMA_SOUQ_OUD_COLLECTION",
+    "label": "Aroma Souq oud and agarwood collection",
+    "publisher": "Aroma Souq",
+    "url": "https://aromasouq.shop/oud-agarwood",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents the public house roster, product formats and seller-described regions. It is a commercial source and supplies no independent evidence for individual lots.",
+    "kind": "trade"
+  },
+  "AL_MUTALIB_HOUSE_BRANDS": {
+    "id": "AL_MUTALIB_HOUSE_BRANDS",
+    "label": "Our Brands",
+    "publisher": "Al Mutalib",
+    "url": "https://almutalib.com/about/our-brands/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents the company’s account of its relationship with Aroma Souq and the catalog focus of its named oud houses. It does not verify lot claims.",
+    "kind": "trade"
+  },
+  "KEW_AQUILARIA_MALACCENSIS": {
+    "id": "KEW_AQUILARIA_MALACCENSIS",
+    "label": "Aquilaria malaccensis Lam.",
+    "publisher": "Royal Botanic Gardens, Kew",
+    "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:830835-1",
+    "retrievedOn": "2026-11-30",
+    "scope": "Supports accepted nomenclature, listed synonyms and native distribution. It does not identify commercial stock.",
+    "kind": "tertiary"
+  },
+  "KEW_GYRINOPS_WALLA": {
+    "id": "KEW_GYRINOPS_WALLA",
+    "label": "Gyrinops walla Gaertn.",
+    "publisher": "Royal Botanic Gardens, Kew",
+    "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:832000-1",
+    "retrievedOn": "2026-11-30",
+    "scope": "Lists southwest India and Sri Lanka in the native range. It does not identify any catalog lot.",
+    "kind": "tertiary"
+  },
+  "KEW_AQUILARIA_GENUS": {
+    "id": "KEW_AQUILARIA_GENUS",
+    "label": "Aquilaria Lam.",
+    "publisher": "Royal Botanic Gardens, Kew",
+    "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:331359-2/general-information",
+    "retrievedOn": "2026-11-30",
+    "scope": "Supplies genus-level background and recognizes Aquilaria filaria in New Guinea. It does not establish harvest geography for an offered product.",
+    "kind": "tertiary"
+  },
   ESSENTIAL_OIL_STABILITY_REVIEW: {
     id: 'ESSENTIAL_OIL_STABILITY_REVIEW',
     label: 'Stability of Essential Oils: A Review',
