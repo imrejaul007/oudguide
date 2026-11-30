@@ -59,6 +59,7 @@ import { topicalAuthorityArticles } from './topical-authority-guides.ts';
 import { connoisseurAndTerroirArticles } from './connoisseur-and-terroir-guides.ts';
 import { measurementArticles } from './measurement-guides.ts';
 import { aromaSouqFragranceOilRetailGuides } from './aroma-souq-fragrance-oil-retail-guides.ts';
+import { aromaSouqFragranceOilOceaniaGuides } from './aroma-souq-fragrance-oil-oceania-guides.ts';
 import { aromaSouqFragranceOilEuropeGuides } from './aroma-souq-fragrance-oil-europe-guides.ts';
 import { aromaSouqFragranceOilMarketGuides } from './aroma-souq-fragrance-oil-market-guides.ts';
 import { aromaSouqFragranceOilContinuityGuides } from './aroma-souq-fragrance-oil-continuity-guides.ts';
@@ -166,6 +167,7 @@ const articlesPendingArabicReview: Article[] = [
   ...aromaSouqFragranceOilContinuityGuides,
   ...aromaSouqFragranceOilMarketGuides,
   ...aromaSouqFragranceOilEuropeGuides,
+  ...aromaSouqFragranceOilOceaniaGuides,
   ...aromaSouqFragranceOilRetailGuides,
 ];
 

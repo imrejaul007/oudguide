@@ -638,6 +638,56 @@ export const aromaSouqFragranceOilGuides: Article[] = [
         "slug": "great-britain-eu-perfume-oil-label-versions",
         "label": "Managing separate Great Britain and EU label versions for perfume oils",
         "blurb": "Track each market’s reviewed product and packaging information separately while preserving a single verified commercial identity where appropriate."
+      },
+      {
+        "slug": "fragrance-oil-incense-woods-al-mutalib",
+        "label": "How to compare incense and woods fragrance oils with Al Mutalib Oils",
+        "blurb": "Use the timing, texture and relative prominence of the incense and wood effects to pick a specific fragrance oil for the intended use."
+      },
+      {
+        "slug": "private-label-fragrance-pack-loss-luzern",
+        "label": "Reconciling packaging losses in a Luzern Aromatics private-label run",
+        "blurb": "Use the current component list and accepted finished count to account for issued, consumed, held and unused packaging."
+      },
+      {
+        "slug": "fragrance-oil-mimosa-maison-grasse",
+        "label": "How to evaluate a mimosa-style fragrance oil with Maison Grasse",
+        "blurb": "Assess yellow floral, soft powder and lightly green effects at defined moments, then verify any declared botanical material independently."
+      },
+      {
+        "slug": "rosemary-style-fragrance-oil-lusitania",
+        "label": "Writing a rosemary-style fragrance oil brief with Lusitânia Botanicals",
+        "blurb": "Describe the crisp, leafy or woody herbal effect you want and confirm separately whether any actual rosemary material is declared."
+      },
+      {
+        "slug": "vetiver-rose-attar-kannauj",
+        "label": "Choosing a dry rose and vetiver-style attar with Kannauj Heritage",
+        "blurb": "Compare the floral and earthy parts of an attar across suitable samples, then verify the exact finished unit and declared preparation."
+      },
+      {
+        "slug": "fragrance-oil-repeat-requote-vada",
+        "label": "How to request a comparable fragrance oil requote from Vada Oils",
+        "blurb": "Hold the product, net quantity and intended destination constant where possible so a repeat quote isolates the commercial change that actually matters."
+      },
+      {
+        "slug": "fragrance-oil-dispatch-hold-raesa",
+        "label": "How to put a fragrance oil shipment on hold with Raesa Oils",
+        "blurb": "Identify the exact shipment or lines on hold, give the reason and owner, and obtain a clear written release before dispatch."
+      },
+      {
+        "slug": "australia-finished-perfume-oil-import-review",
+        "label": "Planning an Australian import review for finished perfume oils",
+        "blurb": "Check the actual product, claims and importer responsibilities alongside the appropriate Australian ingredient and labelling review."
+      },
+      {
+        "slug": "new-zealand-finished-perfume-oil-review",
+        "label": "Preparing a finished perfume oil review for New Zealand",
+        "blurb": "Match the exact item, intended use and proposed labelling to the current New Zealand EPA framework before arranging a launch."
+      },
+      {
+        "slug": "australia-new-zealand-perfume-oil-stock-versions",
+        "label": "Managing Australian and New Zealand perfume oil stock versions",
+        "blurb": "Give each destination an identified review and pack status, with a verified link to the actual finished product being ordered."
       }
     ],
     "related": [
@@ -764,6 +814,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-spiced-woods-al-mutalib",
         "label": "Comparing spiced woody fragrance oils with Al Mutalib Oils"
+      },
+      {
+        "slug": "fragrance-oil-incense-woods-al-mutalib",
+        "label": "How to compare incense and woods fragrance oils with Al Mutalib Oils"
       }
     ]
   },
@@ -876,6 +930,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "private-label-fragrance-delivery-handoff-luzern",
         "label": "Planning the delivery handoff for a Luzern Aromatics private-label project"
+      },
+      {
+        "slug": "private-label-fragrance-pack-loss-luzern",
+        "label": "Reconciling packaging losses in a Luzern Aromatics private-label run"
       }
     ]
   },
@@ -989,6 +1047,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "tuberose-style-fragrance-oil-maison-grasse",
         "label": "How to evaluate a tuberose-style fragrance oil with Maison Grasse"
+      },
+      {
+        "slug": "fragrance-oil-mimosa-maison-grasse",
+        "label": "How to evaluate a mimosa-style fragrance oil with Maison Grasse"
       }
     ]
   },
@@ -1101,6 +1163,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-rain-garden-lusitania",
         "label": "Writing a rain-garden fragrance oil brief with Lusitânia Botanicals"
+      },
+      {
+        "slug": "rosemary-style-fragrance-oil-lusitania",
+        "label": "Writing a rosemary-style fragrance oil brief with Lusitânia Botanicals"
       }
     ]
   },
@@ -1214,6 +1280,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "gulab-style-attar-kannauj",
         "label": "How to compare a gulab-style gift attar from Kannauj Heritage"
+      },
+      {
+        "slug": "vetiver-rose-attar-kannauj",
+        "label": "Choosing a dry rose and vetiver-style attar with Kannauj Heritage"
       }
     ]
   },
@@ -1326,6 +1396,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-purchase-forecast-vada",
         "label": "Building a fragrance oil purchase forecast with Vada Oils"
+      },
+      {
+        "slug": "fragrance-oil-repeat-requote-vada",
+        "label": "How to request a comparable fragrance oil requote from Vada Oils"
       }
     ]
   },
@@ -1438,6 +1512,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-delivery-fee-reconciliation-raesa",
         "label": "Reconciling fragrance oil delivery fees with Raesa Oils"
+      },
+      {
+        "slug": "fragrance-oil-dispatch-hold-raesa",
+        "label": "How to put a fragrance oil shipment on hold with Raesa Oils"
       }
     ]
   },
@@ -1582,6 +1660,14 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "great-britain-eu-perfume-oil-label-versions",
         "label": "Managing separate Great Britain and EU label versions for perfume oils"
+      },
+      {
+        "slug": "australia-finished-perfume-oil-import-review",
+        "label": "Planning an Australian import review for finished perfume oils"
+      },
+      {
+        "slug": "australia-new-zealand-perfume-oil-stock-versions",
+        "label": "Managing Australian and New Zealand perfume oil stock versions"
       }
     ]
   },
@@ -1695,6 +1781,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "eu-perfume-oil-cpnp-handoff",
         "label": "Preparing an EU CPNP handoff for a finished perfume oil"
+      },
+      {
+        "slug": "new-zealand-finished-perfume-oil-review",
+        "label": "Preparing a finished perfume oil review for New Zealand"
       }
     ]
   }

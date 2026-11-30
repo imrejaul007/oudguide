@@ -496,6 +496,33 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     "scope": "Explains the CPNP notification system and the parties that submit information under Article 13. It does not establish compliance or notification status for individual products.",
     "kind": "regulatory"
   },
+  "AICIS_COSMETICS_CLASSIFICATION": {
+    "id": "AICIS_COSMETICS_CLASSIFICATION",
+    "label": "Cosmetics and therapeutics",
+    "publisher": "Australian Industrial Chemicals Introduction Scheme",
+    "url": "https://www.industrialchemicals.gov.au/cosmetics-and-soap/cosmetics-and-therapeutics",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes the classification factors and the scope of AICIS oversight. It does not establish obligations for any particular item or importer.",
+    "kind": "regulatory"
+  },
+  "AU_COSMETIC_INGREDIENTS_LABELLING": {
+    "id": "AU_COSMETIC_INGREDIENTS_LABELLING",
+    "label": "Cosmetics ingredients labelling mandatory standard",
+    "publisher": "Australian Competition and Consumer Commission Product Safety",
+    "url": "https://www.productsafety.gov.au/business/search-mandatory-standards/cosmetics-ingredients-labelling-mandatory-standard",
+    "retrievedOn": "2026-11-30",
+    "scope": "Summarises the Australian cosmetics ingredient labelling standard. It does not determine whether an individual label is compliant.",
+    "kind": "regulatory"
+  },
+  "NZ_EPA_COSMETICS": {
+    "id": "NZ_EPA_COSMETICS",
+    "label": "Cosmetics and the Cosmetic Products Group Standard",
+    "publisher": "New Zealand Environmental Protection Authority",
+    "url": "https://www.epa.govt.nz/hazardous-substances/rules-notices-and-how-to-comply/specific-substance-guidance/cosmetics/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Links the current standard and summarises cosmetic import and manufacturing changes. It does not establish the applicable obligations for an individual product without its facts.",
+    "kind": "regulatory"
+  },
   "AROMA_SOUQ_FRAGRANCE_OILS": {
     "id": "AROMA_SOUQ_FRAGRANCE_OILS",
     "label": "Fragrance oils collection",
