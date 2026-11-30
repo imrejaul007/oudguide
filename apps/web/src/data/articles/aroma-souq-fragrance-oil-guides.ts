@@ -538,6 +538,56 @@ export const aromaSouqFragranceOilGuides: Article[] = [
         "slug": "fragrance-oil-reorder-cost-variance",
         "label": "How to explain a fragrance oil reorder cost increase",
         "blurb": "Compare the actual scope, accepted quantities and costs of two orders before deciding which change caused the higher total."
+      },
+      {
+        "slug": "fragrance-oil-incense-vs-resin-al-mutalib",
+        "label": "Comparing incense and balsamic fragrance oils with Al Mutalib Oils",
+        "blurb": "Compare dry incense, warm balsamic and lingering woody effects against a defined benchmark before choosing an oil for the intended format."
+      },
+      {
+        "slug": "fragrance-oil-pilot-run-yield-luzern",
+        "label": "Planning pilot-run yield for a Luzern Aromatics project",
+        "blurb": "Distinguish bulk received, material used in trials and accepted finished units before estimating the output of a private-label run."
+      },
+      {
+        "slug": "green-floral-fragrance-oil-maison-grasse",
+        "label": "How to choose a green floral fragrance oil with Maison Grasse",
+        "blurb": "Compare leafy freshness, petal character and the way the two interact after the opening in suitable comparable samples."
+      },
+      {
+        "slug": "fig-leaf-fragrance-oil-lusitania",
+        "label": "How to brief a fig-leaf fragrance oil with Lusitânia Botanicals",
+        "blurb": "Decide how much green leaf, creamy wood and ripe fruit you want before comparing the exact items offered for your intended format."
+      },
+      {
+        "slug": "jasmine-style-attar-kannauj",
+        "label": "How to evaluate a jasmine-style attar with Kannauj Heritage",
+        "blurb": "Compare airy, green and richer jasmine impressions while checking the exact finished product and evidence for any declared preparation."
+      },
+      {
+        "slug": "fragrance-oil-trial-order-budget-vada",
+        "label": "How to set a fragrance oil trial-order budget with Vada Oils",
+        "blurb": "Budget the smallest useful trial quantity, necessary assessments and confirmed delivery instead of treating the seller’s minimum as the whole cost."
+      },
+      {
+        "slug": "fragrance-oil-credit-note-raesa",
+        "label": "How to reconcile a fragrance oil credit note with Raesa Oils",
+        "blurb": "Match the credit to the original invoice, exact affected goods and agreed resolution while keeping outstanding stock visible."
+      },
+      {
+        "slug": "importing-finished-perfume-oils-united-states",
+        "label": "Preparing a finished perfume oil import into the United States",
+        "blurb": "Identify the exact finished product and responsible parties, then reconcile the product, label and entry data before arranging shipment."
+      },
+      {
+        "slug": "canada-perfume-oil-cosmetic-notification-handoff",
+        "label": "Preparing a Canadian cosmetic notification handoff for a finished perfume oil",
+        "blurb": "Give the responsible parties the confirmed product, formulation, label and first-sale facts they need to verify the applicable Canadian notification process."
+      },
+      {
+        "slug": "fragrance-oil-multi-market-product-register",
+        "label": "Building a multi-market product register for fragrance oils",
+        "blurb": "Keep one confirmed product identity and attach separate market decisions, label versions and commercial status to each finished item."
       }
     ],
     "related": [
@@ -656,6 +706,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-amber-vs-resin-al-mutalib",
         "label": "Amber versus resin in fragrance oil evaluation with Al Mutalib Oils"
+      },
+      {
+        "slug": "fragrance-oil-incense-vs-resin-al-mutalib",
+        "label": "Comparing incense and balsamic fragrance oils with Al Mutalib Oils"
       }
     ]
   },
@@ -760,6 +814,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-component-ownership-luzern",
         "label": "Who supplies each component in a Luzern Aromatics private-label project?"
+      },
+      {
+        "slug": "fragrance-oil-pilot-run-yield-luzern",
+        "label": "Planning pilot-run yield for a Luzern Aromatics project"
       }
     ]
   },
@@ -865,6 +923,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "violet-fragrance-oil-maison-grasse",
         "label": "How to choose a violet-style fragrance oil with Maison Grasse"
+      },
+      {
+        "slug": "green-floral-fragrance-oil-maison-grasse",
+        "label": "How to choose a green floral fragrance oil with Maison Grasse"
       }
     ]
   },
@@ -969,6 +1031,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "juniper-style-fragrance-oil-lusitania",
         "label": "Writing a juniper-style fragrance oil brief for Lusitânia Botanicals"
+      },
+      {
+        "slug": "fig-leaf-fragrance-oil-lusitania",
+        "label": "How to brief a fig-leaf fragrance oil with Lusitânia Botanicals"
       }
     ]
   },
@@ -1074,6 +1140,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "rose-attar-buying-kannauj",
         "label": "How to evaluate a rose attar with Kannauj Heritage"
+      },
+      {
+        "slug": "jasmine-style-attar-kannauj",
+        "label": "How to evaluate a jasmine-style attar with Kannauj Heritage"
       }
     ]
   },
@@ -1178,6 +1248,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-currency-quote-vada",
         "label": "Comparing fragrance oil quotes in different currencies with Vada Oils"
+      },
+      {
+        "slug": "fragrance-oil-trial-order-budget-vada",
+        "label": "How to set a fragrance oil trial-order budget with Vada Oils"
       }
     ]
   },
@@ -1282,6 +1356,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-proforma-check-raesa",
         "label": "What to check on a Raesa Oils fragrance oil pro forma invoice"
+      },
+      {
+        "slug": "fragrance-oil-credit-note-raesa",
+        "label": "How to reconcile a fragrance oil credit note with Raesa Oils"
       }
     ]
   },
@@ -1410,6 +1488,14 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-reorder-cost-variance",
         "label": "How to explain a fragrance oil reorder cost increase"
+      },
+      {
+        "slug": "importing-finished-perfume-oils-united-states",
+        "label": "Preparing a finished perfume oil import into the United States"
+      },
+      {
+        "slug": "fragrance-oil-multi-market-product-register",
+        "label": "Building a multi-market product register for fragrance oils"
       }
     ]
   },
@@ -1515,6 +1601,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-sample-brief-versus-specification",
         "label": "Fragrance oil sample brief versus purchase specification"
+      },
+      {
+        "slug": "canada-perfume-oil-cosmetic-notification-handoff",
+        "label": "Preparing a Canadian cosmetic notification handoff for a finished perfume oil"
       }
     ]
   }

@@ -460,6 +460,24 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     "scope": "Describes Canadian cosmetic labelling and fragrance allergen disclosure. It does not establish what a particular formula contains or whether its label meets applicable requirements.",
     "kind": "regulatory"
   },
+  "FDA_IMPORTING_COSMETICS": {
+    "id": "FDA_IMPORTING_COSMETICS",
+    "label": "Importing Cosmetics",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://www.fda.gov/industry/importing-fda-regulated-products/importing-cosmetics",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes FDA review of cosmetics offered for import. It does not determine admissibility or current obligations for a particular shipment.",
+    "kind": "regulatory"
+  },
+  "HEALTH_CANADA_COSMETIC_NOTIFICATION": {
+    "id": "HEALTH_CANADA_COSMETIC_NOTIFICATION",
+    "label": "Guide for Cosmetic Notifications",
+    "publisher": "Health Canada",
+    "url": "https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/notification-cosmetics/guide.html",
+    "retrievedOn": "2026-11-30",
+    "scope": "Sets out Canadian cosmetic notification guidance and first-sale timing. It does not establish that a specific product meets applicable requirements.",
+    "kind": "regulatory"
+  },
   "AROMA_SOUQ_FRAGRANCE_OILS": {
     "id": "AROMA_SOUQ_FRAGRANCE_OILS",
     "label": "Fragrance oils collection",
