@@ -1,5 +1,6 @@
 import { englishAdditions } from './english-additions.ts';
 import type { Article } from './types.ts';
+import { oilEvaluationEdition } from './oud-oil-evaluation-edition.ts';
 import { basicsArticles } from './basics.ts';
 import { qualityArticles } from './quality.ts';
 import { hubArticles } from './hubs.ts';
@@ -185,6 +186,10 @@ export const articles: Article[] = [
   ...usingFragranceArticles,
   ...fragranceSourcingArticles,
 ].map(withRequiredSections).map((article) => {
+  const edition = oilEvaluationEdition[article.slug];
+  if (edition) {
+    return { ...article, sourceIds: [...new Set([...edition.sourceIds, ...article.sourceIds])] };
+  }
   const addition = englishAdditions[article.slug];
   if (!addition) return article;
   return {

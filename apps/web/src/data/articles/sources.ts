@@ -19,6 +19,42 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "ESSENTIAL_OIL_STORAGE_STUDY": {
+    "id": "ESSENTIAL_OIL_STORAGE_STUDY",
+    "label": "Evaluation of selected quality parameters to monitor essential oil alteration during storage",
+    "publisher": "Claudia Turek and Florian C. Stintzing",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22416700/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Reports an accelerated storage experiment on seven essential oils. It does not assign an expiry date to an oud oil or attar.",
+    "kind": "primary"
+  },
+  "NIST_NET_CONTENTS": {
+    "id": "NIST_NET_CONTENTS",
+    "label": "Handbook 133, Checking the Net Contents of Packaged Goods",
+    "publisher": "National Institute of Standards and Technology",
+    "url": "https://www.nist.gov/pml/owm/nist-handbook-133-current-edition",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes US measurement procedures for declared net contents. It does not provide density or fill measurements for any particular oud oil.",
+    "kind": "primary"
+  },
+  "FTC_ONLINE_SHOPPING": {
+    "id": "FTC_ONLINE_SHOPPING",
+    "label": "Online Shopping",
+    "publisher": "US Federal Trade Commission",
+    "url": "https://consumer.ftc.gov/articles/online-shopping",
+    "retrievedOn": "2026-11-30",
+    "scope": "Offers consumer advice on checking sellers, prices and delivery terms, and keeping records. It does not establish that a specific seller will honor an offer.",
+    "kind": "regulatory"
+  },
+  "FDA_FRAGRANCE_COSMETICS": {
+    "id": "FDA_FRAGRANCE_COSMETICS",
+    "label": "Fragrances in Cosmetics",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/fragrances-cosmetics",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains US cosmetic fragrance labelling and the relevance of intended use. It does not establish the contents or suitability of a specific product.",
+    "kind": "regulatory"
+  },
   "AROMA_SOUQ_OUD_COLLECTION": {
     "id": "AROMA_SOUQ_OUD_COLLECTION",
     "label": "Aroma Souq oud and agarwood collection",

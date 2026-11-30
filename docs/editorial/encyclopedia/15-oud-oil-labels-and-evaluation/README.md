@@ -1,6 +1,6 @@
 # Set 15 — Oud oil labels and evaluation
 
-Ten English manuscripts targeting existing guide routes. The full text requires site integration before publication.
+Ten original English manuscripts for existing guide routes. The public English edition is integrated in the site’s article data and includes updated sources and brand examples. The counts below describe the original manuscripts.
 
 | Article | Body words | Target route |
 | --- | ---: | --- |

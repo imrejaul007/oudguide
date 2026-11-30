@@ -26,6 +26,7 @@ import { editorialCopy } from '@/lib/copy/policy';
 import { pick } from '@/lib/copy/policy';
 import { resolveSources } from '@/data/articles/sources';
 import { oudBrands } from '@/data/oud-brands';
+import { oilEvaluationEdition } from '@/data/articles/oud-oil-evaluation-edition';
 import {
   lineageFor,
   newestCompiledOn,
@@ -508,6 +509,10 @@ function ReviewedArticle({
             ))}
           </ul>
         </section>
+      )}
+
+      {!isAr && oilEvaluationEdition[article.slug] && (
+        <p><Link href={`/${locale}/directory/brands`}>Browse the oud brand directory</Link></p>
       )}
 
       {/* RELATED — resolved against the content layer, so no broken targets */}
