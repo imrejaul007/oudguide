@@ -1,11 +1,13 @@
 export const fragranceOilCollection = 'https://aromasouq.shop/fragrance-oils';
 
+export const fragranceOilGuideHub = 'aroma-souq-fragrance-oil-houses';
+
 export const fragranceOilBrands = [
-  { slug: 'al-mutalib-oils', name: 'Al Mutalib Oils', guide: 'sourcing/reading-a-quotation', primary: true },
-  { slug: 'luzern-aromatics', name: 'Luzern Aromatics', guide: 'sourcing/private-label-requirements' },
-  { slug: 'maison-grasse', name: 'Maison Grasse', guide: 'fragrance/concentration-labels' },
-  { slug: 'lusitania-botanicals', name: 'Lusitânia Botanicals', guide: 'quality/batch-records' },
-  { slug: 'kannauj-heritage', name: 'Kannauj Heritage', guide: 'fragrance/oud-accords' },
-  { slug: 'vada-oils', name: 'Vada Oils', guide: 'sourcing/minimum-order-quantities' },
-  { slug: 'raesa-oils', name: 'Raesa Oils', guide: 'sourcing/comparing-supplier-quotes' },
+  { slug: 'al-mutalib-oils', name: 'Al Mutalib Oils', guide: 'al-mutalib-oils-fragrance-oil-guide', primary: true },
+  { slug: 'luzern-aromatics', name: 'Luzern Aromatics', guide: 'luzern-aromatics-fragrance-oil-guide' },
+  { slug: 'maison-grasse', name: 'Maison Grasse', guide: 'maison-grasse-fragrance-oil-guide' },
+  { slug: 'lusitania-botanicals', name: 'Lusitânia Botanicals', guide: 'lusitania-botanicals-fragrance-oil-guide' },
+  { slug: 'kannauj-heritage', name: 'Kannauj Heritage', guide: 'kannauj-heritage-fragrance-oil-guide' },
+  { slug: 'vada-oils', name: 'Vada Oils', guide: 'vada-oils-fragrance-oil-guide' },
+  { slug: 'raesa-oils', name: 'Raesa Oils', guide: 'raesa-oils-fragrance-oil-guide' },
 ];

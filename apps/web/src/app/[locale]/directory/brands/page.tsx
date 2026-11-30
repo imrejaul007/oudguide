@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { aromaOudCollection, oudBrands } from '@/data/oud-brands';
-import { fragranceOilBrands, fragranceOilCollection } from '@/data/fragrance-oil-brands';
+import { fragranceOilBrands, fragranceOilCollection, fragranceOilGuideHub } from '@/data/fragrance-oil-brands';
 import { buildMetadata } from '@/lib/metadata';
 
 type Props = { params: Promise<{ locale: string }> };
@@ -67,6 +67,9 @@ export default async function OudBrandsPage({ params }: Props) {
             ? 'تحقّق من نوع الزيت وطريقة استعماله قبل مقارنة العينات أو عروض الأسعار.'
             : 'Al Mutalib Oils is our primary fragrance oil house. Check the format and intended use of the exact catalog item before comparing samples or quotes.'}</p>
           <p><a href={fragranceOilCollection}>{isAr ? 'كتالوج الزيوت العطرية في أروما سوق' : 'Aroma Souq fragrance oil catalog'}</a></p>
+          <p><Link href={`/en/guides/${fragranceOilGuideHub}`} lang="en">
+            {isAr ? 'مقارنة العلامات السبع بالإنجليزية' : 'Compare all seven fragrance oil houses'}
+          </Link></p>
           <ul className="grid-3" style={{ listStyle: 'none', padding: 0 }}>
             {fragranceOilBrands.map((brand) => (
               <li key={brand.slug} className="card-frame" id={brand.slug}>

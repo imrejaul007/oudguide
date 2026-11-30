@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { fragranceOilBrands } from '@/data/fragrance-oil-brands';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import {
@@ -150,7 +151,7 @@ function ReviewedArticle({
   locale: string;
   isAr: boolean;
 }) {
-  const relatedBrands = oudBrands.filter((brand) => brand.guide === article.slug);
+  const relatedBrands = [...oudBrands, ...fragranceOilBrands].filter((brand) => brand.guide === article.slug);
   const sources = resolveSources(article.sourceIds);
   const breadcrumbs = articleBreadcrumbs(article, locale);
   const related = resolvedRelated(article, locale);

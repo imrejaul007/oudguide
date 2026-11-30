@@ -1,0 +1,657 @@
+import type { Article } from './types.ts';
+
+export const aromaSouqFragranceOilGuides: Article[] = [
+  {
+    "slug": "aroma-souq-fragrance-oil-houses",
+    "title": "Seven Aroma Souq fragrance oil brands compared",
+    "h1": "Seven Aroma Souq fragrance oil brands compared",
+    "summary": "Start with Al Mutalib Oils, Aroma Souq’s primary fragrance oil house. Compare the seven houses by exact product format, intended use, sample performance and purchase terms.",
+    "directAnswer": "Start with Al Mutalib Oils, Aroma Souq’s primary fragrance oil house. Compare the seven houses by exact product format, intended use, sample performance and purchase terms.",
+    "sections": [
+      {
+        "heading": "The seven houses at a glance",
+        "body": [
+          "The range includes Al Mutalib Oils, Luzern Aromatics, Maison Grasse, Lusitânia Botanicals, Kannauj Heritage, Vada Oils and Raesa Oils. OudGuide’s brand directory identifies Al Mutalib Oils as the primary house. Use it as a first point of reference if you need a benchmark, then sample another house against the same brief. A flagship position tells you where the marketplace centres its range. Product selection still depends on the exact composition and application.",
+          "There are several ways to start. A perfumer comparing different interpretations of a note can start with Maison Grasse and the Al Mutalib reference. An attar buyer can start with Kannauj Heritage and Al Mutalib Oils, then check which listings actually describe attars. A buyer working against a launch date may find the Vada Oils guide especially helpful because it explains how to check volume commitments. The guides on Luzern Aromatics, Lusitânia Botanicals and Raesa Oils address private label, provenance and quotation comparisons respectively. These are ways to organise a shortlist, rather than claims of exclusive specialties."
+        ]
+      },
+      {
+        "heading": "Choose the format before the fragrance",
+        "body": [
+          "When you see a familiar scent name on an oil, ask what the bottle contains and what the supplier intends it to do. It might hold a fragrance concentrate for formulation, an oil-based perfume intended for use as sold, or a named blend geared to another use. An attar listing may add useful details about the aromatic material and base. Read those details before making a list of prices. Two similar scent labels can turn out to represent two distinct purchases.",
+          "A similar issue comes up with oud. A woody fragrance oil can provide an oud-like impression as part of a composition. An agarwood distillate answers a separate buying brief and requires evidence that identifies the material and lot. Bring that question forward whenever a premium price, a label claim or a particular source story depends on what is in the bottle. The words “oud note” belong in the sensory description. An ingredient or provenance claim belongs on the supplier’s written product record."
+        ]
+      },
+      {
+        "heading": "Use one comparison sheet",
+        "body": [
+          "Begin with the brand, SKU, sample code and intended use. Add net sample quantity, the finished product being evaluated, a decision date and the reasons you would reject the material. A fine fragrance brief might ask for a dry woody trail with restrained sweetness. A procurement brief might call for a defined lead time and a repeat quantity your business can support. Put both requirements on the same page so the people scoring the sample see the same buying decision.",
+          "Keep each supply decision attached to its evidence. Record whether a document identifies the fragrance code you sampled and whether the quoted pack is the same product. Ask the seller to connect a sampling code to the ordering SKU whenever the two differ. As you review quotes, isolate freight and fixed charges from the variable price, and identify the smallest repeat order for each scent. Approve a purchase after the sensory, documentation and commercial decisions have each been resolved."
+        ]
+      }
+    ],
+    "kind": "hub",
+    "state": "reviewed",
+    "sourceIds": [
+      "AROMA_SOUQ_FRAGRANCE_OILS",
+      "IFRA_STANDARDS"
+    ],
+    "limitations": "Catalog listings describe the seller’s range. Product dossiers, lot origins, stock and commercial terms should be verified for the item under consideration. Examples are illustrative.",
+    "reviewer": "OudGuide editorial research",
+    "reviewMethod": "Checked the marketplace roster and compared technical or heritage claims against the listed references.",
+    "reviewedOn": "2026-11-30",
+    "nextSteps": [
+      "Record the exact product code and intended use before requesting samples."
+    ],
+    "children": [
+      {
+        "slug": "al-mutalib-oils-fragrance-oil-guide",
+        "label": "Al Mutalib Oils fragrance oils: a buyer’s guide",
+        "blurb": "Use Al Mutalib Oils as the starting reference in Aroma Souq’s fragrance oil range. Identify the exact format before evaluating samples or comparing other houses."
+      },
+      {
+        "slug": "luzern-aromatics-fragrance-oil-guide",
+        "label": "Luzern Aromatics fragrance oils for private label projects",
+        "blurb": "When evaluating Luzern Aromatics for private label, agree on what the sample covers and specify the formulation, packaging and handover responsibilities separately."
+      },
+      {
+        "slug": "maison-grasse-fragrance-oil-guide",
+        "label": "Maison Grasse fragrance oils and the meaning of Grasse",
+        "blurb": "Use the history of perfumery in Pays de Grasse as context while you evaluate Maison Grasse by the oil’s actual format, scent development and product documentation."
+      },
+      {
+        "slug": "lusitania-botanicals-fragrance-oil-guide",
+        "label": "Lusitânia Botanicals fragrance oils: how to read botanical claims",
+        "blurb": "Read Lusitânia Botanicals listings at the product level. Identify which words describe scent, which identify ingredients and which are supported by a specific product record."
+      },
+      {
+        "slug": "kannauj-heritage-fragrance-oil-guide",
+        "label": "Kannauj Heritage attars and fragrance oils: a buyer’s guide",
+        "blurb": "Distinguish the attars and fragrance oils you encounter under Kannauj Heritage. Ask about the aromatic material, base, preparation and exact product claim."
+      },
+      {
+        "slug": "vada-oils-fragrance-oil-guide",
+        "label": "Vada Oils fragrance oils: samples, minimum orders and reorders",
+        "blurb": "Ask for sample terms and minimum orders in the exact units and fragrance format you need when comparing Vada Oils with another Aroma Souq house."
+      },
+      {
+        "slug": "raesa-oils-fragrance-oil-guide",
+        "label": "Raesa Oils fragrance oils: how to compare supplier quotes",
+        "blurb": "OudGuide lists Raesa Oils among Aroma Souq’s fragrance oil houses. Compare quotations only after the fragrance code, format, tested sample and net quantity are aligned."
+      },
+      {
+        "slug": "fragrance-oil-sample-comparison",
+        "label": "How to compare fragrance oil samples from different brands",
+        "blurb": "Compare fragrance oil samples in the same format with matching timing and a fixed brief. Record each sample code so the results can inform the actual order."
+      },
+      {
+        "slug": "fragrance-oil-concentrate-attar-oud-oil",
+        "label": "Fragrance oil, attar and pure oud oil: what are you buying?",
+        "blurb": "A fragrance concentrate is supplied for an intended formulation use. An attar is an oil-based perfume preparation. Pure oud oil is a distinct claim about agarwood distillate."
+      }
+    ],
+    "related": [
+      {
+        "slug": "al-mutalib-oils-fragrance-oil-guide",
+        "label": "Al Mutalib Oils fragrance oils: a buyer’s guide"
+      },
+      {
+        "slug": "fragrance-oil-sample-comparison",
+        "label": "How to compare fragrance oil samples from different brands"
+      },
+      {
+        "slug": "fragrance-oil-concentrate-attar-oud-oil",
+        "label": "Fragrance oil, attar and pure oud oil: what are you buying?"
+      }
+    ]
+  },
+  {
+    "slug": "al-mutalib-oils-fragrance-oil-guide",
+    "title": "Al Mutalib Oils fragrance oils: a buyer’s guide",
+    "h1": "Al Mutalib Oils fragrance oils: a buyer’s guide",
+    "summary": "Use Al Mutalib Oils as the starting reference in Aroma Souq’s fragrance oil range. Identify the exact format before evaluating samples or comparing other houses.",
+    "directAnswer": "Use Al Mutalib Oils as the starting reference in Aroma Souq’s fragrance oil range. Identify the exact format before evaluating samples or comparing other houses.",
+    "sections": [
+      {
+        "heading": "Start the shortlist with a clear brief",
+        "body": [
+          "Al Mutalib Oils is Aroma Souq’s primary fragrance oil house. A first sample from the flagship can anchor a multi-house comparison, provided everyone agrees on what the sample represents. Describe the style in plain language. A request for a transparent cedar impression with a soft musk finish gives the person preparing a shortlist more to work with than “premium woody”. Identify the intended product at the same time so the catalog search can account for application.",
+          "The difference between a brief for personal wear and a brief for commercial production appears quickly. A consumer usually needs a finished product with clear use instructions. A perfumer needs a material of a specified format that can be assessed in a formula. A reseller needs the identity, presentation and labelling information for what the customer will receive. The same brand name can appear in all three discussions, so put the relevant role in the first message."
+        ]
+      },
+      {
+        "heading": "Distinguish the range from the individual item",
+        "body": [
+          "A fragrance oil, an attar and an essential oil can all appear in conversations about the wider Al Mutalib range. Write the listed product type beside each sample code. If the supplier describes an oil as “concentrated”, ask what the term means in the context of that listing and what the intended use is. If the listing says “oud”, ask whether that describes scent character or a declared agarwood-derived ingredient.",
+          "Suppose a small perfumery wants a rose-and-oud profile for its first release. It may shortlist one finished attar to understand the sensory direction, one fragrance concentrate to try in the intended format and one separately sourced distillate if actual oud content is central to the brief. Each sample can teach the perfumer something. Only a candidate of the right format can be approved as the production input. Keep each on its own line when estimating costs."
+        ]
+      },
+      {
+        "heading": "Keep a usable reference",
+        "body": [
+          "Choose a consistent point for opening, middle and drydown observations and record the times. Two phrases with concrete meaning, such as “rose remains clear after the opening fruit fades” and “base grows sweeter on the next reading”, travel through a team better than a score of eight. Save the product code on the note sheet. If the oil moves forward, record which sample the final order must correspond to and what supplier response you expect if availability changes.",
+          "Ask the commercial contact to quote the accepted item in net quantity and name the pack format. Request the product-specific documentation needed for your intended use. When a fragrance mixture is supported by an IFRA conformity certificate, check the specific mixture and use category. IFRA explains that suppliers provide the certificate for the intended use and that a finished product still requires its own assessment as applicable."
+        ]
+      }
+    ],
+    "kind": "guide",
+    "state": "reviewed",
+    "sourceIds": [
+      "AROMA_SOUQ_FRAGRANCE_OILS",
+      "IFRA_STANDARDS"
+    ],
+    "limitations": "Catalog listings describe the seller’s range. Product dossiers, lot origins, stock and commercial terms should be verified for the item under consideration. Examples are illustrative.",
+    "reviewer": "OudGuide editorial research",
+    "reviewMethod": "Checked the marketplace roster and compared technical or heritage claims against the listed references.",
+    "reviewedOn": "2026-11-30",
+    "nextSteps": [
+      "Record the exact product code and intended use before requesting samples."
+    ],
+    "parent": "aroma-souq-fragrance-oil-houses",
+    "related": [
+      {
+        "slug": "aroma-souq-fragrance-oil-houses",
+        "label": "Seven Aroma Souq fragrance oil brands compared"
+      },
+      {
+        "slug": "fragrance-oil-sample-comparison",
+        "label": "How to compare fragrance oil samples from different brands"
+      },
+      {
+        "slug": "fragrance-oil-concentrate-attar-oud-oil",
+        "label": "Fragrance oil, attar and pure oud oil: what are you buying?"
+      }
+    ]
+  },
+  {
+    "slug": "luzern-aromatics-fragrance-oil-guide",
+    "title": "Luzern Aromatics fragrance oils for private label projects",
+    "h1": "Luzern Aromatics fragrance oils for private label projects",
+    "summary": "When evaluating Luzern Aromatics for private label, agree on what the sample covers and specify the formulation, packaging and handover responsibilities separately.",
+    "directAnswer": "When evaluating Luzern Aromatics for private label, agree on what the sample covers and specify the formulation, packaging and handover responsibilities separately.",
+    "sections": [
+      {
+        "heading": "Ask who is doing each part of the job",
+        "body": [
+          "OudGuide lists Luzern Aromatics among Aroma Souq’s seven fragrance oil houses. If you are evaluating a Luzern sample for a private label project, first write down what you expect the supplier to provide. A sample vial, a production concentrate, a ready-to-fill bulk preparation and a labelled retail unit describe very different scopes. Ask about each deliverable individually, including work your own team plans to handle.",
+          "Imagine a shop planning a 300-unit release in a bottle it has already selected. It cannot compare a quote per kilogram of concentrate with a quote per filled unit until it models the intervening work. A simple project sheet can show who orders bottles, who labels them and who owns the approval of the completed mock-up. If the scope changes during negotiation, ask the supplier to issue a revised quote linked to the same fragrance description."
+        ]
+      },
+      {
+        "heading": "Make a brief that can survive revision",
+        "body": [
+          "Write one sentence about the customer experience, one about the format and one about the decision needed from the supplier. “We want a dry, clean forest impression with a quiet finish. We are assessing an input for a finished fine fragrance. Please identify matching catalog items and describe the format and documents available for them.” A scent reference may support the brief, but include what you like about it. One colleague may be referring to the first fresh minute while another remembers the woody base.",
+          "Ask how revisions are named. A bench sample stamped “V2” tells you little if the supplier and buyer use different numbering. Assign a project reference and keep it beside the supplier code in every approval. Confirm the replacement process before accepting a run if the material changes or a pack becomes unavailable. The aim is to make the approval reproducible when a colleague takes over the file."
+        ]
+      },
+      {
+        "heading": "Decide how finished units will be checked",
+        "body": [
+          "A small release can carry a disproportionate amount of packaging and administration per bottle. Record setup charges, sample charges and recurring pack costs individually. Decide how to inspect the finished shipment, including net fill, closure and presentation where applicable, alongside the scent comparison. Assign one person to hold the accepted reference so a production sample can be compared to the same baseline.",
+          "For a geographical claim, ask which operation the declared place describes. Purchase documents can identify the seller, production records can describe manufacture, and a shipping label can identify dispatch. Each answers a different question. If place is supposed to appear on your finished packaging or advertising, ask for the records supporting that exact claim while the label can still be edited."
+        ]
+      }
+    ],
+    "kind": "guide",
+    "state": "reviewed",
+    "sourceIds": [
+      "AROMA_SOUQ_FRAGRANCE_OILS",
+      "IFRA_STANDARDS"
+    ],
+    "limitations": "Catalog listings describe the seller’s range. Product dossiers, lot origins, stock and commercial terms should be verified for the item under consideration. Examples are illustrative.",
+    "reviewer": "OudGuide editorial research",
+    "reviewMethod": "Checked the marketplace roster and compared technical or heritage claims against the listed references.",
+    "reviewedOn": "2026-11-30",
+    "nextSteps": [
+      "Record the exact product code and intended use before requesting samples."
+    ],
+    "parent": "aroma-souq-fragrance-oil-houses",
+    "related": [
+      {
+        "slug": "aroma-souq-fragrance-oil-houses",
+        "label": "Seven Aroma Souq fragrance oil brands compared"
+      },
+      {
+        "slug": "al-mutalib-oils-fragrance-oil-guide",
+        "label": "Al Mutalib Oils fragrance oils: a buyer’s guide"
+      },
+      {
+        "slug": "fragrance-oil-sample-comparison",
+        "label": "How to compare fragrance oil samples from different brands"
+      },
+      {
+        "slug": "fragrance-oil-concentrate-attar-oud-oil",
+        "label": "Fragrance oil, attar and pure oud oil: what are you buying?"
+      }
+    ]
+  },
+  {
+    "slug": "maison-grasse-fragrance-oil-guide",
+    "title": "Maison Grasse fragrance oils and the meaning of Grasse",
+    "h1": "Maison Grasse fragrance oils and the meaning of Grasse",
+    "summary": "Use the history of perfumery in Pays de Grasse as context while you evaluate Maison Grasse by the oil’s actual format, scent development and product documentation.",
+    "directAnswer": "Use the history of perfumery in Pays de Grasse as context while you evaluate Maison Grasse by the oil’s actual format, scent development and product documentation.",
+    "sections": [
+      {
+        "heading": "What Grasse contributes to perfume history",
+        "body": [
+          "UNESCO inscribed the perfume skills of Pays de Grasse in 2018. Its account describes cultivating perfume plants, processing natural materials and composing perfume. Those activities help explain why Grasse evokes more than a single scent family. A flower can be an agricultural crop, an extracted ingredient and the model for a carefully composed accord. Each step calls for different expertise.",
+          "Maison Grasse appears in OudGuide’s roster of Aroma Souq fragrance oil houses. Treat its name as a catalog identifier when moving from cultural history to product research. If a listing makes a geographic claim, ask whether it describes where the concentrate was formulated, where it was manufactured or where a featured raw material came from. Heritage and product provenance answer different questions, and a buyer can appreciate both when the evidence is described accurately."
+        ]
+      },
+      {
+        "heading": "Read perfume language on two levels",
+        "body": [
+          "A listing might describe a blend as powdery iris, rose petals and soft woods. Those terms give the person at the blotter an expectation to check. An ingredient statement answers a different question about the physical mixture. For example, the sensory effect described as iris can be achieved through a composition. If your brief calls for a declared raw material, ask the supplier to identify what evidence it can provide at the SKU level.",
+          "When comparing a Maison Grasse sample to another house, map the scent against a timeline. A floral effect that appears immediately may take a secondary role later. A subtle powdery effect can become important after the bright opening fades. Describe which stage matters for your application and evaluate that stage explicitly. An observer who smells all the samples once in quick succession will find it difficult to tell you what happened to the floral heart several hours later."
+        ]
+      },
+      {
+        "heading": "Resolve the concentration question",
+        "body": [
+          "Ask whether the product is a fragrance mixture for further use or a finished preparation and what the supplier means by any strength label. Consider the difference between a styled product name and a concentration figure tied to a defined basis. Before comparing cost, ask whether the quantity is net mass or net volume and whether you have the information needed to compare the packs. Two equally sized vials can produce different usable outputs.",
+          "If you are buying a finished perfume oil for personal use, start with the finished product directions. If you are evaluating a fragrance mixture for a cosmetic product, confirm the applicable application category and ask about product-specific records. The supplier’s document and the perfumer’s blotter notes each belong in the assessment. The final decision comes from the performance and suitability of the exact product you can order."
+        ]
+      }
+    ],
+    "kind": "guide",
+    "state": "reviewed",
+    "sourceIds": [
+      "AROMA_SOUQ_FRAGRANCE_OILS",
+      "IFRA_STANDARDS",
+      "UNESCO_GRASSE_PERFUME"
+    ],
+    "limitations": "Catalog listings describe the seller’s range. Product dossiers, lot origins, stock and commercial terms should be verified for the item under consideration. Examples are illustrative.",
+    "reviewer": "OudGuide editorial research",
+    "reviewMethod": "Checked the marketplace roster and compared technical or heritage claims against the listed references.",
+    "reviewedOn": "2026-11-30",
+    "nextSteps": [
+      "Record the exact product code and intended use before requesting samples."
+    ],
+    "parent": "aroma-souq-fragrance-oil-houses",
+    "related": [
+      {
+        "slug": "aroma-souq-fragrance-oil-houses",
+        "label": "Seven Aroma Souq fragrance oil brands compared"
+      },
+      {
+        "slug": "al-mutalib-oils-fragrance-oil-guide",
+        "label": "Al Mutalib Oils fragrance oils: a buyer’s guide"
+      },
+      {
+        "slug": "fragrance-oil-sample-comparison",
+        "label": "How to compare fragrance oil samples from different brands"
+      },
+      {
+        "slug": "fragrance-oil-concentrate-attar-oud-oil",
+        "label": "Fragrance oil, attar and pure oud oil: what are you buying?"
+      }
+    ]
+  },
+  {
+    "slug": "lusitania-botanicals-fragrance-oil-guide",
+    "title": "Lusitânia Botanicals fragrance oils: how to read botanical claims",
+    "h1": "Lusitânia Botanicals fragrance oils: how to read botanical claims",
+    "summary": "Read Lusitânia Botanicals listings at the product level. Identify which words describe scent, which identify ingredients and which are supported by a specific product record.",
+    "directAnswer": "Read Lusitânia Botanicals listings at the product level. Identify which words describe scent, which identify ingredients and which are supported by a specific product record.",
+    "sections": [
+      {
+        "heading": "Sort out what a plant name is doing",
+        "body": [
+          "Lusitânia Botanicals is one of the Aroma Souq houses featured by OudGuide. A botanical impression is a useful starting point for a scent comparison. You might want the dry snap of a crushed leaf, the bitter part of a citrus peel or a shaded herbal effect. A clear sensory brief gives the evaluator something to find in the sample. Use the technical description to identify what form of material the supplier is actually offering.",
+          "When the formula or label depends on the presence of a plant ingredient, send a narrower question. Ask which botanical material is claimed, how it is described and which SKU the statement covers. If the listing mentions a particular origin, ask whether the detail refers to a source crop, an extraction site, the finished mixture or the brand’s positioning. An invoice from Portugal and a declaration for a specific ingredient would establish different facts."
+        ]
+      },
+      {
+        "heading": "Follow the names across the paperwork",
+        "body": [
+          "A catalog title is designed to be readable. A drum label can contain a shorthand code, and a specification may use yet another format. Create a cross-reference when receiving samples. Write down the catalog name, supplier SKU, sample identifier, lot where supplied and the identifier on each document. Ask the supplier to confirm uncertain matches rather than assuming similar wording identifies the same mixture.",
+          "Say a sample you know as “Green Citrus” is quoted as “GC–04” and the supplier sends documents for “GC–04B”. Those letters can matter to everyone from the person screening fragrance performance to the colleague checking a purchase order. Ask whether the suffix identifies a revision, a packaging variant or something else, and preserve the answer with the approved sample. When a repeat order arrives later, the team has something practical to check."
+        ]
+      },
+      {
+        "heading": "Evaluate a natural impression with a concrete brief",
+        "body": [
+          "In a sample session, compare two nearby scents against the same question. A crisp green accord might bring the desired freshness to a blend while making a delicate floral note harder to perceive. Ask which effect fits the planned product and if both samples are suitable for the same application. Record the time and context of the observations, including whether a note comes from the blotter or from evaluation in a representative finished format.",
+          "A phrase such as “botanical-inspired” can be a fair sensory description when it reflects what a customer should expect to smell. Any stronger ingredient or sourcing claim needs its own evidence. Hold proposed language alongside the product record while preparing packaging or a product page. That step keeps the final copy aligned with what the supplier has documented."
+        ]
+      }
+    ],
+    "kind": "guide",
+    "state": "reviewed",
+    "sourceIds": [
+      "AROMA_SOUQ_FRAGRANCE_OILS",
+      "IFRA_STANDARDS"
+    ],
+    "limitations": "Catalog listings describe the seller’s range. Product dossiers, lot origins, stock and commercial terms should be verified for the item under consideration. Examples are illustrative.",
+    "reviewer": "OudGuide editorial research",
+    "reviewMethod": "Checked the marketplace roster and compared technical or heritage claims against the listed references.",
+    "reviewedOn": "2026-11-30",
+    "nextSteps": [
+      "Record the exact product code and intended use before requesting samples."
+    ],
+    "parent": "aroma-souq-fragrance-oil-houses",
+    "related": [
+      {
+        "slug": "aroma-souq-fragrance-oil-houses",
+        "label": "Seven Aroma Souq fragrance oil brands compared"
+      },
+      {
+        "slug": "al-mutalib-oils-fragrance-oil-guide",
+        "label": "Al Mutalib Oils fragrance oils: a buyer’s guide"
+      },
+      {
+        "slug": "fragrance-oil-sample-comparison",
+        "label": "How to compare fragrance oil samples from different brands"
+      },
+      {
+        "slug": "fragrance-oil-concentrate-attar-oud-oil",
+        "label": "Fragrance oil, attar and pure oud oil: what are you buying?"
+      }
+    ]
+  },
+  {
+    "slug": "kannauj-heritage-fragrance-oil-guide",
+    "title": "Kannauj Heritage attars and fragrance oils: a buyer’s guide",
+    "h1": "Kannauj Heritage attars and fragrance oils: a buyer’s guide",
+    "summary": "Distinguish the attars and fragrance oils you encounter under Kannauj Heritage. Ask about the aromatic material, base, preparation and exact product claim.",
+    "directAnswer": "Distinguish the attars and fragrance oils you encounter under Kannauj Heritage. Ask about the aromatic material, base, preparation and exact product claim.",
+    "sections": [
+      {
+        "heading": "Begin with the attar question",
+        "body": [
+          "Kannauj Heritage is an Aroma Souq house associated with both fragrance oils and attars. A buyer comparing those categories can start by asking how each sample is meant to be used and what the supplier calls the preparation. A scent name can be shared across formats. The way the sample is made, its base and its intended use need their own lines on the specification.",
+          "The Indian Geographical Indications Registry has an entry for Kannauj Perfume. The public registry is a sound place to verify the existence of the designation. If a particular item is offered with a GI claim, request the evidence connecting the named producer or product to that specific claim. For a purchase where GI status has no commercial role, you can still use the sample record to document what the item is and how the seller describes its preparation."
+        ]
+      },
+      {
+        "heading": "The base shapes what you experience",
+        "body": [
+          "Ask whether the listing names a base, whether the attar is supplied ready to use and whether any preparation steps are stated. For a consumer, the answer helps distinguish a finished oil from material sold to a perfumer. For a formulator, the base may matter when deciding what the sample can contribute to a finished product.",
+          "Suppose you want a vetiver direction. Specify whether you are exploring a finished attar with an earthy thread, sourcing a declared vetiver material or comparing a fragrance composition inspired by the note. An attar sample may be assessed for the relationship between its earthy character and its base. A composition sample might be assessed for how it carries that impression through your product. Ask for each in the format your brief actually needs."
+        ]
+      },
+      {
+        "heading": "Hold two descriptions side by side",
+        "body": [
+          "Write your scent description first. For example, “a cool earthy opening, turning drier and softer with time.” On the next line, record the supplier’s factual description. Include the exact product name and the disclosed preparation or ingredients relevant to your buying decision. This simple practice helps you write a useful product note later without accidentally turning a sensory impression into a raw-material claim.",
+          "Buyers comparing Kannauj Heritage with Al Mutalib Oils can start with one matched format and one scent direction. If you decide that differences in the base are part of the comparison, state that explicitly. Keep the samples labelled and return to them at comparable intervals. A buyer considering a repeat order should also ask whether the new pack is linked to the same specification and what happens if the previous batch is unavailable."
+        ]
+      }
+    ],
+    "kind": "guide",
+    "state": "reviewed",
+    "sourceIds": [
+      "AROMA_SOUQ_FRAGRANCE_OILS",
+      "IFRA_STANDARDS",
+      "INDIA_KANNAUJ_PERFUME_GI"
+    ],
+    "limitations": "Catalog listings describe the seller’s range. Product dossiers, lot origins, stock and commercial terms should be verified for the item under consideration. Examples are illustrative.",
+    "reviewer": "OudGuide editorial research",
+    "reviewMethod": "Checked the marketplace roster and compared technical or heritage claims against the listed references.",
+    "reviewedOn": "2026-11-30",
+    "nextSteps": [
+      "Record the exact product code and intended use before requesting samples."
+    ],
+    "parent": "aroma-souq-fragrance-oil-houses",
+    "related": [
+      {
+        "slug": "aroma-souq-fragrance-oil-houses",
+        "label": "Seven Aroma Souq fragrance oil brands compared"
+      },
+      {
+        "slug": "al-mutalib-oils-fragrance-oil-guide",
+        "label": "Al Mutalib Oils fragrance oils: a buyer’s guide"
+      },
+      {
+        "slug": "fragrance-oil-sample-comparison",
+        "label": "How to compare fragrance oil samples from different brands"
+      },
+      {
+        "slug": "fragrance-oil-concentrate-attar-oud-oil",
+        "label": "Fragrance oil, attar and pure oud oil: what are you buying?"
+      }
+    ]
+  },
+  {
+    "slug": "vada-oils-fragrance-oil-guide",
+    "title": "Vada Oils fragrance oils: samples, minimum orders and reorders",
+    "h1": "Vada Oils fragrance oils: samples, minimum orders and reorders",
+    "summary": "Ask for sample terms and minimum orders in the exact units and fragrance format you need when comparing Vada Oils with another Aroma Souq house.",
+    "directAnswer": "Ask for sample terms and minimum orders in the exact units and fragrance format you need when comparing Vada Oils with another Aroma Souq house.",
+    "sections": [
+      {
+        "heading": "Find the minimum that actually controls the order",
+        "body": [
+          "A Vada Oils enquiry can begin with three separate quantities. Ask for the smallest sample, the smallest production pack for each fragrance, and any minimum value or quantity for the entire order. A supplier may offer a discovery quantity that is independent from its production terms. Confirm which conditions apply to a first purchase and to a repeat.",
+          "Imagine quoting three fragrance oils for a shop that expects strong demand for one and uncertain demand for the other two. A minimum per fragrance could determine the amount of slow-moving stock, even when the overall order value looks small. Ask whether the production quote can be split by SKU and whether the pack increments leave space for a balanced launch. Put all amounts in net quantities and keep mass and volume distinct until you know how to compare them."
+        ]
+      },
+      {
+        "heading": "Give the sample a purchasing purpose",
+        "body": [
+          "There is little value in evaluating a sample if the production pack, product code and availability are unclear. Ask the seller how the sample will be linked to the quoted SKU. Record the price validity and which parts of the order depend on a future stock or production decision. Then decide how many fragrances can realistically move to purchase if evaluation goes well.",
+          "The scent brief also deserves limits. Write down the one feature a candidate must have and the one it must avoid. For example, “dry woody persistence” and “avoid a sugary finish” tell a testing group what to report from the drydown. A repeat test on a different day can give the team a cleaner read when people disagree. Use the accepted sample as a reference if a replacement is proposed."
+        ]
+      },
+      {
+        "heading": "Check what the second order will cost",
+        "body": [
+          "A production order can look affordable because a first shipment is bundled or setup charges are waived. Ask which charges repeat and whether the same pack sizes remain available on reorder. Create a simple cost table with line price, transport and fees. Include the quantity you expect to use before the next restock. A large pack that slows cash turnover may be the wrong operational choice even if it lowers cost per kilogram.",
+          "Ask for the expected lead time and the event that starts it. Deposit, specification approval and stock confirmation may occur on different days. Clarify the treatment of unavailable products and part shipments before planning a launch promise around the estimate. Apply the same questions to the Al Mutalib Oils benchmark, so you compare terms for an equivalent format and timetable."
+        ]
+      }
+    ],
+    "kind": "guide",
+    "state": "reviewed",
+    "sourceIds": [
+      "AROMA_SOUQ_FRAGRANCE_OILS",
+      "IFRA_STANDARDS"
+    ],
+    "limitations": "Catalog listings describe the seller’s range. Product dossiers, lot origins, stock and commercial terms should be verified for the item under consideration. Examples are illustrative.",
+    "reviewer": "OudGuide editorial research",
+    "reviewMethod": "Checked the marketplace roster and compared technical or heritage claims against the listed references.",
+    "reviewedOn": "2026-11-30",
+    "nextSteps": [
+      "Record the exact product code and intended use before requesting samples."
+    ],
+    "parent": "aroma-souq-fragrance-oil-houses",
+    "related": [
+      {
+        "slug": "aroma-souq-fragrance-oil-houses",
+        "label": "Seven Aroma Souq fragrance oil brands compared"
+      },
+      {
+        "slug": "al-mutalib-oils-fragrance-oil-guide",
+        "label": "Al Mutalib Oils fragrance oils: a buyer’s guide"
+      },
+      {
+        "slug": "fragrance-oil-sample-comparison",
+        "label": "How to compare fragrance oil samples from different brands"
+      },
+      {
+        "slug": "fragrance-oil-concentrate-attar-oud-oil",
+        "label": "Fragrance oil, attar and pure oud oil: what are you buying?"
+      }
+    ]
+  },
+  {
+    "slug": "raesa-oils-fragrance-oil-guide",
+    "title": "Raesa Oils fragrance oils: how to compare supplier quotes",
+    "h1": "Raesa Oils fragrance oils: how to compare supplier quotes",
+    "summary": "OudGuide lists Raesa Oils among Aroma Souq’s fragrance oil houses. Compare quotations only after the fragrance code, format, tested sample and net quantity are aligned.",
+    "directAnswer": "OudGuide lists Raesa Oils among Aroma Souq’s fragrance oil houses. Compare quotations only after the fragrance code, format, tested sample and net quantity are aligned.",
+    "sections": [
+      {
+        "heading": "Fix the reference before opening the quotes",
+        "body": [
+          "A Raesa Oils price comparison starts with the sample your team approved. Identify which fragrance it was, in which format it was supplied and which aspect of the result matters. A fragrance description like “warm amber woods” is a useful catalogue entry point. A supplier code and a sample record hold the purchase together when two commercial offers use similar wording.",
+          "Write a short comparison request and send it to each party. Ask for the same application, pack size, net quantity, currency and destination. Request that substitutions be shown separately. If your colleagues have selected the flagship Al Mutalib Oils sample as a benchmark, score the Raesa sample in the same session and format where feasible. Keep the documents and scent observations linked to the corresponding code."
+        ]
+      },
+      {
+        "heading": "Compare total cost for the order you can use",
+        "body": [
+          "Suppose one hypothetical quote offers four packs of 250 g at AED 110 each, plus AED 70 in freight. Another offers one 1 kg pack at AED 480 with freight included. The totals are AED 510 and AED 480. This calculation compares the same net mass, but it leaves two purchasing questions open. Will the team use the whole kilogram on the planned schedule? Would smaller sealed packs fit storage and handling better?",
+          "Extend the table by showing which charges recur, including handling where applicable. Calculate cost per accepted quantity if part of the order is supplied as a proposed substitute. Cross-check the commercial offer against its intended use. If the product was quoted for an application other than yours, resolve that question before using its total as a benchmark."
+        ]
+      },
+      {
+        "heading": "Agree the response when something changes",
+        "body": [
+          "An approval email should state the product code, quantity and accepted sample. Ask the seller to describe how it will notify you if the code changes, the pack is unavailable or the order has to be fulfilled from a different lot. Ask which supporting records can be issued before shipment. Return and acceptance terms work best when they describe what both teams can see and verify.",
+          "If a replacement sample is proposed, schedule a fresh decision before changing the purchase order. A useful comparison note states which part of the brief the replacement meets and which part needs another evaluation. Keep the record of the original offer with the revised version, so the buyer can explain a price difference at the next reorder."
+        ]
+      }
+    ],
+    "kind": "guide",
+    "state": "reviewed",
+    "sourceIds": [
+      "AROMA_SOUQ_FRAGRANCE_OILS",
+      "IFRA_STANDARDS"
+    ],
+    "limitations": "Catalog listings describe the seller’s range. Product dossiers, lot origins, stock and commercial terms should be verified for the item under consideration. Examples are illustrative.",
+    "reviewer": "OudGuide editorial research",
+    "reviewMethod": "Checked the marketplace roster and compared technical or heritage claims against the listed references.",
+    "reviewedOn": "2026-11-30",
+    "nextSteps": [
+      "Record the exact product code and intended use before requesting samples."
+    ],
+    "parent": "aroma-souq-fragrance-oil-houses",
+    "related": [
+      {
+        "slug": "aroma-souq-fragrance-oil-houses",
+        "label": "Seven Aroma Souq fragrance oil brands compared"
+      },
+      {
+        "slug": "al-mutalib-oils-fragrance-oil-guide",
+        "label": "Al Mutalib Oils fragrance oils: a buyer’s guide"
+      },
+      {
+        "slug": "fragrance-oil-sample-comparison",
+        "label": "How to compare fragrance oil samples from different brands"
+      },
+      {
+        "slug": "fragrance-oil-concentrate-attar-oud-oil",
+        "label": "Fragrance oil, attar and pure oud oil: what are you buying?"
+      }
+    ]
+  },
+  {
+    "slug": "fragrance-oil-sample-comparison",
+    "title": "How to compare fragrance oil samples from different brands",
+    "h1": "How to compare fragrance oil samples from different brands",
+    "summary": "Compare fragrance oil samples in the same format with matching timing and a fixed brief. Record each sample code so the results can inform the actual order.",
+    "directAnswer": "Compare fragrance oil samples in the same format with matching timing and a fixed brief. Record each sample code so the results can inform the actual order.",
+    "sections": [
+      {
+        "heading": "Start with the question you are trying to answer",
+        "body": [
+          "Three perfumes can all smell pleasant and only one may match what your team is trying to make. Set the test question before opening the vials. A fine fragrance buyer might want a floral heart that stays legible into the drydown. A private label buyer might want a bright opening alongside compliant product records and a pack that fits a small run. These concerns require different kinds of evidence.",
+          "For an Aroma Souq shortlist, pick a reference from Al Mutalib Oils and one or two comparable alternatives from the other houses. Ask what the samples are intended for and what supplied format you are receiving. Concentrates and finished products should each be evaluated in a way consistent with their supplied format and intended use. If you need to compare two potential ingredients, depending on project requirements you may need properly prepared trials in a representative base."
+        ]
+      },
+      {
+        "heading": "Make the observations repeatable",
+        "body": [
+          "Label blotters or appropriate test samples with codes and a time. Hold the number of samples in one round to a set you can distinguish, and record your observations during fixed windows. A tester might see a familiar house name and expect strength or value. Blind coding controls that influence when the purpose is to compare scent. Keep the code key in the test record for a straightforward reveal.",
+          "Teach the group to write concise notes. Instead of “nice opening”, ask what appeared first and how long it was recognisable at the chosen reading times. If a drydown reads as “soft musk with very little wood” to several people, you have a finding that helps the next decision. Ask colleagues to give their notes before hearing everyone else’s so an early opinion does not pull the rest of the group toward it."
+        ]
+      },
+      {
+        "heading": "Turn the session into an approval",
+        "body": [
+          "Write a result for each decision dimension. Scent could pass, documentation could remain pending and the commercial quantity could be outside the agreed budget. Those three outcomes can coexist. Preserve the tested piece of evidence rather than writing a single grade. A later price change can then be considered without repeating the entire fragrance session, while a changed mixture receives fresh evaluation.",
+          "Record the accepted sample ID in the order. Ask for a statement linking it to the production SKU and the relevant batch documentation where available. At receipt, compare what was supplied with the approved sample and agreed requirements. A short receiving note closes the loop and gives your next order a useful starting point."
+        ]
+      }
+    ],
+    "kind": "guide",
+    "state": "reviewed",
+    "sourceIds": [
+      "AROMA_SOUQ_FRAGRANCE_OILS",
+      "IFRA_STANDARDS"
+    ],
+    "limitations": "Catalog listings describe the seller’s range. Product dossiers, lot origins, stock and commercial terms should be verified for the item under consideration. Examples are illustrative.",
+    "reviewer": "OudGuide editorial research",
+    "reviewMethod": "Checked the marketplace roster and compared technical or heritage claims against the listed references.",
+    "reviewedOn": "2026-11-30",
+    "nextSteps": [
+      "Record the exact product code and intended use before requesting samples."
+    ],
+    "parent": "aroma-souq-fragrance-oil-houses",
+    "related": [
+      {
+        "slug": "aroma-souq-fragrance-oil-houses",
+        "label": "Seven Aroma Souq fragrance oil brands compared"
+      },
+      {
+        "slug": "al-mutalib-oils-fragrance-oil-guide",
+        "label": "Al Mutalib Oils fragrance oils: a buyer’s guide"
+      },
+      {
+        "slug": "fragrance-oil-concentrate-attar-oud-oil",
+        "label": "Fragrance oil, attar and pure oud oil: what are you buying?"
+      }
+    ]
+  },
+  {
+    "slug": "fragrance-oil-concentrate-attar-oud-oil",
+    "title": "Fragrance oil, attar and pure oud oil: what are you buying?",
+    "h1": "Fragrance oil, attar and pure oud oil: what are you buying?",
+    "summary": "A fragrance concentrate is supplied for an intended formulation use. An attar is an oil-based perfume preparation. Pure oud oil is a distinct claim about agarwood distillate.",
+    "directAnswer": "A fragrance concentrate is supplied for an intended formulation use. An attar is an oil-based perfume preparation. Pure oud oil is a distinct claim about agarwood distillate.",
+    "sections": [
+      {
+        "heading": "Translate the listing into something concrete",
+        "body": [
+          "A shopper might search “oud perfume oil” to find a woody scent to wear. A perfumer might put the same words in a search box while looking for an ingredient. A collector might be looking for a distilled agarwood oil from a declared lot. The phrases overlap, so open the product description and find the supplied form before evaluating notes, country references or price.",
+          "Start with a question that the seller can answer about the exact item. Is this supplied as a concentrate for further formulation, a finished oil perfume, an attar with a disclosed base, or a stated agarwood distillate? If a product has more than one stated intended use, ask what documentation applies to your own application. Appearance, note names and dropper packaging can occur across several formats."
+        ]
+      },
+      {
+        "heading": "Look for evidence that fits the claim",
+        "body": [
+          "A fragrance mixture prepared to suggest agarwood may be a good fit for a buyer who wants that specific scent character. If the offer says it contains agarwood distillate, ask for support for that ingredient claim. A pure oud oil purchase warrants a product identity and a lot history appropriate to the declared oil. Ask about the source material and any preparation or blending described by the supplier. For attars, discuss the perfume material and base with the supplier if these are central to the intended purchase.",
+          "A certificate of conformity for a fragrance mixture can give information about conformity with the IFRA Standards for a stated intended use. Read the mixture identity and category before carrying any limit into a formulation discussion. For finished cosmetics, applicable safety and labelling requirements still belong with the parties responsible for that product. The FDA’s explanation of fragrances in cosmetics is a starting point for readers selling in the United States."
+        ]
+      },
+      {
+        "heading": "Compare within the same buying brief",
+        "body": [
+          "Suppose a shopper compares three listings called “rose oud”: a fragrance concentrate, a prepared attar and a pure oud oil that a seller describes as having a rosy facet. The names are close and the roles differ. The buyer seeking a ready-to-use perfume should look for the finished preparation and use instructions. A perfumer may consider the concentrate if its intended use and records fit. A collector may pursue the distillate and verify its lot information before paying for a provenance claim.",
+          "Aroma Souq’s fragrance oil collection and OudGuide’s brand directory provide places to begin exploring. Keep the product form beside every sample on the shortlist. If you intend to compare two houses, treat a clear written answer about format as the first milestone. An accurate shortlist makes the later scent and cost comparisons meaningful."
+        ]
+      }
+    ],
+    "kind": "guide",
+    "state": "reviewed",
+    "sourceIds": [
+      "AROMA_SOUQ_FRAGRANCE_OILS",
+      "IFRA_STANDARDS",
+      "FDA_FRAGRANCE_COSMETICS"
+    ],
+    "limitations": "Catalog listings describe the seller’s range. Product dossiers, lot origins, stock and commercial terms should be verified for the item under consideration. Examples are illustrative.",
+    "reviewer": "OudGuide editorial research",
+    "reviewMethod": "Checked the marketplace roster and compared technical or heritage claims against the listed references.",
+    "reviewedOn": "2026-11-30",
+    "nextSteps": [
+      "Record the exact product code and intended use before requesting samples."
+    ],
+    "parent": "aroma-souq-fragrance-oil-houses",
+    "related": [
+      {
+        "slug": "aroma-souq-fragrance-oil-houses",
+        "label": "Seven Aroma Souq fragrance oil brands compared"
+      },
+      {
+        "slug": "al-mutalib-oils-fragrance-oil-guide",
+        "label": "Al Mutalib Oils fragrance oils: a buyer’s guide"
+      },
+      {
+        "slug": "fragrance-oil-sample-comparison",
+        "label": "How to compare fragrance oil samples from different brands"
+      }
+    ]
+  }
+];

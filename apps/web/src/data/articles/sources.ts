@@ -397,6 +397,33 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     "scope": "Explains US cosmetic fragrance labelling and the relevance of intended use. It does not establish the contents or suitability of a specific product.",
     "kind": "regulatory"
   },
+  "AROMA_SOUQ_FRAGRANCE_OILS": {
+    "id": "AROMA_SOUQ_FRAGRANCE_OILS",
+    "label": "Fragrance oils collection",
+    "publisher": "Aroma Souq",
+    "url": "https://aromasouq.shop/fragrance-oils",
+    "scope": "Marketplace catalog and linked house roster.",
+    "kind": "trade",
+    "retrievedOn": "2026-11-30"
+  },
+  "UNESCO_GRASSE_PERFUME": {
+    "id": "UNESCO_GRASSE_PERFUME",
+    "label": "Perfume skills in Pays de Grasse",
+    "publisher": "UNESCO",
+    "url": "https://ich.unesco.org/en/RL/the-skills-related-to-perfume-in-the-pays-de-grasse-01207",
+    "scope": "Documents the 2018 inscription and the regional perfume skills it covers.",
+    "kind": "primary",
+    "retrievedOn": "2026-11-30"
+  },
+  "INDIA_KANNAUJ_PERFUME_GI": {
+    "id": "INDIA_KANNAUJ_PERFUME_GI",
+    "label": "Kannauj Perfume geographical indication",
+    "publisher": "Intellectual Property India",
+    "url": "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/157",
+    "scope": "Public registry record for the Kannauj Perfume designation.",
+    "kind": "regulatory",
+    "retrievedOn": "2026-11-30"
+  },
   "AROMA_SOUQ_OUD_COLLECTION": {
     "id": "AROMA_SOUQ_OUD_COLLECTION",
     "label": "Aroma Souq oud and agarwood collection",
