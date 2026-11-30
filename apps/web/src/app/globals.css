@@ -5339,7 +5339,8 @@ a.btn-crimson {
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
-  padding: 24px;
+  min-inline-size: 0;
+  padding: clamp(14px, 4vw, 24px);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   position: relative;
   box-shadow: var(--shadow-xs);
@@ -5352,10 +5353,10 @@ a.btn-crimson {
 }
 
 .b2b-card-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 14px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px 12px;
 }
 
 .b2b-card-crest {
@@ -5377,8 +5378,23 @@ a.btn-crimson {
 }
 
 .b2b-card-title-row {
-  flex: 1;
-  min-width: 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.b2b-card-badges,
+.b2b-card-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.b2b-card-badges {
+  margin-bottom: 4px;
+}
+
+.b2b-card-tools {
+  grid-column: 1 / -1;
 }
 
 .b2b-card-name {
@@ -5403,7 +5419,7 @@ a.btn-crimson {
   font-size: 0.85rem;
   color: var(--ink-soft);
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 6px;
   margin: 0;
 }
@@ -5411,19 +5427,13 @@ a.btn-crimson {
 /* 4-Fact Operational Spec Matrix */
 .b2b-spec-matrix {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   background: var(--bg-eggshell);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   padding: 12px 16px;
   margin: 14px 0;
-}
-
-@media (max-width: 768px) {
-  .b2b-spec-matrix {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 .b2b-spec-item {
@@ -5440,13 +5450,12 @@ a.btn-crimson {
   color: var(--ink-soft);
 }
 
-.b2b-spec-val {
+.b2b-spec-matrix .b2b-spec-val {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  text-align: start;
+  overflow-wrap: anywhere;
 }
 
 /* Sourcing Tags */
@@ -5473,19 +5482,19 @@ a.btn-crimson {
 /* Action Footbar */
 .b2b-card-actions {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   padding-top: 14px;
   border-top: 1px solid var(--line);
   margin-top: auto;
   flex-wrap: wrap;
 }
 
-.b2b-card-action-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.b2b-card-actions .btn {
+  flex: 1 1 130px;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  white-space: normal;
+  text-align: center;
 }
 
 /* --- Persistent Floating Wholesale RFQ Dock (Tradeling & ThomasNet Pattern) --- */

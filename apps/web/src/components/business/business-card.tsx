@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { MapPin, Award, Lock, ArrowRight, ShieldCheck, CheckCircle2, FileText, Globe } from 'lucide-react';
+import { MapPin, Award, Lock, ArrowRight, CheckCircle2, FileText } from 'lucide-react';
 import { BookmarkButton, ShareButton } from './interactive-tools';
 import {
   directoryRoleLabel,
@@ -77,7 +77,7 @@ export function BusinessCard({ business, locale, variant = 'full', sampleLabel }
           {monogram}
         </div>
         <div className="b2b-card-title-row">
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', marginBottom: 4 }}>
+          <div className="b2b-card-badges">
             {business.contact_unlocked ? (
               <span className="badge badge-emerald" style={{ display: 'inline-flex' }}>
                 <Award size={11} />
@@ -111,7 +111,7 @@ export function BusinessCard({ business, locale, variant = 'full', sampleLabel }
           </p>
         </div>
 
-        <div className="cluster" style={{ gap: 4, flexShrink: 0 }}>
+        <div className="b2b-card-tools">
           <BookmarkButton slug={business.slug} locale={locale} />
           <ShareButton title={business.name} locale={locale} />
         </div>
@@ -188,15 +188,13 @@ export function BusinessCard({ business, locale, variant = 'full', sampleLabel }
 
       {/* High-Converting Action Footbar */}
       <div className="b2b-card-actions">
-        <div className="b2b-card-action-group">
-          <Link
-            href={`/${locale}/directory/${business.slug}`}
-            className="btn btn-outline btn-sm"
-          >
-            <span>{isAr ? 'عرض الملف' : 'View Storefront'}</span>
-            <ArrowRight size={12} className="icon-dir-flip" />
-          </Link>
-        </div>
+        <Link
+          href={`/${locale}/directory/${business.slug}`}
+          className="btn btn-outline btn-sm"
+        >
+          <span>{isAr ? 'عرض الملف' : 'View Storefront'}</span>
+          <ArrowRight size={12} className="icon-dir-flip" />
+        </Link>
 
         <Link
           href={`/${locale}/b2b/quote?supplier=${business.slug}`}
