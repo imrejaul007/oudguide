@@ -19,6 +19,60 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "AGARWOOD_METHOD_COMPARISON": {
+    "id": "AGARWOOD_METHOD_COMPARISON",
+    "label": "Agarwood oil extraction method comparison",
+    "publisher": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31872737/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Compares supercritical extraction and steam distillation in the studied material. It does not verify the contents, provenance or performance of any catalog product.",
+    "kind": "primary"
+  },
+  "KEZIXIANG_AROMA_COMPARISON": {
+    "id": "KEZIXIANG_AROMA_COMPARISON",
+    "label": "Kezixiang agarwood aroma-active compound comparison",
+    "publisher": "Flavour and Fragrance Journal",
+    "url": "https://doi.org/10.1002/ffj.70016",
+    "retrievedOn": "2026-11-30",
+    "scope": "Compares measured compounds in the tested preparations. It does not verify the contents, provenance or performance of any catalog product.",
+    "kind": "primary"
+  },
+  "AGARWOOD_INDUCTION_REVIEW": {
+    "id": "AGARWOOD_INDUCTION_REVIEW",
+    "label": "Agarwood Induction: Current Developments and Future Perspectives",
+    "publisher": "Molecules",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6374618/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Reviews research on agarwood formation and cultivation. It does not verify the contents, provenance or performance of any catalog product.",
+    "kind": "tertiary"
+  },
+  "AGARWOOD_QUALITY_METHODS": {
+    "id": "AGARWOOD_QUALITY_METHODS",
+    "label": "Phytochemical Diversity and Evolving Strategies for the Quality Evaluation of Agarwood",
+    "publisher": "Phytochemical Analysis",
+    "url": "https://doi.org/10.1002/pca.70082",
+    "retrievedOn": "2026-11-30",
+    "scope": "Reviews methods used to evaluate agarwood. It does not verify the contents, provenance or performance of any catalog product.",
+    "kind": "tertiary"
+  },
+  "IFRA_STANDARDS_APPLICATION": {
+    "id": "IFRA_STANDARDS_APPLICATION",
+    "label": "Using the Standards",
+    "publisher": "International Fragrance Association",
+    "url": "https://ifrafragrance.org/using-the-standards",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains the scope of application requirements and concentration limits. It does not verify the contents, provenance or performance of any catalog product.",
+    "kind": "primary"
+  },
+  "OLFACTORY_RECOVERY_STUDY": {
+    "id": "OLFACTORY_RECOVERY_STUDY",
+    "label": "Subjective olfactory desensitization and recovery in humans",
+    "publisher": "Chemical Senses",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24293565/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Reports measured perception and recovery in a defined experimental setup. It does not verify the contents, provenance or performance of any catalog product.",
+    "kind": "primary"
+  },
   "AROMA_SOUQ_FRAGRANCE_COLLECTION": {
     "id": "AROMA_SOUQ_FRAGRANCE_COLLECTION",
     "label": "Aroma Souq fragrance oils",

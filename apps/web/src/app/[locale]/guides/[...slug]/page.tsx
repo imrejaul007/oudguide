@@ -27,6 +27,7 @@ import { pick } from '@/lib/copy/policy';
 import { resolveSources } from '@/data/articles/sources';
 import { oudBrands } from '@/data/oud-brands';
 import { englishArticleEditions } from '@/data/articles/english-editions';
+import { fragranceResearchEdition } from '@/data/articles/fragrance-research-edition';
 import { fragranceHouseGuides } from '@/data/articles/fragrance-house-guides';
 import { fragranceBuyerEvidenceEdition } from '@/data/articles/fragrance-buyer-evidence-edition';
 import { fragranceProcurementEdition } from '@/data/articles/fragrance-procurement-edition';
@@ -139,6 +140,7 @@ const fragranceGuideSlugs = new Set([
   ...Object.keys(fragranceProcurementEdition),
   ...Object.keys(fragranceBuyerEvidenceEdition),
   ...fragranceHouseGuides.map(({ slug }) => slug),
+  ...Object.keys(fragranceResearchEdition),
 ]);
 
 /** The atlas edition supersedes the questions from the older English treatments. */

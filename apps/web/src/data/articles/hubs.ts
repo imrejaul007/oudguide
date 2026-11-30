@@ -976,6 +976,20 @@ const SPECS: HubSpec[] = [
         blurbAr: 'مفردات موجز العطر، وأين يكون غير دقيق.',
       },
       {
+        slug: 'fragrance/reading-an-ifra-certificate',
+        label: 'How to read an IFRA certificate',
+        labelAr: 'كيفية قراءة شهادة المطابقة لمعايير IFRA',
+        blurb: 'Match the supplier declaration to the mixture and finished application.',
+        blurbAr: 'طابق تصريح المورد مع المزيج والاستعمال النهائي.',
+      },
+      {
+        slug: 'fragrance/olfactory-adaptation',
+        label: 'Why you may stop noticing your own perfume',
+        labelAr: 'لماذا قد تتوقف عن ملاحظة رائحة عطرك؟',
+        blurb: 'Compare scent perception across repeat observations before judging longevity.',
+        blurbAr: 'قارن ملاحظات الرائحة في أوقات مختلفة قبل الحكم على ثباتها.',
+      },
+      {
         slug: 'fragrance/concentration-labels',
         label: 'Understanding perfume concentration labels',
         labelAr: 'فهم ملصقات تركيز العطر',
