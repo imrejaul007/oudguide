@@ -1022,4 +1022,174 @@ export const destinationFragranceSections: Partial<Record<string, DestinationFra
       ]
     }
   },
+  "buying/in/nigeria": {
+    "sourceIds": [
+      "NIGERIA_NAFDAC_IMPORTED_COSMETICS"
+    ],
+    "house": "raesa-oils",
+    "houseLabel": "Raesa Oils",
+    "section": {
+      "englishOnly": true,
+      "heading": "Match the Lagos retail oil to the importer’s product records",
+      "body": [
+        "A Lagos retailer choosing an oil perfume should identify the exact finished presentation before agreeing to the first commercial order. A supplier may send a trial vial of material for formulation or a sample of perfume ready to wear. Ask which one it is supplying and record the code, net amount and pack configuration. If the shop intends to sell a roller, obtain the actual bottle and carton artwork and ask where the retail stock will be filled.",
+        "Nigeria’s NAFDAC guidance on imported cosmetics describes registration and identifies the NAPAMS portal for applications. Give your Nigerian importer the exact product, manufacturer and proposed label, then ask which process applies and who holds the supporting records. The supplier’s name for a fragrance may appear on more than one item. Match the paperwork to the version intended for local sale, including the actual presentation where that matters to the review.",
+        "Begin the trial with Al Mutalib Oils and use the Raesa Oils profile to frame a second request if an amber fragrance needs a drier woody finish. Give both examples a unique code and write down the later impression. Ask for the finished example before approving a carton if the evaluation used a laboratory bottle. Assess whether the roller dispenses consistently and whether the label can be read easily.",
+        "If the samples go to Lagos and stock goes to Abuja, ask the supplier to price both receiving points and identify the dispatch source. Compare costs per sellable bottle, with any freight and replacement terms visible. Keep the selected sample and label proof with the importer contact. On receipt, add the lot and quantity so a later substitution can be compared against the item the buyer approved."
+      ]
+    }
+  },
+  "buying/in/ghana": {
+    "sourceIds": [
+      "GHANA_FDA_COSMETIC_PREMISES"
+    ],
+    "house": "maison-grasse",
+    "houseLabel": "Maison Grasse",
+    "section": {
+      "englishOnly": true,
+      "heading": "Decide where the Accra fragrance oil will be filled",
+      "body": [
+        "An Accra fragrance business may buy a ready-to-sell product or develop its own oil from an imported compound. Ask the supplier which type of sample it can send and whether it can provide a commercial offer in the same form. If local filling is planned, give the formulation team the supplier code and decide who will own the finished specification. A sample carton made abroad can be useful for testing the presentation while leaving the local manufacturing plan unresolved.",
+        "Ghana’s Food and Drugs Authority publishes guidance on the licensing of premises that manufacture cosmetics and household chemical substances. If local blending or filling is part of your project, ask the Ghanaian partner to check which activities and premises the relevant requirements cover. For a finished imported item, ask it to establish the applicable import and product route separately. Share the actual product and proposed label before making any commitment to the filling schedule.",
+        "Use Al Mutalib Oils for a baseline and consider Maison Grasse when you need a more floral comparison. Ask whether the opening or the later floral character matters most to the shop. Test under comparable conditions. When the commercial version will use a different pack or will be prepared locally, record that distinction and arrange an evaluation of the finished presentation before the order is approved.",
+        "For a project tested in Accra and sold through a retailer in Kumasi, give each business the same product code but specify separate responsibilities. The formulator should know who can explain a changed ingredient record. The buyer should know which pack will be received and who replaces a leaking unit. Price the two routes with freight and filling visible so the decision reflects the real finished cost."
+      ]
+    }
+  },
+  "buying/in/kenya": {
+    "sourceIds": [
+      "KENYA_KEBS_IMPORT_MARK"
+    ],
+    "house": "luzern-aromatics",
+    "houseLabel": "Luzern Aromatics",
+    "section": {
+      "englishOnly": true,
+      "heading": "Ask the Kenyan importer how the exact perfume oil will clear",
+      "body": [
+        "A Nairobi buyer can make its first enquiry specific by naming both the product and intended use. Ask whether the oil is a finished personal perfume, a concentrate for further formulation or a sample prepared only for appraisal. Request the manufacturer’s item code and the net amount. Where stock will be sold as supplied, obtain a marked copy of the actual label and a clear image of the packaging. Seller photographs can show a different size from the one quoted.",
+        "The Kenya Bureau of Standards publishes guidance on the Import Standardization Mark and explains how conformity documentation fits into its system. Ask the Kenyan importer which standards, conformity steps and marking requirements apply to the proposed product and route. Provide the actual packaging and proposed invoice description. Ask who will supply any documents the reviewer needs and who is responsible for checking that the production cartons match the reviewed item.",
+        "Use Al Mutalib Oils as the primary woody reference and read the Luzern Aromatics guide for a softer wood or musk contrast. Test equivalent presentations and record which perfume stays perceptible after the opening. A sample that smells right on a strip can still need evaluation in the intended roller. If the resulting order specifies a different product version, make the change explicit on the purchase record.",
+        "For a trial delivered to Nairobi and stock handled through Mombasa, ask for a quote to the actual receiving point and clarify how local delivery will be arranged. Write down the number of packs, their net contents and who checks the batch before it goes on sale. Save the compliance contact alongside the product code so both parties can answer a question about the next lot."
+      ]
+    }
+  },
+  "buying/in/tanzania": {
+    "sourceIds": [
+      "TANZANIA_TBS_COSMETICS"
+    ],
+    "house": "vada-oils",
+    "houseLabel": "Vada Oils",
+    "section": {
+      "englishOnly": true,
+      "heading": "Keep the Dar es Salaam product approval and warehouse record together",
+      "body": [
+        "A Dar es Salaam buyer choosing fragrance oils should distinguish a finished wearable perfume from a concentrate that will be made into a cosmetic. Ask the seller to state the intended use beside the sample identifier. If you plan to stock the finished oil, request the exact presentation, the net quantity and its directions. If the oil is an input for local development, ask what documentation the supplier makes available to the person assessing the finished product.",
+        "Tanzania’s standards regulations on registration of premises and certification of products include a section on cosmetics. Have the local business handling the proposed product check the applicable registration, certification and manufacturing or import responsibilities. Give it the actual manufacturer and finished presentation while there is time to seek the supporting information. Keep the approved product reference and the local contact on the same record so that a change on the purchase order can reach the right person.",
+        "Start with Al Mutalib Oils and consider Vada Oils for a lighter or cleaner comparison. Ask testers to record how the fragrance behaves after it has settled. If the buyer will receive a roller, inspect the finished dispenser and carton as part of the selection. Record which aspects of the pack were evaluated separately from the notes on scent.",
+        "A buyer taking samples in Dar es Salaam and arranging deliveries to Arusha should get the respective costs and lead times in writing. Clarify where orders will be consolidated and what happens if stock arrives in a different size. At receipt, match the lot and formulation or product identifier to the agreed offer. Preserve the packaging proof so the warehouse can identify the intended type if a second supplier offers the same scent title."
+      ]
+    }
+  },
+  "buying/in/uganda": {
+    "sourceIds": [
+      "UGANDA_UNBS_IMPORT_CLEARANCE"
+    ],
+    "house": "raesa-oils",
+    "houseLabel": "Raesa Oils",
+    "section": {
+      "englishOnly": true,
+      "heading": "Ask about shelf-life markings before filling the Kampala purchase order",
+      "body": [
+        "A Kampala shop comparing oil perfumes can start by asking what will arrive ready to sell. A sample in a plain vial may represent a finished fragrance or a compound for further work. Ask the house to identify the actual product, application, net amount and proposed label. Include condition on arrival and the desired delivery date in the request. If the item is to be filled locally, tell the person assessing it who will prepare the finished presentation.",
+        "Uganda’s UNBS import inspection and clearance amendment addresses verification of cosmetic best-before or period-after-opening information. Ask your importer and product reviewer to check which marking and clearance requirements apply to the proposed item. Where the supplier sends a mock-up, request the markings used on actual stock. Clarify where the team should look for the relevant information and what the receiving clerk should record if it is unclear or difficult to read.",
+        "Use Al Mutalib Oils as the main reference, and ask for a Raesa Oils comparison if the range needs a warmer amber or wood accent. Have the panel assess the same type of sample at defined intervals and keep the code for each result. If the brand supplies a different carton size to replace the preferred option, confirm both the oil version and its visible markings before accepting the change.",
+        "Ask for stock terms to the actual delivery point in Kampala or another district. Have the buyer and warehouse agree who inspects seals, quantities and lot references. If the quoted price depends on buying a full case, calculate it against the units the shop expects to sell during the relevant period. Save the selected pack information next to the import and product contacts for later orders."
+      ]
+    }
+  },
+  "buying/in/rwanda": {
+    "sourceIds": [
+      "RWANDA_FDA_COSMETIC_DOSSIER"
+    ],
+    "house": "lusitania-botanicals",
+    "houseLabel": "Lusitania Botanicals",
+    "section": {
+      "englishOnly": true,
+      "heading": "Identify the manufacturer and applicant for the Kigali perfume order",
+      "body": [
+        "A Kigali retailer should ask whether it is buying finished perfume oil or concentrate for use by a local studio. Obtain the item identifier and make the intended use clear on all sample paperwork. If the seller handles stock on behalf of another manufacturer, request the actual manufacturer details before discussing labels. The perfume name matters to the sales team. The relationship between the product, manufacturer and proposed supplier matters when collecting purchase and regulatory records.",
+        "Rwanda FDA’s cosmetic registration documentation includes details for the manufacturer, applicant and any applicable local representative or distributor. Ask the local party to check which route applies and what it needs from the supplier for the specific item. Give it the exact proposed pack, and record who can release relevant product information. If the buyer later changes to a different manufacturer, ask for a fresh check rather than assuming the existing records describe the revised supply.",
+        "Start with Al Mutalib Oils and consult Lusitania Botanicals for an aromatic or citrus-led comparison. Ask testers what they can still distinguish in the drydown. If the supplier references a botanical in the title, ask whether the name describes the effect or a material claim it can document. Preserve the answer and exact sample reference before sharing proposed wording with the design team.",
+        "For stock to Kigali and a separate delivery to a regional retailer, request terms for each actual address. Agree who receives replacements and what happens if an unapproved variant is packed in a case. Keep the accepted pack and version beside the representative’s contact and delivery confirmations. On the next order, use the same identifiers to tell whether a change involves packaging, contents or supply arrangements."
+      ]
+    }
+  },
+  "buying/in/ethiopia": {
+    "sourceIds": [
+      "ETHIOPIA_EFDA_COSMETICS_DIRECTIVE"
+    ],
+    "house": "kannauj-heritage",
+    "houseLabel": "Kannauj Heritage",
+    "section": {
+      "englishOnly": true,
+      "heading": "Identify the Ethiopian wholesale party before quoting a larger order",
+      "body": [
+        "An Addis Ababa wholesaler choosing oil perfumes should agree with the seller on whether the proposed item is ready to wear or supplied for local preparation. Keep a separate code for each format and specify the unit and quantity. If a product is described as an attar, ask what the supplier can document about the version it is selling. A floral character can be assessed by a panel. Documentation about the carrier and preparation needs to come from the party that knows the actual material.",
+        "The Ethiopian Food and Drug Authority publishes a cosmetics directive covering import, export and wholesale and discussing competence certification for the businesses carrying out those activities. Ask the Ethiopian partner to check the current requirements for its role and the exact product. Give it the supplier’s intended pack and documentation early. Include the difference between a locally filled item and a boxed import in the product review.",
+        "Use Al Mutalib Oils as the primary reference and request a Kannauj Heritage comparison when the brief calls for an attar-style floral effect. Ask the panel to track how the floral notes settle and what it notices later. Match any approved trial to the commercial item by code and version. If the final presentation changes, evaluate that pack before booking production.",
+        "Separate the cost of samples sent to the purchasing team from the wholesale price delivered to the real receiving point. Write out the net quantity per container, minimum case size, delivery assumptions and responsibility for damaged goods. Identify who holds product documentation if the vendor changes pack or origin. At intake, preserve the lot and accepted artwork with the order so the next quotation can be verified against the actual supply."
+      ]
+    }
+  },
+  "buying/in/senegal": {
+    "sourceIds": [
+      "SENEGAL_ARP_HEALTH_PRODUCTS_LAW"
+    ],
+    "house": "lusitania-botanicals",
+    "houseLabel": "Lusitania Botanicals",
+    "section": {
+      "englishOnly": true,
+      "heading": "Write the Dakar perfume oil brief before translating the label",
+      "body": [
+        "A Dakar shop asking for a huile parfumée should say whether the oil will be worn as supplied, used as a formulation input or evaluated as a sample. Clarify the exact presentation and net amount before comparing offers. Request the supplier code before sending the product description for translation. When the shop wants French-language sales copy, preserve the vendor’s original wording next to the copy being reviewed. Fragrance notes are easy to turn into implied botanical claims if the reviewer cannot see the original claim.",
+        "Senegal’s 2023 law on medicines and other health products says that conditions for cosmetics and personal hygiene products, including import and distribution, are set by decree. Have the Senegalese partner check the current implementing requirements and establish which apply to the proposed commercial product. Provide the final pack and intended description, then ask who can obtain the relevant supporting information from the manufacturer before production begins.",
+        "Compare an Al Mutalib Oils baseline with a Lusitania Botanicals option if the brief needs a fresher or greener direction. Ask the testers what stays distinct after the opening, and record the sample form and application. If the supplier offers a retail pack after a compound trial, request confirmation of the exact item and schedule an evaluation of the finished format.",
+        "For an order delivered in Dakar and stock for a separate reseller, request the actual dispatch and receiving information alongside the number of bottles and net volume. Keep the agreed description and packaging proof with the lot number. If the reseller needs replenishment later, it can confirm the intended version before accepting stock offered under the same scent title."
+      ]
+    }
+  },
+  "buying/in/cote-divoire": {
+    "sourceIds": [
+      "COTE_DIVOIRE_AIRP_PORTAL"
+    ],
+    "house": "maison-grasse",
+    "houseLabel": "Maison Grasse",
+    "section": {
+      "englishOnly": true,
+      "heading": "Separate the Abidjan retail pack from a locally prepared fragrance",
+      "body": [
+        "An Abidjan buyer sourcing fragrance oil should specify whether it expects a finished personal perfume or an ingredient for a local workshop. Give the supplier the use the purchaser wants, and ask it to identify the exact item offered. If one team will make the selection and another will arrange filling, preserve the supplier’s name, net contents and item code on the sample sheet. A finished label prepared for the Côte d’Ivoire market should be checked against the actual product version before printing.",
+        "The Ivorian Pharmaceutical Regulatory Authority’s SIGIR portal identifies services for different operators and includes a route for artisanal producers such as cosmetics makers. Treat the portal as an entry point for identifying the relevant local contacts. Ask the company handling your finished product to confirm what procedures apply to its specific activities and the planned product. A commercial import and a local production project should each be described clearly in that enquiry.",
+        "Use Al Mutalib Oils as the primary reference and consult Maison Grasse when the buyer wants a floral comparison. Ask the panel to distinguish what is obvious in the first minutes from what carries through the later trial. Retain the sample code and document the format evaluated. If the commercial version uses a different pack or is filled locally, request a representative finished example.",
+        "For an Abidjan launch supplying a second shop in Bouaké, compare actual delivery costs and replacement arrangements. Ask the vendor which version it can supply repeatedly and how a changed carton or formula will be communicated. Record the accepted artwork and item reference with each delivered lot. That gives the retailer a useful way to reconcile stock when the next quote comes from another distributor."
+      ]
+    }
+  },
+  "buying/in/tunisia": {
+    "sourceIds": [
+      "TUNISIA_DPM_IMPORT_CONTROL"
+    ],
+    "house": "luzern-aromatics",
+    "houseLabel": "Luzern Aromatics",
+    "section": {
+      "englishOnly": true,
+      "heading": "Prepare the Tunis perfume oil file before dispatch",
+      "body": [
+        "A Tunis retailer should clarify whether the first fragrance order is for a finished perfume, a compound for use in local production or small samples for internal evaluation. Ask for the product reference, quantity and intended use with the quote. For a finished oil, obtain clear bottle and carton proofs in the proposed version. If the business will fill locally, involve its formulator and ask what supplier information it needs before the sample becomes an order.",
+        "Tunisia’s medicines and health products administration publishes technical import-control procedures and provides a checklist for a cosmetic technical file. Ask the Tunisian importer to confirm whether the specific item is subject to that route and which current documents apply. Send a draft invoice and the actual manufacturer and label information early. Confirm who can answer a request for corrected documents while the order is still at the supplier.",
+        "Use Al Mutalib Oils as the primary reference and consider Luzern Aromatics if the brief needs a softer woody finish. Compare the examples in the same form and note when each profile becomes subdued. A preferred vial can help select a candidate. An accepted commercial pack should identify the same version or show what was changed when the finished item was prepared.",
+        "For a Tunis assessment followed by stock to Sfax, ask which address sets the delivery terms and who receives the shipment. Keep pack code, net contents and batch on the receiving checklist. If the shop plans to translate directions or change the box, make the update visible to the person reviewing the import file. Save the accepted label beside the trial result so a future wholesaler can quote against a precise version."
+      ]
+    }
+  },
 };

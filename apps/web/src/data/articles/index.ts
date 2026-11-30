@@ -180,6 +180,16 @@ export const pendingArabicReviewSlugs = new Set([
   'buying/in/costa-rica',
   'buying/in/panama',
   'buying/in/guatemala',
+  'buying/in/nigeria',
+  'buying/in/ghana',
+  'buying/in/kenya',
+  'buying/in/tanzania',
+  'buying/in/uganda',
+  'buying/in/rwanda',
+  'buying/in/ethiopia',
+  'buying/in/senegal',
+  'buying/in/cote-divoire',
+  'buying/in/tunisia',
 ]);
 
 export const articles: Article[] = [

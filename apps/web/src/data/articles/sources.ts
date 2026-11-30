@@ -19,6 +19,96 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "NIGERIA_NAFDAC_IMPORTED_COSMETICS": {
+    "id": "NIGERIA_NAFDAC_IMPORTED_COSMETICS",
+    "label": "Guidelines for registration of imported cosmetics",
+    "publisher": "NAFDAC",
+    "url": "https://nafdac.gov.ng/find-guidelines-on-cosmetics-and-other-related-products/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes the registration process and the application portal. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "GHANA_FDA_COSMETIC_PREMISES": {
+    "id": "GHANA_FDA_COSMETIC_PREMISES",
+    "label": "Licensing of cosmetic manufacturing premises",
+    "publisher": "Ghana Food and Drugs Authority",
+    "url": "https://fdaghana.gov.gh/wp-content/uploads/2024/09/GUIDELINE-FOR-LICENSING-OF-PREMISES-FOR-MANUFACTURING-COSMETICS-AND-HOUSEHOLD-CHEMICAL-SUBSTANCES.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes licensing for cosmetic manufacturing premises. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "KENYA_KEBS_IMPORT_MARK": {
+    "id": "KENYA_KEBS_IMPORT_MARK",
+    "label": "Import Standardization Mark guidelines",
+    "publisher": "Kenya Bureau of Standards",
+    "url": "https://www.kebs.org/wp-content/uploads/2023/09/IMPORT_STANDARDIZATION_MARK_GUIDELINES.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes the import mark and conformity evidence. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "TANZANIA_TBS_COSMETICS": {
+    "id": "TANZANIA_TBS_COSMETICS",
+    "label": "Registration of premises and certification of products",
+    "publisher": "Tanzania Bureau of Standards",
+    "url": "https://www.tbs.go.tz/uploads/publications/en-1635245142-The%20Standards%20%28Registration%20Of%20Premises%20And%20Certification%20Of%20Products%29%20Regulations%2C%202021.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Sets out a regulatory framework for cosmetics and premises. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "UGANDA_UNBS_IMPORT_CLEARANCE": {
+    "id": "UGANDA_UNBS_IMPORT_CLEARANCE",
+    "label": "Inspection and clearance of imports amendment",
+    "publisher": "Uganda National Bureau of Standards",
+    "url": "https://www.unbs.go.ug/attachments/menus/57/THE%20UNBS%20%28INSPECTION%20%26%20CLEARANCE%29%20REGULATION%202022.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Addresses cosmetic marking verification in import clearance. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "RWANDA_FDA_COSMETIC_DOSSIER": {
+    "id": "RWANDA_FDA_COSMETIC_DOSSIER",
+    "label": "Cosmetic product registration documentation",
+    "publisher": "Rwanda FDA",
+    "url": "https://rwandafda.gov.rw/wp-content/uploads/2025/09/GuiGuidelines-on-Submission-of-Documentation-for-Registration-of-Cosmetic-Products.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Lists documentation fields including applicant and manufacturer details. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "ETHIOPIA_EFDA_COSMETICS_DIRECTIVE": {
+    "id": "ETHIOPIA_EFDA_COSMETICS_DIRECTIVE",
+    "label": "Cosmetics import, export and wholesale directive",
+    "publisher": "Ethiopian Food and Drug Authority",
+    "url": "https://www.efda.gov.et/wp-content/uploads/2020/04/331_Cosmetics_Import_Export_and_Whole_sale_Control_Directive_No-331-2020.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes competence certification and trading roles. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "SENEGAL_ARP_HEALTH_PRODUCTS_LAW": {
+    "id": "SENEGAL_ARP_HEALTH_PRODUCTS_LAW",
+    "label": "Law on medicines and other health products",
+    "publisher": "Senegalese Pharmaceutical Regulatory Agency",
+    "url": "https://arp.sn/wp-content/uploads/2024/04/Loi-n%C2%B02023-06-du-13-juin-2023-relative-aux-medicaments-aux-autres-produits-de-sante-et-a-la-pharmacie.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Identifies the decree-based framework for cosmetics and hygiene products. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "COTE_DIVOIRE_AIRP_PORTAL": {
+    "id": "COTE_DIVOIRE_AIRP_PORTAL",
+    "label": "SIGIR regulatory services portal",
+    "publisher": "Ivorian Pharmaceutical Regulatory Authority",
+    "url": "https://sigir.airp.ci/acces",
+    "retrievedOn": "2026-11-30",
+    "scope": "Identifies entry points for regulated operators including artisanal cosmetics producers. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "TUNISIA_DPM_IMPORT_CONTROL": {
+    "id": "TUNISIA_DPM_IMPORT_CONTROL",
+    "label": "Technical import control procedures",
+    "publisher": "Tunisia medicines and health products administration",
+    "url": "https://dpm.tn/controle-technique/procedure",
+    "retrievedOn": "2026-11-30",
+    "scope": "Links to import-control procedures and a cosmetic documentation checklist. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
   "COLOMBIA_INVIMA_COSMETICS": {
     "id": "COLOMBIA_INVIMA_COSMETICS",
     "label": "Cosmetic product questions",
