@@ -88,6 +88,56 @@ export const aromaSouqFragranceOilGuides: Article[] = [
         "slug": "fragrance-oil-concentrate-attar-oud-oil",
         "label": "Fragrance oil, attar and pure oud oil: what are you buying?",
         "blurb": "A fragrance concentrate is supplied for an intended formulation use. An attar is an oil-based perfume preparation. Pure oud oil is a distinct claim about agarwood distillate."
+      },
+      {
+        "slug": "fragrance-oil-buyer-brief-al-mutalib",
+        "label": "How to request fragrance oil samples from Al Mutalib Oils",
+        "blurb": "A useful sample request names the intended product, describes the scent in ordinary language and asks how the vial will connect to a production order."
+      },
+      {
+        "slug": "private-label-fragrance-oil-signoff-luzern",
+        "label": "Private label fragrance oil sign-off with Luzern Aromatics",
+        "blurb": "Separate approval of the fragrance from approval of the bottle, filled unit, artwork and repeat-order terms."
+      },
+      {
+        "slug": "floral-fragrance-oil-accords-maison-grasse",
+        "label": "How to compare floral fragrance oil accords with Maison Grasse",
+        "blurb": "Describe the floral effect you want, follow it over time and request separate evidence for any named botanical ingredient."
+      },
+      {
+        "slug": "botanical-fragrance-oil-specification-lusitania",
+        "label": "How to document botanical fragrance oil claims with Lusitânia Botanicals",
+        "blurb": "Audit botanical language against the product description, attached specification and evidence for the exact claim."
+      },
+      {
+        "slug": "attar-base-comparison-kannauj",
+        "label": "How to compare Kannauj Heritage attar bases and scent profiles",
+        "blurb": "Compare the declared base, complete perfume preparation and drydown before choosing between attars that share a scent name."
+      },
+      {
+        "slug": "fragrance-oil-pilot-order-vada",
+        "label": "Planning a fragrance oil pilot order with Vada Oils",
+        "blurb": "Plan a pilot purchase around the volume you can test and sell. Account for pack increments, lead times and unused stock."
+      },
+      {
+        "slug": "fragrance-oil-landed-cost-raesa",
+        "label": "How to compare landed fragrance oil costs with a Raesa Oils quote",
+        "blurb": "Compare fragrance oils by equivalent usable quantity, documented scope and delivered cost. Keep incomplete quote fields visible."
+      },
+      {
+        "slug": "fragrance-oil-ifra-certificate-reading",
+        "label": "How to read an IFRA certificate for a fragrance oil",
+        "blurb": "Match the fragrance mixture, document revision and intended finished application before using a supplier’s IFRA conformity information."
+      },
+      {
+        "slug": "receiving-fragrance-oil-batches",
+        "label": "How to inspect a fragrance oil delivery against the approved sample",
+        "blurb": "Inspect the product identity, net contents, pack condition and applicable batch records before moving an order into usable stock."
+      },
+      {
+        "slug": "inspired-fragrance-oil-reference-brief",
+        "label": "How to describe an inspired fragrance oil without promising a match",
+        "blurb": "Use a reference fragrance to describe the style and performance you want. Write customer-facing copy around the product actually supplied."
       }
     ],
     "related": [
@@ -160,6 +210,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-concentrate-attar-oud-oil",
         "label": "Fragrance oil, attar and pure oud oil: what are you buying?"
+      },
+      {
+        "slug": "fragrance-oil-buyer-brief-al-mutalib",
+        "label": "How to request fragrance oil samples from Al Mutalib Oils"
       }
     ]
   },
@@ -222,6 +276,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-concentrate-attar-oud-oil",
         "label": "Fragrance oil, attar and pure oud oil: what are you buying?"
+      },
+      {
+        "slug": "private-label-fragrance-oil-signoff-luzern",
+        "label": "Private label fragrance oil sign-off with Luzern Aromatics"
       }
     ]
   },
@@ -285,6 +343,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-concentrate-attar-oud-oil",
         "label": "Fragrance oil, attar and pure oud oil: what are you buying?"
+      },
+      {
+        "slug": "floral-fragrance-oil-accords-maison-grasse",
+        "label": "How to compare floral fragrance oil accords with Maison Grasse"
       }
     ]
   },
@@ -347,6 +409,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-concentrate-attar-oud-oil",
         "label": "Fragrance oil, attar and pure oud oil: what are you buying?"
+      },
+      {
+        "slug": "botanical-fragrance-oil-specification-lusitania",
+        "label": "How to document botanical fragrance oil claims with Lusitânia Botanicals"
       }
     ]
   },
@@ -410,6 +476,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-concentrate-attar-oud-oil",
         "label": "Fragrance oil, attar and pure oud oil: what are you buying?"
+      },
+      {
+        "slug": "attar-base-comparison-kannauj",
+        "label": "How to compare Kannauj Heritage attar bases and scent profiles"
       }
     ]
   },
@@ -472,6 +542,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-concentrate-attar-oud-oil",
         "label": "Fragrance oil, attar and pure oud oil: what are you buying?"
+      },
+      {
+        "slug": "fragrance-oil-pilot-order-vada",
+        "label": "Planning a fragrance oil pilot order with Vada Oils"
       }
     ]
   },
@@ -534,6 +608,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-concentrate-attar-oud-oil",
         "label": "Fragrance oil, attar and pure oud oil: what are you buying?"
+      },
+      {
+        "slug": "fragrance-oil-landed-cost-raesa",
+        "label": "How to compare landed fragrance oil costs with a Raesa Oils quote"
       }
     ]
   },
@@ -592,6 +670,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-concentrate-attar-oud-oil",
         "label": "Fragrance oil, attar and pure oud oil: what are you buying?"
+      },
+      {
+        "slug": "receiving-fragrance-oil-batches",
+        "label": "How to inspect a fragrance oil delivery against the approved sample"
       }
     ]
   },
@@ -651,6 +733,14 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-sample-comparison",
         "label": "How to compare fragrance oil samples from different brands"
+      },
+      {
+        "slug": "fragrance-oil-ifra-certificate-reading",
+        "label": "How to read an IFRA certificate for a fragrance oil"
+      },
+      {
+        "slug": "inspired-fragrance-oil-reference-brief",
+        "label": "How to describe an inspired fragrance oil without promising a match"
       }
     ]
   }
