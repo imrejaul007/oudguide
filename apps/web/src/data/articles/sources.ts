@@ -19,6 +19,105 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "COLOMBIA_INVIMA_COSMETICS": {
+    "id": "COLOMBIA_INVIMA_COSMETICS",
+    "label": "Cosmetic product questions",
+    "publisher": "INVIMA",
+    "url": "https://mesasivicosapp.invima.gov.co/cosmeticos-aseo-plaguicidas/preguntas-frecuentes",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains cosmetic notifications and how parallel importers are identified. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "PERU_DIGEMID_COSMETICS": {
+    "id": "PERU_DIGEMID_COSMETICS",
+    "label": "Cosmetic product notification and lot information",
+    "publisher": "DIGEMID",
+    "url": "https://bvcenadim.digemid.minsa.gob.pe/files/Ficha_cosmetic_08_2025F.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Illustrates the notification code and lot identifier. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "ECUADOR_ARCSA_COSMETICS": {
+    "id": "ECUADOR_ARCSA_COSMETICS",
+    "label": "Recognition of a cosmetic notification",
+    "publisher": "ARCSA",
+    "url": "https://www.controlsanitario.gob.ec/reconocimiento-notificacion-cosmetico/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains application steps for recognition of a cosmetic notification code. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "BOLIVIA_AGEMED_COSMETICS": {
+    "id": "BOLIVIA_AGEMED_COSMETICS",
+    "label": "Consumer guidance on cosmetic notifications",
+    "publisher": "AGEMED",
+    "url": "https://www.agemed.gob.bo/archivo_farmacovigi/alertas/2026/ALERTA_167_2026.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "States the role of mandatory sanitary notification for cosmetics. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "ANDEAN_COSMETICS_DECISION": {
+    "id": "ANDEAN_COSMETICS_DECISION",
+    "label": "Official Gazette on cosmetics harmonisation",
+    "publisher": "Andean Community",
+    "url": "https://www.comunidadandina.org/normativa-files/uploads/Gaceta_5830_336c5accab.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Summarizes Decision 833 as amended and the notification framework. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "ARGENTINA_ANMAT_COSMETICS": {
+    "id": "ARGENTINA_ANMAT_COSMETICS",
+    "label": "Cosmetics",
+    "publisher": "ANMAT",
+    "url": "https://www.argentina.gob.ar/anmat/regulados/cosmeticos",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes cosmetics and links to related regulatory resources. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "URUGUAY_MSP_COSMETICS": {
+    "id": "URUGUAY_MSP_COSMETICS",
+    "label": "Grade 1 cosmetic registration and sale authorisation",
+    "publisher": "Uruguay Ministry of Public Health",
+    "url": "https://www.gub.uy/tramites/registro-autorizacion-venta-renovacion-productos-cosmeticos-grado-1",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes the procedure for eligible cosmetics and perfumes. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "PARAGUAY_DINAVISA_COSMETICS": {
+    "id": "PARAGUAY_DINAVISA_COSMETICS",
+    "label": "Personal hygiene products, cosmetics and perfumes",
+    "publisher": "DINAVISA",
+    "url": "https://dinavisa.gov.py/productos-higiene-personal-cosmeticos-perfumes/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Lists Paraguayan decrees and regional technical instruments. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "COSTA_RICA_MOH_COSMETICS": {
+    "id": "COSTA_RICA_MOH_COSMETICS",
+    "label": "Registration of cosmetics",
+    "publisher": "Costa Rica Ministry of Health",
+    "url": "https://www.ministeriodesalud.go.cr/index.php?id=96",
+    "retrievedOn": "2026-11-30",
+    "scope": "Lists documentation for cosmetic registration. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "PANAMA_MINSA_COSMETICS": {
+    "id": "PANAMA_MINSA_COSMETICS",
+    "label": "Sanitary registration for cosmetics",
+    "publisher": "Panama Digital",
+    "url": "https://www.panamadigital.gob.pa/InformacionTramite/registro-sanitario-para-los-cosmeticos-y-cosmeticos-medicados",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes the Ministry of Health service and examples of documentation. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
+  "GUATEMALA_MSPAS_COSMETICS": {
+    "id": "GUATEMALA_MSPAS_COSMETICS",
+    "label": "Registration and inscription forms",
+    "publisher": "Guatemala Ministry of Public Health and Social Assistance",
+    "url": "https://medicamentos.mspas.gob.gt/index.php/formularios/registro-e-inscripcion",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides cosmetic forms including recognition and amendment resources. It does not establish compliance for a particular product or shipment.",
+    "kind": "regulatory"
+  },
   "DK_EPA_COSMETIC_CLAIMS": {
     "id": "DK_EPA_COSMETIC_CLAIMS",
     "label": "Misleading marketing of cosmetics",

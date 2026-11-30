@@ -848,4 +848,178 @@ export const destinationFragranceSections: Partial<Record<string, DestinationFra
       ]
     }
   },
+  "buying/in/colombia": {
+    "sourceIds": [
+      "COLOMBIA_INVIMA_COSMETICS",
+      "ANDEAN_COSMETICS_DECISION"
+    ],
+    "house": "raesa-oils",
+    "houseLabel": "Raesa Oils",
+    "section": {
+      "englishOnly": true,
+      "heading": "Identify the importer on the Colombian perfume oil label",
+      "body": [
+        "A Bogotá retailer buying an aceite perfumado should ask whether the supplier offers a finished personal perfume or a concentrate for development. Ask for a sample code and the net amount from the quote. If you are sourcing a finished roller, request the exact bottle and carton that will be sold in Colombia. When several labels use the same fragrance name, the buyer needs the product reference to follow the sample from selection through purchase and receipt.",
+        "Colombia’s INVIMA guidance explains how labels for products brought in by a parallel importer identify that importer. It discusses the distinction in the context of the Andean mandatory sanitary notification, or NSO. If a proposed seller mentions an existing notification, ask your Colombian partner to check who holds it, which route the order uses and what the actual label will show. Give the reviewer both the offer and the packaging proof. A code with no link to the proposed product and supply arrangement is incomplete purchasing evidence.",
+        "Use Al Mutalib Oils for a primary amber sample and consult Raesa Oils for a comparison if the range calls for a drier wood finish. Define the effect you want late in the trial. Give each suitable example an anonymous code and use the same timing. If the preferred sample was supplied as concentrate, request a finished example or have the formulator review its intended use before committing funds for retail stock.",
+        "Suppose the trial goes to Bogotá and commercial inventory is to be received in Medellín. Ask for each delivery in writing and make clear which date depends on the product review. Record the minimum, case count, code and responsibility for damaged stock. When an offer changes importer or product version, have the relevant team check those details before accepting the substitution. Retain the written quote and accepted artwork against the received lot so the next buyer can identify which stock arrived."
+      ]
+    }
+  },
+  "buying/in/peru": {
+    "sourceIds": [
+      "PERU_DIGEMID_COSMETICS",
+      "ANDEAN_COSMETICS_DECISION"
+    ],
+    "house": "kannauj-heritage",
+    "houseLabel": "Kannauj Heritage",
+    "section": {
+      "englishOnly": true,
+      "heading": "Check the Peruvian perfume oil code and lot at intake",
+      "body": [
+        "A Lima perfume shop can make its first enquiry more useful by identifying the finished use and quantity. Specify whether the request is for a ready-to-wear oil, a laboratory sample or a fragrance compound that will be used by a formulator. If the brief uses the word attar, ask which features the supplier can confirm for the actual product. A sweet floral impression can help select samples. A claim about the carrier or preparation needs details attached to the item offered.",
+        "Peru’s DIGEMID consumer guidance uses examples to show the mandatory sanitary notification code and the lot identifier on cosmetics. Ask the team handling your Peruvian order to check the product’s applicable NSO and show the receiving staff where the lot appears on the actual pack. These identifiers serve different purposes. The lot lets the shop trace the stock in front of it, while the notification relates to the product being placed on the market. Put both on the receiving checklist where applicable.",
+        "Start with Al Mutalib Oils and use the Kannauj Heritage profile to frame an attar-style comparison. Keep sample sizes and application consistent. Ask each tester to record when the floral character is easiest to recognise and whether it remains clear later. If you plan to sell a roller, ask to see how the selected fragrance is dispensed in the actual pack before ordering a discovery set or a larger bottle.",
+        "If trial units are delivered in Lima and the first commercial batch is going to Arequipa, request quotes to the actual addresses. Have the supplier identify the pack, version and likely shipping schedule for each. Confirm who checks delivery and who can explain a changed bottle or a different product code. After approving the selection, keep the sample decision with the commercial offer, approved artwork and goods received. If a customer asks about a particular lot, both the shop and the importer will be able to refer to the same record."
+      ]
+    }
+  },
+  "buying/in/ecuador": {
+    "sourceIds": [
+      "ECUADOR_ARCSA_COSMETICS",
+      "ANDEAN_COSMETICS_DECISION"
+    ],
+    "house": "lusitania-botanicals",
+    "houseLabel": "Lusitania Botanicals",
+    "section": {
+      "englishOnly": true,
+      "heading": "Check Ecuadorian recognition when a fragrance has an Andean notification",
+      "body": [
+        "When a Quito distributor compares perfume oils, separate the immediate scent decision from the question of whether the product can go into the intended retail pack. Request the exact item code and intended use. Ask which examples are finished personal perfumes and which are compounds for further work. A small vial can represent either. If the order includes both, identify the commercial and evaluation samples separately on the order and paperwork.",
+        "Ecuador’s ARCSA describes a process for recognition of a cosmetic NSO identification code. If a vendor says its product already carries an Andean notification, ask your Ecuadorian partner whether recognition applies to the proposed product and what it needs to establish that. Share the exact manufacturer, pack and supply route. Ask the partner to check the current procedure while there is time to request corrected information. The buying decision should refer to the version actually being supplied, including any artwork change.",
+        "Start with Al Mutalib Oils and consider Lusitania Botanicals for a greener or more citrus-led brief. Ask the tester to assess the later impression when fresh notes have softened. Record which sample and format were evaluated. If the brief specifies a botanical ingredient, put the ingredient question in writing, since a citrus impression by itself does not identify a material. Attach the supplier’s answer to the selection rather than copying a scent description into a product claim.",
+        "For trial stock in Quito and a wholesale delivery in Guayaquil, ask each supplier to confirm landed terms to the actual receiving points. Record where the goods start, the number of units and the amount in each real pack. Ask who can help if a parcel arrives with an unfamiliar label. If stock will move between two distributors, give both the accepted product and packaging identifiers. This makes replacements and later quotes easier to verify even when a familiar fragrance name is printed differently."
+      ]
+    }
+  },
+  "buying/in/bolivia": {
+    "sourceIds": [
+      "BOLIVIA_AGEMED_COSMETICS",
+      "ANDEAN_COSMETICS_DECISION"
+    ],
+    "house": "vada-oils",
+    "houseLabel": "Vada Oils",
+    "section": {
+      "englishOnly": true,
+      "heading": "Ask what a Bolivian fragrance replenishment actually contains",
+      "body": [
+        "A La Paz buyer should ask whether an aceite perfumado is a finished product for the customer or a fragrance supply for another business to formulate. Specify the end use, requested sample quantity and expected pack before comparing prices. If the seller can offer the fragrance under several pack designs, ask which one the test vial represents. Record the supplier’s name for the item alongside the code even if the shop uses a shorter description internally.",
+        "Bolivia’s AGEMED reminds buyers that cosmetic products should have a mandatory sanitary notification, or NSO. The Andean framework describes procedures for cosmetics sold across the subregion. Give the Bolivian importer the actual pack and product identity so it can check the applicable notification and local arrangements. Ask the buyer to preserve the product reference and notes from that review. If the next supplier proposes a similar bottle from a different source, those records help establish whether it is the same product under the proposed arrangement.",
+        "Use Al Mutalib Oils as the primary reference, and compare an option from Vada Oils when a softer drydown would suit the range. Arrange one repeatable evaluation and ask what scent is still distinct after the opening has gone. If the examples are supplied in different forms, ask for an equivalent format or assess and record them separately before using the results for a retail decision.",
+        "A shop in La Paz and a stockist in Santa Cruz de la Sierra can ask for different delivery quotes against the same approved version. Specify net contents, case count and which sites can accept the parcels. Ask who handles leaking units or differences in the printed identification. At intake, keep the delivered lot with the purchase order and the agreed packaging proof. On a later offer, recheck those details instead of treating an attractive new price as confirmation that the supply is equivalent."
+      ]
+    }
+  },
+  "buying/in/argentina": {
+    "sourceIds": [
+      "ARGENTINA_ANMAT_COSMETICS"
+    ],
+    "house": "maison-grasse",
+    "houseLabel": "Maison Grasse",
+    "section": {
+      "englishOnly": true,
+      "heading": "Write the Buenos Aires perfume oil brief around the intended product",
+      "body": [
+        "A Buenos Aires buyer searching for an esencia or aceite perfumado should tell the seller what happens after delivery. A cosmetic made to be worn, a compound for a local formulator and an aromatic product intended for a room are separate buying briefs. Get the actual code, net quantity and supplier description before asking for a price. When reviewing a finished roller, request the artwork and directions for the pack the customer will receive.",
+        "Argentina’s ANMAT explains that cosmetics are preparations for external use and includes perfuming among their purposes. It provides resources for regulated cosmetic products. Ask the Argentine commercial partner to establish the current route for the exact item, its formulation and intended claims. Share the proposed Spanish label and the supplier’s description early. If the project will be filled locally rather than imported in retail packaging, state that in the review and in the quote request.",
+        "Choose Al Mutalib Oils as the baseline and consult Maison Grasse if the buyer is looking for a floral contrast. Ask the test panel to record how long the floral character remains easy to recognise in the selected presentation. If a product feels promising on a strip, check it in the intended format before ordering the finished range. Request the same version on the commercial quote. Preserve a record of the trial and ask who can provide evidence about any claimed materials.",
+        "When comparing a stock order to Buenos Aires with another to Córdoba, get terms to each actual address. Record currency, the amount the buyer can sell or use and who handles freight and clearance. If the lowest price depends on a larger case or a different pack, include that difference in the comparison. Ask the buyer and receiving team to identify the accepted version from the same record. It should preserve the exact product reference, agreed artwork and lot, giving the next person enough information to reorder."
+      ]
+    }
+  },
+  "buying/in/uruguay": {
+    "sourceIds": [
+      "URUGUAY_MSP_COSMETICS"
+    ],
+    "house": "luzern-aromatics",
+    "houseLabel": "Luzern Aromatics",
+    "section": {
+      "englishOnly": true,
+      "heading": "Give the Uruguayan importer the chosen fragrance pack and intended claims",
+      "body": [
+        "A Montevideo shop planning to add perfume oils should ask for the exact presentation that will be supplied. If a vendor sends a discovery vial, find out whether it is personal perfume ready for sale or a material for evaluation and development. A finished roller should come with packaging details that match the proposed order. Put the net quantity, product code and intended use on the shared file before giving the sample to a buyer or the finished pack to someone reviewing the label.",
+        "Uruguay’s Ministry of Public Health publishes a procedure for registration and authorisation of sale of grade 1 cosmetic products, including perfumes that fall into that grade. Have the Uruguayan importer or manufacturer establish the classification for the actual item. Share the claims and pack sizes you intend to use, especially when a supplier offers the same scent for more than one application. Ask the local party how it handles changes and where the retailer can obtain the accepted documentation.",
+        "Begin with Al Mutalib Oils and consult Luzern Aromatics when the brief calls for a lighter woody direction. Use the first sample to set the point of comparison. Have the panel note whether the wood stays visible in the drydown without dominating the other notes. Assess the exact sample and keep its reference with the result. If the vendor proposes a new pack, ask what changes and arrange a review of that presentation if needed.",
+        "A buyer ordering for Montevideo and for a shop in Punta del Este should quote by delivery address rather than treating the two orders as equivalent. Clarify what quantity can be supplied from the selected stock and which party can replace damaged units. The receiving sheet should identify the approved pack and lot. If the same perfume name appears later with different carton wording or a different net amount, ask the supplier to confirm the intended retail version before it ships."
+      ]
+    }
+  },
+  "buying/in/paraguay": {
+    "sourceIds": [
+      "PARAGUAY_DINAVISA_COSMETICS"
+    ],
+    "house": "raesa-oils",
+    "houseLabel": "Raesa Oils",
+    "section": {
+      "englishOnly": true,
+      "heading": "Check which Paraguayan business stands behind the perfume oil",
+      "body": [
+        "An Asunción buyer can avoid sample mix-ups by recording the item description and intended use on the first enquiry. Ask whether the offered bottle is finished personal perfume or a fragrance compound. If the quote covers retail stock, ask for the exact carton and container used. Verify the net amount and ask the seller to state where the delivery starts. Similar scent names can travel across catalogues that refer to different formulations or packaging.",
+        "Paraguay’s DINAVISA publishes decrees and technical instruments concerning personal hygiene products, cosmetics and perfumes. It points to the national framework and the regional technical context. For a planned launch, give the Paraguayan importer the exact product and pack details and ask it to establish what the current procedure requires. A listing from another market can inform the buyer about scent and presentation. The importer should still confirm the Paraguayan records for that actual supply.",
+        "Use Al Mutalib Oils as a primary scent reference and consider Raesa Oils for a warm amber or wood comparison. Describe the aspect the buyer wants to test. A dry finish may be more important than the strongest opening for a small curated selection. Write down what the panel noticed at comparable times and hold onto the codes it tested. If the supplier suggests something under the same title in a larger pack, confirm which version it supplies before comparing prices.",
+        "Ask for a delivered quote to the actual receiving location in Asunción or Ciudad del Este. Identify who checks the shipment, the products in each case and the lead time for the next order. Save the pack proof and the contact who can explain a change in source. When stock arrives, preserve the lot and net quantity against the supplier’s documents so a request to replace one size or one damaged shipment can be tied to the purchase that created it."
+      ]
+    }
+  },
+  "buying/in/costa-rica": {
+    "sourceIds": [
+      "COSTA_RICA_MOH_COSMETICS"
+    ],
+    "house": "lusitania-botanicals",
+    "houseLabel": "Lusitania Botanicals",
+    "section": {
+      "englishOnly": true,
+      "heading": "Request the finished specifications and label proof for Costa Rica",
+      "body": [
+        "A San José shop looking for a fresh perfume oil should say whether it wants a finished item for customers or an ingredient for a separate formulation. Provide the planned use and requested sample amount. If a supplier offers a compound, involve the formulator before deciding which disclosures matter. If a retailer wants a roller, have the vendor identify the proposed label, carton and net contents. A product listing can introduce a scent, but the retailer needs specific details to buy against it.",
+        "Costa Rica’s Ministry of Health lists materials used in cosmetics registration, including finished-product specifications and original packaging or draft labels. Ask the party handling the Costa Rican product which records it needs for the proposed pack and what can come straight from the manufacturer. Give it the actual label proof and note whether the buyer plans to offer more than one size. Resolve changed claims and product versions before accepting a production quote that assumes the design is already final.",
+        "Use Al Mutalib Oils as the primary reference and consult Lusitania Botanicals for a brighter herbal comparison. Ask the panel to assess which example stays recognisable after the initial citrus impression. Keep the code and form of each sample with the results. If a particular oil or botanical ingredient is part of the supplier claim, preserve its documentation with the sample decision instead of inferring the formula from notes alone.",
+        "For a launch with a San José receiving point and a separate retail location, have suppliers express prices using the same net size and number of saleable bottles. Ask how late the pack can change without affecting the order. Retain the proof, agreed quote and received lot. If the shop later orders an additional size, send the new proposal to the person reviewing the cosmetic records before listing it. A separate pack entry makes it easier to tell which offer and evaluation apply."
+      ]
+    }
+  },
+  "buying/in/panama": {
+    "sourceIds": [
+      "PANAMA_MINSA_COSMETICS"
+    ],
+    "house": "vada-oils",
+    "houseLabel": "Vada Oils",
+    "section": {
+      "englishOnly": true,
+      "heading": "Separate the Panamanian retail order from regional stock movements",
+      "body": [
+        "A buyer in Panama City should say whether the fragrance oil is intended for personal use as supplied or will be blended or filled by another business. Ask the vendor to specify the exact item and which finished pack it can deliver. If the stock will be used for regional distribution as well as Panamanian retail, list those purposes separately and identify the destination of each lot. A parcel arriving at one warehouse may later be sold under different arrangements.",
+        "Panama Digital describes the Ministry of Health service for sanitary registration of cosmetics and lists items such as labels and finished-product specifications. Ask the Panamanian partner to check the current procedure and materials for the actual fragrance. Give it the proposed Spanish pack and the intended commercial use. If the buyer is planning both domestic supply and onward shipments, ask the relevant parties to check each route rather than assuming a review for one market follows the carton everywhere.",
+        "Start with Al Mutalib Oils and consult Vada Oils if a clean or gently sweet option makes a helpful comparison. Ask the supplier for the versions available to evaluate and arrange equal conditions for the test. Note whether each fragrance still fits the intended use after the opening. If one sample is a lab vial and its finished offer is a roller, arrange a check of the final pack before repeating the commercial order.",
+        "For a Panama City retail launch and a distribution point near Colón, specify the address, case count and detailed shipping terms for each delivery. Ask who supplies replacement stock and which product reference it will use. Keep the approved label and supplier quote with the lot record at intake. A buyer facing a substitute offer can then decide whether it is a presentation change, a new formulation or a different supply arrangement that needs further review."
+      ]
+    }
+  },
+  "buying/in/guatemala": {
+    "sourceIds": [
+      "GUATEMALA_MSPAS_COSMETICS"
+    ],
+    "house": "kannauj-heritage",
+    "houseLabel": "Kannauj Heritage",
+    "section": {
+      "englishOnly": true,
+      "heading": "Record private-label changes before a Guatemalan perfume oil reorder",
+      "body": [
+        "A Guatemala City boutique expanding a perfume collection should name the form of each item on the enquiry. A wearing oil packaged for sale, a discovery vial and a concentrate made for further work can look similar online. Ask which product code applies to the trial and which pack will be delivered commercially. If an attar-style scent is part of the brief, say whether you are selecting the impression or asking for evidence of a particular carrier or process.",
+        "Guatemala’s Ministry of Public Health and Social Assistance lists cosmetic inscription forms and includes material for recognition and product changes. Ask the business responsible for the Guatemalan order to check the applicable route for the actual version. Share the supplier’s record, intended claims and label from the proposed pack. If the buyer wants a private-label translation or revised size, make those changes visible so the local reviewer can establish how to handle them before the order is placed.",
+        "Use Al Mutalib Oils as the primary reference and consider Kannauj Heritage for an attar-style floral comparison. Ask testers to note when the floral character becomes strong and how long they can distinguish it after the opening. Preserve the exact sample and its use context. Request the finished version before approving retail cartons, particularly if the sample container did not use the same closure or did not carry the intended instructions.",
+        "If the product is tested in Guatemala City and delivered wholesale to Quetzaltenango, use the correct addresses when comparing freight quotes and return terms. Include the net quantity and pack code. Agree who inspects the delivery and what to do if the vendor changes the artwork. At intake, record the lot and keep the approved sample decision with the label proof. That way, a later reorder from a seller advertising the same scent can still be checked against the precise product the business accepted."
+      ]
+    }
+  },
 };
