@@ -27,6 +27,7 @@ import { pick } from '@/lib/copy/policy';
 import { resolveSources } from '@/data/articles/sources';
 import { oudBrands } from '@/data/oud-brands';
 import { englishArticleEditions } from '@/data/articles/english-editions';
+import { fragranceBuyerEvidenceEdition } from '@/data/articles/fragrance-buyer-evidence-edition';
 import { fragranceProcurementEdition } from '@/data/articles/fragrance-procurement-edition';
 import { agarwoodOriginAtlasEdition } from '@/data/articles/agarwood-origin-atlas-edition';
 import {
@@ -133,7 +134,10 @@ export default async function GuideArticlePage({
    A reviewed article
    ========================================================================== */
 
-const fragranceProcurementSlugs = new Set(Object.keys(fragranceProcurementEdition));
+const fragranceGuideSlugs = new Set([
+  ...Object.keys(fragranceProcurementEdition),
+  ...Object.keys(fragranceBuyerEvidenceEdition),
+]);
 
 /** The atlas edition supersedes the questions from the older English treatments. */
 function articleFaq(article: NonNullable<ReturnType<typeof getArticle>>, isAr: boolean) {
@@ -523,7 +527,7 @@ function ReviewedArticle({
 
       {!isAr && englishArticleEditions[article.slug] && (
         <p>
-          {fragranceProcurementSlugs.has(article.slug) ? (
+          {fragranceGuideSlugs.has(article.slug) ? (
             <Link href={`/${locale}/directory/brands#fragrance-oils`}>Browse the fragrance oil brands</Link>
           ) : (
             <Link href={`/${locale}/directory/brands`}>Browse the oud brand directory</Link>

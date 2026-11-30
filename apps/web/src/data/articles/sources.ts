@@ -19,6 +19,69 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "NIST_SI_GUIDE": {
+    "id": "NIST_SI_GUIDE",
+    "label": "Guide for the Use of the International System of Units",
+    "publisher": "National Institute of Standards and Technology",
+    "url": "https://www.nist.gov/pml/special-publication-811",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains SI units and conventions. It does not verify the contents, provenance or performance of any catalog product.",
+    "kind": "primary"
+  },
+  "ISO_SENSORY_TEST_ROOM": {
+    "id": "ISO_SENSORY_TEST_ROOM",
+    "label": "Sensory analysis: general guidance for the design of test rooms",
+    "publisher": "ISO",
+    "url": "https://www.iso.org/standard/36385.html",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides professional test-room context for sensory comparison. It does not verify the contents, provenance or performance of any catalog product.",
+    "kind": "primary"
+  },
+  "US_COSMETIC_INGREDIENTS_RULE": {
+    "id": "US_COSMETIC_INGREDIENTS_RULE",
+    "label": "21 CFR § 701.3, designation of ingredients",
+    "publisher": "US Government Publishing Office",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol7/xhtml/CFR-2025-title21-vol7-sec701-3.html",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides the US regulation on ingredient declaration. It does not verify the contents, provenance or performance of any catalog product.",
+    "kind": "regulatory"
+  },
+  "KANNAUJ_GI_REGISTER": {
+    "id": "KANNAUJ_GI_REGISTER",
+    "label": "Kannauj Perfume, geographical indication application 157",
+    "publisher": "Intellectual Property India",
+    "url": "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/157",
+    "retrievedOn": "2026-11-30",
+    "scope": "Identifies the Kannauj Perfume geographical indication entry. It does not verify the contents, provenance or performance of any catalog product.",
+    "kind": "regulatory"
+  },
+  "HYDROLATE_REVIEW": {
+    "id": "HYDROLATE_REVIEW",
+    "label": "Hydrolates as sustainable phytochemical resources",
+    "publisher": "MDPI",
+    "url": "https://www.mdpi.com/2673-3501/7/3/28",
+    "retrievedOn": "2026-11-30",
+    "scope": "Reviews aqueous distillation coproducts and their composition. It does not verify the contents, provenance or performance of any catalog product.",
+    "kind": "tertiary"
+  },
+  "HYDROLATE_STORAGE_STUDY": {
+    "id": "HYDROLATE_STORAGE_STUDY",
+    "label": "Stability and composition of selected hydrolates",
+    "publisher": "Revista Fitos",
+    "url": "https://revistafitos.far.fiocruz.br/index.php/revista-fitos/en/article/view/1974",
+    "retrievedOn": "2026-11-30",
+    "scope": "Reports observations for specific tested hydrolates and conditions. It does not verify the contents, provenance or performance of any catalog product.",
+    "kind": "primary"
+  },
+  "KEW_SANTALUM_ALBUM": {
+    "id": "KEW_SANTALUM_ALBUM",
+    "label": "Santalum album",
+    "publisher": "Royal Botanic Gardens, Kew",
+    "url": "https://powo.science.kew.org/taxon/780592-1",
+    "retrievedOn": "2026-11-30",
+    "scope": "Identifies the botanical name and classification. It does not verify the contents, provenance or performance of any catalog product.",
+    "kind": "tertiary"
+  },
   "ICC_TRADE_TERMS": {
     "id": "ICC_TRADE_TERMS",
     "label": "Incoterms rules",
