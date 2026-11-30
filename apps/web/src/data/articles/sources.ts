@@ -415,6 +415,24 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     "scope": "Sets out amendments relating to fragrance allergen labelling in EU cosmetics. It does not establish the composition or labelling requirements of any individual finished product without its underlying facts.",
     "kind": "regulatory"
   },
+  "ISO_TRIANGLE_TEST": {
+    "id": "ISO_TRIANGLE_TEST",
+    "label": "ISO 4120:2021 sensory analysis triangle test overview",
+    "publisher": "International Organization for Standardization",
+    "url": "https://www.iso.org/standard/76666.html",
+    "retrievedOn": "2026-11-30",
+    "scope": "The public abstract explains the method and the limitations of interpreting a difference. It does not establish how a particular fragrance performs or validate informal sensory comparisons.",
+    "kind": "primary"
+  },
+  "FDA_COSMETIC_SHELF_LIFE": {
+    "id": "FDA_COSMETIC_SHELF_LIFE",
+    "label": "Shelf Life and Expiration Dating of Cosmetics",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://www.fda.gov/cosmetics/cosmetics-labeling/shelf-life-and-expiration-dating-cosmetics",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains US background on cosmetic shelf life and the influence of conditions of storage and use. It does not establish the shelf life of a specific item.",
+    "kind": "regulatory"
+  },
   "AROMA_SOUQ_FRAGRANCE_OILS": {
     "id": "AROMA_SOUQ_FRAGRANCE_OILS",
     "label": "Fragrance oils collection",
