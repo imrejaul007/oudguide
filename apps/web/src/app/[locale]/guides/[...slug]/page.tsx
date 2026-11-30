@@ -31,6 +31,7 @@ import { fragranceResearchEdition } from '@/data/articles/fragrance-research-edi
 import { fragranceShoppingEdition } from '@/data/articles/fragrance-shopping-edition';
 import { fragranceTraditionsEdition } from '@/data/articles/fragrance-traditions-edition';
 import { fragranceTradeEdition } from '@/data/articles/fragrance-trade-edition';
+import { fragrancePurchaseVerificationEdition } from '@/data/articles/fragrance-purchase-verification-edition';
 import { fragranceHouseGuides } from '@/data/articles/fragrance-house-guides';
 import { fragranceBuyerEvidenceEdition } from '@/data/articles/fragrance-buyer-evidence-edition';
 import { fragranceProcurementEdition } from '@/data/articles/fragrance-procurement-edition';
@@ -147,6 +148,7 @@ const fragranceGuideSlugs = new Set([
   ...Object.keys(fragranceShoppingEdition),
   ...Object.keys(fragranceTraditionsEdition),
   ...Object.keys(fragranceTradeEdition),
+  ...Object.keys(fragrancePurchaseVerificationEdition),
 ]);
 
 /** The atlas edition supersedes the questions from the older English treatments. */

@@ -1371,6 +1371,13 @@ const SPECS: HubSpec[] = [
         blurbAr: 'الظروف التي تجعل المجموعة أسهل أو أصعب في البيع.',
       },
       {
+        slug: 'collecting/oud-oil-carriers-and-labels',
+        label: 'How to read carrier and blend claims on oud oil',
+        labelAr: 'كيفية قراءة ملصق دهن العود والمزيج',
+        blurb: 'Identify the material, carrier and intended use on the exact offer.',
+        blurbAr: 'حدّد المادة والزيت الحامل والاستعمال المقصود في العرض.',
+      },
+      {
         slug: 'collecting/aging-and-storage-care',
         label: 'How to store oud: what it needs and what it will not forgive',
         labelAr: 'كيفية تخزين العود: ما يحتاجه وما لا يغفره',

@@ -58,6 +58,7 @@ import { lifestyleAndCompoundingArticles } from './lifestyle-and-compounding-gui
 import { topicalAuthorityArticles } from './topical-authority-guides.ts';
 import { connoisseurAndTerroirArticles } from './connoisseur-and-terroir-guides.ts';
 import { measurementArticles } from './measurement-guides.ts';
+import { fragrancePurchaseVerificationGuides } from './fragrance-purchase-verification-edition.ts';
 import { fragranceTradeGuides } from './fragrance-trade-edition.ts';
 import { fragranceResearchGuides } from './fragrance-research-edition.ts';
 import { fragranceHouseGuides } from './fragrance-house-guides.ts';
@@ -149,6 +150,7 @@ const articlesPendingArabicReview: Article[] = [
   ...fragranceHouseGuides,
   ...fragranceResearchGuides,
   ...fragranceTradeGuides,
+  ...fragrancePurchaseVerificationGuides,
 ];
 
 export const pendingArabicReviewSlugs = new Set(articlesPendingArabicReview.map((article) => article.slug));
