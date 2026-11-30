@@ -19,6 +19,78 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "AROMA_SOUQ_FRAGRANCE_COLLECTION": {
+    "id": "AROMA_SOUQ_FRAGRANCE_COLLECTION",
+    "label": "Aroma Souq fragrance oils",
+    "publisher": "Aroma Souq",
+    "url": "https://aromasouq.shop/fragrance-oils",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents the marketplace catalog and its own public product descriptions. It does not independently verify formulas, inventory, country of manufacture or product equivalence.",
+    "kind": "trade"
+  },
+  "AROMA_SOUQ_HOUSE_AL_MUTALIB_OILS": {
+    "id": "AROMA_SOUQ_HOUSE_AL_MUTALIB_OILS",
+    "label": "Al Mutalib Oils catalog",
+    "publisher": "Aroma Souq",
+    "url": "https://aromasouq.shop/brands/al-mutalib-oils",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents the marketplace catalog and its own public product descriptions. It does not independently verify formulas, inventory, country of manufacture or product equivalence.",
+    "kind": "trade"
+  },
+  "AROMA_SOUQ_HOUSE_LUZERN_AROMATICS": {
+    "id": "AROMA_SOUQ_HOUSE_LUZERN_AROMATICS",
+    "label": "Luzern Aromatics catalog",
+    "publisher": "Aroma Souq",
+    "url": "https://aromasouq.shop/brands/luzern-aromatics",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents the marketplace catalog and its own public product descriptions. It does not independently verify formulas, inventory, country of manufacture or product equivalence.",
+    "kind": "trade"
+  },
+  "AROMA_SOUQ_HOUSE_MAISON_GRASSE": {
+    "id": "AROMA_SOUQ_HOUSE_MAISON_GRASSE",
+    "label": "Maison Grasse catalog",
+    "publisher": "Aroma Souq",
+    "url": "https://aromasouq.shop/brands/maison-grasse",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents the marketplace catalog and its own public product descriptions. It does not independently verify formulas, inventory, country of manufacture or product equivalence.",
+    "kind": "trade"
+  },
+  "AROMA_SOUQ_HOUSE_LUSITANIA_BOTANICALS": {
+    "id": "AROMA_SOUQ_HOUSE_LUSITANIA_BOTANICALS",
+    "label": "Lusitânia Botanicals catalog",
+    "publisher": "Aroma Souq",
+    "url": "https://aromasouq.shop/brands/lusitania-botanicals",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents the marketplace catalog and its own public product descriptions. It does not independently verify formulas, inventory, country of manufacture or product equivalence.",
+    "kind": "trade"
+  },
+  "AROMA_SOUQ_HOUSE_KANNAUJ_HERITAGE": {
+    "id": "AROMA_SOUQ_HOUSE_KANNAUJ_HERITAGE",
+    "label": "Kannauj Heritage catalog",
+    "publisher": "Aroma Souq",
+    "url": "https://aromasouq.shop/brands/kannauj-heritage",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents the marketplace catalog and its own public product descriptions. It does not independently verify formulas, inventory, country of manufacture or product equivalence.",
+    "kind": "trade"
+  },
+  "AROMA_SOUQ_HOUSE_VADA_OILS": {
+    "id": "AROMA_SOUQ_HOUSE_VADA_OILS",
+    "label": "Vada Oils catalog",
+    "publisher": "Aroma Souq",
+    "url": "https://aromasouq.shop/brands/vada-oils",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents the marketplace catalog and its own public product descriptions. It does not independently verify formulas, inventory, country of manufacture or product equivalence.",
+    "kind": "trade"
+  },
+  "AROMA_SOUQ_HOUSE_RAESA_OILS": {
+    "id": "AROMA_SOUQ_HOUSE_RAESA_OILS",
+    "label": "Raesa Oils catalog",
+    "publisher": "Aroma Souq",
+    "url": "https://aromasouq.shop/brands/raesa-oils",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents the marketplace catalog and its own public product descriptions. It does not independently verify formulas, inventory, country of manufacture or product equivalence.",
+    "kind": "trade"
+  },
   "NIST_SI_GUIDE": {
     "id": "NIST_SI_GUIDE",
     "label": "Guide for the Use of the International System of Units",

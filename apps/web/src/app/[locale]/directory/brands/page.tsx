@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { aromaOudCollection, oudBrands } from '@/data/oud-brands';
+import { fragranceHouseGuides } from '@/data/articles/fragrance-house-guides';
 import { fragranceBuyerEvidenceEdition } from '@/data/articles/fragrance-buyer-evidence-edition';
 import { fragranceOilBrands, fragranceOilCollection } from '@/data/fragrance-oil-brands';
 import { buildMetadata } from '@/lib/metadata';
@@ -86,6 +87,9 @@ export default async function OudBrandsPage({ params }: Props) {
           </ul>
           <h3 className="h3">{isAr ? 'أدلة شراء الزيوت العطرية بالإنجليزية' : 'Fragrance oil buyer guides'}</h3>
           <ul>
+            {fragranceHouseGuides.filter(({ slug }) => !fragranceOilBrands.some((brand) => brand.guide === slug)).map(({ slug, title }) => (
+              <li key={slug}><Link href={`/en/guides/${slug}`} lang="en">{title}</Link></li>
+            ))}
             {Object.entries(fragranceBuyerEvidenceEdition).map(([slug, guide]) => (
               <li key={slug}><Link href={`/en/guides/${slug}`} lang="en">{guide.title}</Link></li>
             ))}
