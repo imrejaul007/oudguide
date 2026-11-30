@@ -30,6 +30,7 @@ import { englishArticleEditions } from '@/data/articles/english-editions';
 import { fragranceResearchEdition } from '@/data/articles/fragrance-research-edition';
 import { fragranceShoppingEdition } from '@/data/articles/fragrance-shopping-edition';
 import { fragranceTraditionsEdition } from '@/data/articles/fragrance-traditions-edition';
+import { fragranceTradeEdition } from '@/data/articles/fragrance-trade-edition';
 import { fragranceHouseGuides } from '@/data/articles/fragrance-house-guides';
 import { fragranceBuyerEvidenceEdition } from '@/data/articles/fragrance-buyer-evidence-edition';
 import { fragranceProcurementEdition } from '@/data/articles/fragrance-procurement-edition';
@@ -145,11 +146,12 @@ const fragranceGuideSlugs = new Set([
   ...Object.keys(fragranceResearchEdition),
   ...Object.keys(fragranceShoppingEdition),
   ...Object.keys(fragranceTraditionsEdition),
+  ...Object.keys(fragranceTradeEdition),
 ]);
 
 /** The atlas edition supersedes the questions from the older English treatments. */
 function articleFaq(article: NonNullable<ReturnType<typeof getArticle>>, isAr: boolean) {
-  if (!isAr && agarwoodOriginAtlasEdition[article.slug]) return undefined;
+  if (!isAr && (agarwoodOriginAtlasEdition[article.slug] || Object.hasOwn(fragranceTradeEdition, article.slug))) return undefined;
   return isAr && article.faqAr ? article.faqAr : article.faq;
 }
 

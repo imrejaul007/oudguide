@@ -19,6 +19,69 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "CITES_AGARWOOD_PC27": {
+    "id": "CITES_AGARWOOD_PC27",
+    "label": "CITES Plants Committee document on agarwood and Annotation #14",
+    "publisher": "CITES",
+    "url": "https://cites.org/sites/default/files/documents/E-PC27-25.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Discusses the listing and annotation covering agarwood-producing taxa. It does not classify or authorize a particular transaction.",
+    "kind": "primary"
+  },
+  "UK_CITES_IMPORT_EXPORT": {
+    "id": "UK_CITES_IMPORT_EXPORT",
+    "label": "Check if you need a CITES permit to import or export endangered species",
+    "publisher": "UK Government",
+    "url": "https://www.gov.uk/guidance/cites-imports-and-exports",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides an entry point for UK wildlife trade procedures. It does not classify or authorize a particular transaction.",
+    "kind": "regulatory"
+  },
+  "EU_WILDLIFE_TRADE": {
+    "id": "EU_WILDLIFE_TRADE",
+    "label": "Wildlife trade",
+    "publisher": "European Commission",
+    "url": "https://environment.ec.europa.eu/topics/nature-and-biodiversity/wildlife-trade_en",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains the EU wildlife trade framework and relevant authority roles. It does not classify or authorize a particular transaction.",
+    "kind": "regulatory"
+  },
+  "AU_DCCEEW_TRAVELLERS": {
+    "id": "AU_DCCEEW_TRAVELLERS",
+    "label": "Travellers and online shoppers",
+    "publisher": "Australian DCCEEW",
+    "url": "https://www.dcceew.gov.au/environment/wildlife-trade/non-commerical/travellers-shoppers",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes Australia’s non-commercial wildlife trade guidance. It does not classify or authorize a particular transaction.",
+    "kind": "regulatory"
+  },
+  "IATA_PASSENGER_GUIDANCE": {
+    "id": "IATA_PASSENGER_GUIDANCE",
+    "label": "Dangerous Goods Guidance for Passengers",
+    "publisher": "International Air Transport Association",
+    "url": "https://www.iata.org/en/programs/cargo/dangerous-goods/dgr-guidance-passengers/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides passenger guidance for dangerous goods enquiries. It does not classify or authorize a particular transaction.",
+    "kind": "primary"
+  },
+  "US_APHIS_CITES": {
+    "id": "US_APHIS_CITES",
+    "label": "CITES resources and guidance for plant imports",
+    "publisher": "USDA APHIS",
+    "url": "https://www.aphis.usda.gov/plant-imports/cites",
+    "retrievedOn": "2026-11-30",
+    "scope": "Identifies US plant import and CITES resources. It does not classify or authorize a particular transaction.",
+    "kind": "regulatory"
+  },
+  "UAE_CITES_IMPORT_SERVICE": {
+    "id": "UAE_CITES_IMPORT_SERVICE",
+    "label": "Import of a species listed in CITES Appendices",
+    "publisher": "UAE Ministry of Climate Change and Environment",
+    "url": "https://www.moccae.gov.ae/assets/download/5dacb458/import-of-a-species-listed-in-cites-appendices-mobile.aspx",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes the UAE listed-species import service. It does not classify or authorize a particular transaction.",
+    "kind": "regulatory"
+  },
   "AGARWOOD_HISTORICAL_TRADE": {
     "id": "AGARWOOD_HISTORICAL_TRADE",
     "label": "History of Use and Trade of Agarwood",

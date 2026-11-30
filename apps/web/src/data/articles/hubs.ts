@@ -865,6 +865,13 @@ const SPECS: HubSpec[] = [
         blurbAr: 'ما الذي تحتاجه شحنة عود من ملحق سايتس الثاني في كل من أسواق الولايات المتحدة والإمارات والاتحاد الأوروبي، وأين تسلسلة الأوراق تقيد اللوط فعلا.',
       },
       {
+        slug: 'trade/agarwood-business-samples-and-gifts',
+        label: 'Cross-border business samples and gifts',
+        labelAr: 'العينات والهدايا التجارية عبر الحدود',
+        blurb: 'Record the purpose, product and handoff before arranging travel.',
+        blurbAr: 'سجّل الغرض والمنتج وطريقة تسليمه قبل ترتيب السفر.',
+      },
+      {
         slug: 'trade/personal-travel-versus-commercial',
         label: 'Personal travel and commercial shipments',
         labelAr: 'السفر الشخصي والشحن التجاري',
