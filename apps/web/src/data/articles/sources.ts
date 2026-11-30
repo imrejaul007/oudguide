@@ -19,6 +19,96 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "SAUDI_SFDA_COSMETICS": {
+    "id": "SAUDI_SFDA_COSMETICS",
+    "label": "Guidance for cosmetic product notification",
+    "publisher": "Saudi Food and Drug Authority",
+    "url": "https://sfda.gov.sa/sites/default/files/2025-01/GuidanceRequirementsCosmeticProductNotification_compressed.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes cosmetic notification pathways and the GHAD system. It does not determine the status of a specific item.",
+    "kind": "regulatory"
+  },
+  "QATAR_CUSTOMS_IMPORT": {
+    "id": "QATAR_CUSTOMS_IMPORT",
+    "label": "Importation procedures",
+    "publisher": "Qatar General Authority of Customs",
+    "url": "https://www.customs.gov.qa/English/Procedures/UnifiedGuide/Pages/Importation.aspx",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains commercial import declarations and supporting documents. It does not determine the classification of a specific perfume.",
+    "kind": "regulatory"
+  },
+  "KUWAIT_PAI_IMPORTED_CONFORMITY": {
+    "id": "KUWAIT_PAI_IMPORTED_CONFORMITY",
+    "label": "Imported conformity service",
+    "publisher": "Kuwait Public Authority for Industry",
+    "url": "https://ksm.pai.gov.kw/sites/cm/en/Pages/ImportedConformity.aspx",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains the imported conformity clearance service. It does not identify whether a particular fragrance must use the service.",
+    "kind": "regulatory"
+  },
+  "BAHRAIN_MOH_COSMETIC_IMPORT": {
+    "id": "BAHRAIN_MOH_COSMETIC_IMPORT",
+    "label": "Cosmetic import and licensing questions",
+    "publisher": "Bahrain Ministry of Health",
+    "url": "https://www.moh.gov.bh/OtherPages/Faq?lang=en",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes prior licensing, customs clearance and data requested for cosmetics. It does not approve any particular shipment.",
+    "kind": "regulatory"
+  },
+  "OMAN_CUSTOMS_COSMETIC_IMPORT": {
+    "id": "OMAN_CUSTOMS_COSMETIC_IMPORT",
+    "label": "Permit to import chemical and cosmetic products",
+    "publisher": "Oman Directorate General of Customs",
+    "url": "https://www.customs.gov.om/en/business-services/permit/permit-to-import-chemical-and-cosmetic-products",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes the import permit service and conformity records. It does not classify or authorise an individual shipment.",
+    "kind": "regulatory"
+  },
+  "CHINA_NMPA_COSMETIC_FILING": {
+    "id": "CHINA_NMPA_COSMETIC_FILING",
+    "label": "Provisions for registration and filing of cosmetics",
+    "publisher": "China National Medical Products Administration",
+    "url": "https://english.nmpa.gov.cn/2022-06/30/c_785637.htm",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes the cosmetic registration and filing framework. It does not classify a particular proposed product.",
+    "kind": "regulatory"
+  },
+  "THAI_FDA_IMPORT_INSPECTION": {
+    "id": "THAI_FDA_IMPORT_INSPECTION",
+    "label": "Import inspection service",
+    "publisher": "Thai Food and Drug Administration",
+    "url": "https://en.fda.moph.go.th/import-inspection-service",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes notification and import inspection documentation for cosmetics. It does not establish which procedure covers a particular shipment.",
+    "kind": "regulatory"
+  },
+  "INDONESIA_BPOM_COSMETIC_IMPORT": {
+    "id": "INDONESIA_BPOM_COSMETIC_IMPORT",
+    "label": "Cosmetic export and import questions",
+    "publisher": "Indonesian Food and Drug Authority",
+    "url": "https://waskos.pom.go.id/storage/medialain/Direktorat-Pengawasan-Kosmetik-FAQ%20Ekspor%20Impor%202026_compressed.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains notification and import approval for cosmetics intended to circulate in Indonesia. It does not establish the status of a specific product.",
+    "kind": "regulatory"
+  },
+  "VIETNAM_COSMETIC_PROCLAMATION": {
+    "id": "VIETNAM_COSMETIC_PROCLAMATION",
+    "label": "Cosmetic product proclamation",
+    "publisher": "Vietnam Trade Information Portal",
+    "url": "https://www.vietnamtradeportal.gov.vn/index.php?id=405&r=searchProcedure%2Fview2",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes cosmetic product proclamation and identifies the responsible authority. It does not review the status of any specific product.",
+    "kind": "regulatory"
+  },
+  "SOUTH_AFRICA_COSMETICS_ACT": {
+    "id": "SOUTH_AFRICA_COSMETICS_ACT",
+    "label": "Foodstuffs, Cosmetics and Disinfectants Act",
+    "publisher": "South African Government",
+    "url": "https://www.gov.za/documents/foodstuffs-cosmetics-and-disinfectants-act-2-jun-1972-0000",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides the statutory framework for cosmetic manufacture, sale and import. It does not establish the compliance of a particular product.",
+    "kind": "regulatory"
+  },
   "SWISS_COSMETIC_IMPORTS": {
     "id": "SWISS_COSMETIC_IMPORTS",
     "label": "Cassis de Dijon principle for consumer products",
