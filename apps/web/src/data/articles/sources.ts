@@ -402,7 +402,7 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     "label": "Fragrance oils collection",
     "publisher": "Aroma Souq",
     "url": "https://aromasouq.shop/fragrance-oils",
-    "scope": "Marketplace catalog and linked house roster.",
+    "scope": "Documents the marketplace catalog and linked house roster. It does not establish individual mixture composition or batch provenance.",
     "kind": "trade",
     "retrievedOn": "2026-11-30"
   },
@@ -411,7 +411,7 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     "label": "Perfume skills in Pays de Grasse",
     "publisher": "UNESCO",
     "url": "https://ich.unesco.org/en/RL/the-skills-related-to-perfume-in-the-pays-de-grasse-01207",
-    "scope": "Documents the 2018 inscription and the regional perfume skills it covers.",
+    "scope": "Documents the 2018 inscription and the regional perfume skills it covers. It does not establish the manufacturing site of any Maison Grasse product.",
     "kind": "primary",
     "retrievedOn": "2026-11-30"
   },
@@ -420,7 +420,7 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     "label": "Kannauj Perfume geographical indication",
     "publisher": "Intellectual Property India",
     "url": "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/157",
-    "scope": "Public registry record for the Kannauj Perfume designation.",
+    "scope": "Documents the Kannauj Perfume designation. It does not establish whether a specific seller or product qualifies.",
     "kind": "regulatory",
     "retrievedOn": "2026-11-30"
   },

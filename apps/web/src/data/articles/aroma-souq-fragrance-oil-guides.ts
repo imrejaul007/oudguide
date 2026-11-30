@@ -182,6 +182,12 @@ export const aromaSouqFragranceOilGuides: Article[] = [
           "Choose a consistent point for opening, middle and drydown observations and record the times. Two phrases with concrete meaning, such as “rose remains clear after the opening fruit fades” and “base grows sweeter on the next reading”, travel through a team better than a score of eight. Save the product code on the note sheet. If the oil moves forward, record which sample the final order must correspond to and what supplier response you expect if availability changes.",
           "Ask the commercial contact to quote the accepted item in net quantity and name the pack format. Request the product-specific documentation needed for your intended use. When a fragrance mixture is supported by an IFRA conformity certificate, check the specific mixture and use category. IFRA explains that suppliers provide the certificate for the intended use and that a finished product still requires its own assessment as applicable."
         ]
+      },
+      {
+        "heading": "Decide when to compare outside the flagship",
+        "body": [
+          "A flagship sample is most valuable when it defines a point on a practical scale. A buyer can take its clearly dry opening as the reference for a test, then look at how another house handles the same starting brief. This helps when the team is reluctant to reopen a shortlist after the first promising sample. Ask whether the second candidate addresses a specific unmet need, such as a clearer woody phase. A supplier comparison then tests the new option against a particular question and avoids restarting the project. When both options meet the brief, save their order terms alongside the assessment. That means a buyer can return to the accepted alternate if the first pack is unavailable. Confirm the alternate’s own documentation and order details when making that substitution."
+        ]
       }
     ],
     "kind": "guide",
@@ -243,6 +249,12 @@ export const aromaSouqFragranceOilGuides: Article[] = [
         "body": [
           "A small release can carry a disproportionate amount of packaging and administration per bottle. Record setup charges, sample charges and recurring pack costs individually. Decide how to inspect the finished shipment, including net fill, closure and presentation where applicable, alongside the scent comparison. Assign one person to hold the accepted reference so a production sample can be compared to the same baseline.",
           "For a geographical claim, ask which operation the declared place describes. Purchase documents can identify the seller, production records can describe manufacture, and a shipping label can identify dispatch. Each answers a different question. If place is supposed to appear on your finished packaging or advertising, ask for the records supporting that exact claim while the label can still be edited."
+        ]
+      },
+      {
+        "heading": "Ask what happens to unused project components",
+        "body": [
+          "Private label quantities often overlap imperfectly. A printer might require one minimum for cartons, a component supplier may have separate pack sizes, and the fragrance quote may be based on a bulk amount rather than on the number of filled bottles. Ask where surplus components will be held and whether the buyer can put them toward a repeat order. Keep a record of any payment already made for them. A small retailer may prefer a setup that leaves fewer cartons on hand if it plans to revise the label after the first launch. A manufacturer planning a repeat may want the opposite. Note the schedule and ownership of the leftover materials in the scope, especially when storage and return costs could influence whom the business selects."
         ]
       }
     ],
@@ -309,6 +321,12 @@ export const aromaSouqFragranceOilGuides: Article[] = [
         "body": [
           "Ask whether the product is a fragrance mixture for further use or a finished preparation and what the supplier means by any strength label. Consider the difference between a styled product name and a concentration figure tied to a defined basis. Before comparing cost, ask whether the quantity is net mass or net volume and whether you have the information needed to compare the packs. Two equally sized vials can produce different usable outputs.",
           "If you are buying a finished perfume oil for personal use, start with the finished product directions. If you are evaluating a fragrance mixture for a cosmetic product, confirm the applicable application category and ask about product-specific records. The supplier’s document and the perfumer’s blotter notes each belong in the assessment. The final decision comes from the performance and suitability of the exact product you can order."
+        ]
+      },
+      {
+        "heading": "Use three precise questions to shortlist a floral",
+        "body": [
+          "Ask which of the proposed scents is closest to the floral direction the buyer described, which lasts most clearly through the chosen observation window, and which has the least sweet base. The answers can identify a single sample or several candidates with different strengths. Put the most valuable feature first in the written brief before asking for the seller’s input, so the reply can prioritise it. If a candidate is promising but changes sharply late in the evaluation, ask the seller how the scent is described and whether a related candidate keeps the desired feature longer. This is also a useful conversation for a second house. Both sellers can answer from the same brief, while the buyer gathers evidence about actual scent rather than relying on vocabulary alone."
         ]
       }
     ],
@@ -377,6 +395,12 @@ export const aromaSouqFragranceOilGuides: Article[] = [
           "In a sample session, compare two nearby scents against the same question. A crisp green accord might bring the desired freshness to a blend while making a delicate floral note harder to perceive. Ask which effect fits the planned product and if both samples are suitable for the same application. Record the time and context of the observations, including whether a note comes from the blotter or from evaluation in a representative finished format.",
           "A phrase such as “botanical-inspired” can be a fair sensory description when it reflects what a customer should expect to smell. Any stronger ingredient or sourcing claim needs its own evidence. Hold proposed language alongside the product record while preparing packaging or a product page. That step keeps the final copy aligned with what the supplier has documented."
         ]
+      },
+      {
+        "heading": "Record the claims that drive your decision",
+        "body": [
+          "Suppose the buying team has two requirements. The new scent should read as bitter citrus, and marketing would like to name a specific fruit source. Put the flavour of the opening and the ingredient claim in separate fields. If the trial confirms the bitter citrus impression and the seller supplies no evidence for the proposed source, the buyer can still decide whether the scent fits without the origin wording. If the ingredient claim was an essential part of the concept, direct the next request to products for which the supplier can provide evidence. A list of approved phrases beside their supporting record will help the marketing team carry the right text into brochures, catalog listings and a label draft. It also makes a later review faster if the seller revises its product description."
+        ]
       }
     ],
     "kind": "guide",
@@ -442,6 +466,12 @@ export const aromaSouqFragranceOilGuides: Article[] = [
         "body": [
           "Write your scent description first. For example, “a cool earthy opening, turning drier and softer with time.” On the next line, record the supplier’s factual description. Include the exact product name and the disclosed preparation or ingredients relevant to your buying decision. This simple practice helps you write a useful product note later without accidentally turning a sensory impression into a raw-material claim.",
           "Buyers comparing Kannauj Heritage with Al Mutalib Oils can start with one matched format and one scent direction. If you decide that differences in the base are part of the comparison, state that explicitly. Keep the samples labelled and return to them at comparable intervals. A buyer considering a repeat order should also ask whether the new pack is linked to the same specification and what happens if the previous batch is unavailable."
+        ]
+      },
+      {
+        "heading": "Ask how a finished attar is presented to the wearer",
+        "body": [
+          "A retailer can get an appealing attar sample and still be missing information its staff need. Ask what the finished item is called, how its pack presents the quantity and what instructions the supplier provides. If the seller offers both a tester and a finished unit, ask whether the contents correspond. Confirm the particulars the retailer needs to publish the item in its destination market. A customer choosing a small gift will often ask about the smell and how the bottle is used in the same conversation. Staff can answer more accurately if the purchase file carries the pack details beside the sensory note. Establish a consistent name across the ordering system and shelf label when the same scent comes in several sizes. A short cross-reference preserves the difference between a seller’s catalog title and a shop’s own display wording."
         ]
       }
     ],
@@ -510,6 +540,12 @@ export const aromaSouqFragranceOilGuides: Article[] = [
           "A production order can look affordable because a first shipment is bundled or setup charges are waived. Ask which charges repeat and whether the same pack sizes remain available on reorder. Create a simple cost table with line price, transport and fees. Include the quantity you expect to use before the next restock. A large pack that slows cash turnover may be the wrong operational choice even if it lowers cost per kilogram.",
           "Ask for the expected lead time and the event that starts it. Deposit, specification approval and stock confirmation may occur on different days. Clarify the treatment of unavailable products and part shipments before planning a launch promise around the estimate. Apply the same questions to the Al Mutalib Oils benchmark, so you compare terms for an equivalent format and timetable."
         ]
+      },
+      {
+        "heading": "Compare each order configuration against real demand",
+        "body": [
+          "Consider a shop expecting to sell two scents at very different rates. The buyer can compare a minimum pack of each against the likely sales window and identify which is likely to leave more material on the shelf. Ask for the next practical pack size above the minimum so the shop can see what happens if demand increases. If one pack is made to order and the other is ready for dispatch, put both timelines in the worksheet. The shop can then decide whether to receive the scents together or schedule different arrivals. Account for any extra charges that choice creates. A purchase that looks convenient from the supplier’s side can still work for the retailer if the trade-off is visible before agreement. The smallest invoice and the smallest stock commitment can also point to different options."
+        ]
       }
     ],
     "kind": "guide",
@@ -575,6 +611,12 @@ export const aromaSouqFragranceOilGuides: Article[] = [
         "body": [
           "An approval email should state the product code, quantity and accepted sample. Ask the seller to describe how it will notify you if the code changes, the pack is unavailable or the order has to be fulfilled from a different lot. Ask which supporting records can be issued before shipment. Return and acceptance terms work best when they describe what both teams can see and verify.",
           "If a replacement sample is proposed, schedule a fresh decision before changing the purchase order. A useful comparison note states which part of the brief the replacement meets and which part needs another evaluation. Keep the record of the original offer with the revised version, so the buyer can explain a price difference at the next reorder."
+        ]
+      },
+      {
+        "heading": "Give the quote a clear validity date",
+        "body": [
+          "Ask the seller to say when the quoted price, stock assumption and delivery estimate each expire. They can change on different schedules. A supplier may keep a price open for a period while confirming stock only when it receives a purchase order. The buyer needs to know which entries are conditional before allocating money or promising a date to someone else. If you revisit the comparison after an expiry date, ask the seller to reissue the line items that matter and note any changes from the prior version. Keep the same quantity and destination in the request. A rewritten quotation for a smaller package or a different location answers a different question, even if it bears the same fragrance label. The saved comparison then shows where the new total came from and whether it changes the buying decision."
         ]
       }
     ],
@@ -642,6 +684,12 @@ export const aromaSouqFragranceOilGuides: Article[] = [
           "Write a result for each decision dimension. Scent could pass, documentation could remain pending and the commercial quantity could be outside the agreed budget. Those three outcomes can coexist. Preserve the tested piece of evidence rather than writing a single grade. A later price change can then be considered without repeating the entire fragrance session, while a changed mixture receives fresh evaluation.",
           "Record the accepted sample ID in the order. Ask for a statement linking it to the production SKU and the relevant batch documentation where available. At receipt, compare what was supplied with the approved sample and agreed requirements. A short receiving note closes the loop and gives your next order a useful starting point."
         ]
+      },
+      {
+        "heading": "Repeat a surprising result under the same conditions",
+        "body": [
+          "An initial round can produce a result that nobody expected. One sample may smell much flatter than the reference even though both were chosen for pronounced woody character. First check that the vials and shorthand codes were matched correctly. Then repeat the comparison on another occasion using the same intended preparation and observation windows. If the finding persists, write it down as an observation beside the code and explain what it means for the brief. If it disappears, review what changed between sessions before giving it weight. The purpose of repeating the round is to identify a decision that can survive being made by another colleague. The team can preserve divergent descriptions if they have practical value, for example when some customers seek a subtle base and others prefer a stronger one."
+        ]
       }
     ],
     "kind": "guide",
@@ -703,6 +751,12 @@ export const aromaSouqFragranceOilGuides: Article[] = [
         "body": [
           "Suppose a shopper compares three listings called “rose oud”: a fragrance concentrate, a prepared attar and a pure oud oil that a seller describes as having a rosy facet. The names are close and the roles differ. The buyer seeking a ready-to-use perfume should look for the finished preparation and use instructions. A perfumer may consider the concentrate if its intended use and records fit. A collector may pursue the distillate and verify its lot information before paying for a provenance claim.",
           "Aroma Souq’s fragrance oil collection and OudGuide’s brand directory provide places to begin exploring. Keep the product form beside every sample on the shortlist. If you intend to compare two houses, treat a clear written answer about format as the first milestone. An accurate shortlist makes the later scent and cost comparisons meaningful."
+        ]
+      },
+      {
+        "heading": "Ask what each price includes before comparing formats",
+        "body": [
+          "A finished attar price can include a wearable preparation, its immediate packaging and a retail presentation. A concentrate price may cover an ingredient for further development. A quoted price for an identified agarwood distillate may depend on the actual lot, amount and declaration under discussion. Identify the purchase by format before dividing by its net amount. If you are choosing a gift, compare complete products available for the recipient’s use. If the decision is about a fragrance input, focus on candidates you can evaluate in the intended development process. If a material identity matters to the project, keep the product claim and its evidence alongside the quote. This makes the comparison useful for the purchase you are actually trying to make, even when similar scent words appear across very different listings."
         ]
       }
     ],
