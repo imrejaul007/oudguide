@@ -478,6 +478,24 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     "scope": "Sets out Canadian cosmetic notification guidance and first-sale timing. It does not establish that a specific product meets applicable requirements.",
     "kind": "regulatory"
   },
+  "GB_COSMETIC_PRODUCTS": {
+    "id": "GB_COSMETIC_PRODUCTS",
+    "label": "Making cosmetic products available to consumers in Great Britain",
+    "publisher": "Office for Product Safety and Standards",
+    "url": "https://www.gov.uk/guidance/making-cosmetic-products-available-to-consumers-in-great-britain",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes Great Britain cosmetics requirements and the Responsible Person and notification roles. It does not determine market readiness for any particular item.",
+    "kind": "regulatory"
+  },
+  "EU_COSMETIC_CPNP": {
+    "id": "EU_COSMETIC_CPNP",
+    "label": "Cosmetic Products Notification Portal",
+    "publisher": "European Commission",
+    "url": "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-product-notification-portal_en",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains the CPNP notification system and the parties that submit information under Article 13. It does not establish compliance or notification status for individual products.",
+    "kind": "regulatory"
+  },
   "AROMA_SOUQ_FRAGRANCE_OILS": {
     "id": "AROMA_SOUQ_FRAGRANCE_OILS",
     "label": "Fragrance oils collection",
