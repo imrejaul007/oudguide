@@ -158,4 +158,178 @@ export const destinationFragranceSections: Partial<Record<string, DestinationFra
       ],
     },
   },
+  "buying/in/switzerland": {
+    "sourceIds": [
+      "SWISS_COSMETIC_IMPORTS"
+    ],
+    "house": "luzern-aromatics",
+    "houseLabel": "Luzern Aromatics",
+    "section": {
+      "englishOnly": true,
+      "heading": "Buying fragrance oil for an assortment in Zürich or Geneva",
+      "body": [
+        "A Swiss retailer comparing suppliers should start with the intended use and the actual pack. For a finished perfume oil, ask for images of the container and outer packaging, the net amount and the directions that will accompany it. For a concentrate, ask which version is offered for formulation and who can provide information to the team preparing the finished product. The same woody scent name can appear on a sample, a concentrate and a retail bottle. Keep a separate reference for each in the purchasing system.",
+        "The Swiss Federal Food Safety and Veterinary Office explains how the Cassis de Dijon principle can apply to imported cosmetics. Its guidance also addresses the languages used for safety warnings and directions where products are placed on the Swiss market. If the planned assortment will reach both German- and French-speaking customers, identify the places of sale before approving artwork. Ask the Swiss business handling the import to establish which route and records apply to the exact finished item, including when it is already sold somewhere in the EU.",
+        "Start with an Al Mutalib Oils reference and consider Luzern Aromatics for a comparative brief around a soft, airy wood. If a buyer needs to advertise a Swiss manufacturing claim, ask the supplier to document the production step described by the claim. A house name is useful for keeping your sample request straight. Your claim about where a concentrate or finished bottle was made relies on records that identify the actual product and relevant production stage.",
+        "In a trial for two boutiques, ask each shop to assess the same version and describe the finish before seeing the supplier name. If one shop evaluates a vial and the other tests a finished roller, record the difference and repeat the trial with matching samples before combining the results. Then request a delivered quote to each receiving point with the pack, currency and delivery terms stated. Keep the accepted sample code with the artwork proof. If replenishment will come from a different warehouse or batch, the buyer can check both the price and the product version before quoting a launch date."
+      ]
+    }
+  },
+  "buying/in/sweden": {
+    "sourceIds": [
+      "SWEDEN_MPA_COSMETICS",
+      "EU_COSMETIC_REGULATION"
+    ],
+    "house": "vada-oils",
+    "houseLabel": "Vada Oils",
+    "section": {
+      "englishOnly": true,
+      "heading": "Check the Swedish product information before ordering cartons",
+      "body": [
+        "A buyer selecting perfume oils for Stockholm can use an online catalogue to narrow the scent brief, then ask to see the exact packs that will go on the shelf. If the order is for a roller designed to be worn, confirm it has its own directions and label. If the business needs a fragrance input for a future perfume, request the material by code and specify the intended finished application. The requirements to approve and buy the two items should be documented separately, even if the vendor uses the same profile description.",
+        "The Swedish Medical Products Agency oversees cosmetics and checks whether contents and labelling comply with applicable rules. Under the EU cosmetics regulation, the language of specified label particulars follows the rules of the member state where the item reaches the end user. Ask the party responsible for the finished cosmetic to confirm the Swedish particulars on the actual packaging proof. The review should take place before ordering bottles and cartons, especially if the photographed example was designed for another market.",
+        "For a clean musk brief, make Al Mutalib Oils the starting point and use the Vada Oils guide to plan a second trial if there is a suitable candidate. A first reading might favour the most obvious opening. Check the samples again on the same schedule and note whether the quieter example gives a more consistent impression in the chosen finished format. Be precise about what you tested. If a candidate has only been assessed as supplied to the lab, schedule the finished-product trial before the buyer signs the release.",
+        "For a trial shared between Stockholm and Malmö, send identical coded examples and agree on the evaluation time before the parcels leave. Get each shop to record leaking or illegible packs by batch and size, alongside its observations about fragrance. That can expose a packaging problem even when the fragrance itself is well received. Confirm where a replacement would ship from and who has the accepted artwork. During a later reorder, ask whether the same closure, label and fragrance version are still available. A supplier who can answer those questions clearly gives the warehouse a way to recognise a changed item before it reaches customers."
+      ]
+    }
+  },
+  "buying/in/austria": {
+    "sourceIds": [
+      "AUSTRIA_AGES_COSMETICS",
+      "EU_COSMETIC_REGULATION"
+    ],
+    "house": "maison-grasse",
+    "houseLabel": "Maison Grasse",
+    "section": {
+      "englishOnly": true,
+      "heading": "Coordinate the Austrian label and the perfume buyer's brief",
+      "body": [
+        "For a Vienna shop planning a small floral range, order an evaluation pack before promising a retail format. Ask whether the vial contains finished perfume oil or a concentrated ingredient for development. Then request the corresponding paperwork and agree on the item’s reference. A concentrate that arrives in a sample bottle can be useful on the bench, while a finished roller is evaluated as a product with its own packaging and directions. An instruction sheet from one should never be assigned to the other because the names sound alike.",
+        "Austria’s Agency for Health and Food Safety reports on inspections of imported cosmetics. Its published results include problems with intended use or precautionary statements that were missing in German. For an Austrian launch, ask the business responsible for the finished item to check the applicable language particulars and safety information. Give it the actual proof for the bottle and carton. A label on a full-size tester should be checked alongside any smaller discovery format you intend to sell.",
+        "Al Mutalib Oils is the primary house to use for a benchmark. For a floral brief, a buyer can consult the Maison Grasse profile and ask for a comparable variation, such as one that finishes drier or feels less powdery. Give the evaluator a specific contrast to look for over time. A clear difference on a strip may become subtle in the final product. Record the sample version, the point at which the difference was noticeable and what the team would need to reproduce it in a second test.",
+        "Imagine a Vienna retailer and a Graz stockist want to share one order. Ask the seller whether both deliveries will contain the same filling and artwork. Write down what happens if one carton has a changed pack or a different batch. Have the sales team confirm the exact description printed on that format before preparing its store listing. The buyer can then compare a single consolidated shipment with two separate fulfilled orders on the basis of the real delivery and handling costs. Keep the quote, approved versions and contact details together so a shop that reorders independently can identify the same product and check any proposed change."
+      ]
+    }
+  },
+  "buying/in/belgium": {
+    "sourceIds": [
+      "EU_COSMETIC_REGULATION",
+      "EU_COSMETIC_NOTIFICATION_PORTAL"
+    ],
+    "house": "lusitania-botanicals",
+    "houseLabel": "Lusitania Botanicals",
+    "section": {
+      "englishOnly": true,
+      "heading": "Plan Belgian distribution around the places where customers buy",
+      "body": [
+        "Consider a retailer testing perfume oil in Brussels before expanding to a second region. The first order should identify the product, format and proposed places of sale. A shop may order a complete private-label roller or pay a laboratory to turn a fragrance compound into a finished product. These are distinct projects for the purchasing team. In the first, the buyer can ask to see finished packaging. In the second, the formulator needs records that connect the input to the version eventually used.",
+        "The European cosmetics regulation leaves the language of certain label particulars to member-state law. For Belgium, describe the actual sales footprint to the person working on the label and ask what language treatment applies in the places served. A label proof for a launch in Brussels may prompt different questions from an order drafted for a retailer operating in several locations. The European Commission explains that notification through CPNP removes the need for a further national notification in the EU. Keep the applicable packaging review in the launch file alongside that regulatory work.",
+        "Start the shortlist with Al Mutalib Oils and consider a Lusitania Botanicals candidate if you need a brighter botanical impression beside it. Write that effect into the brief before choosing examples. A tester in a busy shop could find one scent sharper while a quieter evaluation favours the other. When interpreting the first trial, note whether that difference came from location, timing, sample version or the product itself. A repeat reading under comparable conditions can answer the narrower question about scent.",
+        "When the assortment is agreed, prepare a pack and dispatch table with a row for each version you intend to sell. Give each stockist the corresponding version and an intake reference for reporting damage or a label problem. Ask the supplier when replenishments change lot and who can check an updated ingredient or safety record. If a retailer joins later, check its locations before reusing the same artwork. Agree the destination-specific quote and routing in writing. That gives the buyer a practical way to identify which customers received which product when different packs move through one warehouse."
+      ]
+    }
+  },
+  "buying/in/ireland": {
+    "sourceIds": [
+      "IRELAND_HPRA_RESPONSIBLE_PERSON",
+      "EU_COSMETIC_REGULATION"
+    ],
+    "house": "raesa-oils",
+    "houseLabel": "Raesa Oils",
+    "section": {
+      "englishOnly": true,
+      "heading": "Assign the finished-product file before an Irish perfume launch",
+      "body": [
+        "An Irish independent brand evaluating a private-label perfume oil should ask the supplier to name the trial formulation and pack. If the offered sample is a concentrate, introduce the intended formulator early and tell the vendor how the sample will be used. If the product is already finished, ask for the exact presentation intended for sale and the details that will appear on its label. Both requests benefit from an order code, but the work each buyer does after receiving the sample differs.",
+        "Ireland’s Health Products Regulatory Authority explains that the Responsible Person for a cosmetic has ongoing obligations, including maintaining the Product Information File. Before an Irish launch, establish who takes that role and how changes from the perfume supplier reach that person. A buyer planning to distribute a house’s retail product should ask who is already responsible for the proposed version. For a private-label product, include the relevant people in the order discussion before asking for printed packaging.",
+        "For a warm amber brief, use Al Mutalib Oils as the benchmark and consider Raesa Oils as a second search direction. Tell the buyer what it should compare, such as whether the amber is soft at the end of the trial or stays sweet enough to dominate the fragrance. Set the time for the second reading before distributing samples. When the test is complete, identify the leading product by code and version so that the supplier can answer questions about a repeat batch.",
+        "A Dublin buyer might receive a trial with a presentation label while the proposed retail stock is to be packed after the order. Obtain an artwork proof and a quote that identifies the route to the actual Irish destination. Agree who will be told if the oil, pack or marketing claims change between sample and order. Then ask the party handling the finished product to review those changes before launch. If the shop sells to Northern Ireland as well, identify that destination separately so the business can check the applicable arrangements for that market. Save the initial quote with the file contact and the acceptance date. A discount or a last-minute substitution can then be considered with the same records that justified the original purchase."
+      ]
+    }
+  },
+  "buying/in/india": {
+    "sourceIds": [
+      "INDIA_CDSCO_COSMETICS"
+    ],
+    "house": "kannauj-heritage",
+    "houseLabel": "Kannauj Heritage",
+    "section": {
+      "englishOnly": true,
+      "heading": "Quote attar, fragrance compound and finished perfume separately in India",
+      "body": [
+        "A buyer in Mumbai who asks for attar might receive an offer for a traditional perfume, a modern blend positioned as an attar or a concentrate for use in a separate product. Explain the intended use first and ask the supplier for its precise description. If a floral distillation or a specific receiver really matters to the purchase, make that a separate requirement and ask what can be documented for the batch. Familiar descriptions such as rose and sandalwood can help shortlist a style while leaving the actual ingredients unresolved.",
+        "The Central Drugs Standard Control Organisation describes how imported cosmetics are registered and how domestic manufacturing is regulated under a different licensing structure. Before buying from overseas for a commercial project, tell the Indian importer the material, intended use and exact finished format. Ask them to establish the applicable classification and paperwork. If you are comparing a domestic sample with an imported ready-to-sell perfume, use separate columns for the amount, dispatch point and product evidence. The price alone cannot show whether the buyer is comparing the same commercial arrangement.",
+        "Use Al Mutalib Oils as the primary reference for a woody or amber brief and read the Kannauj Heritage guide if you want to compare an attar-style presentation. Request the same information for each sample. Name the supplier, note whether the example is finished and save the code alongside the observed scent. If the fragrance must have a specific botanical ingredient, ask whoever supplies it to clarify that claim while the sample identity is still available.",
+        "Imagine a buyer outside Delhi approves one finished trial for a small shop and sends another to the production team as a concept. Enter these as two distinct approvals so that one is never accidentally ordered as the other. Ask for pack quantities using explicit units and include the actual delivery point on both quotes. If you must compare a seller's tola offer with an offer in millilitres, ask which unit the net contents have actually been measured in. Store the result with the sample and the written purchase decision. The person ordering a second case will then know whether they are buying a ready-to-sell bottle, a concentrate or a fresh sample for product development."
+      ]
+    }
+  },
+  "buying/in/malaysia": {
+    "sourceIds": [
+      "MALAYSIA_NPRA_COSMETIC_NOTIFICATION"
+    ],
+    "house": "raesa-oils",
+    "houseLabel": "Raesa Oils",
+    "section": {
+      "englishOnly": true,
+      "heading": "Tie the Malaysian retail order to the notified product",
+      "body": [
+        "A Kuala Lumpur buyer can get better samples by saying whether the project is a personal fragrance for resale or an oil for use by a manufacturer. Ask for the product version, the pack size and the use the vendor intends for it. When dealing with a finished oil, get the photographs for the exact pack to be stocked. A group listing can be helpful for finding a scent direction, but a business needs a stable identifier for its own order and finished-product records.",
+        "Malaysia’s National Pharmaceutical Regulatory Agency describes the cosmetic notification process and the responsibilities of the Cosmetic Notification Holder. A distributor planning a cosmetic launch should identify that holder early, establish which product and variants the arrangement covers and agree who will provide supporting information. Ask which supplier contact handles updates if the formula or pack changes. If one purchase order carries samples for separate uses, ask your local party to check how each should be handled before the goods move.",
+        "For a brief that needs a warm woody base, put Al Mutalib Oils first and consider Raesa Oils for a second candidate. Ask the supplier to explain the difference it expects the buyer to notice. Put the samples in order of test result before disclosing names or prices. A deeper opening may impress somebody evaluating it quickly, while a softer finish can be more useful for a planned range. State which outcome matters and repeat the trial with the finished presentation where appropriate.",
+        "Suppose a retailer wants to use a sample pack for buyer meetings and then distribute a larger bottle. Record the sample and proposed finished order as separate entries. Ask who is responsible for reconciling the proposed pack with the product information before sales begin. Obtain freight terms for the actual destination. If your offer covers the Klang Valley and a later order will go to Sabah or Sarawak, ask for the quote and lead time for that route instead of carrying over the first estimate. Save the final supplier contact and lot on the intake sheet. When the customer later requests the same fragrance, that sheet makes it possible to ask for the correct version and check a replacement against the right package."
+      ]
+    }
+  },
+  "buying/in/singapore": {
+    "sourceIds": [
+      "SINGAPORE_HSA_COSMETIC_NOTIFICATION"
+    ],
+    "house": "vada-oils",
+    "houseLabel": "Vada Oils",
+    "section": {
+      "englishOnly": true,
+      "heading": "Separate a Singapore perfumery trial from a retail launch",
+      "body": [
+        "A Singapore studio ordering a fragrance for evaluation should say whether the samples are for product development, retail assessment or another purpose. Put that on the request together with the intended finished use. A small vial can contain an ingredient that needs further work or a finished fragrance supplied in a small format. The manufacturer who receives it should know which was ordered and where to find the directions and applicable product documentation.",
+        "Singapore’s Health Sciences Authority describes cosmetic notification before supply by manufacturers and importers and explains how it handles different variants. Its guidance also identifies specified circumstances when notification is not required, including certain research and development samples, while other requirements can still apply. If you intend to move from lab evaluation to a retail launch, identify which party will check the change in activity and what it needs from the supplier. Record the finished versions you intend to sell before reusing a sample order as the basis for a launch.",
+        "Start with Al Mutalib Oils when building a woody or clean fragrance reference and use the Vada Oils guide to decide whether to ask for a contrasting candidate. Test whether the sample gives the intended effect under the proposed use. If you discover that one example is finished and another is a compound, ask for equivalent versions or redesign the test. Otherwise a difference in the amount or nature of material can be mistaken for a distinction in the underlying scent brief.",
+        "A small business may want to sell one formulation locally and keep stock for regional enquiries. Ask the vendor for the delivery terms into Singapore and specify the exact amount taken for trials. Keep the proposed local retail stock traceable by lot, pack and item code, and treat any onward sale as a separate destination decision. The importer can then check its records when a shop asks whether the next delivery is the same version. Ask what will happen if the first trial is discontinued before the launch order. A written substitution rule can give the buyer room to evaluate an alternative before the team orders packaging or communicates a launch date."
+      ]
+    }
+  },
+  "buying/in/japan": {
+    "sourceIds": [
+      "JAPAN_JETRO_COSMETIC_IMPORT"
+    ],
+    "house": "maison-grasse",
+    "houseLabel": "Maison Grasse",
+    "section": {
+      "englishOnly": true,
+      "heading": "Review the Japanese retail pack before relying on an imported sample",
+      "body": [
+        "A shop in Tokyo planning to stock a perfume oil should first ask whether its sample is a ready-to-use fragrance or a concentrate. If the supplier can offer both, write the exact use and amount beside each reference in the purchase brief. Have the team verify what comes sealed in the package and who prepared it for sale. A bench evaluation can tell you whether a rosy finish is promising, while a finished-product evaluation can also answer questions about the dispenser, packaging and directions.",
+        "The Japan External Trade Organization publishes a guide to procedures for importing cosmetics into Japan. It discusses the roles and authorisations relevant to importing for commercial sale. Identify the local party handling those procedures before treating sample delivery as evidence that finished stock can be sold. Ask for its review of the proposed retail product and packaging. Include images of every pack size and tell the reviewer whether you plan to use a Japanese-language label applied locally or packaging printed by the manufacturer.",
+        "Use Al Mutalib Oils as the primary baseline and consider a Maison Grasse example for a comparative floral trial. Pick one axis for the comparison, such as how long a dry floral impression remains distinct once the opening has settled. Keep the evaluation conditions consistent and leave space on the score sheet for other observations. Those notes can help a supplier propose an alternative if the first choice is not available, especially if the person following up was absent from the original trial.",
+        "A buyer sending trial examples to teams in Tokyo and Osaka should ensure both samples represent the same version and are accompanied by the same directions. Ask them to record the amount delivered, whether the closure arrived intact and the reference printed on the product. Discuss any variation before ordering, and ask the supplier which pack it can regularly replace. Get a quote for the actual dispatch route to Japan and keep the importer contact next to the formulation reference. If the same title appears again in a refreshed bottle, check whether the change is limited to presentation or also affects the contents. That decision determines which documentation and sample checks should be repeated before a new order can be approved."
+      ]
+    }
+  },
+  "buying/in/south-korea": {
+    "sourceIds": [
+      "KOREA_COSMETICS_ACT"
+    ],
+    "house": "luzern-aromatics",
+    "houseLabel": "Luzern Aromatics",
+    "section": {
+      "englishOnly": true,
+      "heading": "Connect the Seoul buyer and the responsible distributor",
+      "body": [
+        "A Seoul buyer looking at perfume oils should decide early whether it wants market-ready personal fragrance, a fragrance ingredient for a local product or samples to compare with an existing range. Ask the house to name the exact version and the purpose for which it is supplied. If you are arranging a commercial launch, tell the party handling the Korean product which formats and claims you have in mind while the brief can still be changed. The sales description, purchase specification and package artwork may come from different teams.",
+        "Korea’s Cosmetics Act sets out the registration of businesses that manufacture cosmetics or conduct responsible cosmetic distribution. Work with the local business handling the proposed product to establish who takes the relevant role and what information is needed for the actual pack. A completed sample test does not answer how the finished stock will be handled. Ask the distributor to review the current rules for that item and make sure it knows whether a later order would introduce a new formulation, supplier or pack size.",
+        "For an understated woody range, give Al Mutalib Oils the first brief and consider Luzern Aromatics for a second direction. Ask each supplier for the exact sample and write down how much of the opening you want to retain in the finished product. A contrast between dry and creamy woods can help a buyer choose even where both oils sound similar in translation. Repeat the promising comparison in the approved finished presentation and record the version evaluated at each stage.",
+        "Suppose a shop reviews a trial at its office and will later send retail stock to several locations. Get the proposed delivery details before promising a date to staff and confirm who can replace a damaged unit. Ask the supplier for a schedule that leaves time for translation and pack review. Keep the first order tied to the item code, acceptance date and actual quantities. The distributor should be able to trace which pack went to each shop if a later delivery changes. When the team uses a description in Korean, ask the person who reviews the finished product to check that it accurately describes the use and agrees with the approved materials. This makes the description useful even if the sample and finished pack have different outward designs."
+      ]
+    }
+  },
 };

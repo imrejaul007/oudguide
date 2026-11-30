@@ -19,6 +19,87 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "SWISS_COSMETIC_IMPORTS": {
+    "id": "SWISS_COSMETIC_IMPORTS",
+    "label": "Cassis de Dijon principle for consumer products",
+    "publisher": "Swiss Federal Food Safety and Veterinary Office",
+    "url": "https://www.blv.admin.ch/en/the-cassis-de-dijon-principle-consumer-products",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains the Swiss route for qualifying imported cosmetics and safety language requirements. It does not classify a specific perfume.",
+    "kind": "regulatory"
+  },
+  "SWEDEN_MPA_COSMETICS": {
+    "id": "SWEDEN_MPA_COSMETICS",
+    "label": "Cosmetics",
+    "publisher": "Swedish Medical Products Agency",
+    "url": "https://www.lakemedelsverket.se/en/cosmetics",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes Swedish oversight of cosmetic contents and labelling. It does not verify an individual pack.",
+    "kind": "regulatory"
+  },
+  "AUSTRIA_AGES_COSMETICS": {
+    "id": "AUSTRIA_AGES_COSMETICS",
+    "label": "Cosmetic products from third countries",
+    "publisher": "Austrian Agency for Health and Food Safety",
+    "url": "https://www.ages.at/en/research/wissen-aktuell/detail/kosmetische-mittel-aus-drittlaendern-1",
+    "retrievedOn": "2026-11-30",
+    "scope": "Reports findings from Austrian cosmetic inspections, including German label issues. It does not approve a particular product.",
+    "kind": "regulatory"
+  },
+  "IRELAND_HPRA_RESPONSIBLE_PERSON": {
+    "id": "IRELAND_HPRA_RESPONSIBLE_PERSON",
+    "label": "The Responsible Person for cosmetic products",
+    "publisher": "Health Products Regulatory Authority",
+    "url": "https://www.hpra.ie/regulation/cosmetics/obligations-of-responsible-persons/the-responsible-person-for-cosmetic-products",
+    "retrievedOn": "2026-11-30",
+    "scope": "Summarizes the Responsible Person role and product file obligations. It does not establish who is responsible for an individual item.",
+    "kind": "regulatory"
+  },
+  "INDIA_CDSCO_COSMETICS": {
+    "id": "INDIA_CDSCO_COSMETICS",
+    "label": "Cosmetics regulation and import registration",
+    "publisher": "Central Drugs Standard Control Organisation",
+    "url": "https://www.cdsco.gov.in/opencms/en/Cosmetics/cosmetics/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes the registration and licensing structure for Indian cosmetics. It does not determine the classification of a particular fragrance.",
+    "kind": "regulatory"
+  },
+  "MALAYSIA_NPRA_COSMETIC_NOTIFICATION": {
+    "id": "MALAYSIA_NPRA_COSMETIC_NOTIFICATION",
+    "label": "Cosmetic notification",
+    "publisher": "National Pharmaceutical Regulatory Agency",
+    "url": "https://npra.gov.my/index.php/en/component/content/article/147-english/guidelines-cosmetic/1595-2-0-cosmetic-notification",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes cosmetic notification and the notification holder role in Malaysia. It does not establish the status of a listed product.",
+    "kind": "regulatory"
+  },
+  "SINGAPORE_HSA_COSMETIC_NOTIFICATION": {
+    "id": "SINGAPORE_HSA_COSMETIC_NOTIFICATION",
+    "label": "Submit notification and re-notification",
+    "publisher": "Singapore Health Sciences Authority",
+    "url": "https://www.hsa.gov.sg/cosmetic-products/cosmetic-product-notification/submit/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains notification before supply, variants and specified exceptions. It does not determine whether a given shipment qualifies.",
+    "kind": "regulatory"
+  },
+  "JAPAN_JETRO_COSMETIC_IMPORT": {
+    "id": "JAPAN_JETRO_COSMETIC_IMPORT",
+    "label": "Procedures for importing cosmetics into Japan",
+    "publisher": "Japan External Trade Organization",
+    "url": "https://www.jetro.go.jp/world/qa/04M-010768/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains commercial cosmetic import procedures in Japan. It does not authorise a particular commercial shipment.",
+    "kind": "regulatory"
+  },
+  "KOREA_COSMETICS_ACT": {
+    "id": "KOREA_COSMETICS_ACT",
+    "label": "Cosmetics Act",
+    "publisher": "Korea Consumer Agency",
+    "url": "https://www.kca.go.kr/down/eng/laws/18_Cosmetics%20Act.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Reproduces the business registration framework in the Korean Cosmetics Act. It does not verify any distributor or establish requirements for a particular product.",
+    "kind": "regulatory"
+  },
   "HEALTH_CANADA_COSMETIC_NOTIFICATION": {
     "id": "HEALTH_CANADA_COSMETIC_NOTIFICATION",
     "label": "Guide for cosmetic notifications",
