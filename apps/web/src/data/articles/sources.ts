@@ -19,6 +19,51 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "NPS_MUSEUM_RECORDS": {
+    "id": "NPS_MUSEUM_RECORDS",
+    "label": "Museum Handbook, Part II: Museum Records",
+    "publisher": "US National Park Service",
+    "url": "https://www.nps.gov/subjects/museums/mh2.htm",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides collection recordkeeping methods. It does not establish the contents, condition or suitability of a particular catalog product.",
+    "kind": "primary"
+  },
+  "CCI_WOODEN_OBJECTS": {
+    "id": "CCI_WOODEN_OBJECTS",
+    "label": "Furniture, wooden objects and basketry",
+    "publisher": "Canadian Conservation Institute",
+    "url": "https://www.canada.ca/en/conservation-institute/services/care-objects/furniture-wooden-objects-basketry.html",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides preservation and handling context for wooden objects. It does not establish the contents, condition or suitability of a particular catalog product.",
+    "kind": "primary"
+  },
+  "NASEM_INDOOR_PARTICLES": {
+    "id": "NASEM_INDOOR_PARTICLES",
+    "label": "Indoor exposure to fine particulate matter, chapter 5",
+    "publisher": "National Academies of Sciences, Engineering, and Medicine",
+    "url": "https://www.nationalacademies.org/read/27341/chapter/5",
+    "retrievedOn": "2026-11-30",
+    "scope": "Discusses indoor particulate sources including incense combustion. It does not establish the contents, condition or suitability of a particular catalog product.",
+    "kind": "primary"
+  },
+  "JICC_INCENSE_WORKSHOP": {
+    "id": "JICC_INCENSE_WORKSHOP",
+    "label": "Japanese incense workshop",
+    "publisher": "Japan Information & Culture Center, Embassy of Japan",
+    "url": "https://www.us.emb-japan.go.jp/jicc/events/2024/event-workshop-incense.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents a specific indirect-heating demonstration. It does not establish the contents, condition or suitability of a particular catalog product.",
+    "kind": "primary"
+  },
+  "UAE_UNIT_CONVERSION": {
+    "id": "UAE_UNIT_CONVERSION",
+    "label": "Cabinet Resolution No. 85 of 2023",
+    "publisher": "UAE Legislation",
+    "url": "https://www.uaelegislation.gov.ae/en/legislations/2163/download",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides a UAE unit conversion reference, including a solid tola. It does not establish the contents, condition or suitability of a particular catalog product.",
+    "kind": "regulatory"
+  },
   "AGARWOOD_METHOD_COMPARISON": {
     "id": "AGARWOOD_METHOD_COMPARISON",
     "label": "Agarwood oil extraction method comparison",
