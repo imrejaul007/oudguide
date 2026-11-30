@@ -51,6 +51,7 @@ import { vintageAndBurningArticles } from './vintage-and-burning-guides.ts';
 import { shelfLifeAndDurabilityArticles } from './shelf-life-and-durability.ts';
 import { commercialCutsArticles } from './commercial-cuts-guides.ts';
 import { microTerroirArticles } from './micro-terroir-guides.ts';
+import { gccMarketGuides } from './gcc-market-edition.ts';
 import { gccLocalMarketsArticles } from './gcc-local-markets-guide.ts';
 import { sampleEvaluationArticles } from './sample-evaluation-guide.ts';
 import { lifestyleAndCompoundingArticles } from './lifestyle-and-compounding-guides.ts';
@@ -135,6 +136,7 @@ const articlesPendingArabicReview: Article[] = [
   ...commercialCutsArticles,
   ...microTerroirArticles,
   ...gccLocalMarketsArticles,
+  ...gccMarketGuides,
   ...sampleEvaluationArticles,
   ...lifestyleAndCompoundingArticles,
   ...topicalAuthorityArticles,

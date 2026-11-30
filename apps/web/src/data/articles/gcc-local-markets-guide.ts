@@ -1,3 +1,4 @@
+import { gccMarketGuides } from './gcc-market-edition.ts';
 import { simpleGuide } from './guide-kit.ts';
 import type { Article } from './types.ts';
 
@@ -125,6 +126,7 @@ export const gccLocalMarketsArticles: Article[] = [
       'استخرج شهادات إعادة التصدير لاتفاقية سايتس من الجهات الحكومية لكافة الشحنات التجارية الدولية.',
     ],
     related: [
+      ...gccMarketGuides.map(({ slug, title }) => ({ slug, label: title })),
       { slug: 'quality/jura-zura-agarwood-cuts', label: 'Jura and Zura heavy ceremonial cuts' },
       { slug: 'origins/hojai-assam-distillation-hub', label: 'Hojai distillation hub and direct sourcing' },
       { slug: 'quality/oud-grading-explained', label: 'Understanding commercial oud grading ladders' },

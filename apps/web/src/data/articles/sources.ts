@@ -19,6 +19,114 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "DUBAI_OUD_BAKHOOR": {
+    "id": "DUBAI_OUD_BAKHOOR",
+    "label": "Scents of tradition: oud and bakhoor",
+    "publisher": "Dubai Department of Economy and Tourism",
+    "url": "https://www.visitdubai.com/articles/oud-and-bakhoor",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes Dubai fragrance practices and products. It does not verify the stock, ingredients or prices of individual shops.",
+    "kind": "primary"
+  },
+  "RIYADH_SOUQ_AL_ZAL": {
+    "id": "RIYADH_SOUQ_AL_ZAL",
+    "label": "Souq Al Zal",
+    "publisher": "Riyadh tourism authority",
+    "url": "https://www.riyadh.travel/attractions/souq-al-zal",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents the market as a visitor destination. It does not verify the stock, ingredients or prices of individual shops.",
+    "kind": "primary"
+  },
+  "QATAR_SOUQ_WAQIF": {
+    "id": "QATAR_SOUQ_WAQIF",
+    "label": "Things to do in Souq Waqif",
+    "publisher": "Visit Qatar",
+    "url": "https://visitqatar.com/intl-en/things-to-do/shopping/souqs/souq-waqif",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes shopping and fragrance at Souq Waqif. It does not verify the stock, ingredients or prices of individual shops.",
+    "kind": "primary"
+  },
+  "MUSCAT_TRADITIONAL_MARKETS": {
+    "id": "MUSCAT_TRADITIONAL_MARKETS",
+    "label": "Traditional markets in Muscat Governorate",
+    "publisher": "Muscat Governorate",
+    "url": "https://gom.gov.om/en/PressReleaseDetails.aspx?id=1329",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes traditional markets in Muscat Governorate. It does not verify the stock, ingredients or prices of individual shops.",
+    "kind": "primary"
+  },
+  "BAHRAIN_MANAMA_SUQ": {
+    "id": "BAHRAIN_MANAMA_SUQ",
+    "label": "Bab Al Bahrain",
+    "publisher": "Bahrain Authority for Culture and Antiquities",
+    "url": "https://culture.gov.bh/en/visitingbahrain/CulturalTourism/10top_must_dos/Name%2C10129%2Cen.html",
+    "retrievedOn": "2026-11-30",
+    "scope": "Identifies Bab Al Bahrain as an entrance to Manama Suq. It does not verify the stock, ingredients or prices of individual shops.",
+    "kind": "primary"
+  },
+  "KUWAIT_MUBARAKIYA": {
+    "id": "KUWAIT_MUBARAKIYA",
+    "label": "Government coverage of Al Mubarakiya Market",
+    "publisher": "Kuwait Government Online",
+    "url": "https://e.gov.kw/sites/kgoenglish/Pages/ApplicationPages/NewsDetail.aspx?nid=7027802",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents Al Mubarakiya in official reporting. It does not verify the stock, ingredients or prices of individual shops.",
+    "kind": "primary"
+  },
+  "ABU_DHABI_MADINAT_ZAYED": {
+    "id": "ABU_DHABI_MADINAT_ZAYED",
+    "label": "Madinat Zayed Shopping Centre",
+    "publisher": "Experience Abu Dhabi",
+    "url": "https://visitabudhabi.ae/things-to-do/shopping/madinat-zayed-shopping-centre",
+    "retrievedOn": "2026-11-30",
+    "scope": "Identifies the shopping centre and its local setting. It does not verify the stock, ingredients or prices of individual shops.",
+    "kind": "primary"
+  },
+  "UNESCO_HISTORIC_JEDDAH": {
+    "id": "UNESCO_HISTORIC_JEDDAH",
+    "label": "Historic Jeddah, the Gate to Makkah",
+    "publisher": "UNESCO World Heritage Centre",
+    "url": "https://whc.unesco.org/en/list/1361",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes the historic city and its trading context. It does not verify the stock, ingredients or prices of individual shops.",
+    "kind": "primary"
+  },
+  "OMAN_HAFFA_VISIT": {
+    "id": "OMAN_HAFFA_VISIT",
+    "label": "Classical Oman: Muscat and Dhofar",
+    "publisher": "Experience Oman",
+    "url": "https://booking.experienceoman.om/en/closedtour/pro/43054230/pkg-33767374-1",
+    "retrievedOn": "2026-11-30",
+    "scope": "Includes Al Haffa in a visitor itinerary. It does not verify the stock, ingredients or prices of individual shops.",
+    "kind": "primary"
+  },
+  "UNESCO_TAIF_ROSES": {
+    "id": "UNESCO_TAIF_ROSES",
+    "label": "Cultural practices related to Taif roses",
+    "publisher": "UNESCO Intangible Cultural Heritage",
+    "url": "https://ich.unesco.org/en/RL/cultural-practices-related-to-taif-roses-02089",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes regional rose cultivation, harvesting and distilling traditions. It does not verify the stock, ingredients or prices of individual shops.",
+    "kind": "primary"
+  },
+  "UNESCO_FRANKINCENSE": {
+    "id": "UNESCO_FRANKINCENSE",
+    "label": "Land of Frankincense",
+    "publisher": "UNESCO World Heritage Centre",
+    "url": "https://whc.unesco.org/en/list/1010/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents Dhofar heritage sites associated with frankincense. It does not verify the stock, ingredients or prices of individual shops.",
+    "kind": "primary"
+  },
+  "UNESCO_MAJLIS": {
+    "id": "UNESCO_MAJLIS",
+    "label": "Majlis, a cultural and social space",
+    "publisher": "UNESCO Intangible Cultural Heritage",
+    "url": "https://ich.unesco.org/en/RL/majlis-a-cultural-and-social-space-01076",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes hospitality context across participating countries. It does not verify the stock, ingredients or prices of individual shops.",
+    "kind": "primary"
+  },
   "PHILIPPINES_THREATENED_PLANTS": {
     "id": "PHILIPPINES_THREATENED_PLANTS",
     "label": "Updated National List of Threatened Philippine Plants and Their Categories",

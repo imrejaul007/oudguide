@@ -1,6 +1,7 @@
 import type { Article } from './types.ts';
 import { agarwoodOriginAtlasEdition } from './agarwood-origin-atlas-edition.ts';
 import { oudCutsAndGradesEdition } from './oud-cuts-and-grades-edition.ts';
+import { gccMarketEdition } from './gcc-market-edition.ts';
 import { oilEvaluationEdition } from './oud-oil-evaluation-edition.ts';
 
 type EnglishArticleEdition = Pick<Article, 'directAnswer' | 'sections' | 'sourceIds' | 'related'> &
@@ -9,5 +10,6 @@ type EnglishArticleEdition = Pick<Article, 'directAnswer' | 'sections' | 'source
 export const englishArticleEditions: Partial<Record<string, EnglishArticleEdition>> = {
   ...agarwoodOriginAtlasEdition,
   ...oilEvaluationEdition,
+  ...gccMarketEdition,
   ...oudCutsAndGradesEdition,
 };
