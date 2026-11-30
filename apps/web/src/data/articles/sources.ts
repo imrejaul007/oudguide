@@ -19,6 +19,78 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "HEALTH_CANADA_COSMETIC_NOTIFICATION": {
+    "id": "HEALTH_CANADA_COSMETIC_NOTIFICATION",
+    "label": "Guide for cosmetic notifications",
+    "publisher": "Health Canada",
+    "url": "https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/notification-cosmetics/guide.html",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains Canadian cosmetic notification responsibilities and timing. It does not establish the notification status of a particular product.",
+    "kind": "regulatory"
+  },
+  "HEALTH_CANADA_COSMETIC_LABEL": {
+    "id": "HEALTH_CANADA_COSMETIC_LABEL",
+    "label": "Labelling of cosmetics",
+    "publisher": "Health Canada",
+    "url": "https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/labelling.html",
+    "retrievedOn": "2026-11-30",
+    "scope": "Summarizes cosmetic label information, including bilingual information and metric net quantity. It does not assess an individual label.",
+    "kind": "regulatory"
+  },
+  "ANVISA_COSMETIC_LOOKUP": {
+    "id": "ANVISA_COSMETIC_LOOKUP",
+    "label": "How to look up cosmetics and perfumes",
+    "publisher": "Anvisa",
+    "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2023/saiba-como-consultar-um-produto-de-higiene-pessoal-perfume-ou-cosmetico",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains lookup routes for cosmetics and perfumes in Brazil. It does not verify an Aroma Souq item.",
+    "kind": "regulatory"
+  },
+  "GB_COSMETIC_MARKET_GUIDANCE": {
+    "id": "GB_COSMETIC_MARKET_GUIDANCE",
+    "label": "Making cosmetic products available to consumers in Great Britain",
+    "publisher": "Office for Product Safety and Standards",
+    "url": "https://www.gov.uk/guidance/making-cosmetic-products-available-to-consumers-in-great-britain",
+    "retrievedOn": "2026-11-30",
+    "scope": "Summarizes the process of placing cosmetics on the market in Great Britain. It does not establish compliance for a specific fragrance.",
+    "kind": "regulatory"
+  },
+  "AICIS_COSMETIC_INTRODUCTIONS": {
+    "id": "AICIS_COSMETIC_INTRODUCTIONS",
+    "label": "Personal care, skincare, make-up and other cosmetic products",
+    "publisher": "AICIS",
+    "url": "https://www.industrialchemicals.gov.au/cosmetics-and-soap/personal-care-skincare-make-and-other-cosmetic-products",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains business responsibilities for Australian introduction of cosmetics. It does not classify an individual import.",
+    "kind": "regulatory"
+  },
+  "AICIS_IMPORTED_INGREDIENTS": {
+    "id": "AICIS_IMPORTED_INGREDIENTS",
+    "label": "Making products to sell using imported or local ingredients",
+    "publisher": "AICIS",
+    "url": "https://www.industrialchemicals.gov.au/business/getting-started-registration-importing-and-manufacturing/what-registration-and-who-must-register/making-products-sell-using-imported-or-local-ingredients",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains when sourcing locally or importing affects registration. It does not classify a particular formula.",
+    "kind": "regulatory"
+  },
+  "EU_COSMETIC_REGULATION": {
+    "id": "EU_COSMETIC_REGULATION",
+    "label": "Regulation (EC) No 1223/2009 on cosmetic products",
+    "publisher": "European Union",
+    "url": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides the EU cosmetics rules including Article 19 on labelling. It does not establish market readiness for a particular item.",
+    "kind": "regulatory"
+  },
+  "EU_COSMETIC_NOTIFICATION_PORTAL": {
+    "id": "EU_COSMETIC_NOTIFICATION_PORTAL",
+    "label": "Cosmetic product notification portal",
+    "publisher": "European Commission",
+    "url": "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-product-notification-portal_en",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes the EU notification portal and covered responsibilities. It does not verify whether a product is listed.",
+    "kind": "regulatory"
+  },
   "CITES_AGARWOOD_PC27": {
     "id": "CITES_AGARWOOD_PC27",
     "label": "CITES Plants Committee document on agarwood and Annotation #14",

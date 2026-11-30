@@ -1,3 +1,5 @@
+import { destinationGuideArticles } from '@/data/articles/destination-guides';
+import { destinationFragranceSections } from '@/data/articles/destination-fragrance-sections';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { aromaOudCollection, oudBrands } from '@/data/oud-brands';
@@ -99,6 +101,16 @@ export default async function OudBrandsPage({ params }: Props) {
               <li key={slug}><Link href={`/en/guides/${slug}`} lang="en">{guide.title}</Link></li>
             ))}
           </ul>
+          {!isAr && (
+            <>
+              <h3 className="h3">Fragrance oil buying by country</h3>
+              <ul>
+                {destinationGuideArticles.filter(({ slug }) => destinationFragranceSections[slug]).map(({ slug, title }) => (
+                  <li key={slug}><Link href={`/en/guides/${slug}`}>{title}</Link></li>
+                ))}
+              </ul>
+            </>
+          )}
         </section>
       </div>
     </main>

@@ -1,3 +1,4 @@
+import { destinationFragranceSections } from './destination-fragrance-sections.ts';
 import { destinationGuide } from './geography-kit.ts';
 import type { Article } from './types.ts';
 
@@ -820,4 +821,51 @@ export const destinationGuideArticles: Article[] = [
     directorySlug: 'serving/brazil',
     sourceIds: ["CITES_APPENDICES", "ITTO_AGARWOOD_REVIEW"],
   }),
-];
+].map((article) => {
+  const fragrance = destinationFragranceSections[article.slug];
+  if (!fragrance) return article;
+
+  const [format, trade, supply, samples, quantities, market, directory] = article.sections;
+  const country = article.title.replace('Buying oud and fragrance in ', '');
+
+  return {
+    ...article,
+    summary: `Compare agarwood and fragrance oils for ${country}, with advice on samples, shipping records and finished perfume documentation.`,
+    directAnswer: `Start by identifying the product and its intended use. A shipment of agarwood chips, a fragrance concentrate for your workshop and a boxed personal perfume call for different checks. For ${country}, confirm the shipping route and which party will handle import or finished-product records before accepting the quote.`,
+    sections: [
+      format,
+      fragrance.section,
+      {
+        ...trade,
+        heading: 'Check the agarwood form before requesting permits',
+        body: [
+          'CITES Annotation #14 distinguishes several forms of agarwood. The finished retail product exemption excludes wood chips, beads, prayer beads and carvings. For a cross-border order that actually contains agarwood, give the relevant authorities the product form, species where known, packaging, quantity, route and purpose. Confirm the documents required in the exporting and importing jurisdictions before dispatch.',
+        ],
+      },
+      supply,
+      samples,
+      {
+        ...quantities,
+        body: [
+          'Ask for net weight or net volume rather than using the size of a carton as a measure of its contents. A tola is a unit of mass. If a seller uses that word for an oil bottle, confirm whether the offer gives a measured net mass, a net volume or a conventional bottle size. Millilitres and grams can be compared only with the density of the actual material.',
+          'When comparing fragrance offers, check what the quoted amount includes. A net weight may describe a blend with its carrier, and a shipping weight may include the bottle and outer packaging. Ask the vendor to write the amount and unit on the order so the person receiving the package can check it against the approved quote.',
+        ],
+      },
+      {
+        ...market,
+        heading: 'Describe the actual item on the shipping paperwork',
+        body: [
+          'Ask the shipper what will appear on the commercial invoice and who can supply any supporting records. If the description says oud, get clarification about whether that means documented agarwood material or a composed oud-style fragrance. Preserve the label and invoice with any classification advice you obtain.',
+        ],
+      },
+      directory,
+    ],
+    sourceIds: [...new Set([...article.sourceIds, ...fragrance.sourceIds, 'CITES_AGARWOOD_PC27', 'AROMA_SOUQ_FRAGRANCE_COLLECTION'])],
+    related: [
+      ...article.related,
+      { slug: 'fragrance/al-mutalib-oils-catalog-guide', label: 'Buying from Al Mutalib Oils' },
+      { slug: `fragrance/${fragrance.house}-catalog-guide`, label: `Explore ${fragrance.houseLabel}` },
+      { slug: 'fragrance/aroma-souq-seven-fragrance-oil-houses', label: 'Compare all seven Aroma Souq fragrance oil houses' },
+    ],
+  };
+});

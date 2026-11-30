@@ -1,3 +1,4 @@
+import { destinationFragranceSections } from '@/data/articles/destination-fragrance-sections';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -141,6 +142,7 @@ export default async function GuideArticlePage({
    ========================================================================== */
 
 const fragranceGuideSlugs = new Set([
+  ...Object.keys(destinationFragranceSections),
   ...Object.keys(fragranceProcurementEdition),
   ...Object.keys(fragranceBuyerEvidenceEdition),
   ...fragranceHouseGuides.map(({ slug }) => slug),
