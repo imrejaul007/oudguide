@@ -19,6 +19,114 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "PHILIPPINES_THREATENED_PLANTS": {
+    "id": "PHILIPPINES_THREATENED_PLANTS",
+    "label": "Updated National List of Threatened Philippine Plants and Their Categories",
+    "publisher": "Philippine Department of Environment and Natural Resources",
+    "url": "https://apidb.denr.gov.ph/infores/uploads/DAO-2026-20.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides national conservation classifications. It does not certify origin or permissions for a specific item.",
+    "kind": "regulatory"
+  },
+  "KEW_AQUILARIA_CUMINGIANA": {
+    "id": "KEW_AQUILARIA_CUMINGIANA",
+    "label": "Aquilaria cumingiana",
+    "publisher": "Royal Botanic Gardens, Kew",
+    "url": "https://powo.science.kew.org/taxon/77098264-1",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents accepted nomenclature and species range. It does not identify a commercial specimen.",
+    "kind": "tertiary"
+  },
+  "MALAYSIA_FORESTRY_KARAS": {
+    "id": "MALAYSIA_FORESTRY_KARAS",
+    "label": "Karas (Aquilaria)",
+    "publisher": "Forestry Department of Peninsular Malaysia",
+    "url": "https://www.forestry.gov.my/en/announcement-news/101-biodiversiti/1227-karas-aquilaria",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes karas terminology and species identified in Peninsular Malaysia. It does not substantiate trade labels or claims for Borneo.",
+    "kind": "primary"
+  },
+  "CITES_LAO_AGARWOOD_CENSUS": {
+    "id": "CITES_LAO_AGARWOOD_CENSUS",
+    "label": "CoP19 information document on agarwood",
+    "publisher": "CITES Conference of the Parties information document",
+    "url": "https://cites.org/sites/default/files/documents/E-CoP19-Inf-12.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Discusses work toward an Aquilaria plantation census in Laos. It does not establish that any given parcel came from a named plantation.",
+    "kind": "primary"
+  },
+  "THAI_TRAT_DOMESTICATION": {
+    "id": "THAI_TRAT_DOMESTICATION",
+    "label": "Domestication of Agarwood in Trat Province",
+    "publisher": "Royal Forest Department, Thailand",
+    "url": "https://forprod.forest.go.th/forprod/frs-research/research_file_folder/Full_PDF_t1452657283.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents a Trat cultivation study. It does not tell where the wood used for a particular bottle grew.",
+    "kind": "primary"
+  },
+  "CITES_AGARWOOD_REFERENCE_SAMPLES": {
+    "id": "CITES_AGARWOOD_REFERENCE_SAMPLES",
+    "label": "Agarwood reference samples and cultivated material",
+    "publisher": "CITES Plants Committee information document",
+    "url": "https://cites.org/sites/default/files/eng/com/pc/21/E-PC21%20Inf.%205.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides research context for reference and cultivated material. It does not authenticate any retail Kinam designation.",
+    "kind": "primary"
+  },
+  "KEW_GYRINOPS_DECIPIENS": {
+    "id": "KEW_GYRINOPS_DECIPIENS",
+    "label": "Gyrinops decipiens",
+    "publisher": "Royal Botanic Gardens, Kew",
+    "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:831993-1/general-information",
+    "retrievedOn": "2026-11-30",
+    "scope": "Identifies Sulawesi as the native range of this species. It does not establish a Malino provenance for any lot.",
+    "kind": "tertiary"
+  },
+  "CITES_AGARWOOD_TAXA": {
+    "id": "CITES_AGARWOOD_TAXA",
+    "label": "Agarwood-producing taxa",
+    "publisher": "CITES Plants Committee document",
+    "url": "https://cites.org/sites/default/files/common/com/pc/17/X-PC17-Inf-04.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides background on agarwood-producing taxa. It does not identify a merchant’s parcel.",
+    "kind": "primary"
+  },
+  "PAPUA_WALLACEA_AGARWOOD": {
+    "id": "PAPUA_WALLACEA_AGARWOOD",
+    "label": "Agarwood in the forest community and its potential depletion in West Papua",
+    "publisher": "Jurnal Penelitian Kehutanan Wallacea",
+    "url": "https://journal.unhas.ac.id/index.php/wallacea/article/view/26185",
+    "retrievedOn": "2026-11-30",
+    "scope": "Reports field research in its West Papua study area. It does not establish the origin of goods sold with a Jayapura label.",
+    "kind": "primary"
+  },
+  "NAGALAND_AGARWOOD_GAZETTE": {
+    "id": "NAGALAND_AGARWOOD_GAZETTE",
+    "label": "Nagaland Agarwood (Conservation and Promotion) Policy notification",
+    "publisher": "Government of Nagaland",
+    "url": "https://govtpress.nagaland.gov.in/wp-content/uploads/2026/11/13-November_compressed-1.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Records the state notification dated October 30, 2026. It does not verify origin or permissions for a specific lot.",
+    "kind": "regulatory"
+  },
+  "HOJAI_WORKER_STUDY": {
+    "id": "HOJAI_WORKER_STUDY",
+    "label": "Assessing the socio-economic conditions of agarwood industry workers",
+    "publisher": "Journal of Southwest Jiaotong University",
+    "url": "https://jsju.net/index.php/journal/article/view/26",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes a study of agarwood industry workers in Hojai district. It does not verify the feedstock used in an individual distillation.",
+    "kind": "primary"
+  },
+  "INDIA_LOK_SABHA_AGARWOOD": {
+    "id": "INDIA_LOK_SABHA_AGARWOOD",
+    "label": "Plantation of Agarwood, question 2259",
+    "publisher": "Lok Sabha, Government of India",
+    "url": "https://sansad.in/getFile/loksabhaquestions/annex/1711/AU2259.pdf?source=pqals",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes the policy context as reported to parliament in March 2023. It does not establish current requirements for a transaction.",
+    "kind": "primary"
+  },
   "W3C_DATA_BEST_PRACTICES": {
     "id": "W3C_DATA_BEST_PRACTICES",
     "label": "Data on the Web Best Practices",

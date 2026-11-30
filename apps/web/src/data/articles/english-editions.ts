@@ -1,7 +1,13 @@
+import type { Article } from './types.ts';
+import { agarwoodOriginAtlasEdition } from './agarwood-origin-atlas-edition.ts';
 import { oudCutsAndGradesEdition } from './oud-cuts-and-grades-edition.ts';
 import { oilEvaluationEdition } from './oud-oil-evaluation-edition.ts';
 
-export const englishArticleEditions = {
+type EnglishArticleEdition = Pick<Article, 'directAnswer' | 'sections' | 'sourceIds' | 'related'> &
+  Partial<Pick<Article, 'title' | 'summary'>>;
+
+export const englishArticleEditions: Partial<Record<string, EnglishArticleEdition>> = {
+  ...agarwoodOriginAtlasEdition,
   ...oilEvaluationEdition,
   ...oudCutsAndGradesEdition,
 };

@@ -27,6 +27,7 @@ import { pick } from '@/lib/copy/policy';
 import { resolveSources } from '@/data/articles/sources';
 import { oudBrands } from '@/data/oud-brands';
 import { englishArticleEditions } from '@/data/articles/english-editions';
+import { agarwoodOriginAtlasEdition } from '@/data/articles/agarwood-origin-atlas-edition';
 import {
   lineageFor,
   newestCompiledOn,
@@ -131,6 +132,12 @@ export default async function GuideArticlePage({
    A reviewed article
    ========================================================================== */
 
+/** The atlas edition supersedes the questions from the older English treatments. */
+function articleFaq(article: NonNullable<ReturnType<typeof getArticle>>, isAr: boolean) {
+  if (!isAr && agarwoodOriginAtlasEdition[article.slug]) return undefined;
+  return isAr && article.faqAr ? article.faqAr : article.faq;
+}
+
 function ReviewedArticle({
   article,
   locale,
@@ -153,7 +160,7 @@ function ReviewedArticle({
   // The standing Q&As, in the page's own language. The same array the
   // ArticleJsonLd above mirrors as a FAQPage, so the visible block and the
   // schema cannot diverge.
-  const faqItems = (isAr && article.faqAr ? article.faqAr : article.faq) ?? [];
+  const faqItems = articleFaq(article, isAr) ?? [];
 
   return (
     <article className="container container-narrow" style={{ paddingTop: 40, paddingBottom: 60 }}>
@@ -809,7 +816,7 @@ function ArticleJsonLd({
   // renders, in the page's own language, so the schema can never carry a
   // question the page does not show — the rule that governs the Dataset and
   // HowTo schemas. A guide without standing Q&As carries neither.
-  const visibleFaq = (isAr && article.faqAr ? article.faqAr : article.faq) ?? null;
+  const visibleFaq = articleFaq(article, isAr) ?? null;
   const script = jsonLdScript(
     {
       path,

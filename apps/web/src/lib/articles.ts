@@ -295,17 +295,17 @@ export function articleSections(article: Article, locale: string) {
 
 export function articleTitle(article: Article, locale: string): string {
   if (locale === 'ar' && article.titleAr) return article.titleAr;
-  return article.title;
+  return (locale === 'en' ? englishArticleEditions[article.slug]?.title : undefined) ?? article.title;
 }
 
 export function articleH1(article: Article, locale: string): string {
   if (locale === 'ar' && article.h1Ar) return article.h1Ar;
-  return article.h1;
+  return (locale === 'en' ? englishArticleEditions[article.slug]?.title : undefined) ?? article.h1;
 }
 
 export function articleSummary(article: Article, locale: string): string {
   if (locale === 'ar' && article.summaryAr) return article.summaryAr;
-  return article.summary;
+  return (locale === 'en' ? englishArticleEditions[article.slug]?.summary : undefined) ?? article.summary;
 }
 
 /**
