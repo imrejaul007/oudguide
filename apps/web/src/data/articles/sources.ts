@@ -433,6 +433,15 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     "scope": "Explains US background on cosmetic shelf life and the influence of conditions of storage and use. It does not establish the shelf life of a specific item.",
     "kind": "regulatory"
   },
+  "OSHA_SAFETY_DATA_SHEETS": {
+    "id": "OSHA_SAFETY_DATA_SHEETS",
+    "label": "Hazard Communication Standard: Safety Data Sheets",
+    "publisher": "US Occupational Safety and Health Administration",
+    "url": "https://www.osha.gov/sites/default/files/publications/OSHA3514.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains the US Hazard Communication Standard safety data sheet format. It does not establish the hazards or handling requirements of a specific fragrance mixture.",
+    "kind": "regulatory"
+  },
   "AROMA_SOUQ_FRAGRANCE_OILS": {
     "id": "AROMA_SOUQ_FRAGRANCE_OILS",
     "label": "Fragrance oils collection",

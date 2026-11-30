@@ -238,6 +238,56 @@ export const aromaSouqFragranceOilGuides: Article[] = [
         "slug": "fragrance-oil-retained-reference-samples",
         "label": "How to keep retained fragrance oil samples useful at reorder",
         "blurb": "Preserve the approved reference and its identity under the appropriate storage instructions, then record what it can support in a later review."
+      },
+      {
+        "slug": "musk-fragrance-oil-al-mutalib",
+        "label": "Choosing a musk fragrance oil with Al Mutalib Oils",
+        "blurb": "Use a defined reference to distinguish a clean, powdery or warm musk effect and assess the supplied product for the intended use."
+      },
+      {
+        "slug": "fragrance-oil-pack-component-substitution-luzern",
+        "label": "Approving a packaging component substitution in a Luzern Aromatics project",
+        "blurb": "Identify exactly which pack component changed and recheck the interactions the replacement could affect before releasing the run."
+      },
+      {
+        "slug": "white-floral-fragrance-oils-maison-grasse",
+        "label": "Choosing white floral fragrance oils with Maison Grasse",
+        "blurb": "Compare airy, green and rich white floral effects at the stages that matter to the finished fragrance."
+      },
+      {
+        "slug": "herbal-fragrance-oil-brief-lusitania",
+        "label": "How to write a herbal fragrance oil brief for Lusitânia Botanicals",
+        "blurb": "Describe a herbal effect with specific green, dry or aromatic attributes, then verify any plant ingredient claim separately."
+      },
+      {
+        "slug": "attar-wholesale-assortment-kannauj",
+        "label": "Planning a wholesale Kannauj Heritage attar assortment",
+        "blurb": "Build a trade assortment around finished products, clear scent roles and terms that a reseller can apply to each SKU."
+      },
+      {
+        "slug": "fragrance-oil-case-pack-vada",
+        "label": "How to compare Vada Oils fragrance oil case packs",
+        "blurb": "Compare net contents, pack increments and usable units before deciding whether a case purchase makes sense."
+      },
+      {
+        "slug": "fragrance-oil-quote-validity-raesa",
+        "label": "How to handle fragrance oil quote expiry with Raesa Oils",
+        "blurb": "Track price validity, stock reservation and delivery estimates separately so a quotation can be refreshed without losing the approved product basis."
+      },
+      {
+        "slug": "fragrance-oil-sds-ifra-coa",
+        "label": "Fragrance oil SDS, IFRA certificate and batch records explained",
+        "blurb": "Request each document for a specific decision and verify that its product or batch identifiers match what was supplied."
+      },
+      {
+        "slug": "fragrance-oil-grievance-traceability",
+        "label": "How to trace and investigate a fragrance oil complaint",
+        "blurb": "Record the exact product and reported issue, preserve the evidence and route stock or safety decisions to the responsible team."
+      },
+      {
+        "slug": "fragrance-oil-price-per-usable-unit",
+        "label": "How to compare fragrance oil prices per usable unit",
+        "blurb": "Compare verified quantities and relevant costs in the unit your business can sell or use, with assumptions clearly recorded."
       }
     ],
     "related": [
@@ -332,6 +382,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "amber-fragrance-oils-al-mutalib",
         "label": "How to choose amber fragrance oils with Al Mutalib Oils"
+      },
+      {
+        "slug": "musk-fragrance-oil-al-mutalib",
+        "label": "Choosing a musk fragrance oil with Al Mutalib Oils"
       }
     ]
   },
@@ -412,6 +466,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-fill-quantity-luzern",
         "label": "How to reconcile fragrance oil fill quantities in a Luzern Aromatics project"
+      },
+      {
+        "slug": "fragrance-oil-pack-component-substitution-luzern",
+        "label": "Approving a packaging component substitution in a Luzern Aromatics project"
       }
     ]
   },
@@ -493,6 +551,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "floral-fragrance-oil-bridal-assortments-maison-grasse",
         "label": "Choosing floral fragrance oils for a bridal assortment with Maison Grasse"
+      },
+      {
+        "slug": "white-floral-fragrance-oils-maison-grasse",
+        "label": "Choosing white floral fragrance oils with Maison Grasse"
       }
     ]
   },
@@ -573,6 +635,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "citrus-fragrance-oil-brief-lusitania",
         "label": "How to write a citrus fragrance oil brief for Lusitânia Botanicals"
+      },
+      {
+        "slug": "herbal-fragrance-oil-brief-lusitania",
+        "label": "How to write a herbal fragrance oil brief for Lusitânia Botanicals"
       }
     ]
   },
@@ -654,6 +720,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "attar-storage-and-rotation-kannauj",
         "label": "How to manage Kannauj Heritage attar storage and stock rotation"
+      },
+      {
+        "slug": "attar-wholesale-assortment-kannauj",
+        "label": "Planning a wholesale Kannauj Heritage attar assortment"
       }
     ]
   },
@@ -734,6 +804,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-slow-moving-assortment-vada",
         "label": "Reviewing slow-moving Vada Oils fragrance oil lines"
+      },
+      {
+        "slug": "fragrance-oil-case-pack-vada",
+        "label": "How to compare Vada Oils fragrance oil case packs"
       }
     ]
   },
@@ -814,6 +888,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-substitution-quote-raesa",
         "label": "How to quote fragrance oil substitutions with Raesa Oils"
+      },
+      {
+        "slug": "fragrance-oil-quote-validity-raesa",
+        "label": "How to handle fragrance oil quote expiry with Raesa Oils"
       }
     ]
   },
@@ -894,6 +972,14 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-retained-reference-samples",
         "label": "How to keep retained fragrance oil samples useful at reorder"
+      },
+      {
+        "slug": "fragrance-oil-sds-ifra-coa",
+        "label": "Fragrance oil SDS, IFRA certificate and batch records explained"
+      },
+      {
+        "slug": "fragrance-oil-price-per-usable-unit",
+        "label": "How to compare fragrance oil prices per usable unit"
       }
     ]
   },
@@ -975,6 +1061,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-label-proof-review",
         "label": "How to review a retail fragrance oil label proof"
+      },
+      {
+        "slug": "fragrance-oil-grievance-traceability",
+        "label": "How to trace and investigate a fragrance oil complaint"
       }
     ]
   }
