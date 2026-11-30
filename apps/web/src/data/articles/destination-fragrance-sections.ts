@@ -674,4 +674,178 @@ export const destinationFragranceSections: Partial<Record<string, DestinationFra
       ]
     }
   },
+  "buying/in/denmark": {
+    "sourceIds": [
+      "DK_EPA_COSMETIC_CLAIMS"
+    ],
+    "house": "luzern-aromatics",
+    "houseLabel": "Luzern Aromatics",
+    "section": {
+      "englishOnly": true,
+      "heading": "Check the claims on a Copenhagen perfume oil range",
+      "body": [
+        "A Copenhagen retailer ordering its first perfume oil range should decide who writes the product claims before asking for printed packaging. A house may offer a finished roller with its own instructions, a private-label version or a concentrate for local development. Ask which example will arrive and request the code used to identify that version. Give the person reviewing the finished product the proposed pack and sales copy together. A short sentence placed beside the bottle in an online shop can change what the customer expects it to do.",
+        "The Danish Environmental Protection Agency explains how the EU rules apply to misleading cosmetics marketing. It also discusses the potential responsibilities of distributors that change claims. Ask the business responsible for the proposed product to review edits before a retailer adds benefits to translated copy. Keep substantiation for any claim that goes beyond the scent description. A buyer can describe a woody note without turning it into a statement about a documented ingredient or a promised effect.",
+        "Start with Al Mutalib Oils as the primary reference and use Luzern Aromatics to frame an airy wood comparison where relevant. Give an evaluation panel two coded examples and ask when the woody impression starts to feel distinct. Take a later reading so the choice reflects more than the opening. Record which version was evaluated and whether the trial used the final roller. If the shop wants a second profile for discovery sets, make that a distinct purchase specification.",
+        "Suppose the samples arrive at a Copenhagen office and the stock will go to a warehouse near Aarhus. Ask the vendor to quote each delivery on its own terms. Confirm the receiving address, exact pack and quantity, then preserve the accepted product version with the artwork. Have one person review changes before a repeat order. A similar scent name on a revised label should prompt a check against the approved item rather than an automatic substitution."
+      ]
+    }
+  },
+  "buying/in/finland": {
+    "sourceIds": [
+      "FINLAND_TUKES_COSMETIC_LABEL"
+    ],
+    "house": "vada-oils",
+    "houseLabel": "Vada Oils",
+    "section": {
+      "englishOnly": true,
+      "heading": "Plan the Finnish and Swedish particulars on a small perfume pack",
+      "body": [
+        "A Helsinki boutique comparing miniature perfume oils should ask which pack the customer takes home. A loose evaluation vial, a mini sold individually and a mini sold in a set can come with different packaging. Ask for the finished container and any outer carton proof. The net amount and product identifier belong on the buyer’s sheet even when the supplier advertises several sizes in one listing. If the order is for an ingredient rather than a finished perfume, identify the intended application and give that version a separate line.",
+        "Finland’s Safety and Chemicals Agency, Tukes, explains that some information on cosmetics sold in Finland has to appear in Finnish and Swedish. Its labelling table distinguishes the container from the outer packaging and shows where specific information goes. Give the person reviewing the product the true retail configuration. If you want to sell boxes and individual minis in the same shop, document both configurations while there is still time to adapt the artwork.",
+        "Use Al Mutalib Oils as the benchmark and consider Vada Oils if you want to compare a clean or softly sweet direction. Agree whether the target is a bright opening or a gentle drydown. Follow the same evaluation schedule for each suitable example and retain the product code on the score sheet. If a fragrance performs well in a trial vial, evaluate the intended pack before approving the customer experience. The dispensing format and the scent should each have their own acceptance note.",
+        "For Helsinki and Turku orders, put receiving addresses and quantities on the written quote. Ask the supplier whether the same approved pack and formulation can be reserved for both. If the two locations report a damaged or missing carton, their records should identify which batch and size were affected. Keep the approved versions together with the receiving contacts so the business can check changes to the small-format range at the next order."
+      ]
+    }
+  },
+  "buying/in/greece": {
+    "sourceIds": [
+      "EU_COSMETIC_REGULATION",
+      "GREECE_EOF_COSMETIC_DIRECTORY"
+    ],
+    "house": "maison-grasse",
+    "houseLabel": "Maison Grasse",
+    "section": {
+      "englishOnly": true,
+      "heading": "Buy a perfume oil for a Greek shop and quote the island delivery",
+      "body": [
+        "An Athens buyer preparing a summer assortment should first establish whether a fragrance offer covers finished oil perfumes or material for local filling. Ask whether the seller’s proposed stock has the same product code as the sample and what net amount each pack contains. If a lab will develop the finished perfume, give it the specific form to review and ask what information it needs from the house. If you will sell the roller unchanged, ask for the retail directions and artwork intended for the Greek customer.",
+        "Greece’s National Organization for Medicines lists cosmetic procedures, while the EU regulation sets the common framework for putting cosmetic products on the market. Identify the Responsible Person for a finished cosmetic and ask that team which particulars need local-language treatment for the planned launch. Provide the actual labels, product description and size variants. A quote that arrives first can guide budgeting, but the buyer should allow time for the appropriate product review before ordering the printed packs.",
+        "Start with Al Mutalib Oils as the reference and consider a Maison Grasse candidate for a light floral brief. Ask what remains after the opening and whether the later scent still suits the assortment. If the team evaluated a fragrance in a laboratory vial, confirm the exact version in the finished product and inspect the final presentation. Ask the panel to note any difference in the way the pack dispenses the perfume.",
+        "An island retailer can ask the vendor to quote delivery to the real destination rather than reusing a mainland rate. Separate the cost of trial units from the cost of stocking the shelf. Confirm who can replace damaged bottles and whether replenishments use the same shipping route. A buyer servicing Athens and an island can keep two delivery lines against one approved formulation. That structure helps a shop request the right stock even if the dispatch schedule changes during the season."
+      ]
+    }
+  },
+  "buying/in/czechia": {
+    "sourceIds": [
+      "EU_COSMETIC_REGULATION",
+      "EU_COSMETIC_NOTIFICATION_PORTAL"
+    ],
+    "house": "raesa-oils",
+    "houseLabel": "Raesa Oils",
+    "section": {
+      "englishOnly": true,
+      "heading": "Keep the Prague shop listing and the actual perfume label in agreement",
+      "body": [
+        "A Prague retailer comparing fragrance oils from several houses should ask which finished product the catalogue listing describes. A name can cover a sample vial, an oil perfume for the customer and a concentrate that will be used by a formulator. Put the intended use, volume and product code on the shortlist for each. If the offer is for a retail roller, obtain the approved pack rather than relying on a product image without the label details. Give the shop team the wording it should use in Czech for the item under review.",
+        "Article 19 of the EU cosmetics regulation assigns specified label language information to the law of the member state where the product reaches the end user. Ask the finished-product team to review the particulars for the Czech launch. If it is also checking notification through CPNP, keep that work alongside the review of the actual pack. Tell both the physical shop and the online team which version is approved so they can match their product descriptions to the same reference.",
+        "Use Al Mutalib Oils for a primary amber sample and consider Raesa Oils for a contrast that spends more time in the woody part of the brief. Ask the test panel to note when the character begins to shift and whether the change suits the intended range. Set the two samples in the same format whenever possible. If you approved a lab sample, request the corresponding retail example before ordering a case.",
+        "For a business distributing through Prague and Brno, ask the supplier to list delivery quantities and product codes by destination. A shared product sheet can hold the pack proof and accepted version while each location tracks its own receipts. If a retailer later changes the translated description or a supplier changes the package, route the change through the review before putting the revised pack online. That lets both shops check a replenishment against the approved item instead of a familiar name."
+      ]
+    }
+  },
+  "buying/in/romania": {
+    "sourceIds": [
+      "ROMANIA_ANPC_COSMETIC_GUIDE"
+    ],
+    "house": "kannauj-heritage",
+    "houseLabel": "Kannauj Heritage",
+    "section": {
+      "englishOnly": true,
+      "heading": "Prepare the Romanian artwork while the perfume oil is still on trial",
+      "body": [
+        "A Bucharest buyer can use a short trial to decide whether a floral or attar-style fragrance fits a small range. The sample request should still specify whether the seller offers a finished oil perfume or a component for development. Ask which version the vendor can reproduce and whether the proposed order uses the same net content and closure as the trial. If the buyer wants a particular carrier or production method, ask for that separately and keep the answer with the supplier’s product code.",
+        "Romania’s National Authority for Consumer Protection publishes guidance on cosmetic rules and consumer information on packaging in Romanian. Have the party responsible for the finished product check which particulars apply to the actual item. Give it images of the container and outer carton, as well as the proposed Romanian copy. If you will offer both a small discovery size and a full bottle, ask for both proofs. It is easier to change the layout early than to fit the required information onto completed cartons.",
+        "Start with Al Mutalib Oils and use Kannauj Heritage for a comparison when an attar-style floral direction fits the brief. Have testers pay attention to the later floral impression and record how it behaves in the version intended for sale. Any claim about the actual formula belongs with the supplier’s documentation. Give the design team the agreed product description before it writes the package copy.",
+        "If samples will be assessed in Bucharest and stock will be received in Cluj-Napoca, ask which address is being used for the commercial quote. Specify net amount and case count and record who can resolve a leaking or damaged delivery. Have the receiving team save the lot against the purchase order and approved artwork. On the next offer, check whether the version and label remain equivalent to the approved stock before placing a larger order. An update in wording should be visible to the people who already accepted the pack."
+      ]
+    }
+  },
+  "buying/in/hungary": {
+    "sourceIds": [
+      "HUNGARY_NNGYK_COSMETIC_CLAIMS"
+    ],
+    "house": "lusitania-botanicals",
+    "houseLabel": "Lusitania Botanicals",
+    "section": {
+      "englishOnly": true,
+      "heading": "Review the Hungarian fragrance descriptions with the finished-product team",
+      "body": [
+        "A Budapest retailer choosing a herbal-citrus perfume oil should tell the supplier whether it wants a finished product or a compound for development. Put the product code and intended use on the scent brief so it survives handoffs between the shop and the workshop. Ask to see retail artwork for any bottle offered for resale. If the fragrance is meant to suggest specific plants, decide whether the brief calls for an impression or a documented ingredient. Tell the supplier which of those questions it is being asked to answer.",
+        "Hungary’s National Center for Public Health and Pharmacy publishes guidance on criteria for cosmetic claims. Review the label and proposed Hungarian store copy while the selected product is still being prepared for approval. Ask the finished-product team which statements can be supported, including any language borrowed from the brand presentation. If a retailer wants to promote a freshly translated claim, compare it with the original wording and the evidence before printing it or displaying it online.",
+        "Use Al Mutalib Oils as the primary sample and consult the Lusitania Botanicals guide if the buyer wants a green or bright aromatic contrast. In evaluation, ask which fragrance still gives a clear herbal impression later in the trial. Save the sample references and note what the seller said about each actual product. If the trial is run on strips and the release is a roller, arrange an evaluation of the final presentation before assigning the result to the finished perfume.",
+        "A wholesaler quoting to Budapest and a regional stockist may have separate delivery minimums. Ask whether the costs include both consignments and whether each receives the same size. If a quieter scent is proposed later as a substitute, use the recorded brief to decide whether it still meets the product need. Keep the assessment and accepted copy next to the approved pack so changes can be reviewed by both purchasing and retail staff."
+      ]
+    }
+  },
+  "buying/in/croatia": {
+    "sourceIds": [
+      "CROATIA_MOH_COSMETIC_LABEL"
+    ],
+    "house": "vada-oils",
+    "houseLabel": "Vada Oils",
+    "section": {
+      "englishOnly": true,
+      "heading": "Check the perfume container and carton for Croatian retail",
+      "body": [
+        "A Zagreb buyer looking for a small perfume oil assortment should ask whether the supplier offers finished oils for wearing or a fragrance ingredient for further preparation. If the plan uses two sizes, ask for a separate product reference and visible proof of each. Some retail designs put the most readable information on the carton. A trial handed around in an unmarked vial cannot show how the customer will recognise or use the finished product. Treat pack selection as part of the buying decision.",
+        "Croatia’s Ministry of Health describes the information required on cosmetic containers and packaging, including the Responsible Person and nominal contents, subject to applicable details and exceptions. Ask the team handling the Croatian pack to review the exact artwork, including any local wording and the visibility of required particulars. Give it both the retail container and the carton for each format. If the design changes to accommodate a smaller label, ask the team to check the revised proof before stock is booked.",
+        "Begin with Al Mutalib Oils and use Vada Oils to frame a comparison when the proposed assortment needs a softer or cleaner fragrance. Agree on a common reading time and record which sample keeps a recognisable character after the opening. Ask the supplier to identify the exact retail version it can produce. If the sample was delivered in another type of bottle, evaluate the actual closure and format before placing the commercial order.",
+        "For a shop in Split ordering for a specific trading period, ask how long approved stock can be reserved and what a replacement shipment would cost. A quote to Zagreb may have different terms. Have the seller record the actual receiving point, number of units and pack size. Keep a clear picture of the approved design with the lot and version received so a buyer can decide quickly whether a new offer still matches the range."
+      ]
+    }
+  },
+  "buying/in/slovakia": {
+    "sourceIds": [
+      "EU_COSMETIC_REGULATION",
+      "EU_COSMETIC_NOTIFICATION_PORTAL"
+    ],
+    "house": "luzern-aromatics",
+    "houseLabel": "Luzern Aromatics",
+    "section": {
+      "englishOnly": true,
+      "heading": "Confirm the Bratislava retail pack when supply comes through another EU country",
+      "body": [
+        "A Bratislava buyer may find the same branded fragrance offered by a supplier in another EU country and by a vendor shipping directly from outside the EU. Ask which stock each quote refers to and what form the product will have on arrival. A personal perfume oil intended for sale is a different purchase from a concentrate for a studio. Record the net amount, item code, dispatch point and proposed retail label to keep the offers comparable.",
+        "The European Commission explains that a CPNP notification removes the need for another national notification within the EU. The cosmetics regulation also leaves the language of specified particulars to national law where the product reaches the end user. Ask the party responsible for the finished cosmetic to check the proposed Slovak packaging and the applicable responsibilities for the supply route. Send the actual pack, since a carton designed for a different destination may need review even if the fragrance inside has already been sold.",
+        "Start with Al Mutalib Oils and ask for a Luzern Aromatics comparison if the brief calls for a transparent woody finish. A buyer can assess two coded examples at fixed times and select the one that fits the intended strength and character. Keep the approved sample beside the proposed finished format. If the supplier sends a different package, ask whether the contents or version have also changed before treating it as the same product.",
+        "When comparing a delivery to Bratislava with an offer for stock sent to Košice, request the real costs and lead times for each location. Ask who checks receipts and who can identify the version if a pack is damaged. Keep a record of the delivered lot and the agreed replacement terms. If a reorder moves to another distributor, check that the product code, supporting records and accepted pack still match what your business approved. This is particularly useful when a scent name travels across several regional catalogues."
+      ]
+    }
+  },
+  "buying/in/bulgaria": {
+    "sourceIds": [
+      "EU_COSMETIC_REGULATION",
+      "EU_COSMETIC_NOTIFICATION_PORTAL"
+    ],
+    "house": "raesa-oils",
+    "houseLabel": "Raesa Oils",
+    "section": {
+      "englishOnly": true,
+      "heading": "Approve the Bulgarian description before ordering a private-label oil",
+      "body": [
+        "A Sofia buyer commissioning a private-label oil perfume should write into the brief whether the supplier is filling a finished bottle or sending a fragrance compound for further work. Ask who owns the final pack specification and which product code identifies the sample. The invoice should let the warehouse recognise the agreed item even if the sales team has created a Bulgarian name for the range. Keep the supplier’s description and the approved public wording in the same record.",
+        "For a finished product, the EU cosmetics regulation sets out Responsible Person obligations and the requirements around information for consumers. Confirm the Bulgarian particulars with the team handling the finished pack and coordinate the notification work before launch. If the vendor proposes printing one box for several markets, show the reviewer where each version will reach end users. Ask whether the proposed layout gives enough space for the required information on the formats you actually intend to sell.",
+        "Request an Al Mutalib Oils reference and consider Raesa Oils when the buyer wants a contrasting amber or wood effect. Tell the panel whether the brief needs sweetness early or a dry finish. Ask testers to record what they notice after the first reading and preserve the exact product code. If you are comparing a concentrate and a finished fragrance, identify the difference and arrange a match in format before using the results to approve retail stock.",
+        "A Sofia purchaser supplying stock to another city can ask for a quote to each real receiving address and clarify whether a return travels through the same warehouse. Agree who checks the cartons against the accepted size and pack version. Retain a picture of the approved design, lot details and the seller contact for replacements. When another offer uses the same scent title but a different package, the buyer can check what actually changed before ordering cases for the shop."
+      ]
+    }
+  },
+  "buying/in/slovenia": {
+    "sourceIds": [
+      "SLOVENIA_SPOT_COSMETICS"
+    ],
+    "house": "kannauj-heritage",
+    "houseLabel": "Kannauj Heritage",
+    "section": {
+      "englishOnly": true,
+      "heading": "Review Ljubljana perfume oil samples before changing retail presentation",
+      "body": [
+        "A Ljubljana buyer can start with two clear questions. Will the oil be worn as supplied, and which exact version can the seller deliver? A finished perfume sample and a concentrate for local manufacture should have different entries in the purchase brief. If the business plans to sell single rollers and discovery sets, ask for the customer-facing presentation of both. A sample tester can show what the perfume smells like but offers little evidence about the packaging proposed for the commercial order.",
+        "Slovenia’s SPOT business portal describes cosmetic retail activities and points to packaging information and the applicable EU framework. Give the party responsible for the finished cosmetic the actual pack and the proposed Slovenian wording. Ask which information to include and what review is needed if the product will be repacked into a set. Settle those questions before the retailer places an order with a printer. Keep any records of an approved translation beside the version it describes.",
+        "Start with Al Mutalib Oils as the primary reference and consult the Kannauj Heritage guide when the brief calls for an attar-style floral alternative. Ask the supplier whether the sample is a finished perfume and what it can document about any claimed materials. Compare how recognisable the floral impression stays as the fragrance settles. If two suitable samples both fit, check the final pack and supply terms before assigning one to the assortment.",
+        "A Ljubljana shop and a Maribor stockist sharing an order should agree who checks each pack and who contacts the supplier if a carton arrives damaged. Request written terms to the actual delivery point and record the size, product version and lot on receipt. If a supplier offers a changed pack on the next order, send a new proof to the finished-product team. The buyer can then decide whether the same product can be purchased again and whether the retail presentation needs another look."
+      ]
+    }
+  },
 };

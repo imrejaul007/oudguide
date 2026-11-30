@@ -19,6 +19,69 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "DK_EPA_COSMETIC_CLAIMS": {
+    "id": "DK_EPA_COSMETIC_CLAIMS",
+    "label": "Misleading marketing of cosmetics",
+    "publisher": "Danish Environmental Protection Agency",
+    "url": "https://eng.mst.dk/chemicals/chemicals-in-products/chemical-legislation/fact-sheets-on-legislation/fact-sheet-misleading-marketing-of-cosmetics-1",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains cosmetics marketing and distributor responsibilities. It does not validate a particular product or package.",
+    "kind": "regulatory"
+  },
+  "FINLAND_TUKES_COSMETIC_LABEL": {
+    "id": "FINLAND_TUKES_COSMETIC_LABEL",
+    "label": "Labelling of cosmetics",
+    "publisher": "Finnish Safety and Chemicals Agency",
+    "url": "https://tukes.fi/chemicals/cosmetics/labelling-of-cosmetics",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains Finnish and Swedish label particulars. It does not validate a particular product or package.",
+    "kind": "regulatory"
+  },
+  "GREECE_EOF_COSMETIC_DIRECTORY": {
+    "id": "GREECE_EOF_COSMETIC_DIRECTORY",
+    "label": "Production and distribution permit directory",
+    "publisher": "Greek National Organization for Medicines",
+    "url": "https://www.eof.gr/en/%CE%AC%CE%B4%CE%B5%CE%B9%CE%B1-%CE%B4%CF%85%CE%BD%CE%B1%CF%84%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82-%CF%80%CE%B1%CF%81%CE%B1%CE%B3%CF%89%CE%B3%CE%AE%CF%82-%CE%B4%CE%B9%CE%B1%CE%BA%CE%AF%CE%BD%CE%B7-2/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Identifies an official resource for cosmetic procedures. It does not validate a particular product or package.",
+    "kind": "regulatory"
+  },
+  "ROMANIA_ANPC_COSMETIC_GUIDE": {
+    "id": "ROMANIA_ANPC_COSMETIC_GUIDE",
+    "label": "Guide to cosmetics regulation",
+    "publisher": "Romanian National Authority for Consumer Protection",
+    "url": "https://anpc.ro/wp-content/uploads/2025/06/Ghid-Produse-Cosmetice-1.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains Romanian packaging particulars. It does not validate a particular product or package.",
+    "kind": "regulatory"
+  },
+  "HUNGARY_NNGYK_COSMETIC_CLAIMS": {
+    "id": "HUNGARY_NNGYK_COSMETIC_CLAIMS",
+    "label": "Guidance on criteria for cosmetic claims",
+    "publisher": "Hungarian National Center for Public Health and Pharmacy",
+    "url": "https://nngyk.gov.hu/dokumentumok/kozegeszsegugyi_foosztaly/%C3%BAtmutat%C3%B3_a_kozmetikai_term%C3%A9kekre_vonatkoz%C3%B3_%C3%A1ll%C3%ADt%C3%A1sok_krit%C3%A9riumair%C3%B3l.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes criteria for cosmetic claims. It does not validate a particular product or package.",
+    "kind": "regulatory"
+  },
+  "CROATIA_MOH_COSMETIC_LABEL": {
+    "id": "CROATIA_MOH_COSMETIC_LABEL",
+    "label": "Cosmetic packaging and labels",
+    "publisher": "Croatian Ministry of Health",
+    "url": "https://zdravstvo.gov.hr/o-ministarstvu/djelokrug-1297/sanitarna-inspekcija/predmeti-opce-uporabe-i-zastita-od-buke/kozmeticki-proizvodi-1832/sadrzaj-i-nacin-deklariranja-kozmetickih-proizvoda/2741?big=1",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes information on cosmetic containers and packaging. It does not validate a particular product or package.",
+    "kind": "regulatory"
+  },
+  "SLOVENIA_SPOT_COSMETICS": {
+    "id": "SLOVENIA_SPOT_COSMETICS",
+    "label": "Cosmetic retail guidance",
+    "publisher": "Slovenia SPOT business portal",
+    "url": "https://spot.gov.si/sl/dejavnosti-in-poklici/dejavnosti/trgovina-na-drobno-s-kozmeticnimi-izdelki",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes cosmetic retail and packaging requirements. It does not validate a particular product or package.",
+    "kind": "regulatory"
+  },
   "TURKIYE_COSMETIC_RULES": {
     "id": "TURKIYE_COSMETIC_RULES",
     "label": "Cosmetic products sectoral guide",
