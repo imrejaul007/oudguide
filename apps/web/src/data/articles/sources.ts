@@ -442,6 +442,15 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     "scope": "Explains the US Hazard Communication Standard safety data sheet format. It does not establish the hazards or handling requirements of a specific fragrance mixture.",
     "kind": "regulatory"
   },
+  "IFRA_GOOD_OPERATING_PRACTICES": {
+    "id": "IFRA_GOOD_OPERATING_PRACTICES",
+    "label": "IFRA recommendations for good operating practices",
+    "publisher": "International Fragrance Association",
+    "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/ifra-code-of-practice/ifra-recommendations-for-good-operating-practices",
+    "retrievedOn": "2026-11-30",
+    "scope": "Discusses identifying quality assurance samples, keeping records and using acceptance specifications. It does not establish how any particular supplier actually operates.",
+    "kind": "primary"
+  },
   "AROMA_SOUQ_FRAGRANCE_OILS": {
     "id": "AROMA_SOUQ_FRAGRANCE_OILS",
     "label": "Fragrance oils collection",
