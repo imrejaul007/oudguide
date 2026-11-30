@@ -438,6 +438,56 @@ export const aromaSouqFragranceOilGuides: Article[] = [
         "slug": "fragrance-oil-supplier-scorecard",
         "label": "How to review fragrance oil supplier performance after three orders",
         "blurb": "Track whether the supplier delivered the approved item and quantity, resolved discrepancies and supported a repeatable buying decision."
+      },
+      {
+        "slug": "smoky-fragrance-oil-al-mutalib",
+        "label": "Comparing smoky fragrance oils with Al Mutalib Oils",
+        "blurb": "Describe the kind of smoke you want, its intensity and the stage at which it should appear, then verify the product and use separately."
+      },
+      {
+        "slug": "private-label-fragrance-run-scheduling-luzern",
+        "label": "Scheduling a private-label fragrance oil run with Luzern Aromatics",
+        "blurb": "Plan backward from usable finished stock and identify which fragrance, component and approval milestones govern the run."
+      },
+      {
+        "slug": "iris-fragrance-oil-maison-grasse",
+        "label": "How to choose an iris-style fragrance oil with Maison Grasse",
+        "blurb": "Compare dry, cosmetic and floral iris impressions separately and verify any claim about the actual raw material."
+      },
+      {
+        "slug": "lavender-fragrance-oil-lusitania",
+        "label": "How to write a lavender fragrance oil brief for Lusitânia Botanicals",
+        "blurb": "Describe the intended lavender impression in terms of freshness, herbal sharpness and drydown, and verify any ingredient statement independently."
+      },
+      {
+        "slug": "khus-attar-buying-kannauj",
+        "label": "How to evaluate a khus-style attar with Kannauj Heritage",
+        "blurb": "Compare earthy, root-like and grassy effects, then verify any actual vetiver ingredient or preparation claim before ordering."
+      },
+      {
+        "slug": "fragrance-oil-tier-prices-vada",
+        "label": "How to compare fragrance oil quantity tiers from Vada Oils",
+        "blurb": "Use the actual pack increments, planned use and total delivery cost to decide whether a larger quantity tier makes commercial sense."
+      },
+      {
+        "slug": "fragrance-oil-return-authorisation-raesa",
+        "label": "How to handle a fragrance oil return authorisation with Raesa Oils",
+        "blurb": "Get the seller’s written instructions for eligible goods before arranging a return, then track receipt and the agreed resolution."
+      },
+      {
+        "slug": "fragrance-oil-purchase-order-amendments",
+        "label": "How to amend a fragrance oil purchase order without losing the approved scope",
+        "blurb": "Identify the changed line, recheck any approvals it affects and issue a single revised instruction before dispatch."
+      },
+      {
+        "slug": "fragrance-oil-lot-traceability-handoff",
+        "label": "Designing a fragrance oil lot traceability handoff",
+        "blurb": "Connect the supplier’s lot, accepted quantity and internal use or sale so later questions can be traced to the relevant goods."
+      },
+      {
+        "slug": "fragrance-oil-trial-readout",
+        "label": "How to write a fragrance oil trial readout for purchasing",
+        "blurb": "Turn sample observations into a concise reasoned decision with product identifiers, the evidence reviewed and the immediate commercial next step."
       }
     ],
     "related": [
@@ -548,6 +598,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "rose-oud-fragrance-oil-al-mutalib",
         "label": "How to choose rose and oud fragrance oils with Al Mutalib Oils"
+      },
+      {
+        "slug": "smoky-fragrance-oil-al-mutalib",
+        "label": "Comparing smoky fragrance oils with Al Mutalib Oils"
       }
     ]
   },
@@ -644,6 +698,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-contract-filler-luzern",
         "label": "How to brief a contract filler on a Luzern Aromatics fragrance project"
+      },
+      {
+        "slug": "private-label-fragrance-run-scheduling-luzern",
+        "label": "Scheduling a private-label fragrance oil run with Luzern Aromatics"
       }
     ]
   },
@@ -741,6 +799,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "orange-blossom-fragrance-oil-maison-grasse",
         "label": "How to choose an orange blossom fragrance oil with Maison Grasse"
+      },
+      {
+        "slug": "iris-fragrance-oil-maison-grasse",
+        "label": "How to choose an iris-style fragrance oil with Maison Grasse"
       }
     ]
   },
@@ -837,6 +899,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "forest-fragrance-oil-brief-lusitania",
         "label": "Writing a forest fragrance oil brief for Lusitânia Botanicals"
+      },
+      {
+        "slug": "lavender-fragrance-oil-lusitania",
+        "label": "How to write a lavender fragrance oil brief for Lusitânia Botanicals"
       }
     ]
   },
@@ -934,6 +1000,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "sandalwood-style-attar-kannauj",
         "label": "How to evaluate a sandalwood-style attar with Kannauj Heritage"
+      },
+      {
+        "slug": "khus-attar-buying-kannauj",
+        "label": "How to evaluate a khus-style attar with Kannauj Heritage"
       }
     ]
   },
@@ -1030,6 +1100,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-sample-fees-vada",
         "label": "How to compare sample fees for a Vada Oils fragrance enquiry"
+      },
+      {
+        "slug": "fragrance-oil-tier-prices-vada",
+        "label": "How to compare fragrance oil quantity tiers from Vada Oils"
       }
     ]
   },
@@ -1126,6 +1200,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-backorders-raesa",
         "label": "How to manage a Raesa Oils fragrance oil backorder"
+      },
+      {
+        "slug": "fragrance-oil-return-authorisation-raesa",
+        "label": "How to handle a fragrance oil return authorisation with Raesa Oils"
       }
     ]
   },
@@ -1238,6 +1316,14 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-supplier-scorecard",
         "label": "How to review fragrance oil supplier performance after three orders"
+      },
+      {
+        "slug": "fragrance-oil-purchase-order-amendments",
+        "label": "How to amend a fragrance oil purchase order without losing the approved scope"
+      },
+      {
+        "slug": "fragrance-oil-trial-readout",
+        "label": "How to write a fragrance oil trial readout for purchasing"
       }
     ]
   },
@@ -1335,6 +1421,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-comparing-return-terms",
         "label": "How to compare fragrance oil return and replacement terms"
+      },
+      {
+        "slug": "fragrance-oil-lot-traceability-handoff",
+        "label": "Designing a fragrance oil lot traceability handoff"
       }
     ]
   }
