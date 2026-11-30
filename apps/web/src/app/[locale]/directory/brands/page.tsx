@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { aromaOudCollection, oudBrands } from '@/data/oud-brands';
 import { fragranceResearchEdition } from '@/data/articles/fragrance-research-edition';
 import { fragranceShoppingEdition } from '@/data/articles/fragrance-shopping-edition';
+import { fragranceTraditionsEdition } from '@/data/articles/fragrance-traditions-edition';
 import { fragranceHouseGuides } from '@/data/articles/fragrance-house-guides';
 import { fragranceBuyerEvidenceEdition } from '@/data/articles/fragrance-buyer-evidence-edition';
 import { fragranceOilBrands, fragranceOilCollection } from '@/data/fragrance-oil-brands';
@@ -92,7 +93,7 @@ export default async function OudBrandsPage({ params }: Props) {
             {fragranceHouseGuides.filter(({ slug }) => !fragranceOilBrands.some((brand) => brand.guide === slug)).map(({ slug, title }) => (
               <li key={slug}><Link href={`/en/guides/${slug}`} lang="en">{title}</Link></li>
             ))}
-            {Object.entries({ ...fragranceBuyerEvidenceEdition, ...fragranceResearchEdition, ...fragranceShoppingEdition }).map(([slug, guide]) => (
+            {Object.entries({ ...fragranceBuyerEvidenceEdition, ...fragranceResearchEdition, ...fragranceShoppingEdition, ...fragranceTraditionsEdition }).map(([slug, guide]) => (
               <li key={slug}><Link href={`/en/guides/${slug}`} lang="en">{guide.title}</Link></li>
             ))}
           </ul>

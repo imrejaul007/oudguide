@@ -19,6 +19,114 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "AGARWOOD_HISTORICAL_TRADE": {
+    "id": "AGARWOOD_HISTORICAL_TRADE",
+    "label": "History of Use and Trade of Agarwood",
+    "publisher": "Economic Botany",
+    "url": "https://doi.org/10.1007/s12231-018-9408-4",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides historical context for the use and trade of agarwood. It does not establish the contents, condition or suitability of a particular catalog product.",
+    "kind": "tertiary"
+  },
+  "JAPAN_SHOSOIN_EXHIBITION": {
+    "id": "JAPAN_SHOSOIN_EXHIBITION",
+    "label": "Shōsōin treasures exhibition",
+    "publisher": "Tokyo National Museum",
+    "url": "https://www.tnm.jp/modules/r_free_page/index.php?id=1968&lang=en",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents a museum exhibition and its historical context. It does not establish the contents, condition or suitability of a particular catalog product.",
+    "kind": "primary"
+  },
+  "JAPAN_AGARWOOD_OBJECT": {
+    "id": "JAPAN_AGARWOOD_OBJECT",
+    "label": "Agarwood incense",
+    "publisher": "National Institutes for Cultural Heritage, Japan",
+    "url": "https://emuseum.nich.go.jp/detail?content_base_id=100691&content_part_id=0&content_pict_id=0&langId=en",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes a particular collection object. It does not establish the contents, condition or suitability of a particular catalog product.",
+    "kind": "primary"
+  },
+  "JAPAN_INCENSE_HISTORY": {
+    "id": "JAPAN_INCENSE_HISTORY",
+    "label": "Study of Japanese fragrant-wood appreciation",
+    "publisher": "J-STAGE",
+    "url": "https://www.jstage.jst.go.jp/article/shageido/2022/9/2022_55/_pdf/-char/ja",
+    "retrievedOn": "2026-11-30",
+    "scope": "Examines the development of forms of fragrant-wood appreciation. It does not establish the contents, condition or suitability of a particular catalog product.",
+    "kind": "tertiary"
+  },
+  "MET_SONG_INCENSE_BURNER": {
+    "id": "MET_SONG_INCENSE_BURNER",
+    "label": "Song dynasty incense burner, object 2018.859",
+    "publisher": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/815861",
+    "retrievedOn": "2026-11-30",
+    "scope": "Identifies a surviving incense burner and its period. It does not establish the contents, condition or suitability of a particular catalog product.",
+    "kind": "primary"
+  },
+  "NMH_CHINESE_INCENSE": {
+    "id": "NMH_CHINESE_INCENSE",
+    "label": "Traditional Chinese Incense Culture exhibition",
+    "publisher": "National Museum of History",
+    "url": "https://event.culture.tw/mocweb/reg/NMH/ExhibitionDetail.init.ctr?actId=00721&request_locale=en&useLanguage=en",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes the subject of an exhibition on Chinese incense heritage. It does not establish the contents, condition or suitability of a particular catalog product.",
+    "kind": "primary"
+  },
+  "BDK_LOTUS_SUTRA": {
+    "id": "BDK_LOTUS_SUTRA",
+    "label": "The Lotus Sutra, English translation",
+    "publisher": "Bukkyo Dendo Kyokai",
+    "url": "https://www.bdk.or.jp/document/dgtl-dl/dBET_T0262_LotusSutra_2007.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides the translation used to discuss literary references to fragrant woods. It does not establish the contents, condition or suitability of a particular catalog product.",
+    "kind": "primary"
+  },
+  "DILA_INCENSE_GLOSSARY": {
+    "id": "DILA_INCENSE_GLOSSARY",
+    "label": "Glossaries for Buddhist Studies",
+    "publisher": "Dharma Drum Institute of Liberal Arts",
+    "url": "https://glossaries.dila.edu.tw/search?g=KDR&term=%E6%9C%A8%E8%9C%9C",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides a reference for the historical fragrance terminology. It does not establish the contents, condition or suitability of a particular catalog product.",
+    "kind": "tertiary"
+  },
+  "TRIPURA_AGARWOOD_POLICY": {
+    "id": "TRIPURA_AGARWOOD_POLICY",
+    "label": "Tripura Agarwood Policy 2021",
+    "publisher": "Government of Tripura",
+    "url": "https://static.investindia.gov.in/s3fs-public/2022-12/Tripura%20Agarwood%20Policy%202021%20Final.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents a state policy from 2021. It does not establish the contents, condition or suitability of a particular catalog product.",
+    "kind": "regulatory"
+  },
+  "SAHIH_MUSLIM_INCENSE": {
+    "id": "SAHIH_MUSLIM_INCENSE",
+    "label": "Sahih Muslim 2254, report of Nāfiʿ",
+    "publisher": "Sunnah.com",
+    "url": "https://sunnah.com/muslim/40/23",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides the cited report about Ibn ʿUmar and incense. It does not establish the contents, condition or suitability of a particular catalog product.",
+    "kind": "primary"
+  },
+  "SAUDI_MAAMOOL_PROSPECTUS": {
+    "id": "SAUDI_MAAMOOL_PROSPECTUS",
+    "label": "Issuer prospectus describing Maamool",
+    "publisher": "Saudi Exchange",
+    "url": "https://www.saudiexchange.sa/Resources/IPO/PDF/IPO_ENG_2024-08-21_16-03-43_1.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Supplies an example of commercial terminology used by an issuer. It does not establish the contents, condition or suitability of a particular catalog product.",
+    "kind": "primary"
+  },
+  "AGARWOOD_BOTANICAL_REVIEW": {
+    "id": "AGARWOOD_BOTANICAL_REVIEW",
+    "label": "Agarwood: a review",
+    "publisher": "Blumea, Naturalis Biodiversity Center",
+    "url": "https://repository.naturalis.nl/document/571032",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides background on agarwood-producing plants and their uses. It does not establish the contents, condition or suitability of a particular catalog product.",
+    "kind": "tertiary"
+  },
   "NPS_MUSEUM_RECORDS": {
     "id": "NPS_MUSEUM_RECORDS",
     "label": "Museum Handbook, Part II: Museum Records",

@@ -3,6 +3,7 @@ import { agarwoodOriginAtlasEdition } from './agarwood-origin-atlas-edition.ts';
 import { oudCutsAndGradesEdition } from './oud-cuts-and-grades-edition.ts';
 import { fragranceResearchEdition } from './fragrance-research-edition.ts';
 import { fragranceShoppingEdition } from './fragrance-shopping-edition.ts';
+import { fragranceTraditionsEdition } from './fragrance-traditions-edition.ts';
 import { fragranceBuyerEvidenceEdition } from './fragrance-buyer-evidence-edition.ts';
 import { fragranceProcurementEdition } from './fragrance-procurement-edition.ts';
 import { gccMarketEdition } from './gcc-market-edition.ts';
@@ -19,5 +20,6 @@ export const englishArticleEditions: Partial<Record<string, EnglishArticleEditio
   ...fragranceBuyerEvidenceEdition,
   ...fragranceResearchEdition,
   ...fragranceShoppingEdition,
+  ...fragranceTraditionsEdition,
   ...oudCutsAndGradesEdition,
 };
