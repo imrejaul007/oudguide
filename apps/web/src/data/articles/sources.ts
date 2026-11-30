@@ -451,6 +451,15 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     "scope": "Discusses identifying quality assurance samples, keeping records and using acceptance specifications. It does not establish how any particular supplier actually operates.",
     "kind": "primary"
   },
+  "HEALTH_CANADA_COSMETIC_LABELLING": {
+    "id": "HEALTH_CANADA_COSMETIC_LABELLING",
+    "label": "Cosmetic advertising, labelling and ingredients",
+    "publisher": "Health Canada",
+    "url": "https://www.canada.ca/en/health-canada/services/cosmetics/cosmetic-advertising-labelling-ingredients.html",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes Canadian cosmetic labelling and fragrance allergen disclosure. It does not establish what a particular formula contains or whether its label meets applicable requirements.",
+    "kind": "regulatory"
+  },
   "AROMA_SOUQ_FRAGRANCE_OILS": {
     "id": "AROMA_SOUQ_FRAGRANCE_OILS",
     "label": "Fragrance oils collection",
