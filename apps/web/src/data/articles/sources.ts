@@ -19,6 +19,51 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "ICC_TRADE_TERMS": {
+    "id": "ICC_TRADE_TERMS",
+    "label": "Incoterms rules",
+    "publisher": "International Chamber of Commerce",
+    "url": "https://iccwbo.org/business-solutions/incoterms-rules/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains standardized delivery terms. It does not verify the terms, contents or evidence of a particular offer.",
+    "kind": "primary"
+  },
+  "FDA_COSMETIC_GMP_GUIDE": {
+    "id": "FDA_COSMETIC_GMP_GUIDE",
+    "label": "Cosmetic GMP guidelines and inspection checklist",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://www.fda.gov/cosmetics/cosmetics-guidance-documents/good-manufacturing-practice-gmp-guidelinesinspection-checklist-cosmetics",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides context on manufacturing records and controls. It does not verify the terms, contents or evidence of a particular offer.",
+    "kind": "regulatory"
+  },
+  "VIETNAM_DISTILLATION_STUDY": {
+    "id": "VIETNAM_DISTILLATION_STUDY",
+    "label": "Isolation and compound identification of agarwood oils from Aquilaria crassna",
+    "publisher": "Processes",
+    "url": "https://www.mdpi.com/2227-9717/7/7/432",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents analyzed samples from three Vietnamese locations. It does not verify the terms, contents or evidence of a particular offer.",
+    "kind": "primary"
+  },
+  "CITES_DATABASE_ENTRY": {
+    "id": "CITES_DATABASE_ENTRY",
+    "label": "CITES Trade Database and download guidance",
+    "publisher": "CITES and UNEP-WCMC",
+    "url": "https://trade.cites.org/en/cites_trade/download",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides reported trade data and background on interpreting it. It does not verify the terms, contents or evidence of a particular offer.",
+    "kind": "primary"
+  },
+  "DALTON_ADAPTATION": {
+    "id": "DALTON_ADAPTATION",
+    "label": "Psychophysical and behavioral characteristics of olfactory adaptation",
+    "publisher": "Pamela Dalton",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10944515/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Reviews how perception can change during odor exposure. It does not verify the terms, contents or evidence of a particular offer.",
+    "kind": "tertiary"
+  },
   "DUBAI_OUD_BAKHOOR": {
     "id": "DUBAI_OUD_BAKHOOR",
     "label": "Scents of tradition: oud and bakhoor",

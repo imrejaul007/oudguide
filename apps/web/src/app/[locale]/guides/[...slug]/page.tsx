@@ -27,6 +27,7 @@ import { pick } from '@/lib/copy/policy';
 import { resolveSources } from '@/data/articles/sources';
 import { oudBrands } from '@/data/oud-brands';
 import { englishArticleEditions } from '@/data/articles/english-editions';
+import { fragranceProcurementEdition } from '@/data/articles/fragrance-procurement-edition';
 import { agarwoodOriginAtlasEdition } from '@/data/articles/agarwood-origin-atlas-edition';
 import {
   lineageFor,
@@ -131,6 +132,8 @@ export default async function GuideArticlePage({
 /* ==========================================================================
    A reviewed article
    ========================================================================== */
+
+const fragranceProcurementSlugs = new Set(Object.keys(fragranceProcurementEdition));
 
 /** The atlas edition supersedes the questions from the older English treatments. */
 function articleFaq(article: NonNullable<ReturnType<typeof getArticle>>, isAr: boolean) {
@@ -519,7 +522,13 @@ function ReviewedArticle({
       )}
 
       {!isAr && englishArticleEditions[article.slug] && (
-        <p><Link href={`/${locale}/directory/brands`}>Browse the oud brand directory</Link></p>
+        <p>
+          {fragranceProcurementSlugs.has(article.slug) ? (
+            <Link href={`/${locale}/directory/brands#fragrance-oils`}>Browse the fragrance oil brands</Link>
+          ) : (
+            <Link href={`/${locale}/directory/brands`}>Browse the oud brand directory</Link>
+          )}
+        </p>
       )}
 
       {/* RELATED — resolved against the content layer, so no broken targets */}

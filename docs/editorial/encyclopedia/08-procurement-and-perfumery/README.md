@@ -1,6 +1,6 @@
 # Oud procurement and perfumery
 
-Ten English editorial drafts for existing OudGuide guides. Counts include body copy and subheadings, excluding metadata, source lists and link destinations.
+Ten original English manuscripts for existing OudGuide guides. The integrated edition adds updated sources and fragrance house purchasing examples. Counts include body copy and subheadings, excluding metadata, source lists and link destinations.
 
 | Article | Body words |
 |---|---:|
