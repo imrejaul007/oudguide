@@ -19,6 +19,96 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "TURKIYE_COSMETIC_RULES": {
+    "id": "TURKIYE_COSMETIC_RULES",
+    "label": "Cosmetic products sectoral guide",
+    "publisher": "T\u00fcrkiye Ministry of Trade",
+    "url": "https://urunkurallari.ticaret.gov.tr/en/sectoral-guide/cosmetic-products",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes cosmetic safety assessment and roles. It does not establish compliance for an individual product or shipment.",
+    "kind": "regulatory"
+  },
+  "BANGLADESH_DGDA_COSMETICS": {
+    "id": "BANGLADESH_DGDA_COSMETICS",
+    "label": "Drugs and Cosmetics Act 2023",
+    "publisher": "Bangladesh Directorate General of Drug Administration",
+    "url": "https://dgda.gov.bd/pages/laws/%E0%A6%94%E0%A6%B7%E0%A6%A7-%E0%A6%93-%E0%A6%95%E0%A6%B8%E0%A6%AE%E0%A7%87%E0%A6%9F%E0%A6%BF%E0%A6%95-%E0%A6%86%E0%A6%87%E0%A6%A8-%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%A9-82a7fa-6922d9f5933eb65569e0151c",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides the statutory framework for cosmetics in Bangladesh. It does not establish compliance for an individual product or shipment.",
+    "kind": "regulatory"
+  },
+  "PAKISTAN_GENERAL_COSMETICS": {
+    "id": "PAKISTAN_GENERAL_COSMETICS",
+    "label": "Pakistan General Cosmetics Act 2023",
+    "publisher": "Pakistan Code",
+    "url": "https://pakistancode.gov.pk/pdffiles/administrator7a849d0d2949c3ba717b581a01e7fed8.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides the statutory framework for general cosmetics including quality and labelling. It does not establish compliance for an individual product or shipment.",
+    "kind": "regulatory"
+  },
+  "EGYPT_EDA_COSMETIC_NOTIFICATION": {
+    "id": "EGYPT_EDA_COSMETIC_NOTIFICATION",
+    "label": "Regulatory guide for cosmetics notification",
+    "publisher": "Egyptian Drug Authority",
+    "url": "https://www.edaegypt.gov.eg/media/5ktjkuet/guide-line-regulatory-guide-for-cosmetics-notification_.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes notification of local and imported cosmetics. It does not establish compliance for an individual product or shipment.",
+    "kind": "regulatory"
+  },
+  "MOROCCO_COSMETICS_CIRCULAR": {
+    "id": "MOROCCO_COSMETICS_CIRCULAR",
+    "label": "Circular on registration of cosmetics",
+    "publisher": "Morocco Ministry of Health",
+    "url": "https://www.sante.gov.ma/Reglementation/REGLEMENTATIONDESPRATIQUESMEDICALES/Circulaire%20N%C2%B0%2048%20DMP20%20Cadre%20relatif%20%C3%A0%20l%E2%80%99enregistrement%20des%20produits%20cosm%C3%A9tique.pdf?ID=4",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents the published advance registration framework. It does not establish compliance for an individual product or shipment.",
+    "kind": "regulatory"
+  },
+  "PORTUGAL_INFARMED_COSMETICS": {
+    "id": "PORTUGAL_INFARMED_COSMETICS",
+    "label": "Cosmetic products and the Responsible Person",
+    "publisher": "INFARMED",
+    "url": "https://www.infarmed.pt/documents/15786/4183417/Perguntas%2Bfrequentes%2Bsobre%2Bprodutos%2Bcosm%C3%A9ticos%3A%2BPessoa%2Brespons%C3%A1vel/78f99f4f-c4d7-e9b1-a707-d66c6d7e6f79",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains Responsible Person roles under the EU cosmetics regulation. It does not establish compliance for an individual product or shipment.",
+    "kind": "regulatory"
+  },
+  "POLAND_GIS_COSMETICS": {
+    "id": "POLAND_GIS_COSMETICS",
+    "label": "Guidance on buying and selling cosmetic products",
+    "publisher": "Poland Chief Sanitary Inspectorate",
+    "url": "https://www.gov.pl/web/gis/kupujesz-lub-sprzedajesz-recznie-wykonane-kosmetyki-pamietaj-o-waznych-zasadach",
+    "retrievedOn": "2026-11-30",
+    "scope": "Explains duties associated with selling cosmetics, including through online platforms. It does not establish compliance for an individual product or shipment.",
+    "kind": "regulatory"
+  },
+  "NZ_EPA_COSMETICS": {
+    "id": "NZ_EPA_COSMETICS",
+    "label": "Cosmetics",
+    "publisher": "New Zealand Environmental Protection Authority",
+    "url": "https://www.epa.govt.nz/hazardous-substances/rules-notices-and-how-to-comply/specific-substance-guidance/cosmetics/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes the Cosmetic Products Group Standard and links to the timing of changes. It does not establish compliance for an individual product or shipment.",
+    "kind": "regulatory"
+  },
+  "MEXICO_COFEPRIS_COSMETICS": {
+    "id": "MEXICO_COFEPRIS_COSMETICS",
+    "label": "Cosmetic product standards",
+    "publisher": "COFEPRIS",
+    "url": "https://www.gob.mx/cofepris/acciones-y-programas/productos-cosmeticos",
+    "retrievedOn": "2026-11-30",
+    "scope": "Identifies standards including NOM-141 for prepackaged cosmetics. It does not establish compliance for an individual product or shipment.",
+    "kind": "regulatory"
+  },
+  "CHILE_ISP_COSMETIC_PROCEDURES": {
+    "id": "CHILE_ISP_COSMETIC_PROCEDURES",
+    "label": "Registration, notification and other cosmetic procedures",
+    "publisher": "Instituto de Salud P\u00fablica de Chile",
+    "url": "https://www.ispch.cl/anamed/cosmeticos/registro-notificacion-y-tramites-de-productos-cosmeticos/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes cosmetic procedures and links to registration and notification resources. It does not establish compliance for an individual product or shipment.",
+    "kind": "regulatory"
+  },
   "SAUDI_SFDA_COSMETICS": {
     "id": "SAUDI_SFDA_COSMETICS",
     "label": "Guidance for cosmetic product notification",

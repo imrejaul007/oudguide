@@ -821,6 +821,30 @@ export const destinationGuideArticles: Article[] = [
     directorySlug: 'serving/brazil',
     sourceIds: ["CITES_APPENDICES", "ITTO_AGARWOOD_REVIEW"],
   }),
+  ...([
+    ['portugal', 'Portugal', 'البرتغال', 'PT'],
+    ['poland', 'Poland', 'بولندا', 'PL'],
+    ['new-zealand', 'New Zealand', 'نيوزيلندا', 'NZ'],
+    ['mexico', 'Mexico', 'المكسيك', 'MX'],
+    ['chile', 'Chile', 'تشيلي', 'CL'],
+  ] as const).map(([countrySlug, name, nameAr, iso2]) => destinationGuide({
+    slug: `buying/in/${countrySlug}`,
+    name,
+    nameAr,
+    iso2,
+    summary: `Buying oud and fragrance oils in ${name}.`,
+    summaryAr: `شراء العود والزيوت العطرية في ${nameAr}.`,
+    directAnswer: 'Identify the product, how it will be used and what import records apply before ordering.',
+    directAnswerAr: 'حدّد المنتج وطريقة استعماله ووثائق الاستيراد المطلوبة قبل الطلب.',
+    control: 'Confirm the requirements for the exact product and route with the appropriate authorities.',
+    controlAr: 'تحقّق لدى الجهات المختصة من المتطلبات الخاصة بالمنتج ومسار الشحن.',
+    channels: 'Compare local inventory and direct imports using the same specifications.',
+    channelsAr: 'قارن المخزون المحلي والواردات المباشرة وفق المواصفات نفسها.',
+    local: 'Ask the local importer to confirm the product category and planned delivery.',
+    localAr: 'اطلب من المستورد المحلي تأكيد فئة المنتج وطريقة التسليم.',
+    directorySlug: `serving/${countrySlug}`,
+    sourceIds: ['CITES_APPENDICES'],
+  })),
 ].map((article) => {
   const fragrance = destinationFragranceSections[article.slug];
   if (!fragrance) return article;

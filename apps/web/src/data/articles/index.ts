@@ -153,7 +153,14 @@ const articlesPendingArabicReview: Article[] = [
   ...fragrancePurchaseVerificationGuides,
 ];
 
-export const pendingArabicReviewSlugs = new Set(articlesPendingArabicReview.map((article) => article.slug));
+export const pendingArabicReviewSlugs = new Set([
+  ...articlesPendingArabicReview.map((article) => article.slug),
+  'buying/in/portugal',
+  'buying/in/poland',
+  'buying/in/new-zealand',
+  'buying/in/mexico',
+  'buying/in/chile',
+]);
 
 export const articles: Article[] = [
   ...sectionIndexArticles,

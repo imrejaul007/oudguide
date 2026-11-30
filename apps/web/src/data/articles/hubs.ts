@@ -384,6 +384,11 @@ const SPECS: HubSpec[] = [
     scopeAr:
       'لا شيء في هذا القسم توصية ببائع أو سعر أو منشأ بعينه. والأطر عامة عمداً لتُطبَّق على أي عرض.',
     children: [
+      { slug: 'buying/in/portugal', label: 'Buying oud and fragrance in Portugal', labelAr: 'شراء العود والعطور في البرتغال', blurb: 'Compare samples, supplier quotes and local product documentation.', blurbAr: 'قارن العينات وعروض الموردين ووثائق المنتج المحلية.' },
+      { slug: 'buying/in/poland', label: 'Buying oud and fragrance in Poland', labelAr: 'شراء العود والعطور في بولندا', blurb: 'Compare samples, supplier quotes and local product documentation.', blurbAr: 'قارن العينات وعروض الموردين ووثائق المنتج المحلية.' },
+      { slug: 'buying/in/new-zealand', label: 'Buying oud and fragrance in New Zealand', labelAr: 'شراء العود والعطور في نيوزيلندا', blurb: 'Compare samples, supplier quotes and local product documentation.', blurbAr: 'قارن العينات وعروض الموردين ووثائق المنتج المحلية.' },
+      { slug: 'buying/in/mexico', label: 'Buying oud and fragrance in Mexico', labelAr: 'شراء العود والعطور في المكسيك', blurb: 'Compare samples, supplier quotes and local product documentation.', blurbAr: 'قارن العينات وعروض الموردين ووثائق المنتج المحلية.' },
+      { slug: 'buying/in/chile', label: 'Buying oud and fragrance in Chile', labelAr: 'شراء العود والعطور في تشيلي', blurb: 'Compare samples, supplier quotes and local product documentation.', blurbAr: 'قارن العينات وعروض الموردين ووثائق المنتج المحلية.' },
       {
         slug: 'buying/how-to-buy-oud',
         label: 'How to buy oud: first, which oud you mean',
