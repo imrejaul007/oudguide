@@ -1,6 +1,6 @@
 # Set 14 — Oud cuts and market grades
 
-Ten English manuscripts targeting existing guide routes. The manuscripts require site integration before publication. Commercial sources illustrate individual sellers’ terminology.
+Ten original English manuscripts for existing guide routes. The integrated English edition adds research references and purchasing examples. The counts below refer to the original manuscripts. Commercial sources illustrate individual sellers’ terminology.
 
 | Article | Body words | Target route |
 | --- | ---: | --- |

@@ -26,7 +26,7 @@ import { editorialCopy } from '@/lib/copy/policy';
 import { pick } from '@/lib/copy/policy';
 import { resolveSources } from '@/data/articles/sources';
 import { oudBrands } from '@/data/oud-brands';
-import { oilEvaluationEdition } from '@/data/articles/oud-oil-evaluation-edition';
+import { englishArticleEditions } from '@/data/articles/english-editions';
 import {
   lineageFor,
   newestCompiledOn,
@@ -511,7 +511,7 @@ function ReviewedArticle({
         </section>
       )}
 
-      {!isAr && oilEvaluationEdition[article.slug] && (
+      {!isAr && englishArticleEditions[article.slug] && (
         <p><Link href={`/${locale}/directory/brands`}>Browse the oud brand directory</Link></p>
       )}
 

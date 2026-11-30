@@ -23,7 +23,7 @@
 
 import type { Article, ArticleKind, ArticleSource } from '../data/articles/types.ts';
 import { seed } from './data.ts';
-import { oilEvaluationEdition } from '../data/articles/oud-oil-evaluation-edition.ts';
+import { englishArticleEditions } from '../data/articles/english-editions.ts';
 import { articles, pendingArabicReviewSlugs } from '../data/articles/index.ts';
 import { REVIEWER_REGISTER, namedReviewerDisplay } from './reviewer-register.ts';
 
@@ -285,9 +285,12 @@ export function isIndexableInLocale(article: Article | null, locale: string): bo
  * The locale-aware title of an article.
  */
 export function articleSections(article: Article, locale: string) {
-  return locale === 'ar'
-    ? article.sections.filter((section) => !section.englishOnly)
-    : oilEvaluationEdition[article.slug]?.sections ?? article.sections;
+  if (locale === 'ar') return article.sections.filter((section) => !section.englishOnly);
+
+  const edition = englishArticleEditions[article.slug];
+  if (!edition) return article.sections;
+
+  return article.dataset ? [...article.sections, ...edition.sections] : edition.sections;
 }
 
 export function articleTitle(article: Article, locale: string): string {
@@ -311,7 +314,10 @@ export function articleSummary(article: Article, locale: string): string {
  */
 export function articleDirectAnswer(article: Article, locale: string): string {
   if (locale === 'ar' && article.directAnswerAr) return article.directAnswerAr;
-  return (locale === 'en' ? oilEvaluationEdition[article.slug]?.directAnswer : undefined) ?? article.directAnswer;
+  if (locale === 'en' && !article.dataset) {
+    return englishArticleEditions[article.slug]?.directAnswer ?? article.directAnswer;
+  }
+  return article.directAnswer;
 }
 
 export function articleLimitations(article: Article, locale: string): string {
@@ -358,7 +364,7 @@ export function resolvedRelated(article: Article, locale: string): Array<{
   const out: Array<{ slug: string; label: string; href: string; summary: string }> = [];
 
   const originalLinks = article.related ?? [];
-  const editionLinks = locale === 'en' ? oilEvaluationEdition[article.slug]?.related ?? [] : [];
+  const editionLinks = locale === 'en' ? englishArticleEditions[article.slug]?.related ?? [] : [];
   const links = new Map(originalLinks.map((link) => [link.slug, link]));
   for (const link of editionLinks) links.set(link.slug, link);
   for (const rel of links.values()) {

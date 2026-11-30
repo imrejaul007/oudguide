@@ -19,6 +19,87 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  "W3C_DATA_BEST_PRACTICES": {
+    "id": "W3C_DATA_BEST_PRACTICES",
+    "label": "Data on the Web Best Practices",
+    "publisher": "World Wide Web Consortium",
+    "url": "https://www.w3.org/TR/dwbp/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Recommends documenting provenance and maintaining version information. It does not set agarwood grades or validate prices.",
+    "kind": "primary"
+  },
+  "AGARWOOD_GRADING_REVIEW": {
+    "id": "AGARWOOD_GRADING_REVIEW",
+    "label": "A Review of Quality Assessment and Grading for Agarwood",
+    "publisher": "Chinese Herbal Medicines",
+    "url": "https://www.sciencedirect.com/science/article/pii/S1674638417600728",
+    "retrievedOn": "2026-11-30",
+    "scope": "Surveys approaches to quality assessment and grading. It does not make individual vendor grades equivalent.",
+    "kind": "tertiary"
+  },
+  "USDA_WOOD_MOISTURE": {
+    "id": "USDA_WOOD_MOISTURE",
+    "label": "Moisture relations and physical properties of wood",
+    "publisher": "USDA Forest Service, Forest Products Laboratory",
+    "url": "https://research.fs.usda.gov/treesearch/62243",
+    "retrievedOn": "2026-11-30",
+    "scope": "Describes how wood density and specific gravity measurements relate to moisture basis. It does not authenticate agarwood.",
+    "kind": "primary"
+  },
+  "JABAL_SIOUFI": {
+    "id": "JABAL_SIOUFI",
+    "label": "Indian Sioufi Agarwood",
+    "publisher": "Jabal Al Oud",
+    "url": "https://jabalaloud.com/product/indian-sioufi-agarwood-%D9%87%D9%86%D8%AF%D9%8A-%D8%B3%D9%8A%D9%88%D9%81%D9%8A/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Illustrates the commercial sword-cut terminology. It does not independently substantiate the seller’s origin, age or resin claims.",
+    "kind": "trade"
+  },
+  "AROMOLOGY_DIGGA": {
+    "id": "AROMOLOGY_DIGGA",
+    "label": "Hindi Digga Oud Chips – Double Super",
+    "publisher": "Aromology",
+    "url": "https://aromology.com/products/hindi-digga-incense-chips-daily-use",
+    "retrievedOn": "2026-11-30",
+    "scope": "Shows Digga and Double Super in a single product title. It does not establish a common system for either term.",
+    "kind": "trade"
+  },
+  "AL_MUTALIB_NAGALAND": {
+    "id": "AL_MUTALIB_NAGALAND",
+    "label": "Nagaland Agarwood",
+    "publisher": "Al Mutalib",
+    "url": "https://almutalib.com/product-category/agarwood/hindi-agarwood/nagaland-agarwood/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents Girmet in a seller catalog. It does not establish the botanical or geographic identity of a specimen.",
+    "kind": "trade"
+  },
+  "AL_MUTALIB_BABY_SALLA": {
+    "id": "AL_MUTALIB_BABY_SALLA",
+    "label": "Baby Salla Oud",
+    "publisher": "Al Mutalib",
+    "url": "https://almutalib.com/product-category/agarwood/baby-salla-oud/",
+    "retrievedOn": "2026-11-30",
+    "scope": "Documents commercial use of the Baby Salla label. It does not define a standard size range for other vendors.",
+    "kind": "trade"
+  },
+  "NET_ASSAM_CHIPS": {
+    "id": "NET_ASSAM_CHIPS",
+    "label": "Agarwood chips from Assam",
+    "publisher": "Northeastern Energy Traders",
+    "url": "https://www.northeasternenergytraders.com/agarwood-chips",
+    "retrievedOn": "2026-11-30",
+    "scope": "Illustrates a merchant’s vocabulary for Assam agarwood chips. It does not establish an industry standard.",
+    "kind": "trade"
+  },
+  "BSI_AGARWOOD_NDF": {
+    "id": "BSI_AGARWOOD_NDF",
+    "label": "Non-detriment findings for Aquilaria malaccensis in India",
+    "publisher": "Botanical Survey of India",
+    "url": "https://bsi.gov.in/uploads/documents/Non-Detriment%20Findings%20%28NDFs%29/NDF%20Study%20Report%20of%20Aquilaria%20malaccensis%20%28Agarwood%29%20in%20India.pdf",
+    "retrievedOn": "2026-11-30",
+    "scope": "Provides production and trade context for India. It does not define the contents of current merchant lots.",
+    "kind": "primary"
+  },
   "ESSENTIAL_OIL_STORAGE_STUDY": {
     "id": "ESSENTIAL_OIL_STORAGE_STUDY",
     "label": "Evaluation of selected quality parameters to monitor essential oil alteration during storage",
