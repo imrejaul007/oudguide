@@ -397,6 +397,24 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     "scope": "Explains US cosmetic fragrance labelling and the relevance of intended use. It does not establish the contents or suitability of a specific product.",
     "kind": "regulatory"
   },
+  "ISO_SENSORY_PROFILE": {
+    "id": "ISO_SENSORY_PROFILE",
+    "label": "ISO 13299:2016 sensory profiling overview",
+    "publisher": "International Organization for Standardization",
+    "url": "https://www.iso.org/standard/58042.html",
+    "retrievedOn": "2026-11-30",
+    "scope": "The public abstract describes applications of sensory profiling including comparison with reference products. It does not establish performance for a particular fragrance or endorse the informal exercises in these guides.",
+    "kind": "primary"
+  },
+  "EU_FRAGRANCE_ALLERGENS": {
+    "id": "EU_FRAGRANCE_ALLERGENS",
+    "label": "Commission Regulation (EU) 2023/1545 on fragrance allergens in cosmetics",
+    "publisher": "European Commission via EUR-Lex",
+    "url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+    "retrievedOn": "2026-11-30",
+    "scope": "Sets out amendments relating to fragrance allergen labelling in EU cosmetics. It does not establish the composition or labelling requirements of any individual finished product without its underlying facts.",
+    "kind": "regulatory"
+  },
   "AROMA_SOUQ_FRAGRANCE_OILS": {
     "id": "AROMA_SOUQ_FRAGRANCE_OILS",
     "label": "Fragrance oils collection",

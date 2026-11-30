@@ -138,6 +138,56 @@ export const aromaSouqFragranceOilGuides: Article[] = [
         "slug": "inspired-fragrance-oil-reference-brief",
         "label": "How to describe an inspired fragrance oil without promising a match",
         "blurb": "Use a reference fragrance to describe the style and performance you want. Write customer-facing copy around the product actually supplied."
+      },
+      {
+        "slug": "woody-fragrance-oils-al-mutalib",
+        "label": "How to choose a woody fragrance oil with Al Mutalib Oils",
+        "blurb": "Compare woody fragrance oils by the character and timing of the wood effect, the intended product format and any material claim you need to support."
+      },
+      {
+        "slug": "fragrance-oil-packaging-trial-luzern",
+        "label": "Fragrance oil packaging trials for a Luzern Aromatics project",
+        "blurb": "Trial the assembled pack with the intended product and document which combination of bottle, closure, label and carton was accepted."
+      },
+      {
+        "slug": "fragrance-oil-discovery-sets-maison-grasse",
+        "label": "How to build a floral fragrance discovery set with Maison Grasse",
+        "blurb": "Give each floral in a discovery set a distinct role, then assess the presentation and collect customer feedback that can inform a reorder."
+      },
+      {
+        "slug": "fragrance-oil-allergen-data-lusitania",
+        "label": "Requesting fragrance allergen data for a Lusitânia Botanicals project",
+        "blurb": "Ask for data tied to the exact fragrance mixture and finished-market use, then keep it connected to the product and artwork revisions it supports."
+      },
+      {
+        "slug": "kannauj-heritage-attar-gifting-assortment",
+        "label": "Building a Kannauj Heritage attar gift assortment",
+        "blurb": "Choose finished attars with clear product descriptions and different scent roles, then test how customers understand the assortment."
+      },
+      {
+        "slug": "fragrance-oil-reorder-point-vada",
+        "label": "Setting fragrance oil reorder points for a Vada Oils assortment",
+        "blurb": "Use actual sales or usage, delivery intervals and per-fragrance minimums to estimate when you need to request a new quote."
+      },
+      {
+        "slug": "fragrance-oil-split-shipments-raesa",
+        "label": "Comparing split and consolidated fragrance oil shipments with Raesa Oils",
+        "blurb": "Compare the timing and costs of each delivery plan and state which fragrance lines can move independently."
+      },
+      {
+        "slug": "fragrance-oil-strength-vs-longevity",
+        "label": "Fragrance oil strength, projection and longevity explained",
+        "blurb": "Describe how strong a fragrance feels, how far it is perceptible and how long it remains identifiable as separate observations."
+      },
+      {
+        "slug": "fragrance-oil-change-notification",
+        "label": "How to handle a fragrance oil supplier change notification",
+        "blurb": "Identify what changed, determine which approval it affects and record whether the next purchase can proceed under the existing specification."
+      },
+      {
+        "slug": "fragrance-oil-brand-comparison-scorecard",
+        "label": "A fragrance oil comparison scorecard for seven Aroma Souq houses",
+        "blurb": "Use a short scorecard that records sensory fit, product identity, documentation and supply separately, with mandatory requirements stated up front."
       }
     ],
     "related": [
@@ -220,6 +270,14 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-buyer-brief-al-mutalib",
         "label": "How to request fragrance oil samples from Al Mutalib Oils"
+      },
+      {
+        "slug": "woody-fragrance-oils-al-mutalib",
+        "label": "How to choose a woody fragrance oil with Al Mutalib Oils"
+      },
+      {
+        "slug": "fragrance-oil-brand-comparison-scorecard",
+        "label": "A fragrance oil comparison scorecard for seven Aroma Souq houses"
       }
     ]
   },
@@ -292,6 +350,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "private-label-fragrance-oil-signoff-luzern",
         "label": "Private label fragrance oil sign-off with Luzern Aromatics"
+      },
+      {
+        "slug": "fragrance-oil-packaging-trial-luzern",
+        "label": "Fragrance oil packaging trials for a Luzern Aromatics project"
       }
     ]
   },
@@ -365,6 +427,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "floral-fragrance-oil-accords-maison-grasse",
         "label": "How to compare floral fragrance oil accords with Maison Grasse"
+      },
+      {
+        "slug": "fragrance-oil-discovery-sets-maison-grasse",
+        "label": "How to build a floral fragrance discovery set with Maison Grasse"
       }
     ]
   },
@@ -437,6 +503,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "botanical-fragrance-oil-specification-lusitania",
         "label": "How to document botanical fragrance oil claims with Lusitânia Botanicals"
+      },
+      {
+        "slug": "fragrance-oil-allergen-data-lusitania",
+        "label": "Requesting fragrance allergen data for a Lusitânia Botanicals project"
       }
     ]
   },
@@ -510,6 +580,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "attar-base-comparison-kannauj",
         "label": "How to compare Kannauj Heritage attar bases and scent profiles"
+      },
+      {
+        "slug": "kannauj-heritage-attar-gifting-assortment",
+        "label": "Building a Kannauj Heritage attar gift assortment"
       }
     ]
   },
@@ -582,6 +656,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-pilot-order-vada",
         "label": "Planning a fragrance oil pilot order with Vada Oils"
+      },
+      {
+        "slug": "fragrance-oil-reorder-point-vada",
+        "label": "Setting fragrance oil reorder points for a Vada Oils assortment"
       }
     ]
   },
@@ -654,6 +732,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "fragrance-oil-landed-cost-raesa",
         "label": "How to compare landed fragrance oil costs with a Raesa Oils quote"
+      },
+      {
+        "slug": "fragrance-oil-split-shipments-raesa",
+        "label": "Comparing split and consolidated fragrance oil shipments with Raesa Oils"
       }
     ]
   },
@@ -722,6 +804,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "receiving-fragrance-oil-batches",
         "label": "How to inspect a fragrance oil delivery against the approved sample"
+      },
+      {
+        "slug": "fragrance-oil-strength-vs-longevity",
+        "label": "Fragrance oil strength, projection and longevity explained"
       }
     ]
   },
@@ -795,6 +881,10 @@ export const aromaSouqFragranceOilGuides: Article[] = [
       {
         "slug": "inspired-fragrance-oil-reference-brief",
         "label": "How to describe an inspired fragrance oil without promising a match"
+      },
+      {
+        "slug": "fragrance-oil-change-notification",
+        "label": "How to handle a fragrance oil supplier change notification"
       }
     ]
   }
