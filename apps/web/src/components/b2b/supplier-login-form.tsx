@@ -27,21 +27,26 @@ export function SupplierLoginForm() {
     setSubmitting(true);
     setError(null);
 
-    const res = await fetch('/api/v1/b2b/supplier/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
-    });
+    try {
+      const res = await fetch('/api/v1/b2b/supplier/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
 
-    if (res.ok) {
-      router.push(`/${locale}/b2b/supplier`);
-      router.refresh();
-      return;
+      if (res.ok) {
+        router.push(`/${locale}/b2b/supplier`);
+        router.refresh();
+        return;
+      }
+
+      const data = await res.json().catch(() => ({}));
+      setError(typeof data.error === 'string' ? data.error : 'Sign in failed.');
+    } catch {
+      setError('Could not reach the sign-in service. Please try again.');
+    } finally {
+      setSubmitting(false);
     }
-
-    const data = await res.json().catch(() => ({}));
-    setError(data.error || 'Sign in failed.');
-    setSubmitting(false);
   };
 
   return (
@@ -56,6 +61,7 @@ export function SupplierLoginForm() {
           <span style={{ fontSize: '0.85rem', color: 'var(--ink-muted)' }}>Email</span>
           <input
             type="email"
+            autoComplete="username"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@supplier.com"
@@ -67,6 +73,7 @@ export function SupplierLoginForm() {
           <span style={{ fontSize: '0.85rem', color: 'var(--ink-muted)' }}>Password</span>
           <input
             type="password"
+            autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required

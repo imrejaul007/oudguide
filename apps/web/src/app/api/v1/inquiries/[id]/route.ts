@@ -1,3 +1,5 @@
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
+import { loadInquiry } from '@/lib/inquiry-session';
 import { seed, domain } from '@/lib/data';
 import { NextResponse } from 'next/server';
 
@@ -9,8 +11,12 @@ export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+
   const { id } = await params;
-  const inq = domain.getInquiry(id);
+  const inq = await loadInquiry(id);
   if (!inq) {
     return NextResponse.json({ error: 'not_found', message: 'Inquiry not found' }, { status: 404 });
   }
@@ -26,4 +32,6 @@ export async function GET(
     unit: inq.quantity_unit,
     destination_country: inq.destination_country,
   });
+
+  } catch (error) { return apiErrorResponse(error); }
 }

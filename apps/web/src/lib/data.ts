@@ -431,7 +431,7 @@ export const domain = new OudGuideDomainService(initialBusinesses, createLeadSto
  * account is the supported path there. A `void ensureB2bDemo(domain)`
  * call must not come back.
  */
-if (!process.env.DATABASE_URL) {
+if (process.env.NODE_ENV !== 'production' && !process.env.DATABASE_URL) {
   void ensureB2bDemo(domain);
 }
 

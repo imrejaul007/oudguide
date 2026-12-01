@@ -23,7 +23,7 @@ export async function GET(
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params;
-  const record = DATASETS[slug];
+  const record = Object.hasOwn(DATASETS, slug) ? DATASETS[slug] : undefined;
 
   if (!record) {
     return NextResponse.json(

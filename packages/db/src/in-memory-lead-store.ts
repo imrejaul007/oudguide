@@ -1,3 +1,4 @@
+import { canShareLeadContact, assertAssignmentAllowed } from './lead-store.ts';
 /**
  * The in-memory lead store.
  *
@@ -107,11 +108,11 @@ export class InMemoryLeadStore implements LeadStore {
     leadId: string,
     options?: { includeContact?: boolean }
   ): Promise<Array<LeadAssignment & { contact?: LeadContact }>> {
-    const contact = options?.includeContact ? this.contactFor(leadId) : undefined;
+    const lead = this.leads.get(leadId);
     return Array.from(this.assignments.values())
       .filter((a) => a.lead_id === leadId)
       .sort((a, b) => a.assigned_at.getTime() - b.assigned_at.getTime())
-      .map((a) => (contact ? { ...clone(a), contact: clone(contact) } : clone(a)));
+      .map((a) => (options?.includeContact && canShareLeadContact(lead, a.state, a.business_id) ? { ...clone(a), contact: clone(lead!.contact!) } : clone(a)));
   }
 
   public async listAssignmentsForBusiness(
@@ -125,12 +126,14 @@ export class InMemoryLeadStore implements LeadStore {
     return list.map((a) => {
       const base = clone(a);
       if (!options?.includeContact) return base;
+      if (!canShareLeadContact(this.leads.get(a.lead_id), a.state, a.business_id)) return base;
       const contact = this.contactFor(a.lead_id);
       return contact ? { ...base, contact: clone(contact) } : base;
     });
   }
 
   public async createAssignment(assignment: LeadAssignment): Promise<LeadAssignment> {
+    assertAssignmentAllowed(this.leads.get(assignment.lead_id), Array.from(this.assignments.values()).filter(a => a.lead_id === assignment.lead_id), assignment);
     this.assignments.set(assignment.id, clone(assignment));
     return clone(assignment);
   }
@@ -153,6 +156,7 @@ export class InMemoryLeadStore implements LeadStore {
     if (!assignment) return null;
     const base = clone(assignment);
     if (!options?.includeContact) return base;
+    if (!canShareLeadContact(this.leads.get(base.lead_id), base.state, base.business_id)) return base;
     const contact = this.contactFor(base.lead_id);
     return contact ? { ...base, contact: clone(contact) } : base;
   }

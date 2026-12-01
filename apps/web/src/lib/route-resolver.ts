@@ -76,6 +76,11 @@ interface Alias {
  */
 const ALIASES: Alias[] = [
   {
+    from: '/en/brands',
+    to: '/en/directory/brands',
+    reason: 'The brand register is published in the directory; the former scope page is obsolete.',
+  },
+  {
     from: '/en/request-quote',
     to: '/en/rfq',
     reason: 'The quote-journey alias. The RFQ form is the wholesale intake; no separate quote page exists.',
@@ -333,7 +338,7 @@ export function isPublishedPath(path: string): boolean {
   if (rest === 'admin' || rest.startsWith('admin/')) return true;
 
   // The inquiry status page is served for a buyer to check their request.
-  if (rest.startsWith('inquiries/')) return true;
+  if (rest === 'inquiries' || rest.startsWith('inquiries/')) return true;
 
   return false;
 }
@@ -386,7 +391,8 @@ export function withLocale(path: string, locale: string): string {
 export function resolveRedirect(path: string, locale = 'en'): string | null {
   const clean = normalizePath(path);
 
-  const alias = ALIASES.find((a) => a.from === clean);
+  const aliasPath = clean.replace(/^\/ar(?=\/|$)/, '/en');
+  const alias = ALIASES.find((a) => a.from === aliasPath);
   if (alias) return withLocale(alias.to, locale);
 
   const territory = territoryAlias(clean);

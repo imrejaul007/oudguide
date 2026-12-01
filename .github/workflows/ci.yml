@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     name: Test & Build Verification
@@ -15,10 +18,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js 22
+      - name: Set up Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Set up Python 3
         uses: actions/setup-python@v5
@@ -44,3 +47,6 @@ jobs:
 
       - name: Run Next.js production build
         run: npm run build
+
+      - name: Check production routes and security boundaries
+        run: pnpm test:smoke --crawl

@@ -1,15 +1,25 @@
-import { seed, domain } from '@/lib/data';
+import { readJsonBody } from '@/lib/request-body';
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { NextResponse } from 'next/server';
+import { POST as submitForm } from './form/route';
 
-
-
-
-
+/** JSON clients use the same validated intake and owner cookie as the browser. */
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => ({}));
-  if (!body.product_family || !body.destination_country) {
-    return NextResponse.json({ error: 'validation_error', message: 'Missing product_family or destination_country' }, { status: 400 });
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+
+  const body = await readJsonBody(request);
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return NextResponse.json({ error: 'A JSON object is required' }, { status: 400 });
+  const values = new URLSearchParams();
+  for (const [key, value] of Object.entries(body)) {
+    if (['string', 'number', 'boolean'].includes(typeof value)) values.set(key, String(value));
   }
-  const result = domain.submitInquiry(body);
-  return NextResponse.json(result, { status: 201 });
+  const headers = new Headers(request.headers);
+  headers.set('content-type', 'application/x-www-form-urlencoded');
+  headers.set('accept', 'application/json');
+  headers.delete('content-length');
+  return submitForm(new Request(request.url, { method: 'POST', headers, body: values }));
+
+  } catch (error) { return apiErrorResponse(error); }
 }

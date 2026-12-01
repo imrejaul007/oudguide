@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { digest, hasOperatorSession, OPERATOR_COOKIE } from '../../../packages/permissions/src/operator-session.ts';
+import { checkRequestSafety } from './lib/request-security.ts';
 
 /**
  * OudGuide edge middleware.
@@ -10,9 +11,8 @@ import { digest, hasOperatorSession, OPERATOR_COOKIE } from '../../../packages/p
  *  2. Normalise the locale prefix so `/`, `/ar/...` and trailing-slash
  *     variants all resolve to the same canonical URL.
  *
- * The admin gate is stateless: the cookie carries the SHA-256 digest of the
- * access key rather than the key itself, so a stolen cookie cannot be
- * reversed into the server secret. The digest is compared in constant time.
+ * Operator sessions are signed and expire on the server. API handlers also
+ * enforce ownership and operator permissions independently of middleware.
  */
 
 const LOCALES = ['en', 'ar'];
@@ -78,7 +78,9 @@ function isAdminPath(pathname: string): boolean {
 }
 
 function isAdminApi(pathname: string): boolean {
-  return pathname.startsWith('/api/v1/admin') || pathname.startsWith('/api/admin');
+  return ['/api/v1/admin', '/api/admin', '/api/v1/internal'].some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+  );
 }
 
 /**
@@ -94,7 +96,17 @@ function isExemptPath(pathname: string): boolean {
 }
 
 export async function middleware(request: NextRequest) {
-  const { pathname, search } = request.nextUrl;
+  const { pathname } = request.nextUrl;
+
+  if (pathname.startsWith('/api/')) {
+    const failure = checkRequestSafety(request);
+    if (failure) {
+      return NextResponse.json({ error: failure.error }, {
+        status: failure.status,
+        headers: { 'Cache-Control': 'private, no-store' },
+      });
+    }
+  }
 
   // 1. Admin gating ---------------------------------------------------
   const needsGate = isAdminPath(pathname) || isAdminApi(pathname);
@@ -105,12 +117,17 @@ export async function middleware(request: NextRequest) {
       if (isAdminApi(pathname)) {
         return NextResponse.json(
           { error: 'Operator authentication required' },
-          { status: 401 }
+          { status: 401, headers: { 'Cache-Control': 'private, no-store' } }
         );
       }
-      const loginUrl = new URL(`/${request.cookies.get('og_locale')?.value || 'en'}/admin/login`, request.url);
+      const pathLocale = pathname.split('/')[1];
+      const savedLocale = request.cookies.get('og_locale')?.value;
+      const locale = LOCALES.includes(pathLocale) ? pathLocale : savedLocale === 'ar' ? 'ar' : 'en';
+      const loginUrl = new URL(`/${locale}/admin/login`, request.url);
       loginUrl.searchParams.set('from', pathname);
-      return NextResponse.redirect(loginUrl);
+      const response = NextResponse.redirect(loginUrl);
+      response.headers.set('Cache-Control', 'private, no-store');
+      return response;
     }
   }
 
@@ -127,7 +144,7 @@ export async function middleware(request: NextRequest) {
   if (segments.length === 0) {
     const url = request.nextUrl.clone();
     url.pathname = '/en';
-    return NextResponse.redirect(url);
+    return NextResponse.redirect(url, 308);
   }
   // A first segment that is not a real locale is not a locale-prefixed
   // path at all. It is a malformed URL — the audit found one in search
@@ -147,16 +164,17 @@ export async function middleware(request: NextRequest) {
 
     const url = request.nextUrl.clone();
     url.pathname = `/en${pathname === '/' ? '' : pathname}`;
-    return NextResponse.redirect(url);
+    return NextResponse.redirect(url, 308);
   }
 
   // Remember the visitor's locale so the admin login can bounce them back.
   const response = NextResponse.next();
-  if (!request.cookies.get('og_locale')) {
+  if (request.cookies.get('og_locale')?.value !== segments[0]) {
     response.cookies.set('og_locale', segments[0], {
       path: '/',
       maxAge: 60 * 60 * 24 * 365,
       sameSite: 'lax',
+      secure: request.nextUrl.protocol === 'https:',
     });
   }
   return response;

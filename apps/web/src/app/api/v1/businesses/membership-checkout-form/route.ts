@@ -1,3 +1,5 @@
+import { readFormBody } from '@/lib/request-body';
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { NextResponse } from 'next/server';
 
 /**
@@ -14,7 +16,11 @@ import { NextResponse } from 'next/server';
  * that never happened.
  */
 export async function POST(request: Request) {
-  const formData = await request.formData();
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+
+  const formData = await readFormBody(request);
   const locale = formData.get('locale') || 'en';
   const businessId = (formData.get('business_id') || '').toString().trim();
 
@@ -26,4 +32,6 @@ export async function POST(request: Request) {
     new URL(`/${locale}/membership?${params.toString()}`, request.url),
     303
   );
+
+  } catch (error) { return apiErrorResponse(error); }
 }

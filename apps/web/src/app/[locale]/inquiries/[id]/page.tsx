@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { domain } from '@/lib/data';
 import { loadInquiry } from '@/lib/inquiry-session';
 import { ArrowRight, CheckCircle2, AlertTriangle, ExternalLink, ShieldCheck, Lock, Handshake, MapPin } from "lucide-react";
@@ -17,14 +18,9 @@ import {
  * serverless invocations.
  *
  * Previously this page fabricated a synthetic "verified commercial buyer"
- * record for ANY unknown inquiry id, which meant a mistyped id produced a
- * convincing but entirely fictional inquiry. It now shows a real
- * not-found state, and only the one documented demo id renders a clearly
- * labelled demo record.
+ * record for ANY unknown inquiry id. A missing or unauthorized receipt
+ * now returns a real 404; inquiry IDs alone never grant access.
  */
-
-/** The one inquiry id the operator dashboard links to as a demo. */
-const DEMO_INQUIRY_ID = 'inq_assamm_wood_01';
 
 export default async function InquiryStatusPage({
   params,
@@ -38,55 +34,9 @@ export default async function InquiryStatusPage({
   const isAr = locale === 'ar';
 
   const inq = await loadInquiry(id);
+  if (!inq) notFound();
   // A buyer may only approve a supplier that is actually published.
   const candidateSuppliers = domain.listBusinesses({ excludeDemo: true });
-
-  /* ---------------------------------------------------------------- */
-  /* NOT FOUND                                                       */
-  /* ---------------------------------------------------------------- */
-  if (!inq) {
-    const isDemo = id === DEMO_INQUIRY_ID;
-
-    return (
-      <div className="container container-narrow" style={{ paddingTop: 40, paddingBottom: 60 }}>
-        <nav className="meta" style={{ marginBottom: 32, textTransform: 'none', letterSpacing: '0.02em' }}>
-          <Link href={`/${locale}`} style={{ color: 'var(--ink-soft)' }}>{isAr ? 'الرئيسية' : 'Home'}</Link>
-          <span style={{ margin: '0 10px', color: 'var(--line-strong)' }}>/</span>
-          <Link href={`/${locale}/rfq`} style={{ color: 'var(--ink-soft)' }}>{isAr ? 'الطلبات' : 'Inquiries'}</Link>
-          <span style={{ margin: '0 10px', color: 'var(--line-strong)' }}>/</span>
-          <span style={{ color: 'var(--green-700)' }}>{id}</span>
-        </nav>
-
-        <div className="card-frame text-center" style={{ padding: 56 }}>
-          <AlertTriangle size={30} style={{ color: 'var(--terracotta)', margin: '0 auto 16px' }} />
-          <h1 className="h3" style={{ marginBottom: 10 }}>
-            {isAr ? 'لم نعثر على هذا الطلب' : 'We could not find that inquiry'}
-          </h1>
-          <p className="lede" style={{ margin: '0 auto 26px', maxWidth: '48ch' }}>
-            {isAr
-              ? 'قد يكون الطلب منتهي الصلاحية، أو مُنشأاً على متصفح مختلف. حالة الطلب محفوظة في متصفحك فقط — تأكد أنك تستخدم نفس المتصفح الذي أرسلت منه الطلب.'
-              : 'The inquiry may have expired, or it was created in a different browser. Inquiry status is held in your own browser only — make sure you are using the same browser that submitted it.'}
-          </p>
-          <div className="cluster" style={{ justifyContent: 'center' }}>
-            <Link href={`/${locale}/rfq`} className="btn btn-primary">
-              {isAr ? 'تقديم طلب جديد ←' : 'Submit a new inquiry →'}
-            </Link>
-            <Link href={`/${locale}/sourcing`} className="btn btn-outline">
-              {isAr ? 'اسأل المساعد' : 'Ask the assistant'}
-            </Link>
-          </div>
-
-          {isDemo && (
-            <p className="meta" style={{ marginTop: 28, textTransform: 'none', letterSpacing: '0.02em' }}>
-              {isAr
-                ? 'هذا المعرّف مثال توضيحي في لوحة المشغّل — لا يوجد طلب فعلي مرتبط به.'
-                : 'This id is a worked example in the operator dashboard — no live inquiry is attached to it.'}
-            </p>
-          )}
-        </div>
-      </div>
-    );
-  }
 
   /* ---------------------------------------------------------------- */
   /* REAL INQUIRY                                                     */

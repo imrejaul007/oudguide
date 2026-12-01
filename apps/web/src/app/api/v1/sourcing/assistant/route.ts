@@ -1,3 +1,5 @@
+import { readJsonBody } from '@/lib/request-body';
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { NextResponse } from 'next/server';
 import { answerQuery } from '@/lib/sourcing-assistant-instance';
 
@@ -12,10 +14,14 @@ import { answerQuery } from '@/lib/sourcing-assistant-instance';
  * telephone, email, WhatsApp number, or street address.
  */
 export async function POST(request: Request) {
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+
   let body: { query?: string; locale?: string };
 
   try {
-    body = await request.json();
+    body = await readJsonBody(request);
   } catch {
     return NextResponse.json(
       { error: 'Invalid JSON body' },
@@ -47,4 +53,6 @@ export async function POST(request: Request) {
     locale,
     ...result,
   });
+
+  } catch (error) { return apiErrorResponse(error); }
 }

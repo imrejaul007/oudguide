@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Users, ArrowRight } from 'lucide-react';
 import { buildMetadata } from '@/lib/metadata';
 import { AdminSuppliersClient } from '@/components/admin/admin-suppliers-client';
+import { requireOperatorPage } from '@/lib/operator-auth';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,6 +28,7 @@ export default async function AdminSuppliersPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  await requireOperatorPage(locale);
   const isAr = locale === 'ar';
 
   return (

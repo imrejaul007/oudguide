@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Mail, MessageSquare, ShieldCheck, FileText, Sparkles, Building2, ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { buildMetadata, SITE_URL } from '@/lib/metadata';
+import { serializeJsonLd } from '@/lib/jsonld';
 
 export async function generateMetadata({
   params,
@@ -113,7 +114,7 @@ export default async function ContactPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <div className="section">
         <div className="container" style={{ maxWidth: 960 }}>

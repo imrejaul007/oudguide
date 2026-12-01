@@ -1,8 +1,9 @@
-import { Lock, CheckCircle2 } from 'lucide-react';
+import { Lock } from 'lucide-react';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/metadata';
 import { pick } from '@/lib/copy/policy';
 import { contactPolicyCopy, securityClaimCopy } from '@/lib/copy/policy';
+import { UnavailableIntake } from '@/components/policy/unavailable-intake';
 
 /**
  * The privacy notice.
@@ -41,7 +42,6 @@ export default async function PrivacyPage({
   searchParams: Promise<{ submitted?: string }>;
 }) {
   const { locale } = await params;
-  const { submitted } = await searchParams;
   const isAr = locale === 'ar';
 
   const rights = [
@@ -118,29 +118,6 @@ export default async function PrivacyPage({
             </p>
           </div>
         </section>
-
-        {submitted && (
-          <div
-            className="privacy-shield"
-            style={{
-              marginTop: 32,
-              borderLeftColor: 'var(--color-emerald)',
-              background: 'linear-gradient(135deg, var(--green-50), var(--green-100))',
-            }}
-          >
-            <CheckCircle2 size={28} className="privacy-shield-icon" style={{ color: 'var(--color-emerald)' }} />
-            <div className="privacy-shield-body">
-              <h4 style={{ color: 'var(--color-emerald)' }}>
-                {isAr ? 'تم استلام طلبك' : 'Your request has been received'}
-              </h4>
-              <p>
-                {isAr
-                  ? 'سجّلنا طلبك. ستتم معالجته ضمن المدة النظامية.'
-                  : 'Your request has been recorded and will be handled within the applicable period.'}
-              </p>
-            </div>
-          </div>
-        )}
 
         {/* WHAT IS COLLECTED */}
         <section style={{ marginTop: 40 }}>
@@ -229,7 +206,9 @@ export default async function PrivacyPage({
             <h2 className="h3" style={{ marginBottom: 16 }}>
               {isAr ? 'تقديم طلب خصوصية' : 'Make a data-privacy request'}
             </h2>
+            <UnavailableIntake isAr={isAr} subject="OudGuide privacy request" />
             <form method="POST" action="/api/v1/privacy/requests-form">
+              <fieldset disabled style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}>
               <input type="hidden" name="locale" value={locale} />
 
               <div className="form-field">
@@ -277,6 +256,7 @@ export default async function PrivacyPage({
               <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: 8 }}>
                 {isAr ? 'إرسال الطلب ←' : 'Submit the request →'}
               </button>
+              </fieldset>
             </form>
           </article>
         </div>

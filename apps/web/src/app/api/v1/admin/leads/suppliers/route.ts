@@ -1,3 +1,5 @@
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
+import { requireOperator } from '@/lib/operator-auth';
 import { NextResponse } from 'next/server';
 import { domain } from '@/lib/data';
 
@@ -18,6 +20,10 @@ import { domain } from '@/lib/data';
  * Gated by the middleware's operator session check on `/api/v1/admin/*`.
  */
 export async function GET() {
+  try {
+  const denied = await requireOperator();
+  if (denied) return denied;
+
   const suppliers = domain.listBusinesses({ excludeDemo: true });
 
   return NextResponse.json({
@@ -30,4 +36,6 @@ export async function GET() {
       families: s.product_families ?? [],
     })),
   });
+
+  } catch (error) { return apiErrorResponse(error); }
 }

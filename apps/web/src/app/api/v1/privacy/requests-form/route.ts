@@ -1,7 +1,11 @@
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { NextResponse } from 'next/server';
 
-export async function POST(request: Request) {
-  const formData = await request.formData();
-  const locale = formData.get('locale') || 'en';
-  return NextResponse.redirect(new URL(`/${locale}/privacy?submitted=true`, request.url), 303);
+/** No durable review queue is configured; never fabricate a submission receipt. */
+export async function POST() {
+  try {
+
+  return NextResponse.json({ error: 'This submission service is temporarily unavailable. Please contact the operator directly.' }, { status: 503 });
+
+  } catch (error) { return apiErrorResponse(error); }
 }

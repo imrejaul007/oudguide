@@ -3,19 +3,12 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Package, Building2, BookOpen, ArrowRight, ShieldCheck, MapPin, Award, CheckCircle2, FileText, Lock } from 'lucide-react';
+import type { ArticlePreview } from '@/lib/article-preview';
 
 interface MarketplaceExplorerProps {
   locale: string;
   isAr: boolean;
-  reviewedArticles: Array<{
-    slug: string;
-    title: string;
-    titleAr?: string;
-    summary: string;
-    summaryAr?: string;
-    kind: string;
-    reviewedOn?: string;
-  }>;
+  reviewedArticles: ArticlePreview[];
   producers: Array<{
     id: string;
     slug: string;
@@ -34,6 +27,7 @@ interface MarketplaceExplorerProps {
 const marketplaceProducts = [
   {
     slug: 'oud-wood',
+    path: '/products/oud-wood',
     nameEn: 'Natural Agarwood Heartwood & Sinking Timber',
     nameAr: 'خشب العود الطبيعي والغطاس الملكي',
     descEn: 'Raw heartwood logs, wild sinking grade pieces, and carvable incense blocks with verified resin saturation.',
@@ -50,6 +44,7 @@ const marketplaceProducts = [
   },
   {
     slug: 'dehn-al-oud',
+    path: '/products/oud-oil',
     nameEn: 'Artisan Dehn Al Oud & Pure Distillates',
     nameAr: 'دهن العود الصافي والتقطير الحرفي',
     descEn: 'Single-estate copper hydro-distillates and aged plantation oils with GC-MS laboratory purity verification.',
@@ -66,6 +61,7 @@ const marketplaceProducts = [
   },
   {
     slug: 'agarwood-chips',
+    path: '/products/oud-wood',
     nameEn: 'Wild Incense Chips & Grade A Shavings',
     nameAr: 'رقائق وبخور العود البري الفاخر',
     descEn: 'Triple-sorted wild incense chips and shavings with zero resin injection and verified bubble burn aroma.',
@@ -82,6 +78,7 @@ const marketplaceProducts = [
   },
   {
     slug: 'traditional-attars',
+    path: '/products/attars',
     nameEn: 'Heritage Attars & Deg Distillation',
     nameAr: 'العطور التراثية وتقطير الديغ التقليدي',
     descEn: 'Authentic Indian Deg & Bhapka distillation onto pure Mysore sandalwood bases, free from synthetic musk.',
@@ -98,6 +95,7 @@ const marketplaceProducts = [
   },
   {
     slug: 'private-label',
+    path: '/products/private-label-perfumes',
     nameEn: 'Private Label & Bulk Formulation Supply',
     nameAr: 'التصنيع الخاص وتوريد الخلطات الملكية',
     descEn: 'Contract blending, IFRA-compliant fragrance concentrates, and luxury wholesale packaging for perfume houses.',
@@ -188,7 +186,7 @@ export function MarketplaceExplorer({
 
               <div className="b2b-catalog-body">
                 <h3 className="b2b-catalog-title">
-                  <Link href={`/${locale}/products/${p.slug}`}>
+                  <Link href={`/${locale}${p.path}`}>
                     {isAr ? p.nameAr : p.nameEn}
                   </Link>
                 </h3>
@@ -222,7 +220,7 @@ export function MarketplaceExplorer({
                     <ArrowRight size={13} className="icon-dir-flip" />
                   </Link>
                   <Link
-                    href={`/${locale}/products/${p.slug}`}
+                    href={`/${locale}${p.path}`}
                     className="btn btn-outline btn-sm"
                   >
                     {isAr ? 'المواصفات' : 'Specs'}
@@ -310,17 +308,17 @@ export function MarketplaceExplorer({
                     {a.reviewedOn && <span className="meta">{a.reviewedOn}</span>}
                   </div>
                   <h3 className="b2b-catalog-title" style={{ fontSize: '1.05rem', marginBottom: 8 }}>
-                    <Link href={`/${locale}/guides/${a.slug}`}>
-                      {isAr && a.titleAr ? a.titleAr : a.title}
+                    <Link href={a.href}>
+                      {a.title}
                     </Link>
                   </h3>
                   <p className="b2b-catalog-desc" style={{ marginBottom: 16 }}>
-                    {isAr && a.summaryAr ? a.summaryAr : a.summary}
+                    {a.summary}
                   </p>
                 </div>
 
                 <Link
-                  href={`/${locale}/guides/${a.slug}`}
+                  href={a.href}
                   className="btn-link"
                   style={{ fontSize: '0.84rem', fontWeight: 600, display: 'inline-flex', gap: 5, color: 'var(--green-700)' }}
                 >

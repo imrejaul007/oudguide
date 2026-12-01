@@ -1,3 +1,6 @@
+import { readFormBody } from '@/lib/request-body';
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
+import { requireOperator } from '@/lib/operator-auth';
 import { NextResponse } from 'next/server';
 import { domain } from '@/lib/data';
 
@@ -15,7 +18,14 @@ import { domain } from '@/lib/data';
  * `/api/v1/internal/*` still applies.
  */
 export async function POST(request: Request) {
-  const formData = await request.formData();
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+  const denied = await requireOperator();
+  if (denied) return denied;
+  if (process.env.NODE_ENV === 'production') return NextResponse.json({ error: 'Durable introduction dispatch is not configured.' }, { status: 503 });
+
+  const formData = await readFormBody(request);
   const locale = formData.get('locale') || 'en';
   const inquiryId = (formData.get('inquiry_id') || '').toString().trim();
   const targetBusinessId = (formData.get('target_business_id') || '').toString().trim();
@@ -31,4 +41,6 @@ export async function POST(request: Request) {
     ),
     303
   );
+
+  } catch (error) { return apiErrorResponse(error); }
 }

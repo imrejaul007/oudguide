@@ -44,6 +44,7 @@ export class OudGuideWorker {
     pending.attempts++;
 
     try {
+      if (process.env.NODE_ENV === 'production') throw new Error('No durable notification or maintenance adapter is configured');
       switch (pending.event) {
         case 'INQUIRY_VERIFICATION_SENT':
           await this.handleVerificationSent(pending.payload);
@@ -88,15 +89,12 @@ export class OudGuideWorker {
 
   private async handleVerificationSent(payload: any) {
     // Development / mock dispatch logger
-    console.log(`[Worker:Dispatch] Verification OTP sent via ${payload.channel} to ${payload.destination}: Code ${payload.token}`);
+    console.log('[Worker:Mock] Verification event simulated; no message sent');
   }
 
   private async handleIntroductionReleased(payload: any) {
     // Development / mock introduction dispatch logger
-    console.log(`[Worker:Dispatch] Introduction released for inquiry ${payload.inquiry_id}:`);
-    console.log(`  -> Supplier: ${payload.supplier_name} (${payload.supplier_id})`);
-    console.log(`  -> Buyer: ${payload.buyer_name} (${payload.buyer_contact})`);
-    console.log(`  -> Scope: ${payload.requirements.quantity} ${payload.requirements.unit || ''} ${payload.requirements.product_family} to ${payload.requirements.destination}`);
+    console.log('[Worker:Mock] Introduction event simulated; no contact information logged');
   }
 
   private async handleMembershipExpiry(payload: any) {

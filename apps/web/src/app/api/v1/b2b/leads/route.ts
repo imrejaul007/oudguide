@@ -1,5 +1,9 @@
+import { readFormBody } from '@/lib/request-body';
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { NextResponse } from 'next/server';
 import { domain } from '@/lib/data';
+import { leadReceiptCookie } from '@/lib/lead-receipt-session';
+import { getSessionSecret } from '../../../../../../../../packages/permissions/src/session-token.ts';
 
 /**
  * POST /api/v1/b2b/leads
@@ -17,18 +21,19 @@ import { domain } from '@/lib/data';
  * server, so the browser never round-trips the contact fields.
  */
 export async function POST(request: Request) {
-  let values: Record<string, string>;
   try {
-    const form = await request.formData();
-    // A field value may be a string or a File; this form carries no files,
-    // so a File would be an unexpected shape and is answered as empty.
-    values = Object.fromEntries(
-      Array.from(form.entries()).map(([k, v]) => [k, typeof v === 'string' ? v : ''])
-    );
-  } catch {
-    // A form-encoded body.
-    const text = await request.text();
-    values = Object.fromEntries(new URLSearchParams(text));
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+
+  if (process.env.NODE_ENV === 'production' && !process.env.DATABASE_URL) {
+    return NextResponse.json({ error: 'Quote requests are temporarily unavailable. Please contact the operator directly.' }, { status: 503 });
+  }
+  getSessionSecret();
+  const form = await readFormBody(request);
+  const values = Object.fromEntries(Array.from(form.entries()).map(([k, v]) => [k, typeof v === 'string' ? v : '']));
+  if (Object.values(values).some(value => value.length > 2000)) return NextResponse.json({ error: 'One or more fields are too long' }, { status: 400 });
+  if (values.consent_to_contact !== 'true' || values.consent_to_quote !== 'true') {
+    return NextResponse.json({ error: 'Consent to contact and supplier quotes is required' }, { status: 400 });
   }
 
   const rawName = (values.buyer_name ?? '').trim();
@@ -53,7 +58,7 @@ export async function POST(request: Request) {
   const result = await domain.submitLead({
     source: values.source ?? 'quick-form',
     source_url: values.source_url,
-    locale: 'en',
+    locale: values.locale === 'ar' ? 'ar' : 'en',
     product_family: rawFamily,
     quantity: values.quantity?.trim() || undefined,
     destination_country: values.destination_country?.trim() || 'United Arab Emirates',
@@ -71,9 +76,13 @@ export async function POST(request: Request) {
     consent_to_quote: flag(values.consent_to_quote),
   });
 
-  return NextResponse.json({
+  const response = NextResponse.json({
     success: true,
     lead_id: result.lead_id,
     status: result.status,
-  });
+  }, { status: 201, headers: { 'Cache-Control': 'private, no-store' } });
+  response.headers.append('Set-Cookie', leadReceiptCookie(result.lead_id));
+  return response;
+
+  } catch (error) { return apiErrorResponse(error); }
 }

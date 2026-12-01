@@ -1,3 +1,6 @@
+import { readJsonBody } from '@/lib/request-body';
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
+import { requireOperator } from '@/lib/operator-auth';
 import { NextResponse } from 'next/server';
 import { domain } from '@/lib/data';
 
@@ -12,6 +15,10 @@ import { domain } from '@/lib/data';
  * Gated by the middleware's operator session check.
  */
 export async function GET() {
+  try {
+  const denied = await requireOperator();
+  if (denied) return denied;
+
   const accounts = await domain.listSupplierAccounts();
 
   const enriched = accounts.map((a) => {
@@ -24,6 +31,8 @@ export async function GET() {
   });
 
   return NextResponse.json({ accounts: enriched });
+
+  } catch (error) { return apiErrorResponse(error); }
 }
 
 /**
@@ -38,15 +47,21 @@ export async function GET() {
  * console enforces through `must_change_password`.
  */
 export async function POST(request: Request) {
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+  const denied = await requireOperator();
+  if (denied) return denied;
+
   let body: { business_id?: string; slug?: string; email?: string; password?: string };
   try {
-    body = await request.json();
+    body = await readJsonBody(request);
   } catch {
     return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
   }
 
   const reference = body.business_id || body.slug;
-  if (!reference || !body.email || !body.password) {
+  if (typeof reference !== 'string' || reference.length > 128 || typeof body.email !== 'string' || body.email.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email) || typeof body.password !== 'string' || body.password.length > 256) {
     return NextResponse.json(
       { error: 'A supplier reference, an email and a password are required' },
       { status: 400 }
@@ -87,4 +102,6 @@ export async function POST(request: Request) {
     business_id: account.business_id,
     email: account.email,
   });
+
+  } catch (error) { return apiErrorResponse(error); }
 }

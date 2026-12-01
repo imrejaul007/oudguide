@@ -10,6 +10,7 @@
 
 import { domain } from '@/lib/data';
 import { readSupplierSession } from '@/lib/supplier-session';
+import { createHash } from 'node:crypto';
 
 export interface SupplierAuth {
   business_id: string;
@@ -29,7 +30,11 @@ export async function getSupplierAuth(): Promise<SupplierAuth | null> {
   // that business still exists. A session for a deleted or quarantined
   // record is treated as signed out, not as a lookup failure.
   const business = domain.getRawBusiness(session.business_id);
-  if (!business) return null;
+  if (!business || business.is_suspended || (process.env.NODE_ENV === 'production' && business.demo)) return null;
+  const account = await domain.getSupplierAccount(session.business_id);
+  if (!account || account.status !== 'active' || account.email !== session.email) return null;
+  const version = createHash('sha256').update(`${account.password_salt}:${account.password_hash}`).digest('hex');
+  if (version !== session.credential_version) return null;
 
   return { business_id: session.business_id, email: session.email };
 }

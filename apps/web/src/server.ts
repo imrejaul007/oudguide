@@ -32,7 +32,7 @@ const domain = new OudGuideDomainService(seed.businesses, leadStore);
 // call is idempotent and no-ops if the dev register lacks the slug.
 // With a live DATABASE_URL the seed is skipped: the demo sign-in must
 // not land in a production database.
-if (!process.env.DATABASE_URL) {
+if (process.env.NODE_ENV !== 'production' && !process.env.DATABASE_URL) {
   void ensureB2bDemo(domain);
 }
 
@@ -689,6 +689,7 @@ ${validRoutes.map((r: any) => `  <url><loc>${SITE_URL}${r.path}</loc></url>`).jo
 }
 
 export function createOudGuideServer() {
+  if (process.env.NODE_ENV === 'production') throw new Error('The prototype server is development-only. Use the Next.js production server.');
   return createServer(handleRequest);
 }
 
@@ -696,7 +697,7 @@ export function createOudGuideServer() {
 import { fileURLToPath } from 'node:url';
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const server = createOudGuideServer();
-  server.listen(PORT, () => {
+  server.listen(PORT, '127.0.0.1', () => {
     console.log(`OudGuide web server listening on ${SITE_URL}`);
     console.log(`Stage B: Working connected journey live.`);
     console.log(`Routes: ${seed.routes.length} candidates | Directory: ${seed.businesses.length} seed businesses`);

@@ -1,5 +1,6 @@
 import { seed, domain } from '@/lib/data';
 import Link from 'next/link';
+import { requireOperatorPage } from '@/lib/operator-auth';
 
 
 
@@ -13,6 +14,7 @@ export default async function AdminInquiriesPage({
   searchParams: Promise<{ action?: string; result?: string }>;
 }) {
   const { locale } = await params;
+  await requireOperatorPage(locale);
   const { action, result } = await searchParams;
   const isAr = locale === 'ar';
 

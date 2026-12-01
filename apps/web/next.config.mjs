@@ -63,6 +63,11 @@ for (const country of countryRegistry) {
  * stays auditable rather than becoming a list of guesses.
  */
 const ALIASES = [
+  { from: '/brands', to: '/directory/brands', reason: 'The published brand register now lives in the directory.' },
+  { from: '/products/dehn-al-oud', to: '/products/oud-oil', reason: 'Dehn al oud is the documented oud oil family.' },
+  { from: '/products/agarwood-chips', to: '/products/oud-wood', reason: 'Chips are documented in the agarwood wood family.' },
+  { from: '/products/traditional-attars', to: '/products/attars', reason: 'The attar family uses the canonical attars slug.' },
+  { from: '/products/private-label', to: '/products/private-label-perfumes', reason: 'The private-label perfume family uses its full published slug.' },
   {
     from: '/businesses/add',
     to: '/membership',
@@ -234,6 +239,7 @@ for (const locale of ['en', 'ar']) {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   // The app serves slash-free URLs. Without this the default also strips
   // the slash, but stating it makes the policy explicit and keeps the
   // sitemap from publishing paths that cost a 308 redirect hop.
@@ -365,8 +371,18 @@ const nextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Content-Security-Policy', value: "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'" },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(self)' },
         ],
       },
+      ...['/:locale/admin/:path*', '/:locale/b2b/quote/:id', '/api/:path*'].map((source) => ({
+        source,
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex,nofollow' },
+          { key: 'Cache-Control', value: 'private, no-store' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+        ],
+      })),
       {
         source: '/:locale/inquiries/:path*',
         headers: [

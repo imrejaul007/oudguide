@@ -1,3 +1,4 @@
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { domain } from '@/lib/data';
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
@@ -18,6 +19,8 @@ import { hasOperatorSession, OPERATOR_COOKIE } from '../../../../../../../../pac
  * buyers is not something to publish.
  */
 export async function GET() {
+  try {
+
   const cookieStore = await cookies();
   const session = cookieStore.get(OPERATOR_COOKIE)?.value;
 
@@ -30,4 +33,6 @@ export async function GET() {
 
   const briefs = domain.listMatchBriefs();
   return NextResponse.json({ data: briefs, count: briefs.length });
+
+  } catch (error) { return apiErrorResponse(error); }
 }

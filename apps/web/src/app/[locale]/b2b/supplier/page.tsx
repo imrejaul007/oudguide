@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { Building2, LogOut } from 'lucide-react';
+import { Building2 } from 'lucide-react';
 import { buildMetadata } from '@/lib/metadata';
 import { domain } from '@/lib/data';
-import { readSupplierSession } from '@/lib/supplier-session';
+import { getSupplierAuth } from '@/lib/supplier-auth';
 import { SupplierDashboardClient } from '@/components/b2b/supplier-dashboard-client';
+import { SupplierLogoutButton } from '@/components/b2b/supplier-logout-button';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,7 +33,7 @@ export default async function B2bSupplierDashboardPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const session = await readSupplierSession();
+  const session = await getSupplierAuth();
 
   if (!session) {
     redirect(`/${locale}/b2b/supplier/login`);
@@ -64,16 +65,7 @@ export default async function B2bSupplierDashboardPage({
               {session.email}
             </p>
           </div>
-          <form
-            action="/api/v1/b2b/supplier/login"
-            method="DELETE"
-            style={{ position: 'absolute', top: 24, insetInlineEnd: 24 }}
-          >
-            <button type="submit" className="btn btn-ghost btn-sm">
-              <LogOut size={13} />
-              {isAr ? 'تسجيل الخروج' : 'Sign out'}
-            </button>
-          </form>
+          <SupplierLogoutButton locale={locale} />
         </section>
 
         <SupplierDashboardClient

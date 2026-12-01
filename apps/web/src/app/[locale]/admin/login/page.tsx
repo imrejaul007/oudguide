@@ -1,38 +1,18 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useState } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { ShieldCheck, KeyRound, Loader2, AlertTriangle } from 'lucide-react';
+import { adminReturnPath } from '@/lib/navigation';
 
-export default function AdminLoginPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  return <AdminLoginClient localeFallback="en" params={params} />;
-}
-
-function AdminLoginClient({
-  localeFallback,
-  params,
-}: {
-  localeFallback: string;
-  params: Promise<{ locale: string }>;
-}) {
+export default function AdminLoginPage() {
   const router = useRouter();
+  const pathname = usePathname();
+  const locale = pathname.split('/')[1] === 'ar' ? 'ar' : 'en';
   const searchParams = useSearchParams();
   const [key, setKey] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-
-  // Resolve the locale once the params promise settles.
-  useEffect(() => {
-    params.then(({ locale }) => {
-      if (locale && locale !== localeFallback) {
-        router.replace(`/${locale}/admin/login${searchParams.toString() ? `?${searchParams}` : ''}`);
-      }
-    });
-  }, [params, router, searchParams, localeFallback]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,8 +32,7 @@ function AdminLoginClient({
         return;
       }
 
-      const from = searchParams.get('from');
-      router.push(from || '/en/admin');
+      router.push(adminReturnPath(searchParams.get('from'), locale));
       router.refresh();
     } catch {
       setError('Could not reach the operator service. Please try again.');

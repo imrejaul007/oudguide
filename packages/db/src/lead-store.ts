@@ -369,3 +369,27 @@ export interface LeadStore {
     >
   ): Promise<SupplierListing | null>;
 }
+
+/** Blanket consent permits matching, not publication of identity to arbitrary recipients. */
+export function canAssignLead(lead: Lead | null | undefined): boolean {
+  return !!lead && lead.consent_to_contact === true && lead.consent_to_quote === true
+    && !['closed', 'rejected'].includes(lead.status)
+    && new Date(lead.delete_after).getTime() > Date.now();
+}
+
+/** Until durable named approvals exist, only the buyer's selected supplier may receive contacts. */
+export function canShareLeadContact(lead: Lead | null | undefined, state: AssignmentState, businessId: string): boolean {
+  return canAssignLead(lead) && !!lead!.contact && state !== 'declined'
+    && !!lead!.requirement.selected_supplier_id && lead!.requirement.selected_supplier_id === businessId;
+}
+
+export class AssignmentPolicyError extends Error {}
+
+/** Run inside the storage lock/transaction so concurrent requests cannot exceed consent. */
+export function assertAssignmentAllowed(lead: Lead | undefined | null, existing: LeadAssignment[], assignment: LeadAssignment): void {
+  if (!canAssignLead(lead)) throw new AssignmentPolicyError('Buyer consent is missing, or the lead is closed or expired');
+  if (lead!.requirement.selected_supplier_id && lead!.requirement.selected_supplier_id !== assignment.business_id) throw new AssignmentPolicyError('The buyer selected a different supplier');
+  const active = existing.filter(item => item.state !== 'declined');
+  if (existing.some(item => item.business_id === assignment.business_id)) throw new AssignmentPolicyError('Supplier is already assigned to this lead');
+  if (active.length >= lead!.max_recipients) throw new AssignmentPolicyError('Recipient cap reached');
+}

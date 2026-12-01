@@ -203,14 +203,24 @@ const FAMILY_HINTS: { key: string; label: string; aliases: string[] }[] = [
  * "contact details available on request".
  */
 export function stripContactFields(producer: AssistantProducer): AssistantProducer {
-  const {
-    email: _email,
-    phone: _phone,
-    whatsapp: _whatsapp,
-    street_address: _street,
-    ...safe
-  } = producer as AssistantProducer & Record<string, unknown>;
-  return safe as AssistantProducer;
+  // Project the discovery contract explicitly. Removing a few contact keys
+  // with object-rest let website_url and any newly added private fields
+  // escape into the public assistant response.
+  return {
+    id: producer.id,
+    slug: producer.slug,
+    name: producer.name,
+    description: producer.description,
+    city: producer.city,
+    country_id: producer.country_id,
+    country_name: producer.country_name,
+    category: producer.category,
+    product_families: producer.product_families,
+    handles_origins: producer.handles_origins,
+    contact_unlocked: producer.contact_unlocked,
+    minimum_order_quantity: producer.minimum_order_quantity,
+    match_reasons: producer.match_reasons,
+  };
 }
 
 /**
@@ -279,10 +289,10 @@ export function rankProducers(
       reasons.push(`MOQ: ${b.minimum_order_quantity}`);
     }
 
-    // Entitled members can be contacted directly after buyer approval.
+    // Membership controls contact visibility, never relevance or ranking.
+    // Keep the factual label without awarding a paid placement advantage.
     if (b.contact_unlocked) {
-      score += 3;
-      reasons.push('Verified annual member — contact released after buyer approval');
+      reasons.push('Annual member — contact details available on the supplier profile');
     }
 
     // Weak term overlap.

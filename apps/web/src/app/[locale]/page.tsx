@@ -39,10 +39,11 @@ import {
 } from 'lucide-react';
 import type { Metadata } from 'next';
 import { buildMetadata, SITE_URL } from '@/lib/metadata';
-import { websiteSchema, organizationSchema } from '@/lib/jsonld';
+import { websiteSchema, organizationSchema, serializeJsonLd } from '@/lib/jsonld';
+import { homeArticlePreviews } from '@/lib/article-preview';
 
 function homeSchemaScript(locale: string): string {
-  return JSON.stringify({
+  return serializeJsonLd({
     '@context': 'https://schema.org',
     '@graph': [websiteSchema(SITE_URL, locale), organizationSchema(SITE_URL)],
   });
@@ -217,19 +218,19 @@ export default async function HomePage({
                   <TreePine size={14} style={{ color: "var(--green-700)" }} />
                   <span>{isAr ? 'خشب وغطاس' : 'Raw Heartwood'}</span>
                 </Link>
-                <Link href={`/${locale}/products/dehn-al-oud`} className="qogita-category-pill">
+                <Link href={`/${locale}/products/oud-oil`} className="qogita-category-pill">
                   <FlaskConical size={14} style={{ color: "var(--green-700)" }} />
                   <span>{isAr ? 'دهن عود نقي' : 'Pure Dehn Al Oud'}</span>
                 </Link>
-                <Link href={`/${locale}/products/agarwood-chips`} className="qogita-category-pill">
+                <Link href={`/${locale}/products/oud-wood`} className="qogita-category-pill">
                   <Flame size={14} style={{ color: "var(--brass)" }} />
                   <span>{isAr ? 'رقائق بخور بري' : 'Incense Chips'}</span>
                 </Link>
-                <Link href={`/${locale}/products/traditional-attars`} className="qogita-category-pill">
+                <Link href={`/${locale}/products/attars`} className="qogita-category-pill">
                   <Sparkles size={14} style={{ color: "var(--brass)" }} />
                   <span>{isAr ? 'عطور تراثية' : 'Heritage Attars'}</span>
                 </Link>
-                <Link href={`/${locale}/products/private-label`} className="qogita-category-pill">
+                <Link href={`/${locale}/products/private-label-perfumes`} className="qogita-category-pill">
                   <Package size={14} style={{ color: "var(--green-700)" }} />
                   <span>{isAr ? 'تصنيع خاص' : 'Private Label'}</span>
                 </Link>
@@ -342,7 +343,7 @@ export default async function HomePage({
                 </div>
               </Link>
 
-              <Link href={`/${locale}/products/dehn-al-oud`} className="visual-card">
+              <Link href={`/${locale}/products/oud-oil`} className="visual-card">
                 <img src="/images/hero-dehn-al-oud.svg" alt="Artisan Dehn Al Oud" className="visual-card-img" />
                 <div className="visual-card-overlay" />
                 <div className="visual-card-content">
@@ -352,7 +353,7 @@ export default async function HomePage({
                 </div>
               </Link>
 
-              <Link href={`/${locale}/products/agarwood-chips`} className="visual-card">
+              <Link href={`/${locale}/products/oud-wood`} className="visual-card">
                 <img src="/images/hero-oud-chip.svg" alt="Wild Incense Chips" className="visual-card-img" />
                 <div className="visual-card-overlay" />
                 <div className="visual-card-content">
@@ -362,7 +363,7 @@ export default async function HomePage({
                 </div>
               </Link>
 
-              <Link href={`/${locale}/products/traditional-attars`} className="visual-card">
+              <Link href={`/${locale}/products/attars`} className="visual-card">
                 <img src="/images/hero-attar-still.svg" alt="Traditional Copper Stills" className="visual-card-img" />
                 <div className="visual-card-overlay" />
                 <div className="visual-card-content">
@@ -446,8 +447,8 @@ export default async function HomePage({
           <MarketplaceExplorer
             locale={locale}
             isAr={isAr}
-            reviewedArticles={reviewedArticles}
-            producers={domain.listBusinesses() as any[]}
+            reviewedArticles={homeArticlePreviews(reviewedArticles, locale)}
+            producers={domain.listBusinesses({ excludeDemo: true }) as any[]}
           />
         </div>
       </section>

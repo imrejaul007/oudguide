@@ -57,6 +57,7 @@ export function HeroQuickRfq({ locale, isAr }: HeroQuickRfqProps) {
           </label>
           <input
             type="text"
+            maxLength={60}
             value={material}
             onChange={(e) => setMaterial(e.target.value)}
             placeholder={isAr ? 'مثال: دهن عود هندي معتق، خشب غطاس...' : 'e.g., Aged Assam Oud Oil, Wild Sinking Wood...'}

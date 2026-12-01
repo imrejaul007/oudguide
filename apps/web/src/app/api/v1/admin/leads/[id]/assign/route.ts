@@ -1,3 +1,6 @@
+import { readJsonBody } from '@/lib/request-body';
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
+import { requireOperator } from '@/lib/operator-auth';
 import { NextResponse } from 'next/server';
 import { domain } from '@/lib/data';
 
@@ -15,11 +18,17 @@ export async function POST(
   request: Request,
   ctx: { params: Promise<{ id: string }> }
 ) {
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+  const denied = await requireOperator();
+  if (denied) return denied;
+
   const { id } = await ctx.params;
 
   let body: { business_id?: string; match_reason?: string };
   try {
-    body = await request.json();
+    body = await readJsonBody(request);
   } catch {
     return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
   }
@@ -51,4 +60,6 @@ export async function POST(
     assignment_id: result.assignment_id,
     supplier_name: business?.name ?? target,
   });
+
+  } catch (error) { return apiErrorResponse(error); }
 }

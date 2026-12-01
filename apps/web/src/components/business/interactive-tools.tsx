@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Bookmark, Share2, Check } from 'lucide-react';
+import { useShortlist } from './use-shortlist';
 
 interface BookmarkButtonProps {
   slug: string;
@@ -11,31 +12,16 @@ interface BookmarkButtonProps {
 }
 
 export function BookmarkButton({ slug, locale, label, variant = 'pill' }: BookmarkButtonProps) {
-  const [bookmarked, setBookmarked] = useState(false);
+  const { saved, update } = useShortlist();
+  const bookmarked = saved.includes(slug);
   const isAr = locale === 'ar';
-
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem('oudguide_shortlist') || '[]');
-      setBookmarked(saved.includes(slug));
-    } catch {}
-  }, [slug]);
 
   const toggleBookmark = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    try {
-      const saved = JSON.parse(localStorage.getItem('oudguide_shortlist') || '[]');
-      let updated: string[];
-      if (saved.includes(slug)) {
-        updated = saved.filter((s: string) => s !== slug);
-        setBookmarked(false);
-      } else {
-        updated = [...saved, slug];
-        setBookmarked(true);
-      }
-      localStorage.setItem('oudguide_shortlist', JSON.stringify(updated));
-    } catch {}
+    update((current) => current.includes(slug)
+      ? current.filter((entry) => entry !== slug)
+      : [...current, slug]);
   };
 
   if (variant === 'floating') {
@@ -45,7 +31,7 @@ export function BookmarkButton({ slug, locale, label, variant = 'pill' }: Bookma
         onClick={toggleBookmark}
         className={`floating-bookmark ${bookmarked ? 'saved' : ''}`}
         title={bookmarked ? (isAr ? 'محفوظ في القائمة' : 'Saved in shortlist') : (isAr ? 'حفظ في القائمة' : 'Save supplier')}
-        aria-label="Bookmark"
+        aria-label={isAr ? 'حفظ المورد' : 'Save supplier'}
         aria-pressed={bookmarked}
       >
         <Bookmark size={15} fill={bookmarked ? 'currentColor' : 'none'} />

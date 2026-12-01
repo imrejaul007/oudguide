@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Loader2, Send, ShieldCheck, FileText } from 'lucide-react';
 import { quickLeadCopy, pick } from '@/lib/copy/b2b-portal';
+import { detailedRfqHref } from '@/lib/rfq-context';
 
 interface QuickLeadFormProps {
   locale: string;
@@ -13,6 +14,8 @@ interface QuickLeadFormProps {
   initialFamily?: string;
   /** Pre-fill the destination, e.g. from the hero widget. */
   initialDestination?: string;
+  initialQuantity?: string;
+  submissionAvailable?: boolean;
   /** Address the request to one supplier rather than to matching. */
   initialSupplierSlug?: string;
   /** Where this form was submitted from, for lead attribution. */
@@ -59,12 +62,14 @@ export function QuickLeadForm({
   isAr,
   initialFamily,
   initialDestination,
+  initialQuantity,
+  submissionAvailable = true,
   initialSupplierSlug,
   source = 'quick-form',
 }: QuickLeadFormProps) {
   const router = useRouter();
   const [family, setFamily] = useState(initialFamily ?? '');
-  const [quantity, setQuantity] = useState('');
+  const [quantity, setQuantity] = useState(initialQuantity ?? '');
   const [destination, setDestination] = useState(initialDestination ?? '');
   const [timeline, setTimeline] = useState('');
   const [samples, setSamples] = useState(false);
@@ -78,6 +83,7 @@ export function QuickLeadForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!submissionAvailable || submitting) return;
     if (!consent) {
       setError(
         isAr
@@ -91,6 +97,7 @@ export function QuickLeadForm({
     setError(null);
 
     const payload = new URLSearchParams({
+      locale,
       source,
       product_family: family,
       quantity,
@@ -136,7 +143,7 @@ export function QuickLeadForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="quick-lead-form" noValidate>
+    <form onSubmit={handleSubmit} className="quick-lead-form">
       <div className="quick-lead-grid">
         <div className="quick-lead-field">
           <label htmlFor="ql-family">{pick(locale, quickLeadCopy.material)}</label>
@@ -149,6 +156,9 @@ export function QuickLeadForm({
             <option value="" disabled>
               {isAr ? 'اختر...' : 'Select…'}
             </option>
+            {initialFamily && !FAMILIES.some((option) => option.value === initialFamily) && (
+              <option value={initialFamily}>{initialFamily}</option>
+            )}
             {FAMILIES.map((f) => (
               <option key={f.value} value={f.value}>
                 {isAr
@@ -172,6 +182,7 @@ export function QuickLeadForm({
           <input
             id="ql-quantity"
             type="text"
+            maxLength={200}
             value={quantity}
             onChange={(e) => setQuantity(e.target.value)}
             placeholder={pick(locale, quickLeadCopy.quantityPlaceholder)}
@@ -189,6 +200,9 @@ export function QuickLeadForm({
             <option value="" disabled>
               {isAr ? 'اختر...' : 'Select…'}
             </option>
+            {initialDestination && !DESTINATIONS.includes(initialDestination) && (
+              <option value={initialDestination}>{initialDestination}</option>
+            )}
             {DESTINATIONS.map((d) => (
               <option key={d} value={d}>
                 {isAr
@@ -235,6 +249,8 @@ export function QuickLeadForm({
           <input
             id="ql-name"
             type="text"
+            maxLength={120}
+            autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
@@ -246,6 +262,8 @@ export function QuickLeadForm({
           <input
             id="ql-company"
             type="text"
+            maxLength={200}
+            autoComplete="organization"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
           />
@@ -256,6 +274,8 @@ export function QuickLeadForm({
           <input
             id="ql-email"
             type="email"
+            maxLength={254}
+            autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -266,7 +286,9 @@ export function QuickLeadForm({
           <label htmlFor="ql-phone">{pick(locale, quickLeadCopy.phone)}</label>
           <input
             id="ql-phone"
-            type="text"
+            type="tel"
+            maxLength={40}
+            autoComplete="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             dir="ltr"
@@ -298,7 +320,7 @@ export function QuickLeadForm({
       <button
         type="submit"
         className="btn btn-primary btn-lg quick-lead-submit"
-        disabled={submitting}
+        disabled={submitting || !submissionAvailable}
       >
         {submitting ? <Loader2 size={15} className="spin" /> : <Send size={15} />}
         <span>{pick(locale, quickLeadCopy.submit)}</span>
@@ -306,7 +328,7 @@ export function QuickLeadForm({
 
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', justifyContent: 'center' }}>
         <Link
-          href={`/${locale}/rfq${family ? `?family=${encodeURIComponent(family)}` : ''}`}
+          href={detailedRfqHref(locale, { family, destination, quantity, supplier: initialSupplierSlug })}
           style={{
             display: 'inline-flex',
             gap: 6,

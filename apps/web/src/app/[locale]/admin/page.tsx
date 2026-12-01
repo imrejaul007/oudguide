@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { domain } from '@/lib/data';
 import { AdminTabs } from '@/components/admin/admin-tabs';
 import { AdminDashboard } from '@/components/admin/admin-dashboard';
+import { requireOperatorPage } from '@/lib/operator-auth';
 
 export default async function AdminPage({
   params,
@@ -10,6 +11,7 @@ export default async function AdminPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  await requireOperatorPage(locale);
   const isAr = locale === 'ar';
 
   const businesses = domain.listBusinesses();

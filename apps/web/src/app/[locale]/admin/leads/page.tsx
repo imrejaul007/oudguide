@@ -4,6 +4,7 @@ import { ClipboardList, ArrowRight } from 'lucide-react';
 import { buildMetadata } from '@/lib/metadata';
 import { adminLeadsCopy, pick } from '@/lib/copy/b2b-portal';
 import { AdminLeadsClient } from '@/components/admin/admin-leads-client';
+import { requireOperatorPage } from '@/lib/operator-auth';
 
 export async function generateMetadata({
   params,
@@ -28,6 +29,7 @@ export default async function AdminLeadsPage({
   searchParams: Promise<{ status?: string; family?: string }>;
 }) {
   const { locale } = await params;
+  await requireOperatorPage(locale);
   const sp = await searchParams;
   const isAr = locale === 'ar';
 

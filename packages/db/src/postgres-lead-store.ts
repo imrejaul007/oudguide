@@ -21,6 +21,7 @@
  */
 
 import pg from 'pg';
+import { canShareLeadContact, assertAssignmentAllowed } from './lead-store.ts';
 import type {
   AssignmentState,
   Lead,
@@ -43,15 +44,17 @@ function poolFor(connectionString: string): pg.Pool {
   const existing = pools.get(connectionString);
   if (existing) return existing;
 
+  const parsed = new URL(connectionString);
+  const local = ['localhost', '127.0.0.1', '[::1]', '::1'].includes(parsed.hostname);
+  // pg connection-string SSL flags can override the ssl object. Enforce certificate
+  // verification for remote databases rather than silently accepting any certificate.
+  if (!local) for (const key of ['ssl', 'sslmode', 'sslcert', 'sslkey', 'sslrootcert']) parsed.searchParams.delete(key);
   const pool = new Pool({
-    connectionString,
+    connectionString: parsed.toString(),
     max: 4,
     idleTimeoutMillis: 10_000,
     connectionTimeoutMillis: 10_000,
-    // Neon/Vercel pooled connections want TLS; a local Postgres does not.
-    ssl: connectionString.includes('localhost') || connectionString.includes('127.0.0.1')
-      ? undefined
-      : { rejectUnauthorized: false },
+    ssl: local ? undefined : { rejectUnauthorized: true, ...(process.env.DATABASE_SSL_CA ? { ca: process.env.DATABASE_SSL_CA } : {}) },
   });
 
   pools.set(connectionString, pool);
@@ -137,15 +140,17 @@ function stripContact(lead: Lead): Lead {
 
 export class PostgresLeadStore implements LeadStore {
   private pool: pg.Pool;
+  private poolKey: string;
 
   constructor(connectionString: string) {
+    this.poolKey = connectionString;
     this.pool = poolFor(connectionString);
   }
 
   /** Close the pool. Used by scripts that own the process lifetime. */
   public async close(): Promise<void> {
     await this.pool.end();
-    pools.delete(this.pool.options.connectionString ?? '');
+    pools.delete(this.poolKey);
   }
 
   // --- Leads ---------------------------------------------------------------
@@ -272,7 +277,7 @@ export class PostgresLeadStore implements LeadStore {
     if (!options?.includeContact) return rows;
 
     const lead = await this.getLeadForOperator(leadId);
-    return lead ? rows.map((a) => ({ ...a, contact: lead.contact })) : rows;
+    return rows.map((a) => canShareLeadContact(lead, a.state, a.business_id) ? { ...a, contact: lead!.contact } : a);
   }
 
   public async listAssignmentsForBusiness(
@@ -289,27 +294,35 @@ export class PostgresLeadStore implements LeadStore {
     const rows = result.rows.map((r) => toAssignment(r));
     if (!options?.includeContact) return rows;
 
-    const contact = await this.contactForBusiness(businessId);
-    return contact ? rows.map((a) => ({ ...a, contact })) : rows;
+    const leads = await this.pool.query<LeadRow>('SELECT * FROM og_private.b2b_leads WHERE id = ANY($1::text[])', [rows.map(row => row.lead_id)]);
+    const byId = new Map(leads.rows.map(row => [row.id, toLead(row)]));
+    return rows.map(assignment => {
+      const lead = byId.get(assignment.lead_id);
+      return canShareLeadContact(lead, assignment.state, assignment.business_id) ? { ...assignment, contact: lead!.contact } : assignment;
+    });
   }
 
   public async createAssignment(assignment: LeadAssignment): Promise<LeadAssignment> {
-    await this.pool.query(
-      `INSERT INTO og_private.lead_assignments
-         (id, lead_id, business_id, state, assigned_by, assigned_at, notified_at, match_reason)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
-      [
-        assignment.id,
-        assignment.lead_id,
-        assignment.business_id,
-        assignment.state,
-        assignment.assigned_by,
-        assignment.assigned_at,
-        assignment.notified_at ?? null,
-        assignment.match_reason ?? null,
-      ]
-    );
-    return assignment;
+    const client = await this.pool.connect();
+    try {
+      await client.query('BEGIN');
+      // Serialize assignments for one lead across all serverless instances.
+      const leadRows = await client.query<LeadRow>('SELECT * FROM og_private.b2b_leads WHERE id = $1 FOR UPDATE', [assignment.lead_id]);
+      const assigned = await client.query<AssignmentRow>('SELECT * FROM og_private.lead_assignments WHERE lead_id = $1', [assignment.lead_id]);
+      assertAssignmentAllowed(leadRows.rows[0] ? toLead(leadRows.rows[0]) : null, assigned.rows.map(toAssignment), assignment);
+      await client.query(
+        `INSERT INTO og_private.lead_assignments
+          (id, lead_id, business_id, state, assigned_by, assigned_at, notified_at, match_reason)
+          VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
+        [assignment.id, assignment.lead_id, assignment.business_id, assignment.state,
+          assignment.assigned_by, assignment.assigned_at, assignment.notified_at ?? null, assignment.match_reason ?? null]
+      );
+      await client.query('COMMIT');
+      return assignment;
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally { client.release(); }
   }
 
   public async updateAssignmentState(
@@ -341,7 +354,7 @@ export class PostgresLeadStore implements LeadStore {
     if (!options?.includeContact) return assignment;
 
     const lead = await this.getLeadForOperator(assignment.lead_id);
-    return lead ? { ...assignment, contact: lead.contact } : assignment;
+    return canShareLeadContact(lead, assignment.state, assignment.business_id) ? { ...assignment, contact: lead!.contact } : assignment;
   }
 
   // --- Quotes --------------------------------------------------------------
@@ -586,24 +599,7 @@ export class PostgresLeadStore implements LeadStore {
     return this.getListing(listingId);
   }
 
-  /**
-   * The buyer contact for the leads assigned to one business.
-   *
-   * One query: the assignments are joined to their lead, so a supplier
-   * reading its own dashboard gets the contact of the leads it has been
-   * assigned and no others.
-   */
-  private async contactForBusiness(businessId: string): Promise<LeadContact | undefined> {
-    const result = await this.pool.query<LeadRow>(
-      `SELECT l.* FROM og_private.b2b_leads l
-       JOIN og_private.lead_assignments a ON a.lead_id = l.id
-       WHERE a.business_id = $1
-       ORDER BY a.assigned_at DESC
-       LIMIT 1`,
-      [businessId]
-    );
-    return result.rows[0] ? toLead(result.rows[0]).contact : undefined;
-  }
+
 }
 
 interface AssignmentRow {

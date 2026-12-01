@@ -199,6 +199,23 @@ export function DirectoryBrowser({
   const [view, setView] = useState<'list' | 'grid'>('list');
   const [sort, setSort] = useState<SortKey>('name');
 
+  // App Router keeps this client component mounted when a header search or
+  // published filter link changes only the query string. Reapply that route
+  // context so the displayed results do not keep the previous search.
+  useEffect(() => {
+    setQuery(initialSearch);
+    setDebounced(initialSearch);
+    setFamily(initialFamily);
+    setCountry(initialCountry);
+    setCity(initialCity);
+    setArea(initialArea);
+    setOrigin(initialOrigin);
+    setDestination(initialDestination);
+    setRole(isDirectoryRole(initialRole) ? initialRole : '');
+    setLetter('');
+    setPage(1);
+  }, [initialSearch, initialFamily, initialCountry, initialCity, initialArea, initialOrigin, initialDestination, initialRole]);
+
   // Debounced search — 300ms, matching IndexOrbit's directory behaviour.
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -270,7 +287,7 @@ export function DirectoryBrowser({
   const resetFilters = () => {
     setQuery('');
     setDebounced('');
-    setFamily(initialFamily);
+    setFamily('all');
     setCountry('');
     setCity('');
     setArea('');
@@ -499,6 +516,7 @@ export function DirectoryBrowser({
                   setCountry(val);
                   setCity('');
                 }
+                setArea('');
                 setPage(1);
               }}
               className="yp-search-select"

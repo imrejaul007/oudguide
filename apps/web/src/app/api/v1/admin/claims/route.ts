@@ -1,3 +1,6 @@
+import { readJsonBody } from '@/lib/request-body';
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
+import { requireOperator } from '@/lib/operator-auth';
 import { NextResponse } from 'next/server';
 import { domain } from '@/lib/data';
 
@@ -12,10 +15,17 @@ import { domain } from '@/lib/data';
  * entitlement rule the public projection enforces (QA-007/008/010).
  */
 export async function POST(request: Request) {
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+  const denied = await requireOperator();
+  if (denied) return denied;
+  if (process.env.NODE_ENV === 'production') return NextResponse.json({ error: 'Persistent profile claim moderation is not configured.' }, { status: 503 });
+
   let body: { business_id?: string; action?: string };
 
   try {
-    body = await request.json();
+    body = await readJsonBody(request);
   } catch {
     return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
   }
@@ -62,4 +72,6 @@ export async function POST(request: Request) {
     contact_unlocked: domain.getBusinessBySlug(raw.slug)?.contact_unlocked ?? false,
     message: result.message,
   });
+
+  } catch (error) { return apiErrorResponse(error); }
 }

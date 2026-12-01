@@ -1,13 +1,11 @@
 /**
- * Signed encoding for persisted inquiry state.
+ * Authenticated encryption for buyer-owned inquiry state.
  *
  * Kept free of any Next.js import so it can be unit-tested directly under
  * the Node test runner. The cookie access lives in `inquiry-store.ts`.
  */
 
-import { createHmac, timingSafeEqual } from 'node:crypto';
-
-const SECRET = process.env.SESSION_SECRET || 'dev-secret-at-least-32-characters-long';
+import { openSession, sealSession, validExpiry } from '../../../../packages/permissions/src/session-token.ts';
 
 /** The subset of inquiry state the buyer needs to carry between requests. */
 export interface PersistedInquiry {
@@ -38,46 +36,25 @@ export interface PersistedInquiry {
   releases: { release_id: string; target_business_id: string }[];
 }
 
-function sign(payload: string): string {
-  return createHmac('sha256', SECRET).update(payload).digest('base64url');
-}
-
-function safeEqual(a: string, b: string): boolean {
-  const bufA = Buffer.from(a);
-  const bufB = Buffer.from(b);
-  if (bufA.length !== bufB.length) return false;
-  return timingSafeEqual(bufA, bufB);
-}
-
-/** Encode an inquiry into a signed, tamper-evident token. */
+/** Encrypt buyer contact and verification state, rather than exposing base64 JSON. */
 export function encodeInquiry(inquiry: PersistedInquiry): string {
-  const payload = Buffer.from(JSON.stringify(inquiry), 'utf8').toString('base64url');
-  return `${payload}.${sign(payload)}`;
+  return sealSession(inquiry, 'buyer-inquiry');
 }
 
 /** Decode and verify a token. Returns null for anything invalid. */
 export function decodeInquiry(value: string | undefined | null): PersistedInquiry | null {
-  if (!value) return null;
-  const dot = value.lastIndexOf('.');
-  if (dot <= 0) return null;
-
-  const payload = value.slice(0, dot);
-  const signature = value.slice(dot + 1);
-
-  // Verify before parsing — never trust an unverified payload.
-  if (!safeEqual(signature, sign(payload))) return null;
-
-  try {
-    const json = Buffer.from(payload, 'base64url').toString('utf8');
-    const parsed = JSON.parse(json) as PersistedInquiry;
-    if (!parsed || typeof parsed.id !== 'string') return null;
-    return parsed;
-  } catch {
-    return null;
-  }
+  const parsed = openSession(value, 'buyer-inquiry') as PersistedInquiry | null;
+  if (!parsed || typeof parsed.id !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(parsed.id)
+    || typeof parsed.verification_token !== 'string' || typeof parsed.channel_verified !== 'boolean'
+    || typeof parsed.buyer_name !== 'string' || typeof parsed.product_family !== 'string'
+    || !Array.isArray(parsed.grants) || !Array.isArray(parsed.releases)
+    || !parsed.form_values || typeof parsed.form_values !== 'object' || Array.isArray(parsed.form_values)
+    || !validExpiry(Date.parse(parsed.created_at), Date.parse(parsed.expires_at), 14 * 86400000)) return null;
+  return parsed;
 }
 
 /** The cookie name a given inquiry is stored under. */
 export function inquiryCookieName(id: string): string {
+  if (!/^[A-Za-z0-9_-]{1,128}$/.test(id)) throw new Error('Invalid inquiry ID');
   return `og_inq_${id}`;
 }

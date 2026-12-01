@@ -16,8 +16,8 @@ import {
 
 const sample: PersistedInquiry = {
   id: 'inq_test_001',
-  created_at: '2026-10-20T10:00:00.000Z',
-  expires_at: '2026-11-03T10:00:00.000Z',
+  created_at: new Date(Date.now() - 1000).toISOString(),
+  expires_at: new Date(Date.now() + 86400000).toISOString(),
   state: 'pending_verification',
   verification_token: '123456',
   channel_verified: false,

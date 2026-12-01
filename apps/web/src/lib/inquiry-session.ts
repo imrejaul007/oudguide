@@ -45,6 +45,9 @@ export interface LoadedInquiry {
  *      short-circuiting on an empty map.
  */
 export async function loadInquiry(id: string): Promise<LoadedInquiry | null> {
+  // An inquiry ID is a reference, never an authorization credential.
+  const persisted = await readPersistedInquiry(id);
+  if (!persisted) return null;
   const live = domain.getInquiry(id);
   if (live) {
     return {
@@ -69,13 +72,10 @@ export async function loadInquiry(id: string): Promise<LoadedInquiry | null> {
       form_values: live.form_values as Record<string, any>,
       created_at: live.created_at,
       expires_at: live.expires_at,
-      grants: [],
-      releases: [],
+      grants: persisted.grants,
+      releases: persisted.releases,
     };
   }
-
-  const persisted = await readPersistedInquiry(id);
-  if (!persisted) return null;
 
   // Hydrate so the domain can reason about this inquiry (verify, approve,
   // release). Without this the policy would be skipped entirely.

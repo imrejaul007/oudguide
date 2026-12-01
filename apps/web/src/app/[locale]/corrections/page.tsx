@@ -1,8 +1,9 @@
-import { FileEdit, CheckCircle2 } from 'lucide-react';
+import { FileEdit } from 'lucide-react';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/metadata';
 import { pick } from '@/lib/copy/policy';
 import { editorialCopy } from '@/lib/copy/policy';
+import { UnavailableIntake } from '@/components/policy/unavailable-intake';
 
 /**
  * The corrections register.
@@ -37,7 +38,6 @@ export default async function CorrectionsPage({
   searchParams: Promise<{ submitted?: string }>;
 }) {
   const { locale } = await params;
-  const { submitted } = await searchParams;
   const isAr = locale === 'ar';
 
   return (
@@ -60,29 +60,6 @@ export default async function CorrectionsPage({
             </p>
           </div>
         </section>
-
-        {submitted && (
-          <div
-            className="privacy-shield"
-            style={{
-              marginTop: 32,
-              borderLeftColor: 'var(--color-emerald)',
-              background: 'linear-gradient(135deg, var(--green-50), var(--green-100))',
-            }}
-          >
-            <CheckCircle2 size={28} className="privacy-shield-icon" style={{ color: 'var(--color-emerald)' }} />
-            <div className="privacy-shield-body">
-              <h4 style={{ color: 'var(--color-emerald)' }}>
-                {isAr ? 'تم استلام الملاحظة' : 'Your note has been received'}
-              </h4>
-              <p>
-                {isAr
-                  ? 'سجّلنا ملاحظتك وستُراجع قبل أي تحديث للسجل العلني.'
-                  : 'Your note is recorded and will be reviewed before the public register is updated.'}
-              </p>
-            </div>
-          </div>
-        )}
 
         {/* WHAT THE REGISTER PROMISES */}
         <div
@@ -118,7 +95,9 @@ export default async function CorrectionsPage({
           <h2 className="h3" style={{ marginBottom: 24 }}>
             {isAr ? 'نموذج الملاحظة التحريرية' : 'Editorial note form'}
           </h2>
+          <UnavailableIntake isAr={isAr} subject="OudGuide editorial correction" />
           <form method="POST" action="/api/v1/corrections/form">
+            <fieldset disabled style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}>
             <input type="hidden" name="locale" value={locale} />
 
             <div className="form-field">
@@ -167,6 +146,7 @@ export default async function CorrectionsPage({
             <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: 8 }}>
               {isAr ? 'إرسال الملاحظة ←' : 'Submit for review →'}
             </button>
+            </fieldset>
           </form>
         </article>
       </div>

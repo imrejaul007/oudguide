@@ -17,6 +17,7 @@ import { buildMetadata } from '@/lib/metadata';
 import { portalCopy, pick } from '@/lib/copy/b2b-portal';
 import { domain } from '@/lib/data';
 import { listReviewedArticles } from '@/lib/articles';
+import { homeArticlePreviews } from '@/lib/article-preview';
 import { HeroQuickRfq } from '@/components/home/hero-quick-rfq';
 import { MarketplaceExplorer } from '@/components/home/marketplace-explorer';
 
@@ -166,7 +167,7 @@ export default async function B2bPortalPage({
           <MarketplaceExplorer
             locale={locale}
             isAr={isAr}
-            reviewedArticles={reviewedArticles}
+            reviewedArticles={homeArticlePreviews(reviewedArticles, locale)}
             producers={suppliers as any[]}
           />
         </section>

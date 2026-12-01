@@ -52,22 +52,25 @@ export function AdminSuppliersClient({ locale, isAr }: { locale: string; isAr: b
   const [accounts, setAccounts] = useState<AccountRow[]>([]);
   const [suppliers, setSuppliers] = useState<SupplierRecord[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   const [draft, setDraft] = useState({ slug: '', email: '', password: '' });
   const [busy, setBusy] = useState(false);
 
   const loadAccounts = useCallback(async () => {
     setLoading(true);
+    setLoadError(null);
     try {
       const [accRes, supRes] = await Promise.all([
         fetch('/api/v1/admin/supplier-accounts'),
         fetch('/api/v1/admin/leads/suppliers'),
       ]);
       const [accData, supData] = await Promise.all([accRes.json(), supRes.json()]);
+      if (!accRes.ok || !supRes.ok) throw new Error('Could not load supplier accounts.');
       setAccounts(accData.accounts ?? []);
       setSuppliers(supData.suppliers ?? []);
     } catch {
-      // The console degrades to an empty register, not a white screen.
+      setLoadError('Could not load supplier accounts. Please retry or sign in again.');
     } finally {
       setLoading(false);
     }
@@ -106,6 +109,8 @@ export function AdminSuppliersClient({ locale, isAr }: { locale: string; isAr: b
       });
       setDraft({ slug: '', email: '', password: '' });
       void loadAccounts();
+    } catch {
+      toast({ title: isAr ? 'تعذّر إنشاء الحساب' : 'Account creation failed', description: isAr ? 'تحقق من الاتصال وحاول مجدداً.' : 'Check your connection and try again.', variant: 'error' });
     } finally {
       setBusy(false);
     }
@@ -117,14 +122,16 @@ export function AdminSuppliersClient({ locale, isAr }: { locale: string; isAr: b
   const [listingBusy, setListingBusy] = useState<string | null>(null);
 
   const loadListings = useCallback(async () => {
+    setLoadError(null);
     try {
       const params = new URLSearchParams();
       if (listingFilter) params.set('status', listingFilter);
       const res = await fetch(`/api/v1/admin/listings?${params.toString()}`);
       const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error('Could not load listings.');
       setListings(data.listings ?? []);
     } catch {
-      setListings([]);
+      setLoadError('Could not load listings. Please retry or sign in again.');
     }
   }, [listingFilter]);
 
@@ -150,6 +157,8 @@ export function AdminSuppliersClient({ locale, isAr }: { locale: string; isAr: b
         return;
       }
       void loadListings();
+    } catch {
+      toast({ title: isAr ? 'فشل الإجراء' : 'Action failed', description: isAr ? 'تحقق من الاتصال وحاول مجدداً.' : 'Check your connection and try again.', variant: 'error' });
     } finally {
       setListingBusy(null);
     }
@@ -159,6 +168,12 @@ export function AdminSuppliersClient({ locale, isAr }: { locale: string; isAr: b
 
   return (
     <div style={{ marginTop: 24 }}>
+      {loadError && <div role="alert" className="quick-lead-error" style={{ marginBottom: 16 }}>
+        <p>{isAr ? 'تعذر تحميل البيانات. حاول مجدداً أو سجّل الدخول.' : loadError}</p>
+        <button type="button" className="btn btn-outline btn-sm" onClick={() => void (tab === 'accounts' ? loadAccounts() : loadListings())}>
+          {isAr ? 'إعادة المحاولة' : 'Retry'}
+        </button>
+      </div>}
       <div className="admin-tabs">
         <button
           className={`admin-tab ${tab === 'accounts' ? 'active' : ''}`}
@@ -225,11 +240,12 @@ export function AdminSuppliersClient({ locale, isAr }: { locale: string; isAr: b
                 </span>
                 <input
                   className={inputClass}
+                  type="password"
                   value={draft.password}
                   onChange={(e) => setDraft((d) => ({ ...d, password: e.target.value }))}
                   minLength={8}
                   required
-                  autoComplete="off"
+                  autoComplete="new-password"
                 />
               </label>
             </div>

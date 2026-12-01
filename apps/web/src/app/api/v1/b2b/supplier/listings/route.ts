@@ -1,3 +1,5 @@
+import { readJsonBody } from '@/lib/request-body';
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { NextResponse } from 'next/server';
 import { domain } from '@/lib/data';
 import { getSupplierAuth } from '@/lib/supplier-auth';
@@ -13,15 +15,23 @@ import { getSupplierAuth } from '@/lib/supplier-auth';
  * Gated per-route by the signed supplier session.
  */
 export async function GET() {
+  try {
+
   const auth = await getSupplierAuth();
   if (!auth) {
     return NextResponse.json({ error: 'Supplier sign-in required' }, { status: 401 });
   }
   const listings = await domain.listListingsForBusiness(auth.business_id);
   return NextResponse.json({ listings });
+
+  } catch (error) { return apiErrorResponse(error); }
 }
 
 export async function POST(request: Request) {
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+
   const auth = await getSupplierAuth();
   if (!auth) {
     return NextResponse.json({ error: 'Supplier sign-in required' }, { status: 401 });
@@ -36,11 +46,17 @@ export async function POST(request: Request) {
     sample_available?: boolean;
   };
   try {
-    body = await request.json();
+    body = await readJsonBody(request);
   } catch {
     return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
   }
 
+  if (['name', 'product_family', 'description', 'moq', 'unit'].some(key => {
+    const value = body[key as keyof typeof body];
+    return value !== undefined && (typeof value !== 'string' || value.length > 2000);
+  }) || (body.sample_available !== undefined && typeof body.sample_available !== 'boolean')) {
+    return NextResponse.json({ error: 'Invalid listing fields' }, { status: 400 });
+  }
   if (!body.name || !body.name.trim()) {
     return NextResponse.json({ error: 'A listing name is required' }, { status: 400 });
   }
@@ -57,4 +73,6 @@ export async function POST(request: Request) {
   });
 
   return NextResponse.json({ success: true, listing }, { status: 201 });
+
+  } catch (error) { return apiErrorResponse(error); }
 }

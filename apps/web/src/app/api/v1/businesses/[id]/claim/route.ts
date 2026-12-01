@@ -1,17 +1,11 @@
-import { seed, domain } from '@/lib/data';
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { NextResponse } from 'next/server';
 
+/** Profile ownership needs operator verification; public requests cannot claim a business. */
+export async function POST() {
+  try {
 
+  return NextResponse.json({ error: 'Profile claims require operator verification. Please contact the operator.' }, { status: 503 });
 
-
-
-export async function POST(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const { id } = await params;
-  const body = await request.json().catch(() => ({}));
-  const email = body.email || 'claimant@example.com';
-  const result = domain.claimProfile(id, email);
-  return NextResponse.json(result, { status: result.success ? 200 : 400 });
+  } catch (error) { return apiErrorResponse(error); }
 }

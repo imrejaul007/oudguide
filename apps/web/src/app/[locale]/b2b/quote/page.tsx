@@ -3,6 +3,9 @@ import { buildMetadata } from '@/lib/metadata';
 import { businessSummaryBySlug } from '@/lib/data';
 import { quickLeadCopy, portalCopy, pick } from '@/lib/copy/b2b-portal';
 import { QuickLeadForm } from '@/components/b2b/quick-lead-form';
+import { detailedRfqHref, queryText } from '@/lib/rfq-context';
+import { UnavailableIntake } from '@/components/policy/unavailable-intake';
+import { getSessionSecret } from '../../../../../../../packages/permissions/src/session-token.ts';
 
 export async function generateMetadata({
   params,
@@ -44,16 +47,17 @@ export default async function B2bQuotePage({
   // Pre-fill from the query string so every CTA on the site lands here
   // with its context: a product page sends its family, the hero widget
   // sends family/destination/volume, a storefront sends the supplier.
-  const initialFamily = sp.family || undefined;
-  const initialDestination = sp.destination || sp.country || undefined;
-  const supplierSlug = sp.supplier || sp.profile || undefined;
+  const initialFamily = queryText(sp.family, 60) || undefined;
+  const initialDestination = queryText(sp.destination || sp.country) || undefined;
+  const initialQuantity = queryText(sp.volume) || undefined;
+  const supplierSlug = queryText(sp.supplier || sp.profile) || undefined;
   const selectedSupplier = supplierSlug
     ? businessSummaryBySlug[supplierSlug]
     : undefined;
 
-  void sp.volume; // The quick form has a free-text quantity field; the
-  // hero widget's volume presets are not a 1:1 match and are dropped
-  // here rather than forced into the quantity box.
+  const publishedSupplier = selectedSupplier?.publishable ? selectedSupplier : undefined;
+  let submissionAvailable = process.env.NODE_ENV !== 'production' || Boolean(process.env.DATABASE_URL);
+  try { getSessionSecret(); } catch { submissionAvailable = false; }
 
   return (
     <div className="section">
@@ -71,29 +75,40 @@ export default async function B2bQuotePage({
           </div>
         </section>
 
-        {selectedSupplier && (
+        {publishedSupplier && (
           <div className="card-frame" style={{ marginBottom: 20, padding: 16 }}>
             <strong>{isAr ? 'هذا الطلب موجّه إلى' : 'This request is addressed to'}</strong>{' '}
-            {selectedSupplier.displayTitle} · {selectedSupplier.locationLabel}
+            {publishedSupplier.displayTitle} · {publishedSupplier.locationLabel}
           </div>
+        )}
+        {supplierSlug && !publishedSupplier && (
+          <p className="privacy-shield" style={{ marginBottom: 20 }}>
+            {isAr
+              ? 'المورد المحدد غير منشور حالياً. سيُعامل هذا الطلب كمتطلب توريد عام؛ وستحتاج إلى اعتماد أي مورد بالاسم قبل مشاركة بياناتك.'
+              : 'The selected supplier is not currently published. This will be a general sourcing request; you will need to approve any supplier by name before your contact details are shared.'}
+          </p>
         )}
 
         <div className="card-frame" style={{ padding: 24 }}>
+          {!submissionAvailable && <UnavailableIntake isAr={isAr} subject="OudGuide wholesale request" allowDraft />}
           <QuickLeadForm
+            key={[initialFamily, initialDestination, initialQuantity, publishedSupplier?.slug].join('|')}
             locale={locale}
             isAr={isAr}
             initialFamily={initialFamily}
             initialDestination={initialDestination}
-            initialSupplierSlug={selectedSupplier?.slug}
+            initialQuantity={initialQuantity}
+            submissionAvailable={submissionAvailable}
+            initialSupplierSlug={publishedSupplier?.slug}
             source="quick-lead-form"
           />
         </div>
 
         <p className="discipline-note" style={{ marginTop: 20 }}>
           {isAr
-            ? 'للنشرات والمواصفات الكاملة (تسعين سؤالاً شرطياً) استخدم '
+            ? 'للمواصفات الكاملة (67 حقلاً شرطياً) استخدم '
             : 'For the full conditional specification (67 fields) use the '}
-          <a href={`/${locale}/rfq`}>
+          <a href={detailedRfqHref(locale, { family: initialFamily, destination: initialDestination, quantity: initialQuantity, supplier: publishedSupplier?.slug })}>
             {isAr ? 'نموذج التوريد المفصّل' : 'detailed RFQ wizard'}
           </a>
           {isAr ? '.' : '.'}

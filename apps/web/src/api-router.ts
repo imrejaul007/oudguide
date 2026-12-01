@@ -14,6 +14,11 @@ export function handleApiRequest(
   domain: OudGuideDomainService,
   seed: ReturnType<typeof seedData>
 ): boolean {
+  if (process.env.NODE_ENV === 'production') {
+    res.statusCode = 503;
+    res.end('The prototype API is development-only.');
+    return true;
+  }
   const url = new URL(req.url || '/', 'http://localhost');
   const path = url.pathname;
   const method = req.method || 'GET';

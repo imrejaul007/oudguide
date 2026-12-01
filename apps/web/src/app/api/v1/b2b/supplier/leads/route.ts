@@ -1,3 +1,4 @@
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { NextResponse } from 'next/server';
 import { domain } from '@/lib/data';
 import { getSupplierAuth } from '@/lib/supplier-auth';
@@ -13,6 +14,8 @@ import { getSupplierAuth } from '@/lib/supplier-auth';
  * `includeContact` accessor so no other surface can pick it up.
  */
 export async function GET() {
+  try {
+
   const auth = await getSupplierAuth();
   if (!auth) {
     return NextResponse.json({ error: 'Supplier sign-in required' }, { status: 401 });
@@ -34,4 +37,6 @@ export async function GET() {
   );
 
   return NextResponse.json({ leads: enriched });
+
+  } catch (error) { return apiErrorResponse(error); }
 }

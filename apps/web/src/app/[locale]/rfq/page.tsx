@@ -5,6 +5,8 @@ import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/metadata';
 import { businessSummaryBySlug } from '@/lib/data';
 import { buyerApprovalCopy, pick } from '@/lib/copy/policy';
+import { queryText } from '@/lib/rfq-context';
+import { UnavailableIntake } from '@/components/policy/unavailable-intake';
 
 /**
  * The wholesale intake.
@@ -39,19 +41,25 @@ export default async function RfqPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ profile?: string; supplier?: string; country?: string }>;
+  searchParams: Promise<{ profile?: string; supplier?: string; country?: string; destination?: string; family?: string; quantity?: string; volume?: string }>;
 }) {
   const { locale } = await params;
-  const { profile, supplier, country } = await searchParams;
+  const sp = await searchParams;
+  const country = queryText(sp.destination || sp.country);
+  const family = queryText(sp.family, 60);
+  const quantity = queryText(sp.quantity || sp.volume);
   const isAr = locale === 'ar';
 
-  const supplierSlug = supplier || profile;
+  const supplierSlug = queryText(sp.supplier || sp.profile);
 
   // The readable business name, never the slug. A page that shows
   // "siam-trat-agarwood-co" to a buyer is showing a database key.
   const selectedSummary = supplierSlug ? businessSummaryBySlug[supplierSlug] : undefined;
   const selectedName = selectedSummary?.displayTitle;
   const selectedIsPublishable = Boolean(selectedSummary?.publishable);
+  // The current detailed intake has no production verification delivery.
+  // Match the API's availability and never invite an unsendable submission.
+  const submissionAvailable = process.env.NODE_ENV !== 'production';
 
   return (
     <div className="section">
@@ -125,10 +133,16 @@ export default async function RfqPage({
 
         {/* THE FORM */}
         <div style={{ marginTop: 36 }}>
+          {!submissionAvailable && <UnavailableIntake isAr={isAr} subject="OudGuide detailed sourcing request" allowDraft />}
           <RfqWizard
+            key={[supplierSlug, family, country, quantity].join('|')}
             locale={locale}
             isAr={isAr}
             selectedSupplier={selectedIsPublishable ? supplierSlug : undefined}
+            initialFamily={family}
+            initialDestination={country}
+            initialQuantity={quantity}
+            submissionAvailable={submissionAvailable}
           />
         </div>
 

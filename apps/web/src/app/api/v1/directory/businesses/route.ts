@@ -1,3 +1,4 @@
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { directoryCounts, domain } from '@/lib/data';
 import { NextResponse } from 'next/server';
 
@@ -14,6 +15,10 @@ import { NextResponse } from 'next/server';
  * still in research review, so the listing cannot overstate its coverage.
  */
 export async function GET(request: Request) {
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+
   const { searchParams } = new URL(request.url);
   const country = searchParams.get('country') || undefined;
   const role = searchParams.get('role') || undefined;
@@ -41,4 +46,6 @@ export async function GET(request: Request) {
       inResearchReview: directoryCounts.inResearchReview,
     },
   });
+
+  } catch (error) { return apiErrorResponse(error); }
 }

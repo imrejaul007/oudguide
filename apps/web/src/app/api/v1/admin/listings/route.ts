@@ -1,3 +1,6 @@
+import { readJsonBody } from '@/lib/request-body';
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
+import { requireOperator } from '@/lib/operator-auth';
 import { NextResponse } from 'next/server';
 import { domain } from '@/lib/data';
 
@@ -16,6 +19,12 @@ import { domain } from '@/lib/data';
  * Gated by the middleware's operator session check on `/api/v1/admin/*`.
  */
 export async function GET(request: Request) {
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+  const denied = await requireOperator();
+  if (denied) return denied;
+
   const { searchParams } = new URL(request.url);
   const status = searchParams.get('status') as
     | 'pending'
@@ -33,12 +42,20 @@ export async function GET(request: Request) {
   });
 
   return NextResponse.json({ listings: enriched });
+
+  } catch (error) { return apiErrorResponse(error); }
 }
 
 export async function POST(request: Request) {
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+  const denied = await requireOperator();
+  if (denied) return denied;
+
   let body: { listing_id?: string; status?: 'pending' | 'published' | 'removed' };
   try {
-    body = await request.json();
+    body = await readJsonBody(request);
   } catch {
     return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
   }
@@ -68,4 +85,6 @@ export async function POST(request: Request) {
   });
 
   return NextResponse.json({ success: true, listing });
+
+  } catch (error) { return apiErrorResponse(error); }
 }

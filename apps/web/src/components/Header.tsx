@@ -3,9 +3,10 @@
 import { useState, useEffect, useRef } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Search, Menu, X, ArrowRight, ChevronDown, Clock, MapPin, Compass, BookOpen, Crown, Leaf, Globe, Lock, Sparkles, Map as MapIcon, ShieldCheck } from 'lucide-react';
 import { getNavGroups, getPrimaryNav, siteSettings } from '@/lib/constants';
+import { localizedPath } from '@/lib/navigation';
 
 interface HeaderProps {
   locale: string;
@@ -19,9 +20,11 @@ const groupIcons: Record<string, typeof Compass> = {
 
 export function Header({ locale }: HeaderProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const isAr = locale === 'ar';
   const otherLocale = isAr ? 'en' : 'ar';
   const otherLocaleLabel = isAr ? 'English' : 'العربية';
+  const otherLocalePath = localizedPath(pathname, otherLocale);
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -30,6 +33,15 @@ export function Header({ locale }: HeaderProps) {
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const searchTrigger = useRef<HTMLButtonElement>(null);
   const hoverTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const switchLocale = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    // Keep native new-tab behaviour. For ordinary navigation retain active
+    // directory filters and the section hash as well as the page path.
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setIsMenuOpen(false);
+    router.push(`${otherLocalePath}${window.location.search}${window.location.hash}`);
+  };
 
   const navGroups = getNavGroups(locale);
   const primaryNav = getPrimaryNav(locale);
@@ -202,7 +214,7 @@ export function Header({ locale }: HeaderProps) {
               <kbd>⌘K</kbd>
             </button>
 
-            <Link href={`/${otherLocale}`} className="lang-pill header-desktop-action" title="Switch language">
+            <Link href={otherLocalePath} onClick={switchLocale} className="lang-pill header-desktop-action" title="Switch language">
               {otherLocale === 'ar' ? 'العربية' : 'EN'}
             </Link>
 
@@ -263,10 +275,10 @@ export function Header({ locale }: HeaderProps) {
 
                   <div className="mobile-drawer-footer">
                     <Link
-                      href={`/${otherLocale}`}
+                      href={otherLocalePath}
                       className="btn btn-outline btn-sm"
                       style={{ justifyContent: 'center' }}
-                      onClick={() => setIsMenuOpen(false)}
+                      onClick={switchLocale}
                     >
                       <Globe size={14} />
                       <span>{otherLocaleLabel}</span>

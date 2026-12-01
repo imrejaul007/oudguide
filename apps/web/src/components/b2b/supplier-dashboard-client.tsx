@@ -103,9 +103,10 @@ export function SupplierDashboardClient({ businessId, locale, isAr }: SupplierDa
         fetch('/api/v1/b2b/supplier/listings'),
       ]);
 
-      if (!leadsRes.ok) {
-        const data = await leadsRes.json().catch(() => ({}));
-        if (leadsRes.status === 401) {
+      const failedResponse = [leadsRes, quotesRes, listingsRes].find((response) => !response.ok);
+      if (failedResponse) {
+        const data = await failedResponse.json().catch(() => ({}));
+        if (failedResponse.status === 401) {
           window.location.href = `/${locale}/b2b/supplier/login`;
           return;
         }
@@ -134,6 +135,7 @@ export function SupplierDashboardClient({ businessId, locale, isAr }: SupplierDa
     e.preventDefault();
     if (!quoteDraft.assignment_id) return;
     setBusy(true);
+    setError(null);
     try {
       const res = await fetch('/api/v1/b2b/supplier/quotes', {
         method: 'POST',
@@ -154,8 +156,10 @@ export function SupplierDashboardClient({ businessId, locale, isAr }: SupplierDa
         setError(data.error || 'Could not post the quote');
       } else {
         setQuoteDraft({ ...quoteDraft, price: '', note: '' });
-        void load();
+        await load();
       }
+    } catch {
+      setError(isAr ? 'تعذر إرسال العرض. تحقق من الاتصال وحاول مجدداً.' : 'Could not send the quote. Check your connection and try again.');
     } finally {
       setBusy(false);
     }
@@ -165,6 +169,7 @@ export function SupplierDashboardClient({ businessId, locale, isAr }: SupplierDa
     e.preventDefault();
     if (!listDraft.name.trim()) return;
     setBusy(true);
+    setError(null);
     try {
       const res = await fetch('/api/v1/b2b/supplier/listings', {
         method: 'POST',
@@ -190,8 +195,10 @@ export function SupplierDashboardClient({ businessId, locale, isAr }: SupplierDa
           unit: '',
           sample_available: false,
         });
-        void load();
+        await load();
       }
+    } catch {
+      setError(isAr ? 'تعذر حفظ الإدراج. تحقق من الاتصال وحاول مجدداً.' : 'Could not save the listing. Check your connection and try again.');
     } finally {
       setBusy(false);
     }
@@ -324,7 +331,7 @@ export function SupplierDashboardClient({ businessId, locale, isAr }: SupplierDa
               <form onSubmit={postQuote} className="card-frame" style={{ padding: 18, marginBottom: 18 }}>
                 <h4 style={{ margin: '0 0 12px' }}>{isAr ? 'عرض سعر جديد' : 'New quote'}</h4>
                 <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
-                  <label className="quick-lead-field" style={{ gridColumn: 'span 2' }}>
+                  <label className="quick-lead-field" style={{ gridColumn: '1 / -1' }}>
                     <span style={{ fontSize: '0.8rem' }}>{isAr ? 'الطلب' : 'Lead'}</span>
                     <select
                       className={inputClass}
@@ -350,6 +357,7 @@ export function SupplierDashboardClient({ businessId, locale, isAr }: SupplierDa
                       className={inputClass}
                       type="number"
                       min="0"
+                      step="0.01"
                       value={quoteDraft.price}
                       onChange={(e) => setQuoteDraft((d) => ({ ...d, price: e.target.value }))}
                     />
@@ -386,7 +394,7 @@ export function SupplierDashboardClient({ businessId, locale, isAr }: SupplierDa
                       onChange={(e) => setQuoteDraft((d) => ({ ...d, lead_time: e.target.value }))}
                     />
                   </label>
-                  <label className="quick-lead-field" style={{ gridColumn: 'span 2' }}>
+                  <label className="quick-lead-field" style={{ gridColumn: '1 / -1' }}>
                     <span style={{ fontSize: '0.8rem' }}>{isAr ? 'ملاحظة' : 'Note'}</span>
                     <input
                       className={inputClass}
@@ -440,7 +448,7 @@ export function SupplierDashboardClient({ businessId, locale, isAr }: SupplierDa
                   <Plus size={14} style={{ verticalAlign: '-2px' }} /> {isAr ? 'إدراج جديد' : 'New listing'}
                 </h4>
                 <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
-                  <label className="quick-lead-field" style={{ gridColumn: 'span 2' }}>
+                  <label className="quick-lead-field" style={{ gridColumn: '1 / -1' }}>
                     <span style={{ fontSize: '0.8rem' }}>{isAr ? 'الاسم' : 'Name'}</span>
                     <input
                       className={inputClass}
@@ -466,7 +474,7 @@ export function SupplierDashboardClient({ businessId, locale, isAr }: SupplierDa
                       onChange={(e) => setListDraft((d) => ({ ...d, moq: e.target.value }))}
                     />
                   </label>
-                  <label className="quick-lead-field" style={{ gridColumn: 'span 2' }}>
+                  <label className="quick-lead-field" style={{ gridColumn: '1 / -1' }}>
                     <span style={{ fontSize: '0.8rem' }}>{isAr ? 'وصف' : 'Description'}</span>
                     <input
                       className={inputClass}

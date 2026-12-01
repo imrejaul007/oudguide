@@ -157,7 +157,8 @@ describe('The Dataset schema points at the published file', () => {
     assert.ok(ds, 'the price baseline must produce a Dataset schema');
     const dist = ds.distribution?.[0];
     assert.ok(dist, 'a distribution must point at the published file');
-    assert.equal(dist.downloadUrl, `${SITE_URL}/data/gulf-price-baseline`);
+    assert.equal(dist['@type'], 'DataDownload');
+    assert.equal(dist.contentUrl, `${SITE_URL}/data/gulf-price-baseline`);
     assert.equal(dist.encodingFormat, 'application/json');
     assert.ok(dist.license, 'the distribution carries the record license');
   });

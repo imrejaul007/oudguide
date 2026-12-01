@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ownsLeadReceipt } from '@/lib/lead-receipt-session';
 import {
   CircleCheck,
   Circle,
@@ -34,6 +36,7 @@ export default async function B2bQuoteReceiptPage({
   params: Promise<{ locale: string; id: string }>;
 }) {
   const { locale, id } = await params;
+  if (!(await ownsLeadReceipt(id))) notFound();
   const isAr = locale === 'ar';
 
   // The receipt re-reads the lead on the server. The summary accessor is
@@ -166,7 +169,7 @@ export default async function B2bQuoteReceiptPage({
             <h4 style={{ marginBottom: 10 }}>{isAr ? 'العروض المستلمة' : 'Quotes received'}</h4>
             {quotes.map((q) => {
               const supplier = q.business_id
-                ? Object.values(businessSummaryBySlug).find((b) => b.slug === q.business_id)
+                ? businessSummaryBySlug[domain.getRawBusiness(q.business_id)?.slug ?? '']
                 : undefined;
               return (
                 <div key={q.id} className="card-frame quote-card" style={{ padding: 16, marginBottom: 10 }}>

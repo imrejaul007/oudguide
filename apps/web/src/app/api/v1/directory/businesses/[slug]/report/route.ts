@@ -1,3 +1,6 @@
+import { readJsonBody } from '@/lib/request-body';
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
+import { requireOperator } from '@/lib/operator-auth';
 import { NextResponse } from 'next/server';
 import { domain } from '@/lib/data';
 
@@ -35,11 +38,16 @@ export async function POST(
   request: Request,
   { params }: { params: Promise<{ slug: string }> }
 ) {
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+
   const { slug } = await params;
 
+  if (process.env.NODE_ENV === 'production') return NextResponse.json({ error: 'Profile reports are temporarily unavailable. Please contact the operator directly.' }, { status: 503 });
   let body: { reason?: string; description?: string };
   try {
-    body = await request.json();
+    body = await readJsonBody(request);
   } catch {
     return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
   }
@@ -71,12 +79,15 @@ export async function POST(
     created_at: new Date().toISOString(),
   };
   reportLog.unshift(entry);
+  reportLog.splice(200);
 
   return NextResponse.json({
     success: true,
     report_id: entry.id,
     message: 'Thank you. Our editorial team will review this profile.',
   });
+
+  } catch (error) { return apiErrorResponse(error); }
 }
 
 /** Operator read endpoint — list recent reports. */
@@ -84,9 +95,17 @@ export async function GET(
   _request: Request,
   { params }: { params: Promise<{ slug: string }> }
 ) {
+  try {
+  const unsafeRequest = checkApiRequest(_request);
+  if (unsafeRequest) return unsafeRequest;
+  const denied = await requireOperator();
+  if (denied) return denied;
+
   const { slug } = await params;
   return NextResponse.json({
     slug,
     reports: reportLog.filter((r) => r.slug === slug),
   });
+
+  } catch (error) { return apiErrorResponse(error); }
 }

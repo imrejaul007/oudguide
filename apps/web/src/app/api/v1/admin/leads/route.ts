@@ -1,3 +1,5 @@
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
+import { requireOperator } from '@/lib/operator-auth';
 import { NextResponse } from 'next/server';
 import { domain } from '@/lib/data';
 
@@ -13,6 +15,12 @@ import { domain } from '@/lib/data';
  * Gated by the middleware's operator session check on `/api/v1/admin/*`.
  */
 export async function GET(request: Request) {
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+  const denied = await requireOperator();
+  if (denied) return denied;
+
   const { searchParams } = new URL(request.url);
   const status = searchParams.get('status') as
     | 'new'
@@ -50,4 +58,6 @@ export async function GET(request: Request) {
   );
 
   return NextResponse.json({ leads: withCounts });
+
+  } catch (error) { return apiErrorResponse(error); }
 }

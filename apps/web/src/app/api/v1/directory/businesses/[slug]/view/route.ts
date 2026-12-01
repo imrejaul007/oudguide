@@ -1,3 +1,4 @@
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { NextResponse } from 'next/server';
 import { domain } from '@/lib/data';
 
@@ -14,12 +15,19 @@ export async function POST(
   request: Request,
   { params }: { params: Promise<{ slug: string }> }
 ) {
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+
   const { slug } = await params;
   const business = domain.getBusinessBySlug(slug);
 
   return NextResponse.json({
-    tracked: !!business,
+    tracked: false,
+    reason: business ? 'analytics_not_configured' : 'profile_not_found',
     slug,
     views: business ? undefined : 0,
   });
+
+  } catch (error) { return apiErrorResponse(error); }
 }

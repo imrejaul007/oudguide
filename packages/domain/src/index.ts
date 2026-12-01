@@ -29,6 +29,7 @@ import {
   type ListingStatus,
 } from '../../db/src/lead-store.ts';
 import { InMemoryLeadStore } from '../../db/src/in-memory-lead-store.ts';
+import { AssignmentPolicyError } from '../../db/src/lead-store.ts';
 
 export * from '../../db/src/lead-store.ts';
 
@@ -192,6 +193,7 @@ export interface IntroductionRelease {
 export class OudGuideDomainService {
   private businesses: Map<string, RawBusinessProfile> = new Map();
   private inquiries: Map<string, InquiryRecord> = new Map();
+  private verificationAttempts = new Map<string, number>();
   private matchBriefs: Map<string, MatchBrief> = new Map();
   private recipientGrants: Map<string, RecipientGrant> = new Map();
   private releases: Map<string, IntroductionRelease> = new Map();
@@ -502,10 +504,10 @@ export class OudGuideDomainService {
   // -------------------------------------------------------------
 
   public submitInquiry(values: RfqFormValues): { inquiry_id: string; verification_token: string; state: string } {
-    const id = `inq_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    const id = `inq_${crypto.randomUUID()}`;
     const now = new Date();
     const expires_at = new Date(now.getTime() + 14 * 86400000); // 14 days
-    const token = Math.floor(100000 + Math.random() * 900000).toString(); // 6-digit OTP
+    const token = crypto.randomInt(100000, 1000000).toString();
 
     const record: InquiryRecord = {
       id,
@@ -523,7 +525,7 @@ export class OudGuideDomainService {
       destination_country: values.destination_country || 'United Arab Emirates',
       product_family: values.product_family || 'Oud oil',
       quantity: values.quantity,
-      quantity_unit: values.quantity_unit || 'tolas',
+      quantity_unit: values.quantity_unit,
       target_price_per_unit: values.target_price_per_unit,
       origin_preference: values.origin_preference,
       samples_requested: Boolean(values.samples_requested),
@@ -625,7 +627,12 @@ export class OudGuideDomainService {
   public verifyInquiryChannel(inquiryId: string, token: string): { success: boolean; state: string } {
     const inq = this.inquiries.get(inquiryId);
     if (!inq) return { success: false, state: 'not_found' };
-    if (inq.verification_token !== token) return { success: false, state: inq.state };
+    if (inq.state !== 'pending_verification' || inq.expires_at.getTime() <= Date.now()
+      || Date.now() - inq.created_at.getTime() > 15 * 60 * 1000) return { success: false, state: inq.state };
+    const attempts = (this.verificationAttempts.get(inquiryId) ?? 0) + 1;
+    this.verificationAttempts.set(inquiryId, attempts);
+    if (attempts > 5 || !/^\d{6}$/.test(token) || inq.verification_token !== token) return { success: false, state: inq.state };
+    this.verificationAttempts.delete(inquiryId);
 
     inq.channel_verified = true;
     inq.state = 'authorized';
@@ -762,7 +769,7 @@ export class OudGuideDomainService {
   ): { success: boolean; grant_id?: string; error?: string } {
     const inq = this.inquiries.get(inquiryId);
     if (!inq) return { success: false, error: 'Inquiry not found' };
-    if (!inq.channel_verified || inq.state !== 'authorized') {
+    if (!inq.channel_verified || inq.state !== 'authorized' || inq.expires_at.getTime() <= Date.now()) {
       return { success: false, error: 'Inquiry not authorized' };
     }
 
@@ -1031,7 +1038,7 @@ export class OudGuideDomainService {
     consent_to_contact?: boolean;
     consent_to_quote?: boolean;
   }): Promise<{ lead_id: string; status: LeadStatus }> {
-    const id = `lead_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    const id = `lead_${crypto.randomUUID()}`;
     const now = new Date();
     const deleteAfter = new Date(now.getTime() + 90 * 86400000); // 90-day retention
 
@@ -1065,8 +1072,8 @@ export class OudGuideDomainService {
         company_name: input.company_name,
         preferred_channel: input.preferred_channel || 'email',
       },
-      consent_to_contact: input.consent_to_contact ?? true,
-      consent_to_quote: input.consent_to_quote ?? true,
+      consent_to_contact: input.consent_to_contact === true,
+      consent_to_quote: input.consent_to_quote === true,
       created_at: now,
       updated_at: now,
       delete_after: deleteAfter,
@@ -1145,10 +1152,19 @@ export class OudGuideDomainService {
       };
     }
 
+    if (!lead.consent_to_contact || !lead.consent_to_quote) {
+      return { success: false, error: 'Buyer consent is required before sharing this lead' };
+    }
+    if (lead.delete_after.getTime() <= Date.now() || ['closed', 'rejected'].includes(lead.status)) {
+      return { success: false, error: 'This lead is closed or expired' };
+    }
+    if (lead.requirement.selected_supplier_id && lead.requirement.selected_supplier_id !== businessId) {
+      return { success: false, error: 'The buyer selected a different supplier' };
+    }
     const existingAssignments = await this.leadStore.listAssignments(leadId);
 
     // Duplicate check
-    if (existingAssignments.some((a) => a.business_id === businessId && a.state !== 'declined')) {
+    if (existingAssignments.some((a) => a.business_id === businessId)) {
       return { success: false, error: 'Supplier is already assigned to this lead' };
     }
 
@@ -1171,11 +1187,15 @@ export class OudGuideDomainService {
       state: 'pending',
       assigned_by: operatorId,
       assigned_at: now,
-      notified_at: now,
+      // Set notified_at only after a real delivery adapter confirms dispatch.
       match_reason: matchReason,
     };
 
-    await this.leadStore.createAssignment(assignment);
+    try { await this.leadStore.createAssignment(assignment); }
+    catch (error) {
+      if (error instanceof AssignmentPolicyError) return { success: false, error: error.message };
+      throw error;
+    }
 
     // Advance lead status if new
     if (lead.status === 'new') {
@@ -1221,7 +1241,9 @@ export class OudGuideDomainService {
       return { success: false, error: 'Cannot quote on a declined assignment' };
     }
 
-    const quoteId = `quote_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    const lead = await this.leadStore.getLeadSummary(assignment.lead_id);
+    if (!lead || ['closed', 'rejected'].includes(lead.status) || lead.delete_after.getTime() <= Date.now()) return { success: false, error: 'Cannot quote on a closed or expired lead' };
+    const quoteId = `quote_${crypto.randomUUID()}`;
     const now = new Date();
 
     const quote: SupplierQuote = {
@@ -1279,7 +1301,9 @@ export class OudGuideDomainService {
     businessId: string,
     options?: { includeContact?: boolean }
   ): Promise<Array<LeadAssignment & { contact?: LeadContact }>> {
-    return this.leadStore.listAssignmentsForBusiness(businessId, options);
+    const business = this.businesses.get(businessId);
+    const entitled = !!business && !business.is_suspended && (business.commercial_entitlement || business.has_active_membership);
+    return this.leadStore.listAssignmentsForBusiness(businessId, { includeContact: !!options?.includeContact && entitled });
   }
 
   public async getAssignment(
@@ -1323,19 +1347,20 @@ export class OudGuideDomainService {
   }> {
     const account = await this.leadStore.getSupplierAccountByEmail(email);
     if (!account) {
-      return { success: false, error: 'No account found with this email' };
+      return { success: false, error: 'Email or password was not recognised' };
     }
 
     if (account.status !== 'active') {
-      return { success: false, error: 'Supplier account is not active' };
+      return { success: false, error: 'Email or password was not recognised' };
     }
 
     const valid = verifySupplierPassword(passwordPlain, account.password_hash, account.password_salt);
     if (!valid) {
-      return { success: false, error: 'Invalid password' };
+      return { success: false, error: 'Email or password was not recognised' };
     }
 
     const biz = this.businesses.get(account.business_id);
+    if (!biz || biz.is_suspended || (process.env.NODE_ENV === 'production' && biz.demo)) return { success: false, error: 'Email or password was not recognised' };
     await this.leadStore.touchSupplierLogin(account.business_id, new Date());
 
     return {

@@ -1,8 +1,11 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import * as Dialog from '@radix-ui/react-dialog';
 import Link from 'next/link';
 import { X, GitCompare, MapPin, Check, Minus, ArrowRight } from 'lucide-react';
+import { useShortlist } from './use-shortlist';
+import { shortlistedProducers } from '../../lib/shortlist.ts';
 
 export interface ComparableProducer {
   id: string;
@@ -40,28 +43,9 @@ export function ComparisonDrawer({
   locale: string;
   isAr: boolean;
 }) {
-  const [selected, setSelected] = useState<string[]>([]);
+  const { saved: selected, clear } = useShortlist();
   const [isOpen, setIsOpen] = useState(false);
-
-  // Load any shortlist saved by the BookmarkButton.
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem('oudguide_shortlist') || '[]');
-      if (Array.isArray(saved)) setSelected(saved);
-    } catch {}
-  }, []);
-
-  const toggle = (id: string) => {
-    setSelected((prev) => {
-      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
-      try {
-        localStorage.setItem('oudguide_shortlist', JSON.stringify(next));
-      } catch {}
-      return next;
-    });
-  };
-
-  const chosen = producers.filter((p) => selected.includes(p.id));
+  const chosen = shortlistedProducers(producers, selected);
 
   // Attribute rows — the axes a wholesale buyer actually compares on.
   const rows: { key: string; label: string; labelAr: string; render?: (p: ComparableProducer) => React.ReactNode }[] = [
@@ -157,7 +141,7 @@ export function ComparisonDrawer({
   ];
 
   return (
-    <>
+    <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
       {/* TRIGGER BAR */}
       {chosen.length > 0 && (
         <div
@@ -183,18 +167,19 @@ export function ComparisonDrawer({
           <span style={{ fontSize: '0.85rem', fontWeight: 500 }}>
             {chosen.length} {isAr ? 'محدد للمقارنة' : 'selected to compare'}
           </span>
+          <Dialog.Trigger asChild>
           <button
-            onClick={() => setIsOpen(true)}
             className="btn btn-primary btn-sm"
             style={{ borderRadius: 999 }}
           >
             <GitCompare size={14} />
             {isAr ? 'مقارنة' : 'Compare'}
           </button>
+          </Dialog.Trigger>
           <button
             onClick={() => {
-              setSelected([]);
-              try { localStorage.removeItem('oudguide_shortlist'); } catch {}
+              clear();
+              setIsOpen(false);
             }}
             className="icon-button"
             style={{ width: 30, height: 30, border: 'none', background: 'rgba(255,255,255,0.12)', color: '#fff' }}
@@ -206,23 +191,27 @@ export function ComparisonDrawer({
       )}
 
       {/* DRAWER */}
-      {isOpen && (
-        <div className="mihrab-modal" onClick={() => setIsOpen(false)}>
-          <div
+      <Dialog.Portal>
+        <Dialog.Overlay className="mihrab-modal">
+          <Dialog.Content
             className="mihrab-modal-content"
             style={{ maxWidth: 1080, maxHeight: '88vh' }}
-            onClick={(e) => e.stopPropagation()}
+            aria-describedby={undefined}
           >
             <div className="mihrab-modal-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <span className="meta">{isAr ? 'مقارنة جانبية' : 'Side-by-side comparison'}</span>
+                <Dialog.Title asChild>
                 <h2 style={{ fontSize: '1.25rem', margin: '4px 0 0' }}>
                   {isAr ? 'قارن المنتجين جنباً إلى جنب' : 'Compare producers'}
                 </h2>
+                </Dialog.Title>
               </div>
-              <button onClick={() => setIsOpen(false)} className="icon-button" aria-label="Close">
+              <Dialog.Close asChild>
+              <button className="icon-button" aria-label={isAr ? 'إغلاق المقارنة' : 'Close comparison'}>
                 <X size={17} />
               </button>
+              </Dialog.Close>
             </div>
 
             <div className="mihrab-modal-body">
@@ -308,9 +297,9 @@ export function ComparisonDrawer({
                 </span>
               </div>
             </div>
-          </div>
-        </div>
-      )}
-    </>
+          </Dialog.Content>
+        </Dialog.Overlay>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

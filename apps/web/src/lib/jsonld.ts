@@ -1,6 +1,6 @@
 import type { Article } from '../data/articles/types.ts';
 import { resolveSources } from '../data/articles/sources.ts';
-import { articleBreadcrumbs, articleTitle } from './articles.ts';
+import { articleBreadcrumbs, articleSummary, articleTitle } from './articles.ts';
 import {
   REVIEWER_REGISTER,
   articleSchemaAuthor,
@@ -208,7 +208,7 @@ function articleSchema(
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline,
-    description: article.summary,
+    description: articleSummary(article, language),
     inLanguage: language === 'ar' ? 'ar' : 'en',
     datePublished: article.reviewedOn,
     dateModified: article.reviewedOn,
@@ -414,9 +414,8 @@ function datasetSchema(
   // article. The description is what the record is, not a download.
   if (ds.downloadUrl) {
     distribution.push({
-      '@type': 'Distribution',
-      downloadUrl: ds.downloadUrl,
-      downloadType: 'application/json',
+      '@type': 'DataDownload',
+      contentUrl: ds.downloadUrl,
       encodingFormat: ds.downloadFormat ?? 'application/json',
       ...(ds.license ? { license: ds.license } : {}),
       description: ds.description,
@@ -595,6 +594,13 @@ export function buildJsonLd(
  * `other` metadata map as `<meta>` elements, which is not where
  * structured data belongs and is not what a crawler reads.
  */
+export function serializeJsonLd(value: unknown): string {
+  // JSON escaping alone does not protect an inline script element: the
+  // HTML parser still treats a literal </script> in a string as its end.
+  // Keep the data intact while preventing HTML from breaking out of it.
+  return JSON.stringify(value).replace(/</g, '\\u003c');
+}
+
 export function jsonLdScript(
   options: JsonLdOptions,
   siteUrl: string
@@ -602,7 +608,7 @@ export function jsonLdScript(
   const graph = buildJsonLd(options, siteUrl);
   if (graph.length === 0) return null;
 
-  return JSON.stringify(
+  return serializeJsonLd(
     graph.length === 1 ? graph[0] : { '@context': 'https://schema.org', '@graph': graph }
   );
 }

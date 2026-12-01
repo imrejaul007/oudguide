@@ -12,6 +12,7 @@ import {
   type PublicField,
 } from '../../../../../packages/contracts/src/rfq-public-schema.ts';
 import { isFieldVisibleByKey } from '../../../../../packages/contracts/src/rfq-visibility.ts';
+import { initialRfqValues } from '../../lib/rfq-context.ts';
 import {
   ChevronRight,
   ChevronLeft,
@@ -79,16 +80,25 @@ export function RfqWizard({
   locale,
   isAr,
   selectedSupplier,
+  initialFamily,
+  initialDestination,
+  initialQuantity,
+  submissionAvailable = true,
 }: {
   locale: string;
   isAr: boolean;
   selectedSupplier?: string;
+  initialFamily?: string;
+  initialDestination?: string;
+  initialQuantity?: string;
+  submissionAvailable?: boolean;
 }) {
-  const [values, setValues] = useState<Record<string, any>>({
-    request_mode: selectedSupplier ? 'selected_supplier' : 'matching',
-    selected_supplier_id: selectedSupplier ?? '',
-    max_recipient_cap: 3,
-  });
+  const [values, setValues] = useState<Record<string, any>>(() => initialRfqValues({
+    supplier: selectedSupplier,
+    family: initialFamily,
+    destination: initialDestination,
+    quantity: initialQuantity,
+  }));
   const [stageIndex, setStageIndex] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -148,6 +158,7 @@ export function RfqWizard({
       navigateStage(stageIndex + 1);
       return;
     }
+    if (!submissionAvailable || submitting) return;
     setError(null);
 
     // Consent controls must be affirmatively ticked (Q55).
@@ -335,7 +346,7 @@ export function RfqWizard({
         </div>
 
         {isLast ? (
-          <button type="submit" disabled={submitting} className="btn btn-primary btn-lg rfq-nav-submit">
+          <button type="submit" disabled={submitting || !submissionAvailable} className="btn btn-primary btn-lg rfq-nav-submit">
             {submitting ? <Loader2 size={16} className="spin" /> : <ShieldCheck size={16} />}
             {isAr ? 'إرسال الطلب ←' : 'Submit inquiry →'}
           </button>
@@ -386,7 +397,11 @@ function RfqField({
   const name = field.key;
   const id = name;
   const label = publicLabel(field.key, isAr);
-  const help = publicHelp(field.key, isAr);
+  const help = field.inputType === 'File'
+    ? (isAr
+      ? 'رفع الملفات غير متاح حالياً. صف المرجع في خانة المواصفات؛ لن يتم إرسال أي ملف.'
+      : 'File uploads are not available yet. Describe your reference in the specification fields; no file will be sent.')
+    : publicHelp(field.key, isAr);
   const isChoice = field.inputType === 'Select';
 
   // Affirmative controls (consent, opt-ins, redaction permission) must be
@@ -422,6 +437,7 @@ function RfqField({
             id={id}
             name={name}
             type="checkbox"
+            required={required}
             checked={value === true || value === 'true'}
             onChange={(e) => onChange(e.target.checked)}
             style={{ marginTop: 3, width: 16, height: 16, accentColor: 'var(--green-700)', flexShrink: 0 }}
@@ -479,6 +495,8 @@ function RfqField({
           id={id}
           name={name}
           type="number"
+          min={1}
+          step={1}
           value={value ?? ''}
           onChange={(e) => onChange(e.target.value)}
           className="form-input"
@@ -499,6 +517,8 @@ function RfqField({
           id={id}
           name={name}
           type="file"
+          disabled
+          aria-describedby={`${id}-help`}
           className="form-input"
           style={{ padding: 8 }}
         />
@@ -506,7 +526,7 @@ function RfqField({
         <input
           id={id}
           name={name}
-          type="text"
+          type={field.key === 'buyer_email' ? 'email' : field.key === 'buyer_phone' ? 'tel' : 'text'}
           value={value ?? ''}
           onChange={(e) => onChange(e.target.value)}
           className="form-input"
@@ -515,7 +535,7 @@ function RfqField({
       )}
 
       {help && (
-        <p className="form-help">
+        <p className="form-help" id={`${id}-help`}>
           <Lock size={10} style={{ display: 'inline', verticalAlign: 'middle', marginInlineEnd: 4 }} />
           {help}
         </p>

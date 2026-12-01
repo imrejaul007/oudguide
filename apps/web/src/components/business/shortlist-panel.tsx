@@ -6,9 +6,10 @@ const producerCovers: Record<string, string> = {
   'siam-trat-agarwood-co': '/images/hero-dehn-al-oud.svg',
 };
 
-import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Bookmark, Trash2, GitCompare, ArrowRight, MapPin } from 'lucide-react';
+import { useShortlist } from './use-shortlist';
+import { removeShortlistedProducer, shortlistedProducers } from '../../lib/shortlist.ts';
 
 export interface ShortlistProducer {
   id: string;
@@ -39,32 +40,11 @@ export function ShortlistPanel({
   locale: string;
   isAr: boolean;
 }) {
-  const [ids, setIds] = useState<string[]>([]);
-  const [hydrated, setHydrated] = useState(false);
+  const { saved: keys, hydrated, update, clear: clearAll } = useShortlist();
+  const saved = shortlistedProducers(producers, keys);
 
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem('oudguide_shortlist') || '[]');
-      if (Array.isArray(saved)) setIds(saved);
-    } catch {}
-    setHydrated(true);
-  }, []);
-
-  const saved = producers.filter((p) => ids.includes(p.id));
-
-  const remove = (id: string) => {
-    const next = ids.filter((x) => x !== id);
-    setIds(next);
-    try {
-      localStorage.setItem('oudguide_shortlist', JSON.stringify(next));
-    } catch {}
-  };
-
-  const clearAll = () => {
-    setIds([]);
-    try {
-      localStorage.removeItem('oudguide_shortlist');
-    } catch {}
+  const remove = (producer: ShortlistProducer) => {
+    update((current) => removeShortlistedProducer(current, producer));
   };
 
   if (!hydrated) return null;
@@ -120,7 +100,7 @@ export function ShortlistPanel({
                   <Link href={`/${locale}/directory/${p.slug}`}>{p.name}</Link>
                 </h3>
                 <button
-                  onClick={() => remove(p.id)}
+                  onClick={() => remove(p)}
                   className="icon-button"
                   style={{ width: 28, height: 28 }}
                   aria-label={isAr ? 'إزالة' : 'Remove'}

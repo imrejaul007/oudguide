@@ -10,6 +10,7 @@ import { jsonLdScript } from '@/lib/jsonld';
 import { countryCodeForSlug, countryNamesFor, countrySlugForCode } from '@/lib/country-registry';
 import { pick } from '@/lib/copy/policy';
 import { contactPolicyCopy } from '@/lib/copy/policy';
+import { queryText } from '@/lib/rfq-context';
 
 /**
  * The directory index.
@@ -64,8 +65,15 @@ export default async function DirectoryPage({
   }>;
 }) {
   const { locale } = await params;
-  const { country, role, search, family, origin, destination, city, area } =
-    await searchParams;
+  const sp = await searchParams;
+  const country = queryText(sp.country);
+  const role = queryText(sp.role);
+  const search = queryText(sp.search);
+  const family = queryText(sp.family) || 'all';
+  const origin = queryText(sp.origin);
+  const destination = queryText(sp.destination);
+  const city = queryText(sp.city);
+  const area = queryText(sp.area);
   const isAr = locale === 'ar';
 
   // The public register excludes the development fixtures — the register

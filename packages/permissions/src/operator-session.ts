@@ -1,16 +1,5 @@
-/**
- * Operator session check for API routes.
- *
- * The edge middleware gates `/[locale]/admin*` and `/api/v1/admin*`. The
- * partner workspace and the buyer-candidate endpoints are not under those
- * prefixes, so they need their own check: a supply brief is a buyer's
- * requirement, and the list of suppliers a buyer may approve is not
- * public information.
- *
- * The check mirrors the middleware exactly: the cookie carries the SHA-256
- * digest of the operator key rather than the key itself, and the digest is
- * compared in constant time so a stolen cookie cannot be walked back to
- * the server secret.
+/** Expiring operator tokens authenticated with a purpose-specific HMAC.
+ * Both middleware and server handlers validate expiry, signature, and issuance.
  */
 
 export function getOperatorKey(): string | undefined {
@@ -39,17 +28,33 @@ export function safeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
-/**
- * True when the request carries a live operator session.
- *
- * Returns false — never throws — when the request is not in a scope where
- * cookies can be read.
- */
-export async function hasOperatorSession(
-  cookieValue: string | undefined | null
-): Promise<boolean> {
+const OPERATOR_TTL_MS = 8 * 60 * 60 * 1000;
+
+async function signSession(body: string, key: string): Promise<string> {
+  const signingKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(key),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return hex(await crypto.subtle.sign('HMAC', signingKey, new TextEncoder().encode(`operator-session:${body}`)));
+}
+
+/** Browser Max-Age is not authorization: every request validates server-side expiry. */
+export async function createOperatorSession(now = Date.now()): Promise<string> {
   const key = getOperatorKey();
-  if (!cookieValue || !key) return false;
-  const expected = await digest(key);
-  return safeEqual(cookieValue, expected);
+  if (!key) throw new Error('Operator sign-in is not configured');
+  const nonce = hex(crypto.getRandomValues(new Uint8Array(16)).buffer);
+  const body = `${now}.${now + OPERATOR_TTL_MS}.${nonce}`;
+  return `${body}.${await signSession(body, key)}`;
+}
+
+export async function hasOperatorSession(cookieValue: string | undefined | null, now = Date.now()): Promise<boolean> {
+  const key = getOperatorKey();
+  if (!cookieValue || !key || cookieValue.length > 256) return false;
+  const parts = cookieValue.split('.');
+  if (parts.length !== 4) return false;
+  const [issued, expiry, nonce, signature] = parts;
+  const issuedAt = Number(issued), expiresAt = Number(expiry);
+  if (!Number.isSafeInteger(issuedAt) || !Number.isSafeInteger(expiresAt)
+    || issuedAt > now + 60000 || expiresAt <= now || expiresAt <= issuedAt
+    || expiresAt - issuedAt > OPERATOR_TTL_MS || !/^[a-f0-9]{32}$/.test(nonce)
+    || !/^[a-f0-9]{64}$/.test(signature)) return false;
+  return safeEqual(signature, await signSession(`${issued}.${expiry}.${nonce}`, key));
 }

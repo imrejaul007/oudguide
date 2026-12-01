@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useToast } from '@/components/ui/use-toast';
 import {
   ClipboardList,
@@ -102,6 +102,9 @@ export function AdminLeadsClient({
   const [leads, setLeads] = useState<LeadRow[]>([]);
   const [suppliers, setSuppliers] = useState<SupplierCandidate[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const queueRequest = useRef(0);
+  const detailRequest = useRef(0);
 
   const [selected, setSelected] = useState<LeadRow | null>(null);
   const [detail, setDetail] = useState<LeadDetail | null>(null);
@@ -110,18 +113,21 @@ export function AdminLeadsClient({
   const [busy, setBusy] = useState(false);
 
   const loadLeads = useCallback(async () => {
+    const requestId = ++queueRequest.current;
     setLoading(true);
+    setLoadError(null);
     try {
       const params = new URLSearchParams();
       if (status && status !== 'all') params.set('status', status);
       if (family) params.set('product_family', family);
       const res = await fetch(`/api/v1/admin/leads?${params.toString()}`);
       const data = await res.json();
-      setLeads(data.leads ?? []);
+      if (!res.ok) throw new Error(data.error || 'Could not load the lead queue.');
+      if (requestId === queueRequest.current) setLeads(data.leads ?? []);
     } catch {
-      // The queue degrades to empty rather than to a white screen.
+      if (requestId === queueRequest.current) setLoadError('Could not load the lead queue. Please retry or sign in again.');
     } finally {
-      setLoading(false);
+      if (requestId === queueRequest.current) setLoading(false);
     }
   }, [status, family]);
 
@@ -133,9 +139,11 @@ export function AdminLeadsClient({
     try {
       const res = await fetch('/api/v1/admin/leads/suppliers');
       const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not load suppliers.');
       setSuppliers(data.suppliers ?? []);
     } catch {
       setSuppliers([]);
+      setLoadError('Could not load the supplier list. Please retry or sign in again.');
     }
   }, []);
 
@@ -144,18 +152,22 @@ export function AdminLeadsClient({
   }, [loadSuppliers]);
 
   const openLead = async (lead: LeadRow) => {
+    const requestId = ++detailRequest.current;
     setSelected(lead);
     setDetail(null);
     setDetailLoading(true);
     try {
       const res = await fetch(`/api/v1/admin/leads/${lead.id}`);
-      if (res.ok) {
-        setDetail(await res.json());
-      }
+      if (!res.ok) throw new Error('Could not load the selected lead.');
+      const data = await res.json();
+      if (requestId === detailRequest.current) setDetail(data);
     } catch {
-      setDetail(null);
+      if (requestId === detailRequest.current) {
+        setDetail(null);
+        setLoadError('Could not load the selected lead. Please try again.');
+      }
     } finally {
-      setDetailLoading(false);
+      if (requestId === detailRequest.current) setDetailLoading(false);
     }
   };
 
@@ -184,6 +196,8 @@ export function AdminLeadsClient({
       });
       void openLead(selected);
       void loadLeads();
+    } catch {
+      toast({ title: isAr ? 'تعذّر الإسناد' : 'Assignment failed', description: isAr ? 'تحقق من الاتصال وحاول مجدداً.' : 'Check your connection and try again.', variant: 'error' });
     } finally {
       setBusy(false);
     }
@@ -214,17 +228,23 @@ export function AdminLeadsClient({
       });
       void openLead(selected);
       void loadLeads();
+    } catch {
+      toast({ title: isAr ? 'تعذّر تغيير الحالة' : 'Status change failed', description: isAr ? 'تحقق من الاتصال وحاول مجدداً.' : 'Check your connection and try again.', variant: 'error' });
     } finally {
       setBusy(false);
     }
   };
 
-  const eligible = suppliers.filter(
-    (s) => s.entitlement && s.families.some((f) => f.toLowerCase().includes('oud'))
-  );
+  const eligible = suppliers.filter((supplier) => supplier.entitlement);
 
   return (
     <div className="leads-queue" style={{ marginTop: 24 }}>
+      {loadError && <div role="alert" className="quick-lead-error" style={{ marginBottom: 16 }}>
+        <p>{isAr ? 'تعذر تحميل بيانات لوحة التشغيل. حاول مجدداً أو سجّل الدخول.' : loadError}</p>
+        <button type="button" className="btn btn-outline btn-sm" onClick={() => { void loadLeads(); void loadSuppliers(); }}>
+          {isAr ? 'إعادة المحاولة' : 'Retry'}
+        </button>
+      </div>}
       {/* Filters */}
       <div className="leads-filter-row">
         <div className="filter-chip-row">

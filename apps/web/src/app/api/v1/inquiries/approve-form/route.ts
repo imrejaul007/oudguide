@@ -1,3 +1,5 @@
+import { readFormBody } from '@/lib/request-body';
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { NextResponse } from 'next/server';
 import { domain } from '@/lib/data';
 import { loadInquiry, toPersisted } from '@/lib/inquiry-session';
@@ -15,7 +17,11 @@ import { inquiryCookieHeader } from '@/lib/inquiry-store';
  *      and only then enqueues the introduction for dispatch.
  */
 export async function POST(request: Request) {
-  const formData = await request.formData();
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+
+  const formData = await readFormBody(request);
   const locale = formData.get('locale') === 'ar' ? 'ar' : 'en';
   const inquiryId = formData.get('inquiry_id');
   if (typeof inquiryId !== 'string' || !inquiryId) {
@@ -73,4 +79,6 @@ export async function POST(request: Request) {
   }
 
   return response;
+
+  } catch (error) { return apiErrorResponse(error); }
 }

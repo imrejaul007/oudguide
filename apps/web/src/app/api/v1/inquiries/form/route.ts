@@ -1,6 +1,9 @@
+import { readFormBody } from '@/lib/request-body';
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { domain } from '@/lib/data';
 import { NextResponse } from 'next/server';
 import { inquiryCookieHeader, type PersistedInquiry } from '@/lib/inquiry-store';
+import { getSessionSecret } from '../../../../../../../../packages/permissions/src/session-token.ts';
 
 import type { RfqFormValues } from '../../../../../../../../packages/contracts/src/rfq-fields.ts';
 
@@ -16,7 +19,17 @@ import type { RfqFormValues } from '../../../../../../../../packages/contracts/s
  * discarding everything else the buyer had entered.
  */
 export async function POST(request: Request) {
-  const formData = await request.formData();
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+
+  // The current outbox is process memory and has no delivery transport. Do not
+  // collect production PII or promise a verification message that cannot arrive.
+  if (process.env.NODE_ENV === 'production') {
+    return NextResponse.json({ error: 'Detailed verification requests are temporarily unavailable. Please use the quick quote form or contact the operator.' }, { status: 503 });
+  }
+  getSessionSecret();
+  const formData = await readFormBody(request);
   const locale = formData.get('locale') === 'ar' ? 'ar' : 'en';
   const channel = (formData.get('preferred_contact_channel') as string) || 'email';
 
@@ -28,15 +41,22 @@ export async function POST(request: Request) {
     if (typeof entry === 'string') raw[key] = entry;
   }
 
+  if (!raw.product_family || !raw.destination_country || !raw.buyer_name
+    || Object.keys(raw).length > 100 || Object.values(raw).some(value => value.length > 2000)
+    || !['email', 'phone', 'whatsapp'].includes(channel)) {
+    return NextResponse.json({ error: 'Please complete the required fields with valid values.' }, { status: 400 });
+  }
+  const contact = channel === 'email' ? raw.buyer_email : channel === 'whatsapp' ? raw.buyer_whatsapp || raw.buyer_phone : raw.buyer_phone;
+  if (!contact || (channel === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact))) {
+    return NextResponse.json({ error: 'A valid contact for the selected channel is required.' }, { status: 400 });
+  }
+  if (raw.quantity && /^-?\d+(?:\.\d+)?$/.test(raw.quantity.trim()) && Number(raw.quantity) <= 0) {
+    return NextResponse.json({ error: 'Quantity must be a positive number.' }, { status: 400 });
+  }
   const values: RfqFormValues = {
     ...raw,
-    // Coerce the numeric fields the schema defines as numbers.
-    quantity:
-      raw.quantity !== undefined && raw.quantity !== ''
-        ? Number(raw.quantity)
-        : raw.quantity !== undefined
-          ? raw.quantity
-          : 10,
+    // The public wizard accepts a quantity with its unit (for example 5 kg).
+    quantity: raw.quantity?.trim() || undefined,
     max_recipient_cap: raw.max_recipient_cap
       ? Number(raw.max_recipient_cap)
       : 3,
@@ -44,7 +64,7 @@ export async function POST(request: Request) {
     // Normalise the fields the lead policy and brief builder depend on.
     product_family: (raw.product_family as string) || 'Oud oil',
     destination_country: raw.destination_country || 'United Arab Emirates',
-    quantity_unit: raw.quantity_unit || 'tolas',
+    quantity_unit: raw.quantity_unit?.trim() || undefined,
     preferred_contact_channel: channel,
     buyer_name: raw.buyer_name || 'Commercial Buyer',
     buyer_email: channel === 'email' ? raw.buyer_email : undefined,
@@ -56,6 +76,7 @@ export async function POST(request: Request) {
   };
 
   const result = domain.submitInquiry(values);
+  if (!result.inquiry_id) return NextResponse.json({ error: 'The selected supplier could not be found.' }, { status: 400 });
 
   /**
    * Persist the inquiry to the buyer's own signed cookie.
@@ -106,4 +127,6 @@ export async function POST(request: Request) {
   }
 
   return response;
+
+  } catch (error) { return apiErrorResponse(error); }
 }

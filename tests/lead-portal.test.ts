@@ -85,13 +85,12 @@ function makeDomain(extra = 0) {
 describe('B2B quick lead capture', () => {
   test('submitLead persists the lead and returns its id', async () => {
     const domain = makeDomain();
-    const { lead_id, status } = await domain.submitLead({
+    const { lead_id, status } = await domain.submitLead({ consent_to_contact: true, consent_to_quote: true,
       product_family: 'Oud oil',
       quantity: '5 kg',
       destination_country: 'Saudi Arabia',
       buyer_name: 'Fatima',
       buyer_email: 'fatima@example.com',
-      consent_to_contact: true,
     });
 
     assert.ok(lead_id.startsWith('lead_'));
@@ -105,7 +104,7 @@ describe('B2B quick lead capture', () => {
 
   test('listLeads never exposes the buyer contact; the operator accessor does', async () => {
     const domain = makeDomain();
-    const { lead_id } = await domain.submitLead({
+    const { lead_id } = await domain.submitLead({ consent_to_contact: true, consent_to_quote: true,
       product_family: 'Oud wood',
       buyer_name: 'Confidential Buyer',
       buyer_email: 'confidential@example.com',
@@ -147,7 +146,7 @@ describe('B2B quick lead capture', () => {
 
   test('the outbox records the lead submission', async () => {
     const domain = makeDomain();
-    const { lead_id } = await domain.submitLead({
+    const { lead_id } = await domain.submitLead({ consent_to_contact: true, consent_to_quote: true,
       product_family: 'Perfume oil',
       buyer_name: 'Outbox Buyer',
     });
@@ -160,7 +159,7 @@ describe('B2B quick lead capture', () => {
 describe('Operator lead assignment', () => {
   test('an unentitled supplier cannot receive a lead', async () => {
     const domain = makeDomain();
-    const { lead_id } = await domain.submitLead({
+    const { lead_id } = await domain.submitLead({ consent_to_contact: true, consent_to_quote: true,
       product_family: 'Oud oil',
       buyer_name: 'A',
       buyer_email: 'a@example.com',
@@ -172,7 +171,7 @@ describe('Operator lead assignment', () => {
 
   test('a suspended supplier cannot receive a lead', async () => {
     const domain = makeDomain();
-    const { lead_id } = await domain.submitLead({ product_family: 'Oud oil', buyer_name: 'A' });
+    const { lead_id } = await domain.submitLead({ consent_to_contact: true, consent_to_quote: true, product_family: 'Oud oil', buyer_name: 'A' });
     const result = await domain.assignLeadToSupplier(lead_id, 'suspended-supplier');
     assert.equal(result.success, false);
     assert.match(result.error ?? '', /suspended/);
@@ -180,11 +179,10 @@ describe('Operator lead assignment', () => {
 
   test('an entitled supplier is assigned and notified in the outbox', async () => {
     const domain = makeDomain();
-    const { lead_id } = await domain.submitLead({
+    const { lead_id } = await domain.submitLead({ consent_to_contact: true, consent_to_quote: true,
       product_family: 'Oud oil',
       buyer_name: 'A',
       buyer_email: 'a@example.com',
-      consent_to_contact: true,
     });
     const result = await domain.assignLeadToSupplier(
       lead_id,
@@ -212,7 +210,7 @@ describe('Operator lead assignment', () => {
 
   test('a supplier cannot be assigned to the same lead twice', async () => {
     const domain = makeDomain();
-    const { lead_id } = await domain.submitLead({ product_family: 'Oud oil', buyer_name: 'A' });
+    const { lead_id } = await domain.submitLead({ consent_to_contact: true, consent_to_quote: true, product_family: 'Oud oil', buyer_name: 'A' });
     const first = await domain.assignLeadToSupplier(lead_id, 'entitled-supplier');
     assert.equal(first.success, true);
     const second = await domain.assignLeadToSupplier(lead_id, 'entitled-supplier');
@@ -222,7 +220,7 @@ describe('Operator lead assignment', () => {
 
   test('the recipient cap stops the fourth supplier', async () => {
     const domain = makeDomain();
-    const { lead_id } = await domain.submitLead({ product_family: 'Oud oil', buyer_name: 'A' });
+    const { lead_id } = await domain.submitLead({ consent_to_contact: true, consent_to_quote: true, product_family: 'Oud oil', buyer_name: 'A' });
     assert.equal(
       (await domain.assignLeadToSupplier(lead_id, 'entitled-supplier')).success,
       true
@@ -243,13 +241,13 @@ describe('Operator lead assignment', () => {
     assert.equal(lead?.max_recipients, 3);
   });
 
-  test('an assignment carries the buyer contact only when asked', async () => {
+  test('a buyer-selected assignment carries contact only when explicitly asked', async () => {
     const domain = makeDomain();
-    const { lead_id } = await domain.submitLead({
+    const { lead_id } = await domain.submitLead({ consent_to_contact: true, consent_to_quote: true,
       product_family: 'Oud oil',
       buyer_name: 'Confidential',
+      selected_supplier_id: 'entitled-supplier',
       buyer_email: 'secret@example.com',
-      consent_to_contact: true,
     });
     const { assignment_id } = (await domain.assignLeadToSupplier(
       lead_id,
@@ -271,7 +269,7 @@ describe('Operator lead assignment', () => {
 
 describe('Supplier quotes', () => {
   async function quotedLead(domain: OudGuideDomainService) {
-    const { lead_id } = await domain.submitLead({
+    const { lead_id } = await domain.submitLead({ consent_to_contact: true, consent_to_quote: true,
       product_family: 'Oud oil',
       quantity: '10 kg',
       buyer_name: 'B',
@@ -421,7 +419,7 @@ describe('Postgres lead store contract (skipped without DATABASE_URL)', () => {
       }),
     ]);
 
-    const { lead_id } = await domain.submitLead({
+    const { lead_id } = await domain.submitLead({ consent_to_contact: true, consent_to_quote: true,
       product_family: 'Oud oil',
       buyer_name: 'Contract Test',
       buyer_email: 'contract@example.com',

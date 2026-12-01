@@ -1,10 +1,11 @@
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { NextResponse } from 'next/server';
 
-export async function POST(request: Request) {
-  const body = await request.json().catch(() => ({}));
-  return NextResponse.json({
-    request_id: `priv_${Date.now()}`,
-    status: 'received',
-    message: 'Privacy request recorded. Processing per retention policy.',
-  }, { status: 202 });
+/** No durable review queue is configured; never fabricate a submission receipt. */
+export async function POST() {
+  try {
+
+  return NextResponse.json({ error: 'This submission service is temporarily unavailable. Please contact the operator directly.' }, { status: 503 });
+
+  } catch (error) { return apiErrorResponse(error); }
 }

@@ -1,25 +1,7 @@
-/**
- * Durable inquiry state — cookie access.
- *
- * The domain service keeps inquiries, grants and releases in an in-memory
- * map. On Vercel each serverless invocation may land on a fresh instance,
- * so an inquiry submitted by one request can be gone by the time the buyer
- * opens the status page — the page then falls back to a synthetic record
- * that never existed.
- *
- * The fix: the buyer's inquiry state is carried in a signed, httpOnly
- * cookie on the buyer's own browser. The cookie holds the serialised
- * inquiry plus its grants, HMAC-signed with SESSION_SECRET so it cannot
- * be tampered with client-side. The buyer is the only party who needs to
- * read their own inquiry, so their own browser is the right place to
- * keep it.
- *
- * What this does NOT do: it does not make the record visible to the
- * supplier before the buyer approves. The lead release still requires an
- * explicit grant, and the policy is still evaluated server-side.
- *
- * The signing logic lives in `inquiry-codec.ts` (no Next.js imports) so
- * it can be unit-tested directly.
+/** Buyer-owned inquiry cookies, encrypted and authenticated with SESSION_SECRET.
+ * This preserves a buyer's view across requests; it is not a shared operational
+ * database or notification outbox. Production intake remains disabled until a
+ * durable verification and dispatch workflow is implemented.
  */
 
 import { cookies } from 'next/headers';
@@ -51,7 +33,7 @@ export async function readPersistedInquiries(): Promise<PersistedInquiry[]> {
     for (const { name, value } of store.getAll()) {
       if (!name.startsWith(COOKIE_PREFIX)) continue;
       const decoded = decodeInquiry(value);
-      if (decoded) out.push(decoded);
+      if (decoded && name === inquiryCookieName(decoded.id)) out.push(decoded);
     }
   } catch {
     return out;

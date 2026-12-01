@@ -1,3 +1,5 @@
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
+import { loadInquiry } from '@/lib/inquiry-session';
 import { domain } from '@/lib/data';
 import { NextResponse } from 'next/server';
 
@@ -19,8 +21,12 @@ export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  try {
+  const unsafeRequest = checkApiRequest(request);
+  if (unsafeRequest) return unsafeRequest;
+
   const { id } = await params;
-  const inq = domain.getInquiry(id);
+  const inq = await loadInquiry(id);
 
   if (!inq) {
     return NextResponse.json(
@@ -43,4 +49,6 @@ export async function GET(
     origin_preference: inq.origin_preference ?? null,
     candidates,
   });
+
+  } catch (error) { return apiErrorResponse(error); }
 }

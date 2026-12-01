@@ -1,3 +1,5 @@
+import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
+import { requireOperator } from '@/lib/operator-auth';
 import { NextResponse } from 'next/server';
 import { domain } from '@/lib/data';
 
@@ -12,6 +14,12 @@ export async function GET(
   _request: Request,
   ctx: { params: Promise<{ id: string }> }
 ) {
+  try {
+  const unsafeRequest = checkApiRequest(_request);
+  if (unsafeRequest) return unsafeRequest;
+  const denied = await requireOperator();
+  if (denied) return denied;
+
   const { id } = await ctx.params;
   const lead = await domain.getLeadForOperator(id);
   if (!lead) {
@@ -24,4 +32,6 @@ export async function GET(
   ]);
 
   return NextResponse.json({ lead, assignments, quotes });
+
+  } catch (error) { return apiErrorResponse(error); }
 }
