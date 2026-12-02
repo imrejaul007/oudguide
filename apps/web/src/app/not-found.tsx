@@ -45,8 +45,6 @@ export default function RootNotFound() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Page Not Found — OudGuide</title>
         <link rel="icon" href="/favicon.ico" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body>
         <div className="section" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center' }}>

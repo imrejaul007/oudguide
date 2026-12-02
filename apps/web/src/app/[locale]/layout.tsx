@@ -39,8 +39,6 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={isAr ? 'rtl' : 'ltr'}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="preload"
           as="image"

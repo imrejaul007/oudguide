@@ -17,7 +17,13 @@
 /* All-sans "Cool data-directory" direction: Plus Jakarta Sans (Latin display + UI),
    IBM Plex Sans Arabic (Arabic display + body). The Newsreader serif and Amiri Arabic
    serif are retired — this skin is deliberately sans-forward, KPI-first, cool-mist. */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/plus-jakarta-sans/wght-italic.css';
+@import '@fontsource/ibm-plex-sans-arabic/300.css';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
 
 /* ============================================================================
    1. DESIGN TOKENS
@@ -28,9 +34,9 @@
      confident weights for a data-directory register). Arabic display + body on
      IBM Plex Sans Arabic. The Newsreader serif and Amiri Arabic serif are
      retired in the "Cool data-directory" direction. --- */
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-editorial: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-editorial: 'Plus Jakarta Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-arabic: 'IBM Plex Sans Arabic', 'Noto Naskh Arabic', 'Segoe UI', sans-serif;
   --font-arabic-display: 'IBM Plex Sans Arabic', 'Noto Naskh Arabic', 'Segoe UI', sans-serif;
 
