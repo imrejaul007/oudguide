@@ -422,7 +422,7 @@ describe('HowTo JSON-LD', () => {
 });
 
 describe('Product JSON-LD', () => {
-  test('a product-family page emits a Product next to its Article', () => {
+  test('a product-family reference emits Article without Product or Offer markup', () => {
     const graph = buildJsonLd(
       {
         path: '/en/products/oud-wood',
@@ -439,21 +439,12 @@ describe('Product JSON-LD', () => {
         } as any,
         title: 'Oud Wood',
         description: 'The resinous heartwood, graded by resin density and region.',
-        product: { name: 'Oud Wood', description: 'The resinous heartwood, graded by resin density and region.' },
       },
       SITE
     );
 
-    const product = graph.find((g) => g['@type'] === 'Product') as any;
-    assert.ok(product, 'the family page produces a Product schema');
-    // The Product is additive to the Article, which carries the citations.
-    assert.ok(graph.find((g) => g['@type'] === 'Article'), 'the Article schema remains');
-    // It names only what the page publishes: no offers, sku, price,
-    // availability or stock may be invented.
-    assert.equal(product.offers, undefined, 'a family page publishes no price, so no offers');
-    assert.equal(product.sku, undefined, 'no sku is published');
-    assert.equal(product.image, undefined, 'no product image is published');
-    assert.equal(product.url, `${SITE}/en/products/oud-wood`);
+    assert.ok(graph.some((entry) => entry['@type'] === 'Article'));
+    assert.ok(!graph.some((entry) => entry['@type'] === 'Product' || entry['@type'] === 'Offer'));
   });
 
   test('a page that declares no product produces no Product schema', () => {

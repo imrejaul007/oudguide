@@ -201,7 +201,7 @@ describe('Per-page metadata', () => {
       // Everything the module itself brings into scope.
       const allowed = importedBindings(source);
       for (const name of [
-        'params', 'locale', 'isAr', 'buildMetadata', 'Metadata', 'seed',
+        'params', 'context', 'DirectoryFilters', 'locale', 'isAr', 'buildMetadata', 'Metadata', 'seed',
         'code', 'country', 'guide', 'fullSlug', 'resolved', 'record',
         'slug', 'iso2', 'type', 'name', 'title', 'description',
         'article', 'brief', 'counts', 'business',

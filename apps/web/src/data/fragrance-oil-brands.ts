@@ -1,4 +1,5 @@
 export const fragranceOilCollection = 'https://aromasouq.shop/fragrance-oils';
+export const fragranceOilSampleStore = 'https://aromasouq.shop/order-sample';
 
 export const fragranceOilBrands = [
   { slug: 'al-mutalib-oils', name: 'Al Mutalib Oils', guide: 'fragrance/al-mutalib-oils-catalog-guide', primary: true },

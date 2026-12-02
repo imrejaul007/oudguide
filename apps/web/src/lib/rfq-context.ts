@@ -10,6 +10,7 @@ export function initialRfqValues(context: {
   destination?: string;
   quantity?: string;
   supplier?: string;
+  samples?: string;
 }): Record<string, string | number> {
   const family = queryText(context.family, 60);
   const knownFamily = PUBLIC_FIELDS.product_family.options.find(
@@ -23,6 +24,7 @@ export function initialRfqValues(context: {
     product_trade_name: family && !knownFamily ? family : '',
     destination_country: queryText(context.destination),
     quantity: queryText(context.quantity),
+    ...(context.samples === 'yes' ? { samples_requested: 'yes' } : {}),
   };
 }
 
@@ -31,6 +33,7 @@ export function detailedRfqHref(locale: string, context: {
   destination?: string;
   quantity?: string;
   supplier?: string;
+  samples?: string;
 }): string {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(context)) {

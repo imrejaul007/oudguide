@@ -143,21 +143,6 @@ export interface JsonLdOptions {
     /** ISO 4217 currency code of the published figure. */
     priceCurrency?: string;
   } | null;
-  /**
-   * The Product schema for a product-family page.
-   *
-   * A family page explains a FORMAT a buyer searches for — "oud wood", "oud
-   * oil", beads — and the schema type that says that is Product. It is emitted
-   * ADDITIVE to the Article schema, which carries the citation and author
-   * machinery; the Product carries only the machine signal that the page is
-   * about a product. No offers, no sku, no price and no availability: the
-   * page publishes none, and a Product schema that invented them would be the
-   * fake-signal class the module's opening rule forbids.
-   */
-  product?: {
-    name: string;
-    description?: string;
-  } | null;
 }
 
 /**
@@ -567,11 +552,6 @@ export function buildJsonLd(
     if (schema) graph.push(schema);
   }
 
-  if (options.product) {
-    const product = productSchema(options, siteUrl);
-    if (product) graph.push(product);
-  }
-
   if (options.faq && options.faq.length > 0) {
     const faq = faqSchema(options);
     if (faq) graph.push(faq);
@@ -626,32 +606,6 @@ export function websiteSchema(siteUrl: string, locale = 'en'): Record<string, un
     inLanguage: ['en', 'ar'],
     publisher: { '@id': `${siteUrl}/#organization` },
     ...(locale === 'ar' ? { alternateName: 'دليل العود' } : {}),
-  };
-}
-
-/**
- * The Product schema for a product-family page.
- *
- * Stacked additively next to the Article schema by buildJsonLd. It claims
- * only that the page is about a product and names it; it carries no offers,
- * sku, price, availability or stock claim, because the family page publishes
- * none of them — price and availability belong to a supplier through the
- * RFQ, not to the format. A Product that asserted any of them would be
- * fabricating the very signals the module's opening rule forbids.
- */
-function productSchema(
-  options: JsonLdOptions,
-  siteUrl: string
-): Record<string, unknown> | null {
-  const product = options.product;
-  if (!product) return null;
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: product.name,
-    ...(product.description ? { description: product.description } : {}),
-    url: `${siteUrl}${options.path}`,
   };
 }
 

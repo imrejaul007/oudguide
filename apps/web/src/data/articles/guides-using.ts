@@ -151,6 +151,8 @@ export const usingFragranceArticles: Article[] = [
     nextSteps: ['Read how perfumers and accords are documented', 'Read the concentration labels page', 'Read intended-use instructions'],
     nextStepsAr: ['اقرأ كيف توثَّق أسماء العطارين والأوزات', 'اقرأ صفحة ملصقات التركيز', 'اقرأ تعليمات الاستخدام المقصود'],
     related: [
+      { slug: 'products/perfume-oils', label: 'Fragrance oil buying guide' },
+      { slug: 'products/sample-sets', label: 'Request and compare fragrance oil samples' },
       { slug: 'fragrance/perfumers-and-credits', label: 'How perfumer credits are documented' },
       { slug: 'fragrance/concentration-labels', label: 'Understanding perfume concentration labels' },
       { slug: 'using-oud/reading-product-instructions', label: 'Reading intended-use instructions' },

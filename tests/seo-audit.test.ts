@@ -8,9 +8,22 @@ import { articleSummary, articleTitle, getArticle } from '../apps/web/src/lib/ar
 import { buildJsonLd, jsonLdScript, serializeJsonLd } from '../apps/web/src/lib/jsonld.ts';
 import { resolvePublishedPath, resolveRedirect } from '../apps/web/src/lib/route-resolver.ts';
 
+import { detailedRfqHref, initialRfqValues } from '../apps/web/src/lib/rfq-context.ts';
+
 const SITE = 'https://www.oudguide.com';
 
 describe('SEO and public data audit regressions', () => {
+  test('sample links open the localized RFQ with the oil family and sample preference selected', () => {
+    for (const locale of ['en', 'ar']) {
+      const url = new URL(detailedRfqHref(locale, { family: 'perfume oil', samples: 'yes' }), SITE);
+      assert.equal(url.pathname, `/${locale}/rfq`);
+      const values = initialRfqValues(Object.fromEntries(url.searchParams));
+      assert.equal(values.product_family, 'perfume oil');
+      assert.equal(values.samples_requested, 'yes');
+    }
+    assert.equal(initialRfqValues({ samples: 'invalid' }).samples_requested, undefined);
+  });
+
   test('JSON-LD strings cannot terminate an inline script, and retain their original data', () => {
     const name = '</script><script>alert("stored HTML")</script><!--';
     const payload = jsonLdScript({

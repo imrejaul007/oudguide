@@ -90,6 +90,22 @@ try {
     await jsonPost(path, {}, 503);
   }
 
+  const fragrance = await (await get('/en/products/perfume-oils')).text();
+  assert.match(fragrance, /<h1[^>]*>Fragrance Oil Buying Guide<\/h1>/);
+  assert.match(fragrance, /href="\/en\/products\/sample-sets"/);
+  assert.match(fragrance, /href="https:\/\/aromasouq\.shop\/fragrance-oils"/);
+  for (const match of fragrance.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    const data = JSON.parse(match[1]);
+    const entries = data['@graph'] || [data];
+    assert.ok(entries.every((entry) => !['Product', 'Offer'].includes(entry['@type'])));
+  }
+  const sampleGuide = await (await get('/en/products/sample-sets')).text();
+  assert.match(sampleGuide, /href="\/en\/rfq\?family=perfume\+oil&amp;samples=yes"/);
+  assert.match(sampleGuide, /href="https:\/\/aromasouq\.shop\/order-sample"/);
+  const filteredDirectory = await (await get('/en/directory?family=Perfume+oil')).text();
+  assert.match(filteredDirectory, /<meta[^>]*name="robots"[^>]*content="noindex, follow"/);
+  assert.match(filteredDirectory, /<link[^>]*rel="canonical"[^>]*href="[^"]+\/en\/directory"/);
+
   const sitemapResponse = await get('/sitemap.xml');
   const sitemap = await sitemapResponse.text();
   const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]).pathname);

@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { FileText, ArrowRight, ShieldCheck, Clock, CheckCircle2 } from 'lucide-react';
+import { FileText, ArrowRight, ShieldCheck } from 'lucide-react';
 
 interface HeroQuickRfqProps {
   locale: string;
@@ -11,8 +11,9 @@ interface HeroQuickRfqProps {
 
 export function HeroQuickRfq({ locale, isAr }: HeroQuickRfqProps) {
   const router = useRouter();
+  const formId = useId();
   const [material, setMaterial] = useState('');
-  const [quantity, setQuantity] = useState('1-5 kg / 10-50 tolas');
+  const [quantity, setQuantity] = useState('');
   const [destination, setDestination] = useState('United Arab Emirates');
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -35,30 +36,28 @@ export function HeroQuickRfq({ locale, isAr }: HeroQuickRfqProps) {
             <FileText size={15} />
           </div>
           <span className="tradeling-rfq-head-title">
-            {isAr ? 'طلب عروض أسعار فوري بالجملة' : 'Request Instant Wholesale Quotations'}
+            {isAr ? 'طلب عرض سعر بالجملة' : 'Request a wholesale quote'}
           </span>
         </div>
-        <span className="badge badge-emerald" style={{ fontSize: '0.7rem' }}>
-          <Clock size={11} />
-          {isAr ? 'رد خلال 24 ساعة' : '1-Min Submission'}
-        </span>
+
       </div>
 
       <p className="tradeling-rfq-subtitle">
         {isAr
-          ? 'حدد المادة والكمية المطلوبة. تصلك عروض تسعير مباشرة من مقطرين ومزارع معتمدة دون وسطاء.'
-          : 'Specify your requirement and receive competitive wholesale quotations directly from accredited distillers and producers.'}
+          ? 'اذكر المادة والكمية والوجهة. يراجع دليل العود طلبك قبل مطابقته مع الموردين.'
+          : 'Provide the material, quantity and destination. OudGuide reviews your request before supplier matching.'}
       </p>
 
       <form onSubmit={handleSubmit} className="tradeling-rfq-form">
         <div className="tradeling-rfq-input-group">
-          <label className="tradeling-rfq-label">
+          <label className="tradeling-rfq-label" htmlFor={`${formId}-material`}>
             {isAr ? 'المادة أو الصنف المطلوب' : 'Material or Product Family'}
           </label>
           <input
             type="text"
             maxLength={60}
-            value={material}
+            id={`${formId}-material`}
+              value={material}
             onChange={(e) => setMaterial(e.target.value)}
             placeholder={isAr ? 'مثال: دهن عود هندي معتق، خشب غطاس...' : 'e.g., Aged Assam Oud Oil, Wild Sinking Wood...'}
             className="form-input"
@@ -68,26 +67,25 @@ export function HeroQuickRfq({ locale, isAr }: HeroQuickRfqProps) {
 
         <div className="tradeling-rfq-row">
           <div className="tradeling-rfq-input-group" style={{ flex: 1 }}>
-            <label className="tradeling-rfq-label">
+            <label className="tradeling-rfq-label" htmlFor={`${formId}-quantity`}>
               {isAr ? 'الكمية التقديرية' : 'Estimated Volume'}
             </label>
-            <select
+            <input
+              id={`${formId}-quantity`}
               value={quantity}
               onChange={(e) => setQuantity(e.target.value)}
-              className="form-select"
-            >
-              <option value="Sample lot / 1-5 tolas">{isAr ? 'عينات فحص (1-5 تولات / 100غ)' : 'Evaluation Sample (1-5 tolas)'}</option>
-              <option value="1-5 kg / 10-50 tolas">{isAr ? 'كمية تجارية صغيرة (1-5 كغ / 10-50 تولة)' : 'Small Commercial (1-5 kg / 10-50 tolas)'}</option>
-              <option value="10-50 kg / 100+ tolas">{isAr ? 'شحنة جملة كبيرة (10-50 كغ / 100+ تولة)' : 'Wholesale Bulk (10-50 kg / 100+ tolas)'}</option>
-              <option value="Contract production">{isAr ? 'توريد تعاقدي سنوي / تصنيع خاص' : 'Contract Annual Distillation'}</option>
-            </select>
+              maxLength={60}
+              placeholder={isAr ? 'مثال: 100 مل' : 'e.g., 100 ml'}
+              className="form-input"
+            />
           </div>
 
           <div className="tradeling-rfq-input-group" style={{ flex: 1 }}>
-            <label className="tradeling-rfq-label">
+            <label className="tradeling-rfq-label" htmlFor={`${formId}-destination`}>
               {isAr ? 'بلد التسليم' : 'Destination Country'}
             </label>
             <select
+              id={`${formId}-destination`}
               value={destination}
               onChange={(e) => setDestination(e.target.value)}
               className="form-select"
@@ -105,23 +103,16 @@ export function HeroQuickRfq({ locale, isAr }: HeroQuickRfqProps) {
         </div>
 
         <button type="submit" className="btn btn-primary btn-lg tradeling-rfq-submit">
-          <span>{isAr ? 'الحصول على عروض الأسعار الآن' : 'Get Verified Wholesale Quotes'}</span>
+          <span>{isAr ? 'متابعة الطلب' : 'Continue to quote request'}</span>
           <ArrowRight size={15} className="icon-dir-flip" />
         </button>
 
         <div className="tradeling-rfq-footer">
           <span className="cluster" style={{ gap: 5 }}>
-            <CheckCircle2 size={13} style={{ color: 'var(--green-700)' }} />
-            <span>{isAr ? 'بدون عمولة وساطة' : '0% Commission'}</span>
-          </span>
-          <span className="cluster" style={{ gap: 5 }}>
             <ShieldCheck size={13} style={{ color: 'var(--green-700)' }} />
             <span>{isAr ? 'حماية بيانات المشتري' : 'Confidential Buyer Data'}</span>
           </span>
-          <span className="cluster" style={{ gap: 5 }}>
-            <CheckCircle2 size={13} style={{ color: 'var(--green-700)' }} />
-            <span>{isAr ? 'موردون معتمدون' : 'Direct Distillers'}</span>
-          </span>
+
         </div>
       </form>
     </div>

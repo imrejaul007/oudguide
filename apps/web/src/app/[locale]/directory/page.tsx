@@ -29,15 +29,22 @@ import { queryText } from '@/lib/rfq-context';
  * The coverage count is stated rather than smoothed over: a directory
  * that shows one record must say one, not three.
  */
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const isAr = locale === 'ar';
+type DirectoryFilters = Record<string, string | string[] | undefined>;
 
-  return buildMetadata({
+function hasDirectoryFilters(filters: DirectoryFilters): boolean {
+  return ['country', 'role', 'search', 'family', 'origin', 'destination', 'city', 'area']
+    .some((key) => Boolean(queryText(filters[key])));
+}
+
+export async function generateMetadata(context: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<DirectoryFilters>;
+}): Promise<Metadata> {
+  const { locale } = await context.params;
+  const isAr = locale === 'ar';
+  const filtered = hasDirectoryFilters(await context.searchParams);
+
+  const metadata = buildMetadata({
     path: `/${locale}/directory`,
     title: isAr ? 'دليل المنتجين — مقطرون ومزارعون وموزعون' : 'Oud Producer Directory — Distillers & Wholesalers',
     description: isAr
@@ -45,7 +52,9 @@ export async function generateMetadata({
       : 'Browse listed suppliers by material family, role, location, origin and destination, with each record\'s review status and what its owner chose to publish.',
     locale,
     alternateLocalePath: `/${locale === 'ar' ? 'en' : 'ar'}/directory`,
+    noindex: filtered,
   });
+  return filtered ? { ...metadata, robots: { index: false, follow: true } } : metadata;
 }
 
 export default async function DirectoryPage({

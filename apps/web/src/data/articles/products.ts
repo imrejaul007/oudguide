@@ -343,16 +343,17 @@ export const productFamilyArticles: Article[] = [
 
   productFamily({
     slug: 'products/perfume-oils',
-    title: 'Perfume Oils',
-    titleAr: 'الزيوت العطرية',
+    title: 'Fragrance Oil Buying Guide',
+    titleAr: 'دليل شراء الزيوت العطرية',
     summary:
-      'Concentrated fragrance oils supplied for formulation, and the fields that make one usable in a formula.',
+      'Compare fragrance concentrates and ready-to-wear oils, check formulation documents, and find sample and wholesale quote options.',
     summaryAr:
-      'زيوت عطرية مركّزة تُورَّد للصياغة، والحقول التي تجعل واحدة صالحة في التركيبة.',
+      'قارن مركّزات العطور والزيوت الجاهزة، وراجع وثائق التركيبة، وتعرّف على خيارات العينات وعروض الجملة.',
     directAnswer:
-      'Perfume oils are concentrated fragrance materials supplied to a formulator or a retailer: a fragrance compound in a carrier, offered at a strength suited to the use it is meant for. The family is defined by purpose rather than by material, so the fields that matter are the intended use, the carrier, the concentration and the conformity position of the mixture. It is not a finished perfume, and it is not a scented body oil.',
+      'Fragrance oils are sold in different formats. A fragrance concentrate is intended for a specific formulation and may need dilution. A ready-to-wear perfume oil is a finished product intended for skin. Confirm the intended use, carrier and concentration for the exact oil before ordering.',
     directAnswerAr:
-      'الزيوت العطرية مواد عطرية مركّزة تُورَّد لصاحب الصياغة أو لمتجزئ: خصلة عطرية في حامل، معروضة بقوة تناسب الاستعمال المقصود منها. والعائلة تُعرَّف بالغرض لا بالمادة، فالحقول المهمة هي الاستخدام المقصود والحامل والتركيز وموقف المطابقة للخلصة. وهي ليست عطراً منتهياً، وليست زيت جسد معطراً.',
+      'تُباع الزيوت العطرية بأشكال مختلفة. يُستخدم المركّز في تركيبة محددة وقد يحتاج إلى التخفيف، أما الزيت العطري الجاهز فهو منتج نهائي مخصص للبشرة. تحقّق من الاستخدام المقصود والحامل والتركيز للزيت المحدد قبل الطلب.',
+
     sections: [
       {
         ...HEADINGS.includes,

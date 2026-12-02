@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Package, Building2, BookOpen, ArrowRight, ShieldCheck, MapPin, Award, CheckCircle2, FileText, Lock } from 'lucide-react';
+import { Package, Building2, BookOpen, ArrowRight, MapPin } from 'lucide-react';
+import { detailedRfqHref } from '@/lib/rfq-context';
 import type { ArticlePreview } from '@/lib/article-preview';
 
 interface MarketplaceExplorerProps {
@@ -17,98 +18,55 @@ interface MarketplaceExplorerProps {
     country_name?: string | null;
     category?: string | null;
     product_families?: string[];
-    contact_unlocked: boolean;
-    minimum_order_quantity?: string | null;
-    sample_availability?: boolean;
     established_year?: number | null;
   }>;
 }
 
 const marketplaceProducts = [
   {
-    slug: 'oud-wood',
-    path: '/products/oud-wood',
-    nameEn: 'Natural Agarwood Heartwood & Sinking Timber',
-    nameAr: 'خشب العود الطبيعي والغطاس الملكي',
-    descEn: 'Raw heartwood logs, wild sinking grade pieces, and carvable incense blocks with verified resin saturation.',
-    descAr: 'قطع خشب عود بري طبيعي، درجات غطاس عالية الكثافة، وكتل بخور براتنج أصيل مشبّع.',
-    cover: '/images/hero-oud-wood.svg',
-    categoryEn: 'Raw Heartwood',
-    categoryAr: 'خشب خام',
-    originsEn: 'Assam, Trat, Koh Kong',
-    originsAr: 'أسام، ترات، كوه كونغ',
-    moqEn: '500g / 1kg',
-    moqAr: '500 غ / 1 كغ',
-    sampleEn: 'Available',
-    sampleAr: 'متاحة للفحص',
+    slug: "oud-wood",
+    family: "oud wood",
+    nameEn: "Agarwood wood and chips",
+    nameAr: "خشب العود ورقائقه",
+    descEn: "Compare forms, proposed grades, burn samples and lot traceability.",
+    descAr: "قارن الأشكال والدرجات المعروضة وعينات الحرق وإمكانية تتبع الدفعة.",
+    cover: "/images/hero-oud-wood.svg",
   },
   {
-    slug: 'dehn-al-oud',
-    path: '/products/oud-oil',
-    nameEn: 'Artisan Dehn Al Oud & Pure Distillates',
-    nameAr: 'دهن العود الصافي والتقطير الحرفي',
-    descEn: 'Single-estate copper hydro-distillates and aged plantation oils with GC-MS laboratory purity verification.',
-    descAr: 'تقطير مائي نحاسي نقي وزيوت معتقة مثبتة بفحوصات الكروماتوغرافيا الغازية الكروماتوغرافية المخبرية.',
-    cover: '/images/hero-dehn-al-oud.svg',
-    categoryEn: 'Pure Distillate',
-    categoryAr: 'دهن مقطر',
-    originsEn: 'Upper Assam, Trat, Pursat',
-    originsAr: 'أعالي أسام، ترات، بورسات',
-    moqEn: '5 Tolas (60ml)',
-    moqAr: '5 تولات (60 مل)',
-    sampleEn: '1g Lab Vial',
-    sampleAr: 'عينة مخبرية 1غ',
+    slug: "oud-oil",
+    family: "oud oil",
+    nameEn: "Dehn Al Oud and distillates",
+    nameAr: "دهن العود والزيوت المقطّرة",
+    descEn: "Ask for the origin, distillation method, batch, sample size and supporting records.",
+    descAr: "اطلب بيان المنشأ وطريقة التقطير والدفعة وحجم العينة والوثائق الداعمة.",
+    cover: "/images/hero-dehn-al-oud.svg",
   },
   {
-    slug: 'agarwood-chips',
-    path: '/products/oud-wood',
-    nameEn: 'Wild Incense Chips & Grade A Shavings',
-    nameAr: 'رقائق وبخور العود البري الفاخر',
-    descEn: 'Triple-sorted wild incense chips and shavings with zero resin injection and verified bubble burn aroma.',
-    descAr: 'رقائق بخور برية منقاة بعناية خالية من الشمع والرصاص برائحة الفوران الأصيلة.',
-    cover: '/images/hero-oud-chip.svg',
-    categoryEn: 'Incense Chips',
-    categoryAr: 'رقائق بخور',
-    originsEn: 'Kalimantan, Merauke, Assam',
-    originsAr: 'كليمنتان، ميراوكي، أسام',
-    moqEn: '1 kg / 5 kg',
-    moqAr: '1 كغ / 5 كغ',
-    sampleEn: 'Available',
-    sampleAr: 'متاحة للفحص',
+    slug: "perfume-oils",
+    family: "perfume oil",
+    nameEn: "Fragrance oils",
+    nameAr: "الزيوت العطرية",
+    descEn: "Compare perfumery concentrates and ready-to-wear oils by application, concentration and pack size.",
+    descAr: "قارن مركّزات صناعة العطور والزيوت الجاهزة للاستخدام بحسب التطبيق والتركيز وحجم العبوة.",
+    cover: "/images/hero-private-label.svg",
   },
   {
-    slug: 'traditional-attars',
-    path: '/products/attars',
-    nameEn: 'Heritage Attars & Deg Distillation',
-    nameAr: 'العطور التراثية وتقطير الديغ التقليدي',
-    descEn: 'Authentic Indian Deg & Bhapka distillation onto pure Mysore sandalwood bases, free from synthetic musk.',
-    descAr: 'تقطير كانوج التقليدي فوق قاعدة خشب الصندل الصافي خالٍ من المركبات الكيميائية.',
-    cover: '/images/hero-attar-still.svg',
-    categoryEn: 'Heritage Attar',
-    categoryAr: 'عطور تراثية',
-    originsEn: 'Kannauj, Uttar Pradesh',
-    originsAr: 'كانوج، الهند',
-    moqEn: '10 Tolas / 500ml',
-    moqAr: '10 تولات / 500 مل',
-    sampleEn: 'Available',
-    sampleAr: 'متاحة للفحص',
+    slug: "attars",
+    family: "Traditional attars",
+    nameEn: "Traditional attars",
+    nameAr: "العطور الزيتية التقليدية",
+    descEn: "Ask for the aromatic materials, carrier, intended use and batch details.",
+    descAr: "اطلب بيان المواد العطرية والزيت الحامل والاستخدام المقصود وتفاصيل الدفعة.",
+    cover: "/images/hero-attar-still.svg",
   },
   {
-    slug: 'private-label',
-    path: '/products/private-label-perfumes',
-    nameEn: 'Private Label & Bulk Formulation Supply',
-    nameAr: 'التصنيع الخاص وتوريد الخلطات الملكية',
-    descEn: 'Contract blending, IFRA-compliant fragrance concentrates, and luxury wholesale packaging for perfume houses.',
-    descAr: 'توريد الخلطات الحصرية وتركيبات العطور الفاخرة المطابقة لمعايير إيفرا لدور العطور.',
-    cover: '/images/hero-private-label.svg',
-    categoryEn: 'Contract Sourcing',
-    categoryAr: 'تصنيع تعاقدي',
-    originsEn: 'UAE, Switzerland, India',
-    originsAr: 'الإمارات، سويسرا، الهند',
-    moqEn: 'Custom Volume',
-    moqAr: 'حسب الاتفاق',
-    sampleEn: 'Pre-production',
-    sampleAr: 'عينة ما قبل الإنتاج',
+    slug: "private-label-perfumes",
+    family: "Private-label perfumery",
+    nameEn: "Private-label perfumery",
+    nameAr: "تصنيع العطور بعلامة خاصة",
+    descEn: "Ask about formulation, pilot runs, packaging and production lead time.",
+    descAr: "استفسر عن تطوير التركيبة والتشغيل التجريبي والتعبئة ومدة الإنتاج.",
+    cover: "/images/hero-private-label.svg",
   },
 ];
 
@@ -126,10 +84,10 @@ export function MarketplaceExplorer({
       <div className="b2b-explorer-header">
         <div>
           <span className="eyebrow" style={{ display: 'block', marginBottom: 4 }}>
-            {isAr ? 'كتالوج التوريد والاستخبارات التجارية' : 'Live Wholesale Catalog & Intelligence Engine'}
+            {isAr ? 'مراجع التوريد' : 'Sourcing resources'}
           </span>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.4rem, 2.4vw, 1.9rem)', margin: 0, color: 'var(--ink)' }}>
-            {isAr ? 'تصفح الأصناف، الموردين المعتمدين، والأدلة' : 'Explore Products, Verified Distillers & Lab Reports'}
+            {isAr ? 'الأصناف وسجل الموردين وأدلة الشراء' : 'Material families, supplier records and buying guides'}
           </h2>
         </div>
 
@@ -143,7 +101,7 @@ export function MarketplaceExplorer({
             className={`b2b-tab-btn ${activeTab === 'products' ? 'active' : ''}`}
           >
             <Package size={15} />
-            <span>{isAr ? 'الأصناف والمواد (طلب سعر)' : 'Materials & Products (Ask for Price)'}</span>
+            <span>{isAr ? 'أصناف المواد' : 'Material families'}</span>
           </button>
           <button
             type="button"
@@ -153,7 +111,7 @@ export function MarketplaceExplorer({
             className={`b2b-tab-btn ${activeTab === 'suppliers' ? 'active' : ''}`}
           >
             <Building2 size={15} />
-            <span>{isAr ? 'المقطرون والمصانع المعتمدة' : 'Verified Distillers'}</span>
+            <span>{isAr ? 'سجل الموردين' : 'Supplier records'}</span>
           </button>
           <button
             type="button"
@@ -163,10 +121,16 @@ export function MarketplaceExplorer({
             className={`b2b-tab-btn ${activeTab === 'guides' ? 'active' : ''}`}
           >
             <BookOpen size={15} />
-            <span>{isAr ? 'تقارير الجودة والمختبر' : 'Lab Reports & Guides'}</span>
+            <span>{isAr ? 'أدلة الشراء' : 'Buying guides'}</span>
           </button>
         </div>
       </div>
+
+      <nav className="cluster" style={{ gap: 16, marginBottom: 16 }} aria-label={isAr ? 'روابط التوريد' : 'Sourcing links'}>
+        <Link href={`/${locale}/directory`}>{isAr ? 'دليل الموردين' : 'Supplier directory'}</Link>
+        <Link href={`/${locale}/guides`}>{isAr ? 'جميع الأدلة' : 'All guides'}</Link>
+        <Link href={`/${locale}/products/sample-sets`}>{isAr ? 'دليل العينات' : 'Sampling guide'}</Link>
+      </nav>
 
       {/* TAB 1: WHOLESALE PRODUCTS WITH "ASK FOR PRICE / RFQ" (Qogita & Tradeling Pattern) */}
       {activeTab === 'products' && (
@@ -174,19 +138,14 @@ export function MarketplaceExplorer({
           {marketplaceProducts.map((p) => (
             <div key={p.slug} className="b2b-catalog-card">
               <div className="b2b-catalog-cover">
-                <img src={p.cover} alt={isAr ? p.nameAr : p.nameEn} />
+                <img src={p.cover} alt="" loading="lazy" />
                 <div className="b2b-catalog-cover-overlay" />
-                <span className="badge badge-glass-light" style={{ position: 'absolute', top: 12, insetInlineStart: 12 }}>
-                  {isAr ? p.categoryAr : p.categoryEn}
-                </span>
-                <span className="b2b-quote-pill" style={{ position: 'absolute', bottom: 12, insetInlineEnd: 12 }}>
-                  {isAr ? 'تسعير جملة مخصص' : 'Price on Request'}
-                </span>
+
               </div>
 
               <div className="b2b-catalog-body">
                 <h3 className="b2b-catalog-title">
-                  <Link href={`/${locale}${p.path}`}>
+                  <Link href={`/${locale}/products/${p.slug}`}>
                     {isAr ? p.nameAr : p.nameEn}
                   </Link>
                 </h3>
@@ -194,36 +153,19 @@ export function MarketplaceExplorer({
                   {isAr ? p.descAr : p.descEn}
                 </p>
 
-                <div className="b2b-catalog-specs">
-                  <div className="b2b-spec-row">
-                    <span className="b2b-spec-label">{isAr ? 'الأقاليم المتاحة' : 'Documented Origins'}</span>
-                    <span className="b2b-spec-val">{isAr ? p.originsAr : p.originsEn}</span>
-                  </div>
-                  <div className="b2b-spec-row">
-                    <span className="b2b-spec-label">{isAr ? 'الحد الأدنى للطلب ' : 'Minimum Order'}</span>
-                    <span className="b2b-spec-val" style={{ color: 'var(--green-800)', fontWeight: 600 }}>
-                      {isAr ? p.moqAr : p.moqEn}
-                    </span>
-                  </div>
-                  <div className="b2b-spec-row">
-                    <span className="b2b-spec-label">{isAr ? 'سياسة العينات' : 'Sample Availability'}</span>
-                    <span className="b2b-spec-val">{isAr ? p.sampleAr : p.sampleEn}</span>
-                  </div>
-                </div>
-
                 <div className="b2b-catalog-actions">
                   <Link
-                    href={`/${locale}/rfq?family=${encodeURIComponent(p.nameEn)}`}
+                    href={detailedRfqHref(locale, { family: p.family })}
                     className="btn btn-primary btn-sm b2b-btn-rfq"
                   >
                     <span>{isAr ? 'اطلب تسعير الجملة' : 'Ask for Wholesale Price'}</span>
                     <ArrowRight size={13} className="icon-dir-flip" />
                   </Link>
                   <Link
-                    href={`/${locale}${p.path}`}
+                    href={`/${locale}/products/${p.slug}`}
                     className="btn btn-outline btn-sm"
                   >
-                    {isAr ? 'المواصفات' : 'Specs'}
+                    {isAr ? 'دليل الصنف' : 'Material guide'}
                   </Link>
                 </div>
               </div>
@@ -238,12 +180,8 @@ export function MarketplaceExplorer({
           {producers.map((b) => (
             <div key={b.id} className="b2b-catalog-card">
               <div className="b2b-catalog-cover">
-                <img src="/images/hero-attar-still.svg" alt={b.name} />
+                <img src="/images/hero-attar-still.svg" alt="" loading="lazy" />
                 <div className="b2b-catalog-cover-overlay" />
-                <span className="badge badge-emerald" style={{ position: 'absolute', top: 12, insetInlineStart: 12 }}>
-                  <Award size={11} />
-                  {isAr ? 'مورد معتمد' : 'Verified Producer'}
-                </span>
                 <span className="badge badge-glass" style={{ position: 'absolute', top: 12, insetInlineEnd: 12 }}>
                   <MapPin size={11} />
                   {b.city ? `${b.city}, ` : ''}{b.country_name}
@@ -255,22 +193,9 @@ export function MarketplaceExplorer({
                   <Link href={`/${locale}/directory/${b.slug}`}>{b.name}</Link>
                 </h3>
                 <p className="b2b-catalog-desc">
-                  {b.category || (isAr ? 'مقطر ومورد معتمد' : 'Verified Distiller & Exporter')}
+                  {b.category || (isAr ? 'سجل مورد' : 'Supplier record')}
                   {b.established_year ? ` · ${isAr ? 'تأسس' : 'Est.'} ${b.established_year}` : ''}
                 </p>
-
-                <div className="b2b-catalog-specs">
-                  <div className="b2b-spec-row">
-                    <span className="b2b-spec-label">{isAr ? 'الحد الأدنى' : 'Minimum Order'}</span>
-                    <span className="b2b-spec-val" style={{ fontWeight: 600 }}>{b.minimum_order_quantity || 'Flexible'}</span>
-                  </div>
-                  <div className="b2b-spec-row">
-                    <span className="b2b-spec-label">{isAr ? 'العينات' : 'Samples'}</span>
-                    <span className="b2b-spec-val" style={{ color: 'var(--green-700)' }}>
-                      {b.sample_availability ? (isAr ? 'متاحة' : 'Available') : (isAr ? 'حسب الاتفاق' : 'On Request')}
-                    </span>
-                  </div>
-                </div>
 
                 <div className="b2b-catalog-actions">
                   <Link
@@ -303,7 +228,7 @@ export function MarketplaceExplorer({
                   <div className="cluster" style={{ gap: 8, marginBottom: 12 }}>
                     <span className="badge badge-accent">
                       <BookOpen size={11} />
-                      {isAr ? 'تقرير مخبري' : 'Lab Dossier'}
+                      {isAr ? 'دليل' : 'Guide'}
                     </span>
                     {a.reviewedOn && <span className="meta">{a.reviewedOn}</span>}
                   </div>
@@ -322,7 +247,7 @@ export function MarketplaceExplorer({
                   className="btn-link"
                   style={{ fontSize: '0.84rem', fontWeight: 600, display: 'inline-flex', gap: 5, color: 'var(--green-700)' }}
                 >
-                  <span>{isAr ? 'قراءة التقرير الكامل' : 'Read Full Investigation'}</span>
+                  <span>{isAr ? 'اقرأ الدليل' : 'Read the guide'}</span>
                   <ArrowRight size={13} className="icon-dir-flip" />
                 </Link>
               </div>

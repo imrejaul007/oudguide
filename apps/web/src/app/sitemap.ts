@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/metadata';
 import { MetadataRoute } from 'next';
 import { publishableBusinesses, seed } from '@/lib/data';
 import {
@@ -7,10 +8,6 @@ import {
   isIndexableInLocale,
 } from '@/lib/articles';
 import { isPublishedPath, normalizePath } from '@/lib/route-resolver';
-
-const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.oudguide.com'
-).replace(/\/$/, '');
 
 /**
  * The sitemap.
@@ -135,7 +132,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (!clean || seen.has(clean) || !isPublishedPath(clean)) return;
     seen.add(clean);
     urls.push({
-      url: `${siteUrl}${clean}`,
+      url: `${SITE_URL}${clean}`,
       ...(reviewedOn ? { lastModified: reviewedOn } : {}),
     });
   }

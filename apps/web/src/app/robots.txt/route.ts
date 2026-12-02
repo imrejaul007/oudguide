@@ -1,7 +1,4 @@
-const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.oudguide.com'
-).replace(/\/$/, '');
-
+import { SITE_URL } from '@/lib/metadata';
 export const dynamic = 'force-static';
 
 export function GET() {
@@ -16,7 +13,7 @@ export function GET() {
     'Disallow: /*/b2b/supplier$',
     'Disallow: /*/b2b/supplier/',
     'Content-Signal: search=yes, ai-train=no',
-    `Sitemap: ${siteUrl}/sitemap.xml`,
+    `Sitemap: ${SITE_URL}/sitemap.xml`,
     '',
   ].join('\n');
 

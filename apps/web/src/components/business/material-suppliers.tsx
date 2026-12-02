@@ -260,7 +260,7 @@ export function MaterialSuppliers({
                   <div style={{ border: '1px solid var(--line)', borderRadius: 6, padding: '10px 12px', background: 'var(--bg-eggshell)' }}>
                     <dt style={{ display: 'flex', gap: 5, alignItems: 'center', fontSize: '0.7rem', color: 'var(--ink-muted)', marginBottom: 4 }}>
                       <Package size={11} />
-                      {isAr ? 'حجم الحد الأدنى' : 'Minimum order'}
+                      {isAr ? 'الحد الأدنى العام المسجّل للمورد' : 'Supplier-wide minimum on file'}
                     </dt>
                     <dd style={{ margin: 0, fontSize: '0.85rem' }}>
                       {moqVerified && b.minimum_order_quantity ? (
@@ -281,7 +281,7 @@ export function MaterialSuppliers({
                     <dd style={{ margin: 0, fontSize: '0.85rem' }}>
                       {samplesVerified ? (
                         b.sample_availability ? (
-                          isAr ? 'متاحة' : 'Available'
+                          isAr ? 'يقدّم المورد عينات؛ أكّد توفرها لهذه المادة' : 'Supplier offers samples; confirm for this material'
                         ) : (
                           <span style={{ color: 'var(--ink-muted)' }}>{isAr ? 'غير متاحة' : 'Not available'}</span>
                         )

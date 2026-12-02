@@ -18,6 +18,7 @@ import { buildMetadata, SITE_URL } from '@/lib/metadata';
 import { jsonLdScript } from '@/lib/jsonld';
 import { resolveSources } from '@/data/articles/sources';
 import { MaterialSuppliers } from '@/components/business/material-suppliers';
+import { FragranceOilBuying } from '@/components/retail/fragrance-oil-buying';
 import { ShopWithPartner } from '@/components/retail/shop-with-partner';
 
 /**
@@ -95,10 +96,6 @@ export default async function ProductFamilyPage({
                   label: crumb.label,
                   href: crumb.href,
                 })),
-                product: {
-                  name: articleTitle(article, locale),
-                  description: articleSummary(article, locale),
-                },
               },
               SITE_URL
             ) ?? '',
@@ -135,6 +132,10 @@ export default async function ProductFamilyPage({
         <h1 style={{ marginBottom: 16, maxWidth: '100%' }}>{articleTitle(article, locale)}</h1>
         <p className="lede">{articleDirectAnswer(article, locale)}</p>
       </header>
+
+      {(slug === 'perfume-oils' || slug === 'sample-sets') && (
+        <FragranceOilBuying locale={locale} samples={slug === 'sample-sets'} />
+      )}
 
       <div className="text-body" style={{ fontSize: '1rem' }}>
         {article.sections.map((section, index) => (
@@ -178,13 +179,9 @@ export default async function ProductFamilyPage({
       </div>
 
       {/* WHO SELLS THIS MATERIAL — the supplier register for this family */}
-      <ShopWithPartner
-          locale={locale}
-          itemCategoryEn={articleTitle(article, "en")}
-          itemCategoryAr={articleTitle(article, "ar")}
-        />
+      {(slug === 'oud-wood' || slug === 'oud-oil') && <ShopWithPartner locale={locale} />}
 
-        <MaterialSuppliers
+      <MaterialSuppliers
         locale={locale}
         familySlug={slug}
         familyName={articleTitle(article, 'en')}

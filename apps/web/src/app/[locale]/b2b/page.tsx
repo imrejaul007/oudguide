@@ -7,10 +7,8 @@ import {
   User,
   ArrowRight,
   ShieldCheck,
-  CheckCircle2,
   FileText,
   PackageOpen,
-  Award,
   Zap,
 } from 'lucide-react';
 import { buildMetadata } from '@/lib/metadata';
@@ -31,11 +29,11 @@ export async function generateMetadata({
   return buildMetadata({
     path: `/${locale}/b2b`,
     title: isAr
-      ? 'بوابة التوريد بين المؤسسات — تجارة الجملة المباشرة'
-      : 'B2B Wholesale Sourcing Portal — Direct Distiller Trade',
+      ? 'توريد العود والزيوت العطرية بالجملة'
+      : 'Wholesale Oud and Fragrance Oil Sourcing',
     description: isAr
-      ? 'بوابة توريد الجملة للعود ومواد العطور: اطلب عروض أسعار مباشرة من المقطرين، تصفح الكتالوج الحي، وتواصل بلا عمولات وساطة.'
-      : 'Direct wholesale sourcing for natural agarwood and artisan distillates: request quotes from verified distillers, explore live catalogs, and source with zero broker markups.',
+      ? 'تصفّح أصناف العود والزيوت العطرية وسجلات الموردين، واطلب عروض أسعار وقارن العينات والحد الأدنى وشروط التوصيل.'
+      : 'Browse material and supplier records for agarwood, attars and fragrance oils. Request supplier quotes and compare samples, minimum orders and delivery terms.',
     locale,
     alternateLocalePath: `/${locale === 'ar' ? 'en' : 'ar'}/b2b`,
   });
@@ -58,19 +56,19 @@ export default async function B2bPortalPage({
       icon: ClipboardList,
       title: pick(locale, portalCopy.quoteRequestCta),
       body: isAr
-        ? 'نموذج قصير — دقيقة واحدة — يصل إلى قائمة المراجعة ثم إلى الموردين المناسبين.'
-        : 'A short form — under a minute — into the review queue and on to matching suppliers.',
+        ? 'أرسل الصنف والكمية والوجهة للمراجعة.'
+        : 'Submit your material, quantity and destination for review.',
     },
     {
       href: `/${locale}/b2b/suppliers`,
       icon: Building2,
       title: pick(locale, portalCopy.browseSuppliersCta),
       body: isAr
-        ? 'موردون معتمدون مع أدنى كميات الطلب والمواد التي يقدمونها.'
-        : 'Verified suppliers with minimum order quantities and the materials they offer.',
+        ? 'ملفات الموردين والأصناف والشروط الموثّقة في السجل.'
+        : 'Supplier profiles showing the materials and terms documented in the register.',
     },
     {
-      href: `/${locale}/b2b/quote`,
+      href: `/${locale}/inquiries`,
       icon: Quote,
       title: pick(locale, portalCopy.myRequirementsCta),
       body: isAr
@@ -100,27 +98,14 @@ export default async function B2bPortalPage({
             <h1 style={{ fontSize: 'clamp(2rem, 3.8vw, 3.1rem)', lineHeight: 1.1, marginBottom: 16 }}>
               {pick(locale, portalCopy.landingTitle)}
               <span className="accent" style={{ display: 'block', color: 'var(--green-700)', fontSize: '0.62em', marginTop: 6 }}>
-                {isAr ? 'توريد موثق من المقطرين مباشرة وبلا عمولات وساطة.' : 'Direct distiller procurement with 0% broker markup.'}
+                {isAr ? 'العود والزيوت العطرية ومواد صناعة العطور' : 'Oud, fragrance oils and perfumery materials'}
               </span>
             </h1>
             <p className="hero-lead" style={{ maxWidth: '52ch', marginBottom: 24 }}>
               {pick(locale, portalCopy.landingSubtitle)}
             </p>
 
-            <div className="cluster" style={{ gap: 16, color: 'var(--ink-muted)', fontSize: '0.84rem' }}>
-              <span className="cluster" style={{ gap: 6 }}>
-                <CheckCircle2 size={15} style={{ color: 'var(--green-700)' }} />
-                <span>{isAr ? 'حماية بيانات المشتري' : 'Confidential Intake'}</span>
-              </span>
-              <span className="cluster" style={{ gap: 6 }}>
-                <CheckCircle2 size={15} style={{ color: 'var(--green-700)' }} />
-                <span>{isAr ? 'فحص النقاء المخبري' : 'GC-MS Purity Verification'}</span>
-              </span>
-              <span className="cluster" style={{ gap: 6 }}>
-                <CheckCircle2 size={15} style={{ color: 'var(--green-700)' }} />
-                <span>{isAr ? '0% عمولات خفية' : '0% Broker Markups'}</span>
-              </span>
-            </div>
+
           </div>
 
           <div>
@@ -149,21 +134,7 @@ export default async function B2bPortalPage({
           ))}
         </div>
 
-        {/* LIVE WHOLESALE CATALOG EXPLORER */}
         <section style={{ marginBottom: 48 }}>
-          <div className="row-between" style={{ marginBottom: 20 }}>
-            <div>
-              <span className="eyebrow">{isAr ? 'الكتالوج التجاري الحي' : 'Live Wholesale Catalog'}</span>
-              <h2 className="h2" style={{ margin: 0 }}>
-                {isAr ? 'استكشف أصناف العود واطلب عروض أسعار' : 'Explore Material Families & Request Bulk Quotes'}
-              </h2>
-            </div>
-            <Link href={`/${locale}/b2b/quote`} className="btn btn-outline btn-sm">
-              <span>{isAr ? 'طلب تسعير شامل' : 'Open Full RFQ'}</span>
-              <ArrowRight size={12} className="icon-dir-flip" />
-            </Link>
-          </div>
-
           <MarketplaceExplorer
             locale={locale}
             isAr={isAr}
@@ -176,9 +147,9 @@ export default async function B2bPortalPage({
         <section style={{ marginBottom: 48 }}>
           <div className="row-between" style={{ marginBottom: 20 }}>
             <div>
-              <span className="eyebrow">{isAr ? 'الموردون المعتمدون' : 'Verified Distillers'}</span>
+              <span className="eyebrow">{isAr ? 'الموردون' : 'Suppliers'}</span>
               <h2 className="h2" style={{ margin: 0 }}>
-                {isAr ? 'متاجر المنتجين الموثقين في الدليل' : 'Verified Producer Storefronts & Facilities'}
+                {isAr ? 'ملفات الموردين في الدليل' : 'Supplier profiles'}
               </h2>
             </div>
             <Link href={`/${locale}/b2b/suppliers`} className="btn btn-outline btn-sm">
@@ -199,25 +170,6 @@ export default async function B2bPortalPage({
                       {[s.city, s.country_name].filter(Boolean).join(', ')}
                       {s.established_year ? ` · Est. ${s.established_year}` : ''}
                     </p>
-                  </div>
-                  {s.contact_unlocked ? (
-                    <span className="badge badge-emerald">
-                      <Award size={11} />
-                      {isAr ? 'معتمد' : 'Verified'}
-                    </span>
-                  ) : null}
-                </div>
-
-                <div className="b2b-spec-matrix" style={{ margin: '10px 0 14px', padding: '8px 12px' }}>
-                  <div className="b2b-spec-item">
-                    <span className="b2b-spec-lbl">{isAr ? 'الحد الأدنى' : 'MOQ'}</span>
-                    <span className="b2b-spec-val" style={{ fontSize: '0.8rem' }}>{s.minimum_order_quantity || '—'}</span>
-                  </div>
-                  <div className="b2b-spec-item">
-                    <span className="b2b-spec-lbl">{isAr ? 'العينات' : 'Samples'}</span>
-                    <span className="b2b-spec-val" style={{ fontSize: '0.8rem', color: s.sample_availability ? 'var(--green-700)' : 'inherit' }}>
-                      {s.sample_availability ? (isAr ? 'متاحة' : 'Available') : (isAr ? 'غير متاحة' : '—')}
-                    </span>
                   </div>
                 </div>
 
@@ -242,8 +194,8 @@ export default async function B2bPortalPage({
             <h4>{isAr ? 'بروتوكول حماية المشترين والمطابقة المباشرة' : 'Buyer Confidentiality & Direct Matching Protocol'}</h4>
             <p style={{ margin: 0 }}>
               {isAr
-                ? 'تبقى بيانات اتصال المشتري محجوبة حتى يعتمِد المشتري الموردَ بالاسم لهذا الطلب. لا يعرض البوابة العامة أي سعر؛ تُشارك الأسعار بالجملة مباشرة عبر نموذج عرض السعر دون أي عمولات وساطة.'
-                : 'Buyer contact details are strictly withheld until the buyer explicitly approves a supplier by name for that request. The public portal shows no public price bias; wholesale prices are shared directly through competitive RFQ quotes with zero intermediary markups.'}
+                ? 'تبقى بيانات اتصال المشتري محجوبة حتى يعتمد المورد بالاسم لهذا الطلب. اطلب من المورد تسعير الدفعة والكمية والوجهة بالعملة المتفق عليها.'
+                : 'Buyer contact details stay private until the buyer approves a named supplier for the request. Ask the supplier to quote the requested batch, quantity, delivery destination and currency.'}
             </p>
           </div>
         </div>

@@ -27,10 +27,10 @@ export async function generateMetadata({
 
   return buildMetadata({
     path: `/${locale}/rfq`,
-    title: isAr ? 'تقديم طلب توريد عود بالجملة' : 'Submit a Wholesale Oud Requirement',
+    title: isAr ? 'تقديم طلب توريد عود بالجملة' : 'Request Wholesale Oud and Fragrance Samples or Quotes',
     description: isAr
-      ? 'أرسل متطلباتك بالجملة. يصلك موجز مشفَّر دون بيانات المشتري، ولا تُسلَّم بيانات الاتصال إلا للمورد الذي تعتمده بالاسم.'
-      : 'Send a wholesale agarwood, oud oil or attar requirement. Your brief reaches qualified suppliers redacted, and contact details release only to a supplier you approve by name.',
+      ? 'أرسل متطلباتك للعود أو الزيوت العطرية بالجملة أو اطلب عينات. يراجع دليل العود الطلب قبل مشاركته مع الموردين الذين توافق عليهم.'
+      : 'Request agarwood, oud oil or fragrance oil samples and wholesale quotes. OudGuide reviews your requirements before sharing them with suppliers you approve.',
     locale,
     alternateLocalePath: `/${locale === 'ar' ? 'en' : 'ar'}/rfq`,
   });
@@ -41,13 +41,14 @@ export default async function RfqPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ profile?: string; supplier?: string; country?: string; destination?: string; family?: string; quantity?: string; volume?: string }>;
+  searchParams: Promise<{ profile?: string; supplier?: string; country?: string; destination?: string; family?: string; quantity?: string; volume?: string; samples?: string }>;
 }) {
   const { locale } = await params;
   const sp = await searchParams;
   const country = queryText(sp.destination || sp.country);
   const family = queryText(sp.family, 60);
   const quantity = queryText(sp.quantity || sp.volume);
+  const samples = sp.samples === 'yes' ? sp.samples : undefined;
   const isAr = locale === 'ar';
 
   const supplierSlug = queryText(sp.supplier || sp.profile);
@@ -135,13 +136,14 @@ export default async function RfqPage({
         <div style={{ marginTop: 36 }}>
           {!submissionAvailable && <UnavailableIntake isAr={isAr} subject="OudGuide detailed sourcing request" allowDraft />}
           <RfqWizard
-            key={[supplierSlug, family, country, quantity].join('|')}
+            key={[supplierSlug, family, country, quantity, samples].join('|')}
             locale={locale}
             isAr={isAr}
             selectedSupplier={selectedIsPublishable ? supplierSlug : undefined}
             initialFamily={family}
             initialDestination={country}
             initialQuantity={quantity}
+            initialSamples={samples}
             submissionAvailable={submissionAvailable}
           />
         </div>
