@@ -4,6 +4,7 @@ import { buildMetadata } from '@/lib/metadata';
 import { pick } from '@/lib/copy/policy';
 import { contactPolicyCopy, securityClaimCopy } from '@/lib/copy/policy';
 import { UnavailableIntake } from '@/components/policy/unavailable-intake';
+import { hasIntakeReceipt } from '@/lib/intake-receipt';
 
 /**
  * The privacy notice.
@@ -43,6 +44,8 @@ export default async function PrivacyPage({
 }) {
   const { locale } = await params;
   const isAr = locale === 'ar';
+  const submitted = (await searchParams).submitted;
+  const confirmed = await hasIntakeReceipt('privacy', submitted);
 
   const rights = [
     {
@@ -206,9 +209,12 @@ export default async function PrivacyPage({
             <h2 className="h3" style={{ marginBottom: 16 }}>
               {isAr ? 'تقديم طلب خصوصية' : 'Make a data-privacy request'}
             </h2>
-            <UnavailableIntake isAr={isAr} subject="OudGuide privacy request" />
+            {!process.env.DATABASE_URL && <UnavailableIntake isAr={isAr} subject="OudGuide privacy request" />}
+            {confirmed && <div role="status" className="privacy-shield" style={{marginBottom:20}}>
+              {isAr ? 'تم حفظ طلبك للمراجعة. رقم المرجع: ' : 'Your request was saved for review. Reference: '}{submitted}
+            </div>}
             <form method="POST" action="/api/v1/privacy/requests-form">
-              <fieldset disabled style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}>
+              <fieldset disabled={!process.env.DATABASE_URL} style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}>
               <input type="hidden" name="locale" value={locale} />
 
               <div className="form-field">

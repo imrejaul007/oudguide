@@ -4,6 +4,7 @@ import { buildMetadata } from '@/lib/metadata';
 import { pick } from '@/lib/copy/policy';
 import { editorialCopy } from '@/lib/copy/policy';
 import { UnavailableIntake } from '@/components/policy/unavailable-intake';
+import { hasIntakeReceipt } from '@/lib/intake-receipt';
 
 /**
  * The corrections register.
@@ -39,6 +40,8 @@ export default async function CorrectionsPage({
 }) {
   const { locale } = await params;
   const isAr = locale === 'ar';
+  const submitted = (await searchParams).submitted;
+  const confirmed = await hasIntakeReceipt('correction', submitted);
 
   return (
     <div className="section">
@@ -95,9 +98,12 @@ export default async function CorrectionsPage({
           <h2 className="h3" style={{ marginBottom: 24 }}>
             {isAr ? 'نموذج الملاحظة التحريرية' : 'Editorial note form'}
           </h2>
-          <UnavailableIntake isAr={isAr} subject="OudGuide editorial correction" />
-          <form method="POST" action="/api/v1/corrections/form">
-            <fieldset disabled style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}>
+          {!process.env.DATABASE_URL && <UnavailableIntake isAr={isAr} subject="OudGuide editorial correction" />}
+          {confirmed && <div role="status" className="privacy-shield" style={{marginBottom:20}}>
+              {isAr ? 'تم حفظ طلبك للمراجعة. رقم المرجع: ' : 'Your request was saved for review. Reference: '}{submitted}
+            </div>}
+            <form method="POST" action="/api/v1/corrections/form">
+            <fieldset disabled={!process.env.DATABASE_URL} style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}>
             <input type="hidden" name="locale" value={locale} />
 
             <div className="form-field">

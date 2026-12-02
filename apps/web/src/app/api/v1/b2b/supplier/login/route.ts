@@ -3,7 +3,7 @@ import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { NextResponse } from 'next/server';
 import { createHash } from 'node:crypto';
 import { getSessionSecret } from '../../../../../../../../../packages/permissions/src/session-token.ts';
-import { allowAuthAttempt } from '@/lib/auth-rate-limit';
+import { allowSharedAttempt } from '@/lib/shared-rate-limit';
 import { domain } from '@/lib/data';
 import {
   clearSupplierSession,
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
   const email = body.email.trim().toLowerCase();
   const password = body.password;
   getSessionSecret();
-  if (!allowAuthAttempt(`supplier:${email}`)) return NextResponse.json({ error: 'Too many sign-in attempts. Please try again later.' }, { status: 429, headers: { 'Retry-After': '900' } });
+  if (!(await allowSharedAttempt(`supplier:${email}`))) return NextResponse.json({ error: 'Too many sign-in attempts. Please try again later.' }, { status: 429, headers: { 'Retry-After': '900' } });
   if (!email || !password) {
     return NextResponse.json(
       { error: 'Email and password are required' },

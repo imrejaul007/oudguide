@@ -2,7 +2,7 @@ import { readJsonBody } from '@/lib/request-body';
 import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { allowAuthAttempt } from '@/lib/auth-rate-limit';
+import { allowSharedAttempt } from '@/lib/shared-rate-limit';
 
 import {
   digest,
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
   const unsafeRequest = checkApiRequest(request);
   if (unsafeRequest) return unsafeRequest;
 
-  if (!allowAuthAttempt(`operator:${request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'}`)) return NextResponse.json({ error: 'Too many sign-in attempts. Please try again later.' }, { status: 429, headers: { 'Retry-After': '900' } });
+  if (!(await allowSharedAttempt(`operator:${request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'}`))) return NextResponse.json({ error: 'Too many sign-in attempts. Please try again later.' }, { status: 429, headers: { 'Retry-After': '900' } });
   const key = getOperatorKey();
   if (!key) {
     return NextResponse.json({ error: 'Operator sign-in is not configured' }, { status: 503 });

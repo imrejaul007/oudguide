@@ -4,7 +4,7 @@ import { NextResponse } from 'next/server';
 import { domain } from '@/lib/data';
 import { loadInquiry, toPersisted } from '@/lib/inquiry-session';
 import { inquiryCookieHeader } from '@/lib/inquiry-store';
-import { allowAuthAttempt } from '@/lib/auth-rate-limit';
+import { allowSharedAttempt } from '@/lib/shared-rate-limit';
 
 /**
  * Buyer channel verification (form submission).
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!allowAuthAttempt(`inquiry:${inquiryId}`)) return NextResponse.json({ error: 'Too many attempts. Please try again later.' }, { status: 429 });
+  if (!(await allowSharedAttempt(`inquiry:${inquiryId}`))) return NextResponse.json({ error: 'Too many attempts. Please try again later.' }, { status: 429 });
   const result = domain.verifyInquiryChannel(inquiryId, token);
 
   if (!result.success) {
