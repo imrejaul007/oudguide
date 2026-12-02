@@ -6,13 +6,13 @@ import { intakeReceiptCookie } from './intake-receipt';
 import { allowSharedAttempt } from './shared-rate-limit';
 
 const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const schema: Record<IntakeKind, { fields: string[]; required: string[]; email: string; successPath: string }> = {
+const schema: Record<Exclude<IntakeKind, 'rfq'>, { fields: string[]; required: string[]; email: string; successPath: string }> = {
   privacy: {fields:['subject_email','request_type','details'],required:['subject_email','request_type'],email:'subject_email',successPath:'privacy'},
   correction: {fields:['target_url','submitter_email','correction_details'],required:['target_url','submitter_email','correction_details'],email:'submitter_email',successPath:'corrections'},
   partner: {fields:['email','name','company_name','message'],required:['email','name','message'],email:'email',successPath:'for-businesses'},
 };
 
-export async function submitPrivateIntake(request: Request, kind: IntakeKind) {
+export async function submitPrivateIntake(request: Request, kind: Exclude<IntakeKind, 'rfq'>) {
   try {
     const unsafe = checkApiRequest(request);
     if (unsafe) return unsafe;
