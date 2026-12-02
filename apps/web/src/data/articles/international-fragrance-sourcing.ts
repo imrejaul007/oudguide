@@ -712,4 +712,118 @@ export const internationalFragranceSourcingArticles = [
       nextSteps: ["Require approval of formula changes, traceable lots and delivery of the technical records before dispatch."],
     },
   ]),
+  ...guides("switzerland", ["SWISS_COSMETIC_IMPORTS", "CH_BLV_COSMETICS_FILE"], [
+    {
+      title: "How to source fragrance oil concentrates in Switzerland",
+      summary: "Trial a Swiss production concentrate.",
+      directAnswer: "A Geneva perfumer can compare a local sample with an imported trial in the intended alcohol base.",
+      sections: [
+        ["Trial a Swiss production concentrate", "Ask for net mass, dose and the lot reserved for production. Give the broker the actual input description and ask the cosmetics reviewer which composition data the finished perfume file will need."],
+      ],
+      nextSteps: ["Send the application, sample reference, bulk quantity and receiving postcode."],
+    },
+    {
+      title: "How to source original branded perfumes wholesale in Switzerland",
+      summary: "Compare cartons at the Swiss receiving address.",
+      directAnswer: "A Zürich retailer should obtain the EAN, concentration, sealed count and photos of the Swiss-market pack.",
+      sections: [
+        ["Compare cartons at the Swiss receiving address", "Benchmark local stock against the import in CHF with brokerage and delivery itemized. Ask the importer to review the actual presentation under Swiss rules and link each lot to its purchase invoice."],
+      ],
+      nextSteps: ["Send the exact retail variants, sellable quantities and warehouse address."],
+    },
+    {
+      title: "White-label perfume sourcing in Switzerland",
+      summary: "Approve the pack for the cantons you sell to.",
+      directAnswer: "A Lausanne label can start with a stock scent and quote an applied label and printed carton separately.",
+      sections: [
+        ["Approve the pack for the cantons you sell to", "Use a filled proof to review the languages appropriate to the sales territory and identify who maintains the Swiss product documentation. Price a reorder for one scent before agreeing the launch minimum."],
+      ],
+      nextSteps: ["Send the stock scent, pack format, artwork and first-run quantity."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Switzerland",
+      summary: "Commission a pilot with the Swiss product file in mind.",
+      directAnswer: "A Basel brand can compare local filling with an imported finished run by requiring a filled pilot and pricing the technical handover separately.",
+      sections: [
+        ["Commission a pilot with the Swiss product file in mind", "Set formula-use rights, approve the actual sprayer and name who can give the safety reviewer access to formulation records. The federal guidance describes the product information file, safety report and good manufacturing practice. Schedule that handover before first-batch release."],
+      ],
+      nextSteps: ["Send the formulation brief, pilot requirements, filling site and destination."],
+    },
+  ]),
+  ...guides("sweden", ["SWEDEN_MPA_COSMETICS", "SE_MPA_COSMETICS_LABEL"], [
+    {
+      title: "How to source fragrance oil concentrates in Sweden",
+      summary: "Compare by the approved dose and net weight.",
+      directAnswer: "A Malmö studio can trial an amber concentrate in the base it will sell and request a kilogram quote for the same revision.",
+      sections: [
+        ["Compare by the approved dose and net weight", "Ask whether the trial is a formulation input or wearable perfume and request ingredient information for the finished-product assessor. Price the commercial pack to the actual lab postcode."],
+      ],
+      nextSteps: ["Send the application, sample reference, bulk quantity and receiving postcode."],
+    },
+    {
+      title: "How to source original branded perfumes wholesale in Sweden",
+      summary: "Check the Swedish retail box before buying cases.",
+      directAnswer: "A Stockholm retailer can match boxed EAN, size and concentration between an existing EU case and a direct-import offer.",
+      sections: [
+        ["Check the Swedish retail box before buying cases", "Ask for the actual label photos and review applicable Swedish-language information using the agency’s labelling guidance. Compare delivered SEK per saleable bottle and preserve lot records when cases are split."],
+      ],
+      nextSteps: ["Send the exact retail variants, sellable quantities and warehouse address."],
+    },
+    {
+      title: "White-label perfume sourcing in Sweden",
+      summary: "Test Swedish artwork on the finished stock bottle.",
+      directAnswer: "A Gothenburg gifting brand can compare a shared stock bottle with separate printed sleeves for each fragrance.",
+      sections: [
+        ["Test Swedish artwork on the finished stock bottle", "Read the Swedish-market information on each filled proof and ask who updates artwork if the supplier changes the stock formula. Quote the first run and a single-scent reorder separately."],
+      ],
+      nextSteps: ["Send the stock scent, pack format, artwork and first-run quantity."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Sweden",
+      summary: "Make formula and label changes approval milestones.",
+      directAnswer: "An Uppsala brand can approve a pilot fragrance in the production pump, set tolerances for fill and agree who can reproduce the blend.",
+      sections: [
+        ["Make formula and label changes approval milestones", "Give the EU Responsible Person the formula revision and Swedish pack proof early enough for review. Assign batch release and require advance notice of production or component substitutions."],
+      ],
+      nextSteps: ["Send the formulation brief, pilot requirements, filling site and destination."],
+    },
+  ]),
+  ...guides("denmark", ["EU_COSMETIC_REGULATION", "DK_EPA_COSMETICS_LABEL", "DK_EPA_COSMETICS_DOSSIER"], [
+    {
+      title: "How to source fragrance oil concentrates in Denmark",
+      summary: "Match the evaluation oil to the Copenhagen reorder.",
+      directAnswer: "Record which base and concentration were used to approve a trial and ask if the commercial quote comes from the same lot.",
+      sections: [
+        ["Match the evaluation oil to the Copenhagen reorder", "Compare net weights and request the ingredient information needed for the finished perfume. Ask the broker to check import and carrier conditions for the concentrate as supplied."],
+      ],
+      nextSteps: ["Send the application, sample reference, bulk quantity and receiving postcode."],
+    },
+    {
+      title: "How to source original branded perfumes wholesale in Denmark",
+      summary: "Confirm the Danish-market presentation by SKU.",
+      directAnswer: "An Aarhus reseller can compare the same EAN and boxed fill from EU inventory and imported stock.",
+      sections: [
+        ["Confirm the Danish-market presentation by SKU", "Use the Danish EPA labelling fact sheet to brief the local pack reviewer, and ask the seller for invoices and batch IDs. Compare delivered DKK per sealed saleable unit, with testers on their own line."],
+      ],
+      nextSteps: ["Send the exact retail variants, sellable quantities and warehouse address."],
+    },
+    {
+      title: "White-label perfume sourcing in Denmark",
+      summary: "Lock the artwork and identify the responsible business.",
+      directAnswer: "An Odense shop testing a stock scent in a 15 mL spray can ask for separate minimums for the bottle label and folding carton.",
+      sections: [
+        ["Lock the artwork and identify the responsible business", "Approve the physical proof against the Danish EPA labelling guidance and confirm who will maintain the dossier for the finished perfume sold under the shop’s brand."],
+      ],
+      nextSteps: ["Send the stock scent, pack format, artwork and first-run quantity."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Denmark",
+      summary: "Build dossier delivery into the factory agreement.",
+      directAnswer: "A Copenhagen brand can compare Danish filling and an imported boxed run by asking both factories to quote the same pilot and dossier handover.",
+      sections: [
+        ["Build dossier delivery into the factory agreement", "Require a production-format pilot and agree who can reproduce the formula. Use the Danish EPA dossier guidance to define which documents the factory supplies to the EU Responsible Person and set a deadline before the first batch is released."],
+      ],
+      nextSteps: ["Send the formulation brief, pilot requirements, filling site and destination."],
+    },
+  ]),
 ];

@@ -40,6 +40,42 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     kind: 'regulatory',
   },
   ...uaeFragranceSources,
+  "CH_BLV_COSMETICS_FILE": {
+    "id": "CH_BLV_COSMETICS_FILE",
+    "label": "Cosmetics product information file, safety report and GMP",
+    "publisher": "Swiss Federal Food Safety and Veterinary Office",
+    "url": "https://www.blv.admin.ch/de/produktinformationsdatei-mit-sicherheitsbericht-und-gmp",
+    "retrievedOn": "2026-12-03",
+    "scope": "Explains the stated cosmetics requirements. It does not establish compliance for a specific fragrance or shipment.",
+    "kind": "regulatory"
+  },
+  "SE_MPA_COSMETICS_LABEL": {
+    "id": "SE_MPA_COSMETICS_LABEL",
+    "label": "Cosmetics labelling",
+    "publisher": "Swedish Medical Products Agency",
+    "url": "https://www.lakemedelsverket.se/sv/kosmetika/tillverka-importera-och-salja-kosmetika/markning/",
+    "retrievedOn": "2026-12-03",
+    "scope": "Explains the stated cosmetics requirements. It does not establish compliance for a specific fragrance or shipment.",
+    "kind": "regulatory"
+  },
+  "DK_EPA_COSMETICS_LABEL": {
+    "id": "DK_EPA_COSMETICS_LABEL",
+    "label": "Cosmetics labelling fact sheet",
+    "publisher": "Danish Environmental Protection Agency",
+    "url": "https://mst.dk/erhverv/sikker-kemi/kemikalier/regler-og-handlingsplaner/faktaark-om-kemikaliereglerne/faktaark-maerkning-af-kosmetik",
+    "retrievedOn": "2026-12-03",
+    "scope": "Explains the stated cosmetics requirements. It does not establish compliance for a specific fragrance or shipment.",
+    "kind": "regulatory"
+  },
+  "DK_EPA_COSMETICS_DOSSIER": {
+    "id": "DK_EPA_COSMETICS_DOSSIER",
+    "label": "Responsible Person dossier guidance",
+    "publisher": "Danish Environmental Protection Agency",
+    "url": "https://mst.dk/erhverv/sikker-kemi/kemikalier/fokus-paa-saerlige-produkter/kosmetiske-produkter/tjekliste-til-ansvarlig-person/ansvarlig-person-dossier",
+    "retrievedOn": "2026-12-03",
+    "scope": "Explains the stated cosmetics requirements. It does not establish compliance for a specific fragrance or shipment.",
+    "kind": "regulatory"
+  },
   "FR_DGCCRF_COSMETICS_LABEL": {
     "id": "FR_DGCCRF_COSMETICS_LABEL",
     "label": "Cosmetics label guidance",
