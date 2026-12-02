@@ -1,3 +1,4 @@
+import { uaeFragranceSourcingArticles } from '@/data/articles/uae-fragrance-sourcing';
 import { detailedRfqHref } from '@/lib/rfq-context';
 import { destinationFragranceSections } from '@/data/articles/destination-fragrance-sections';
 import Link from 'next/link';
@@ -10,6 +11,7 @@ import {
   articleDirectAnswer,
   articleH1,
   articleLimitations,
+  articlePath,
   articleReviewer,
   articleReviewMethod,
   articleSections,
@@ -173,6 +175,10 @@ function ReviewedArticle({
   const sources = resolveSources(article.sourceIds);
   const breadcrumbs = articleBreadcrumbs(article, locale);
   const related = resolvedRelated(article, locale);
+  const uaeFragranceGuide = uaeFragranceSourcingArticles.find((guide) => guide.slug === article.slug);
+  const uaeFragranceLinks = !isAr
+    ? uaeFragranceSourcingArticles.filter((guide) => guide.parent === article.slug)
+    : [];
   const children = hubChildren(article, locale);
   const isHub = article.kind === 'hub';
   /* Origin pages list the region pages the register documents for the
@@ -572,6 +578,17 @@ function ReviewedArticle({
         </p>
       )}
 
+      {uaeFragranceLinks.length > 0 && (
+        <section>
+          <h2>Fragrance sourcing in the UAE</h2>
+          <ul>
+            {uaeFragranceLinks.map((guide) => (
+              <li key={guide.slug}><Link href={articlePath(locale, guide.slug)}>{guide.title}</Link></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* RELATED — resolved against the content layer, so no broken targets */}
       {related.length > 0 && (
         <section style={{ marginTop: 48 }}>
@@ -635,7 +652,12 @@ function ReviewedArticle({
               ? 'يقدّم دليل العود خدمة الربط التجاري المحايدة. يعرض الموجز المشفَّر على الموردين المؤهلين دون بيانات المشتري، ولا تُسلَّم بيانات الاتصال إلا للمورد الذي تعتمده بالاسم.'
               : 'OudGuide provides a neutral matching service. A redacted brief reaches qualified suppliers without your identity, and your contact details are released only to a supplier you approve by name.'}
           </p>
-          <Link href={`/${locale}/rfq`} className="btn btn-primary btn-lg">
+          <Link
+            href={uaeFragranceGuide
+              ? detailedRfqHref(locale, { destination: 'United Arab Emirates' })
+              : `/${locale}/rfq`}
+            className="btn btn-primary btn-lg"
+          >
             {isAr ? 'تقديم متطلبات التوريد بالجملة' : 'Submit a wholesale requirement'}
             <ArrowRight size={15} />
           </Link>

@@ -27,6 +27,7 @@ import { bakhoorFormsArticles } from './bakhoor-forms.ts';
 import { originCountryArticles } from './origin-countries.ts';
 import { originRegionArticles } from './origin-regions.ts';
 import { originComparisonArticles } from './origin-comparisons.ts';
+import { uaeFragranceSourcingArticles } from './uae-fragrance-sourcing.ts';
 import { destinationGuideArticles } from './destination-guides.ts';
 import { glossaryTermArticles } from './glossary-terms.ts';
 import { seoGapPageArticles } from './seo-gap-pages.ts';
@@ -155,6 +156,7 @@ const articlesPendingArabicReview: Article[] = [
 
 export const pendingArabicReviewSlugs = new Set([
   ...articlesPendingArabicReview.map((article) => article.slug),
+  ...uaeFragranceSourcingArticles.map((article) => article.slug),
   'buying/in/portugal',
   'buying/in/poland',
   'buying/in/new-zealand',
@@ -201,6 +203,7 @@ export const articles: Article[] = [
   ...originRegionArticles,
   ...originComparisonArticles,
   ...destinationGuideArticles,
+  ...uaeFragranceSourcingArticles,
   ...glossaryTermArticles,
   ...seoGapPageArticles,
   ...priceBaselineArticles,

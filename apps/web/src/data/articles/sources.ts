@@ -1,3 +1,4 @@
+import { uaeFragranceSources } from './uae-fragrance-sourcing.ts';
 import type { ArticleSource } from './types.ts';
 
 /**
@@ -19,6 +20,7 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  ...uaeFragranceSources,
   "NIGERIA_NAFDAC_IMPORTED_COSMETICS": {
     "id": "NIGERIA_NAFDAC_IMPORTED_COSMETICS",
     "label": "Guidelines for registration of imported cosmetics",
