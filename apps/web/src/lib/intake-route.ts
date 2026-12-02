@@ -10,6 +10,7 @@ const schema: Record<Exclude<IntakeKind, 'rfq'>, { fields: string[]; required: s
   privacy: {fields:['subject_email','request_type','details'],required:['subject_email','request_type'],email:'subject_email',successPath:'privacy'},
   correction: {fields:['target_url','submitter_email','correction_details'],required:['target_url','submitter_email','correction_details'],email:'submitter_email',successPath:'corrections'},
   partner: {fields:['email','name','company_name','message'],required:['email','name','message'],email:'email',successPath:'for-businesses'},
+  claim: {fields:['business_slug','owner_name','owner_email','verification_notes','contact_consent'],required:['business_slug','owner_name','owner_email','verification_notes','contact_consent'],email:'owner_email',successPath:'for-businesses'},
 };
 
 export async function submitPrivateIntake(request: Request, kind: Exclude<IntakeKind, 'rfq'>) {
@@ -40,6 +41,19 @@ export async function submitPrivateIntake(request: Request, kind: Exclude<Intake
     }
     if (kind === 'privacy' && !['erasure','access','suppression','consent_revocation'].includes(fields.request_type)) {
       return NextResponse.json({error:'Invalid privacy request type'}, {status:400});
+    }
+    if (kind === 'claim') {
+      if (fields.contact_consent !== 'true' || fields.verification_notes.length < 15) {
+        return NextResponse.json({error:'Consent and details supporting your ownership claim are required.'},{status:400});
+      }
+      fields.business_slug = fields.business_slug.replace(/^https?:\/\/[^/]+\//i, '').replace(/^.*?directory\//, '').replace(/\/.*$/, '').replace(/^\/+|\/+$/g,'').toLowerCase();
+      if (!/^[a-z0-9-]{3,100}$/.test(fields.business_slug)) {
+        return NextResponse.json({error:'Enter a valid business profile slug.'},{status:400});
+      }
+      const { businessSummaryBySlug } = await import('./data');
+      if (!Object.prototype.hasOwnProperty.call(businessSummaryBySlug, fields.business_slug)) {
+        return NextResponse.json({error:'Business profile not found. Please contact the operator about adding a new listing.'},{status:404});
+      }
     }
     if (kind === 'correction') {
       const u = fields.target_url;

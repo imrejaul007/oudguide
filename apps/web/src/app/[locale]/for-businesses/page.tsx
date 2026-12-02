@@ -4,6 +4,8 @@ import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/metadata';
 import { pick } from '@/lib/copy/policy';
 import { contactPolicyCopy, membershipCopy } from '@/lib/copy/policy';
+import { hasIntakeReceipt } from '@/lib/intake-receipt';
+import { UnavailableIntake } from '@/components/policy/unavailable-intake';
 
 /**
  * The producer page.
@@ -36,10 +38,14 @@ export async function generateMetadata({
 
 export default async function ForBusinessesPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ submitted?: string }>;
 }) {
   const { locale } = await params;
+  const { submitted } = await searchParams;
+  const claimConfirmed = await hasIntakeReceipt('claim', submitted);
   const isAr = locale === 'ar';
 
   const freeFeatures = [
@@ -198,6 +204,51 @@ export default async function ForBusinessesPage({
               : 'OudGuide does not visit distilleries, does not send a certified letter, and does not publish a laboratory result on your behalf. What appears against your name is what you have documented, plus what has genuinely been checked.'}
           </p>
         </div>
+
+        {/* Ownership claims are manually checked; no membership or visibility is granted by submission. */}
+        <section style={{marginTop:40}} className="card-frame">
+          <div style={{padding:'28px 30px'}}>
+            <span className="eyebrow">{isAr ? 'طلب تسجيل المالك' : 'Profile ownership request'}</span>
+            <h2 className="h3" style={{marginTop:12}}>{isAr ? 'تقديم طلب ملكية ملف' : 'Request ownership of your business profile'}</h2>
+            <p className="text-body" style={{marginTop:10}}>
+              {isAr
+                ? 'تُحفظ بياناتك بشكل مشفّر حتى يراجعها المشغّل. تقديم الطلب لا يثبت الملكية أو يمنح حق نشر بيانات الاتصال أو العضوية المدفوعة.'
+                : 'Your claim details are saved securely for manual review. Submission does not verify ownership, publish contact information, or activate a paid membership.'}
+            </p>
+            {claimConfirmed && <div className="privacy-shield" role="status" style={{marginTop:20}}>
+              {isAr ? 'حُفظ طلبك للمراجعة. المرجع: ' : 'Your ownership request was saved for review. Reference: '}{submitted}
+            </div>}
+            {!process.env.DATABASE_URL && <UnavailableIntake isAr={isAr} subject="OudGuide ownership claim" />}
+            <form method="POST" action="/api/v1/businesses/claims/form" style={{marginTop:24}}>
+              <fieldset disabled={!process.env.DATABASE_URL} style={{border:0,padding:0,margin:0,display:'grid',gap:16}}>
+                <input type="hidden" name="locale" value={locale} />
+                <label className="form-label">
+                  {isAr ? 'معرّف الملف في دليل الشركات' : 'Business directory profile slug'}
+                  <input className="form-input" type="text" name="business_slug" required maxLength={100} placeholder="al-mutalib-perfumes" />
+                </label>
+                <label className="form-label">
+                  {isAr ? 'اسم صاحب الطلب' : 'Your full name'}
+                  <input className="form-input" type="text" name="owner_name" required maxLength={150} autoComplete="name" />
+                </label>
+                <label className="form-label">
+                  {isAr ? 'البريد الإلكتروني للتواصل' : 'Email for review correspondence'}
+                  <input className="form-input" type="email" name="owner_email" required maxLength={254} autoComplete="email" />
+                </label>
+                <label className="form-label">
+                  {isAr ? 'كيف يمكننا التحقق من علاقتك بهذه المنشأة؟' : 'Explain your relationship to the business and what evidence you can provide'}
+                  <textarea className="form-textarea" name="verification_notes" required minLength={15} maxLength={5000} rows={5} />
+                </label>
+                <label className="form-label" style={{display:'flex',alignItems:'flex-start',gap:10}}>
+                  <input type="checkbox" name="contact_consent" value="true" required style={{marginTop:5}} />
+                  <span>{isAr ? 'أوافق على معالجة بياناتي لغرض مراجعة طلب الملكية.' : 'I agree to use of this information to review my ownership request.'}</span>
+                </label>
+                <button type="submit" className="btn btn-primary" style={{justifySelf:'start'}}>
+                  {isAr ? 'إرسال طلب الملكية للمراجعة' : 'Submit ownership claim for review'}
+                </button>
+              </fieldset>
+            </form>
+          </div>
+        </section>
 
         <section style={{ marginTop: 32, textAlign: 'center' }}>
           <div className="cluster" style={{ gap: 12, justifyContent: 'center' }}>
