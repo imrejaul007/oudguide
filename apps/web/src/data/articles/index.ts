@@ -1,3 +1,4 @@
+import { gccFragranceSourcingArticles } from './gcc-fragrance-sourcing.ts';
 import { englishAdditions } from './english-additions.ts';
 import type { Article } from './types.ts';
 import { englishArticleEditions } from './english-editions.ts';
@@ -157,6 +158,7 @@ const articlesPendingArabicReview: Article[] = [
 export const pendingArabicReviewSlugs = new Set([
   ...articlesPendingArabicReview.map((article) => article.slug),
   ...uaeFragranceSourcingArticles.map((article) => article.slug),
+  ...gccFragranceSourcingArticles.map((article) => article.slug),
   'buying/in/portugal',
   'buying/in/poland',
   'buying/in/new-zealand',
@@ -204,6 +206,7 @@ export const articles: Article[] = [
   ...originComparisonArticles,
   ...destinationGuideArticles,
   ...uaeFragranceSourcingArticles,
+  ...gccFragranceSourcingArticles,
   ...glossaryTermArticles,
   ...seoGapPageArticles,
   ...priceBaselineArticles,

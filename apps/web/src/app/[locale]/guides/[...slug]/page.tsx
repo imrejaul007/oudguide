@@ -1,3 +1,4 @@
+import { gccFragranceSourcingArticles } from '@/data/articles/gcc-fragrance-sourcing';
 import { uaeFragranceSourcingArticles } from '@/data/articles/uae-fragrance-sourcing';
 import { detailedRfqHref } from '@/lib/rfq-context';
 import { destinationFragranceSections } from '@/data/articles/destination-fragrance-sections';
@@ -144,6 +145,13 @@ export default async function GuideArticlePage({
    A reviewed article
    ========================================================================== */
 
+const fragranceSourcingArticles = [...uaeFragranceSourcingArticles, ...gccFragranceSourcingArticles];
+const fragranceSourcingDestinations: Record<string, string> = {
+  'buying/in/united-arab-emirates': 'United Arab Emirates',
+  'buying/in/saudi-arabia': 'Saudi Arabia',
+  'buying/in/oman': 'Oman',
+};
+
 const fragranceGuideSlugs = new Set([
   ...Object.keys(destinationFragranceSections),
   ...Object.keys(fragranceProcurementEdition),
@@ -175,9 +183,9 @@ function ReviewedArticle({
   const sources = resolveSources(article.sourceIds);
   const breadcrumbs = articleBreadcrumbs(article, locale);
   const related = resolvedRelated(article, locale);
-  const uaeFragranceGuide = uaeFragranceSourcingArticles.find((guide) => guide.slug === article.slug);
-  const uaeFragranceLinks = !isAr
-    ? uaeFragranceSourcingArticles.filter((guide) => guide.parent === article.slug)
+  const sourcingGuide = fragranceSourcingArticles.find((guide) => guide.slug === article.slug);
+  const sourcingLinks = !isAr
+    ? fragranceSourcingArticles.filter((guide) => guide.parent === article.slug)
     : [];
   const children = hubChildren(article, locale);
   const isHub = article.kind === 'hub';
@@ -578,11 +586,11 @@ function ReviewedArticle({
         </p>
       )}
 
-      {uaeFragranceLinks.length > 0 && (
+      {sourcingLinks.length > 0 && (
         <section>
-          <h2>Fragrance sourcing in the UAE</h2>
+          <h2>Fragrance sourcing in {fragranceSourcingDestinations[article.slug]}</h2>
           <ul>
-            {uaeFragranceLinks.map((guide) => (
+            {sourcingLinks.map((guide) => (
               <li key={guide.slug}><Link href={articlePath(locale, guide.slug)}>{guide.title}</Link></li>
             ))}
           </ul>
@@ -653,8 +661,8 @@ function ReviewedArticle({
               : 'OudGuide provides a neutral matching service. A redacted brief reaches qualified suppliers without your identity, and your contact details are released only to a supplier you approve by name.'}
           </p>
           <Link
-            href={uaeFragranceGuide
-              ? detailedRfqHref(locale, { destination: 'United Arab Emirates' })
+            href={sourcingGuide?.parent
+              ? detailedRfqHref(locale, { destination: fragranceSourcingDestinations[sourcingGuide.parent] })
               : `/${locale}/rfq`}
             className="btn btn-primary btn-lg"
           >

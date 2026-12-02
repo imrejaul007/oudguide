@@ -1,3 +1,4 @@
+import { gccFragranceSources } from './gcc-fragrance-sourcing.ts';
 import { uaeFragranceSources } from './uae-fragrance-sourcing.ts';
 import type { ArticleSource } from './types.ts';
 
@@ -21,6 +22,7 @@ import type { ArticleSource } from './types.ts';
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
   ...uaeFragranceSources,
+  ...Object.fromEntries(gccFragranceSources.map((source) => [source.id, source])),
   "NIGERIA_NAFDAC_IMPORTED_COSMETICS": {
     "id": "NIGERIA_NAFDAC_IMPORTED_COSMETICS",
     "label": "Guidelines for registration of imported cosmetics",
