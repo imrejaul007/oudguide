@@ -173,6 +173,9 @@ const fragranceSourcingDestinations: Record<string, string> = {
   'buying/in/switzerland': 'Switzerland',
   'buying/in/sweden': 'Sweden',
   'buying/in/denmark': 'Denmark',
+  'buying/in/finland': 'Finland',
+  'buying/in/poland': 'Poland',
+  'buying/in/greece': 'Greece',
 };
 
 const fragranceGuideSlugs = new Set([

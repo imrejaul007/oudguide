@@ -826,4 +826,118 @@ export const internationalFragranceSourcingArticles = [
       nextSteps: ["Send the formulation brief, pilot requirements, filling site and destination."],
     },
   ]),
+  ...guides("finland", ["FINLAND_TUKES_COSMETIC_LABEL", "EU_COSMETIC_REGULATION", "EU_COSMETIC_NOTIFICATION_PORTAL"], [
+    {
+      title: "How to source fragrance oil concentrates in Finland",
+      summary: "Track the approved drydown at production strength.",
+      directAnswer: "A Tampere formulator trialling a forest accord can test it in the intended alcohol base, then quote the same revision by net kilogram.",
+      sections: [
+        ["Track the approved drydown at production strength", "Ask for the composition details needed to check the finished ingredient list and any precautions before the Finnish and Swedish label text is prepared."],
+      ],
+      nextSteps: ["Send the intended application, trial size, production weight and receiving address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Finland",
+      summary: "Check which packaging the wholesaler will ship.",
+      directAnswer: "A Helsinki retailer should request the actual carton images, EAN and delivery batch before comparing Finnish inventory with overseas stock.",
+      sections: [
+        ["Check which packaging the wholesaler will ship", "Tukes identifies particulars that must appear in Finnish and Swedish. Compare landed euros per sealed retail bottle and verify whether the importer or distributor needs to address the proposed packaging."],
+      ],
+      nextSteps: ["Send variant identifiers, sealed counts and the final receiving address."],
+    },
+    {
+      title: "White-label perfume sourcing in Finland",
+      summary: "Proof both language versions on the actual bottle.",
+      directAnswer: "A Turku gifting brand can price a stock perfume in a small sprayer and a separate outer carton.",
+      sections: [
+        ["Proof both language versions on the actual bottle", "Send the filled proof to the Responsible Person, who can check which particulars Tukes places on the bottle or carton and what must be bilingual. Include a realistic one-scent reorder in the quote."],
+      ],
+      nextSteps: ["Send the stock scent, filled pack, artwork and expected reorder quantities."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Finland",
+      summary: "Set the dossier handover before signing off on the pump.",
+      directAnswer: "A Finland brand can compare overseas filling and local assembly using one pilot specification.",
+      sections: [
+        ["Set the dossier handover before signing off on the pump", "Assign ownership of the blend, revisions, batch release and the finished label review. Require the manufacturer to provide the exact formula record to the EU safety assessor before ordering Finland-market print."],
+      ],
+      nextSteps: ["Send the scent brief, pilot requirements, factory location and technical handover responsibilities."],
+    },
+  ]),
+  ...guides("poland", ["POLAND_GIS_COSMETICS", "EU_COSMETIC_REGULATION", "EU_COSMETIC_NOTIFICATION_PORTAL"], [
+    {
+      title: "How to source fragrance oil concentrates in Poland",
+      summary: "Quote concentrate by usable weight at the blending site.",
+      directAnswer: "A Łódź perfume lab can compare two amber concentrates by working strength instead of listed price per litre.",
+      sections: [
+        ["Quote concentrate by usable weight at the blending site", "Identify the intended use, formulation revision and net weight. Give the broker the exact raw-material description and reserve Polish retail label review for the separately identified finished perfume."],
+      ],
+      nextSteps: ["Send the intended application, trial size, production weight and receiving address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Poland",
+      summary: "Identify the operator behind the retail carton.",
+      directAnswer: "A Warsaw wholesaler comparing EU inventory with a direct import should request EANs, fill, concentration and photographed retail packaging.",
+      sections: [
+        ["Identify the operator behind the retail carton", "Ask which business is responsible for the non-EU finished goods under the Polish sanitary authority’s import guidance. Keep provenance invoices and match them to the lots before releasing cases."],
+      ],
+      nextSteps: ["Send variant identifiers, sealed counts and the final receiving address."],
+    },
+    {
+      title: "White-label perfume sourcing in Poland",
+      summary: "Put Polish artwork on a filled trial before print.",
+      directAnswer: "A Kraków brand can quote one stock scent with a standard label and a separately decorated carton.",
+      sections: [
+        ["Put Polish artwork on a filled trial before print", "Give the finished proof and stock formula reference to the EU Responsible Person for the Polish presentation. Ask whether artwork, bottle or scent drives the minimum and who can authorize a replacement label."],
+      ],
+      nextSteps: ["Send the stock scent, filled pack, artwork and expected reorder quantities."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Poland",
+      summary: "Compare local filling and finished import independently.",
+      directAnswer: "A Wrocław brand can ask one factory for a locally filled pilot and another for a boxed production run delivered to Poland.",
+      sections: [
+        ["Compare local filling and finished import independently", "Define the formula revision, sprayer, net fill and ownership of the approved blend. Require both to say who supplies the safety dossier and which operator will assess the selected route."],
+      ],
+      nextSteps: ["Send the scent brief, pilot requirements, factory location and technical handover responsibilities."],
+    },
+  ]),
+  ...guides("greece", ["GREECE_EOF_COSMETIC_DIRECTORY", "EU_COSMETIC_REGULATION", "EU_COSMETIC_NOTIFICATION_PORTAL"], [
+    {
+      title: "How to source fragrance oil concentrates in Greece",
+      summary: "Compare the oil trial with the actual replenishment pack.",
+      directAnswer: "A Thessaloniki studio can test a citrus and resin concentrate in the final base and request a bulk quote for the winning revision.",
+      sections: [
+        ["Compare the oil trial with the actual replenishment pack", "Ask for net mass, density and lot identity. Have the broker assess the input’s description independently from the local process for a finished cosmetic."],
+      ],
+      nextSteps: ["Send the intended application, trial size, production weight and receiving address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Greece",
+      summary: "Quote the exact branded pack to a common receiving point.",
+      directAnswer: "An Athens buyer can match EAN, concentration and boxed fill across stock held in the EU and a proposed direct import.",
+      sections: [
+        ["Quote the exact branded pack to a common receiving point", "Request Greek-market pack photos and check the product and trade route with the responsible operator using EOF guidance. Compare landed cost per saleable unit and retain invoice and batch records."],
+      ],
+      nextSteps: ["Send variant identifiers, sealed counts and the final receiving address."],
+    },
+    {
+      title: "White-label perfume sourcing in Greece",
+      summary: "Test a ready-made scent in the hospitality pack.",
+      directAnswer: "A Crete gifting buyer can ask for a stock perfume in a travel spray and quote guest presentation and retail presentation separately.",
+      sections: [
+        ["Test a ready-made scent in the hospitality pack", "Review the Greek market artwork and intended use with the responsible company before print. Record the stock scent code and minimum per component so the hotel can reorder a single design."],
+      ],
+      nextSteps: ["Send the stock scent, filled pack, artwork and expected reorder quantities."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Greece",
+      summary: "Set dates for pilot approval and local production checks.",
+      directAnswer: "A Greek brand can compare a contract filler near Athens with an imported finished run.",
+      sections: [
+        ["Set dates for pilot approval and local production checks", "Ask both bidders to identify the manufacturing site, formula rights, product file contributions and acceptance criteria for the pilot. Have the local operator review EOF’s production guidance when assessing the domestic option."],
+      ],
+      nextSteps: ["Send the scent brief, pilot requirements, factory location and technical handover responsibilities."],
+    },
+  ]),
 ];
