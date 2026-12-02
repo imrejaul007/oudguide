@@ -1,20 +1,26 @@
 /** Read-only checks for the deployed sourcing journey and optional CrUX measurements. */
+import { expectedLanguageLinks, languageLinks } from './search-language-links.mjs';
+
 const site = 'https://www.oudguide.com';
-const priorityPaths = [
-  '/en', '/ar', '/en/products', '/en/products/perfume-oils', '/ar/products/perfume-oils',
-  '/en/guides/buying/in/united-arab-emirates', '/ar/guides/buying/in/united-arab-emirates',
-  '/en/products/sample-sets', '/ar/products/sample-sets', '/en/b2b', '/en/b2b/quote', '/en/rfq',
-];
+const priorityPaths = ['', '/products', '/products/perfume-oils',
+  '/guides/buying/in/united-arab-emirates', '/products/sample-sets', '/b2b', '/b2b/quote', '/rfq']
+  .flatMap((path) => ['/en' + path, '/ar' + path]);
 const fieldMetrics = ['LARGEST_CONTENTFUL_PAINT_MS', 'INTERACTION_TO_NEXT_PAINT', 'CUMULATIVE_LAYOUT_SHIFT_SCORE'];
 const fetchPage = (url) => fetch(url, { signal: AbortSignal.timeout(30_000), redirect: 'manual' });
 
-const sitemapResponse = await fetchPage(site + '/sitemap.xml');
+const [sitemapResponse, robotsResponse] = await Promise.all([
+  fetchPage(site + '/sitemap.xml'), fetchPage(site + '/robots.txt'),
+]);
+const robots = await robotsResponse.text();
+const robotsSitemaps = [...robots.matchAll(/^sitemap:\s*(\S+)\s*$/gim)].map((match) => match[1]);
 const urls = [...(await sitemapResponse.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 const locations = new Set(urls);
 const pages = await Promise.all(priorityPaths.map(async (path) => {
   const url = site + path;
   const response = await fetchPage(url);
   const html = await response.text();
+  const alternates = languageLinks(html);
+  const expected = expectedLanguageLinks(url, locations);
   return {
     path,
     http: response.status,
@@ -22,6 +28,8 @@ const pages = await Promise.all(priorityPaths.map(async (path) => {
     indexBlocked: /noindex/i.test(response.headers.get('x-robots-tag') ?? '') ||
       /<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(html),
     inSitemap: locations.has(url),
+    alternates,
+    validLanguageLinks: !expected || Object.entries(expected).every(([language, href]) => alternates[language] === href),
   };
 }));
 
@@ -49,11 +57,13 @@ const field = process.argv.includes('--field')
 console.log(JSON.stringify({
   checkedAt: new Date().toISOString(),
   site,
+  robots: { http: robotsResponse.status, sitemaps: robotsSitemaps },
   sitemap: { http: sitemapResponse.status, total: urls.length, duplicates: urls.length - locations.size },
   pages,
   mobileFieldData: field,
 }, null, 2));
-if (!sitemapResponse.ok || urls.length !== locations.size ||
-    pages.some((page) => page.http !== 200 || page.declaredCanonical !== site + page.path || page.indexBlocked || !page.inSitemap)) {
+if (!robotsResponse.ok || !robotsSitemaps.includes(site + '/sitemap.xml') ||
+    !sitemapResponse.ok || urls.length !== locations.size ||
+    pages.some((page) => page.http !== 200 || page.declaredCanonical !== site + page.path || page.indexBlocked || !page.inSitemap || !page.validLanguageLinks)) {
   process.exitCode = 1;
 }

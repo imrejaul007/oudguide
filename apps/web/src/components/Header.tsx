@@ -214,7 +214,7 @@ export function Header({ locale }: HeaderProps) {
               <kbd>⌘K</kbd>
             </button>
 
-            <Link href={otherLocalePath} onClick={switchLocale} className="lang-pill header-desktop-action" title="Switch language">
+            <Link href={otherLocalePath} onClick={switchLocale} className="lang-pill header-desktop-action" lang={otherLocale} hrefLang={otherLocale} aria-label={otherLocaleLabel}>
               {otherLocale === 'ar' ? 'العربية' : 'EN'}
             </Link>
 
@@ -276,6 +276,8 @@ export function Header({ locale }: HeaderProps) {
                   <div className="mobile-drawer-footer">
                     <Link
                       href={otherLocalePath}
+                      lang={otherLocale}
+                      hrefLang={otherLocale}
                       className="btn btn-outline btn-sm"
                       style={{ justifyContent: 'center' }}
                       onClick={switchLocale}

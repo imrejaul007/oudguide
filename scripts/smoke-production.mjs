@@ -5,6 +5,7 @@ import { randomBytes, createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
+import { expectedLanguageLinks, languageLinks } from './search-language-links.mjs';
 
 const webRoot = fileURLToPath(new URL('../apps/web/', import.meta.url));
 const require = createRequire(new URL('../apps/web/package.json', import.meta.url));
@@ -118,7 +119,9 @@ try {
 
   const sitemapResponse = await get('/sitemap.xml');
   const sitemap = await sitemapResponse.text();
-  const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+  const sitemapUrls = new Set(urls);
+  const paths = urls.map((url) => new URL(url).pathname);
   assert.ok(paths.length > 600, 'Expected the complete published bilingual article sitemap');
   assert.equal(paths.length, new Set(paths).size, 'Duplicate sitemap destinations');
   let crawled = 0;
@@ -126,13 +129,17 @@ try {
     let next = 0;
     await Promise.all(Array.from({ length: 4 }, async () => {
       while (next < paths.length) {
-        const path = paths[next++];
+        const index = next++;
+        const path = paths[index];
         const response = await get(path);
         const body = await response.text();
         const canonical = body.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/);
         assert.ok(canonical, `${path}: missing canonical`);
-        assert.equal(new URL(canonical[1]).pathname, path, `${path}: canonical mismatch`);
+        assert.equal(canonical[1], urls[index], `${path}: canonical mismatch`);
         assert.ok(!/<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/.test(body), `${path}: sitemap contains a noindex page`);
+        assert.doesNotMatch(response.headers.get('x-robots-tag') ?? '', /noindex/i, path);
+        const expected = expectedLanguageLinks(urls[index], sitemapUrls);
+        if (expected) assert.deepEqual(languageLinks(body), expected, `${path}: incorrect hreflang links`);
         for (const match of body.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(match[1]);
         crawled++;
       }
