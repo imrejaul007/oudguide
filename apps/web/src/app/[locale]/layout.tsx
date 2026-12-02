@@ -38,14 +38,6 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} dir={isAr ? 'rtl' : 'ltr'}>
-      <head>
-        <link
-          rel="preload"
-          as="image"
-          href="/ornaments/gold-pattern.svg"
-          fetchPriority="low"
-        />
-      </head>
       <body>
         <ToasterProvider>
           <Header locale={locale} />

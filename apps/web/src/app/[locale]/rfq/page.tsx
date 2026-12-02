@@ -1,3 +1,4 @@
+import { isRfqIntakeConfigured } from '@/lib/rfq-availability';
 import Link from 'next/link';
 import { ShieldCheck, Sparkles, Clock, CheckCircle2, Target } from 'lucide-react';
 import { RfqWizard } from '@/components/rfq/rfq-wizard';
@@ -60,7 +61,7 @@ export default async function RfqPage({
   const selectedIsPublishable = Boolean(selectedSummary?.publishable);
   // The current detailed intake has no production verification delivery.
   // Match the API's availability and never invite an unsendable submission.
-  const submissionAvailable = Boolean(process.env.DATABASE_URL) || process.env.NODE_ENV !== 'production';
+  const submissionAvailable = isRfqIntakeConfigured();
 
   return (
     <div className="section">

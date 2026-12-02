@@ -1,3 +1,4 @@
+import { isRfqIntakeConfigured } from '@/lib/rfq-availability';
 import { NextResponse } from 'next/server';
 import { readFormBody } from './request-body';
 import { checkApiRequest, apiErrorResponse } from './api-errors';
@@ -13,7 +14,7 @@ export async function submitManualRfq(request: Request) {
   try {
     const unsafe = checkApiRequest(request);
     if (unsafe) return unsafe;
-    if (!process.env.DATABASE_URL) return NextResponse.json({error:'Detailed sourcing intake is temporarily unavailable.'},{status:503});
+    if (!isRfqIntakeConfigured()) return NextResponse.json({error:'Detailed sourcing intake is temporarily unavailable.'},{status:503});
     const form = await readFormBody(request);
     const fields: Record<string,string> = {};
     for (const [key,value] of form.entries()) {

@@ -68,7 +68,8 @@ export function QuickLeadForm({
   source = 'quick-form',
 }: QuickLeadFormProps) {
   const router = useRouter();
-  const [family, setFamily] = useState(initialFamily ?? '');
+  const prefilledFamily = FAMILIES.find(({ value }) => value.toLowerCase() === initialFamily?.toLowerCase())?.value ?? initialFamily;
+  const [family, setFamily] = useState(prefilledFamily ?? '');
   const [quantity, setQuantity] = useState(initialQuantity ?? '');
   const [destination, setDestination] = useState(initialDestination ?? '');
   const [timeline, setTimeline] = useState('');
@@ -156,8 +157,8 @@ export function QuickLeadForm({
             <option value="" disabled>
               {isAr ? 'اختر...' : 'Select…'}
             </option>
-            {initialFamily && !FAMILIES.some((option) => option.value === initialFamily) && (
-              <option value={initialFamily}>{initialFamily}</option>
+            {prefilledFamily && !FAMILIES.some((option) => option.value === prefilledFamily) && (
+              <option value={prefilledFamily}>{prefilledFamily}</option>
             )}
             {FAMILIES.map((f) => (
               <option key={f.value} value={f.value}>
@@ -328,7 +329,7 @@ export function QuickLeadForm({
 
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', justifyContent: 'center' }}>
         <Link
-          href={detailedRfqHref(locale, { family, destination, quantity, supplier: initialSupplierSlug })}
+          href={detailedRfqHref(locale, { family, destination, quantity, supplier: initialSupplierSlug, samples: samples ? 'yes' : undefined })}
           style={{
             display: 'inline-flex',
             gap: 6,
@@ -339,7 +340,7 @@ export function QuickLeadForm({
           }}
         >
           <FileText size={13} />
-          {isAr ? 'ملء المواصفات الكاملة (67 حقلاً)' : 'Fill the full 67-field specification'}
+          {isAr ? 'متابعة الطلب المفصّل' : 'Continue to the detailed request'}
         </Link>
       </div>
 

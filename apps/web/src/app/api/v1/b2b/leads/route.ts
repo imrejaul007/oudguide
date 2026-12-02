@@ -1,9 +1,9 @@
+import { isRfqIntakeConfigured } from '@/lib/rfq-availability';
 import { readFormBody } from '@/lib/request-body';
 import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { NextResponse } from 'next/server';
 import { domain } from '@/lib/data';
 import { leadReceiptCookie } from '@/lib/lead-receipt-session';
-import { getSessionSecret } from '../../../../../../../../packages/permissions/src/session-token.ts';
 
 /**
  * POST /api/v1/b2b/leads
@@ -25,10 +25,9 @@ export async function POST(request: Request) {
   const unsafeRequest = checkApiRequest(request);
   if (unsafeRequest) return unsafeRequest;
 
-  if (process.env.NODE_ENV === 'production' && !process.env.DATABASE_URL) {
+  if (!isRfqIntakeConfigured()) {
     return NextResponse.json({ error: 'Quote requests are temporarily unavailable. Please contact the operator directly.' }, { status: 503 });
   }
-  getSessionSecret();
   const form = await readFormBody(request);
   const values = Object.fromEntries(Array.from(form.entries()).map(([k, v]) => [k, typeof v === 'string' ? v : '']));
   if (Object.values(values).some(value => value.length > 2000)) return NextResponse.json({ error: 'One or more fields are too long' }, { status: 400 });

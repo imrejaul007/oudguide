@@ -1,11 +1,11 @@
+import { isRfqIntakeConfigured } from '@/lib/rfq-availability';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/metadata';
 import { businessSummaryBySlug } from '@/lib/data';
-import { quickLeadCopy, portalCopy, pick } from '@/lib/copy/b2b-portal';
+import { quickLeadCopy, pick } from '@/lib/copy/b2b-portal';
 import { QuickLeadForm } from '@/components/b2b/quick-lead-form';
-import { detailedRfqHref, queryText } from '@/lib/rfq-context';
+import { queryText } from '@/lib/rfq-context';
 import { UnavailableIntake } from '@/components/policy/unavailable-intake';
-import { getSessionSecret } from '../../../../../../../packages/permissions/src/session-token.ts';
 
 export async function generateMetadata({
   params,
@@ -18,8 +18,8 @@ export async function generateMetadata({
     path: `/${locale}/b2b/quote`,
     title: isAr ? 'اطلب عرض سعر بالجملة' : 'Request a Wholesale Quote',
     description: isAr
-      ? 'نموذج قصير: المادة، الكمية، الوجهة، وبيانات اتصالك. يستجيب موردون معتمدون بعروض الأسعار.'
-      : 'A short form: material, quantity, destination and your contact details. Verified suppliers respond with pricing.',
+      ? 'نموذج قصير: المادة، الكمية، الوجهة، وبيانات اتصالك. يراجع دليل العود المتطلبات لمطابقتها مع الموردين.'
+      : 'A short form: material, quantity, destination and your contact details. OudGuide reviews your requirements for supplier matching.',
     locale,
     alternateLocalePath: `/${locale === 'ar' ? 'en' : 'ar'}/b2b/quote`,
   });
@@ -56,8 +56,7 @@ export default async function B2bQuotePage({
     : undefined;
 
   const publishedSupplier = selectedSupplier?.publishable ? selectedSupplier : undefined;
-  let submissionAvailable = process.env.NODE_ENV !== 'production' || Boolean(process.env.DATABASE_URL);
-  try { getSessionSecret(); } catch { submissionAvailable = false; }
+  const submissionAvailable = isRfqIntakeConfigured();
 
   return (
     <div className="section">
@@ -69,7 +68,6 @@ export default async function B2bQuotePage({
             </div>
             <h1>
               {pick(locale, quickLeadCopy.title)}
-              <span className="accent">{isAr ? 'في دقيقة.' : 'in a minute.'}</span>
             </h1>
             <p className="hero-lead">{pick(locale, quickLeadCopy.subtitle)}</p>
           </div>
@@ -104,18 +102,7 @@ export default async function B2bQuotePage({
           />
         </div>
 
-        <p className="discipline-note" style={{ marginTop: 20 }}>
-          {isAr
-            ? 'للمواصفات الكاملة (67 حقلاً شرطياً) استخدم '
-            : 'For the full conditional specification (67 fields) use the '}
-          <a href={detailedRfqHref(locale, { family: initialFamily, destination: initialDestination, quantity: initialQuantity, supplier: publishedSupplier?.slug })}>
-            {isAr ? 'نموذج التوريد المفصّل' : 'detailed RFQ wizard'}
-          </a>
-          {isAr ? '.' : '.'}
-        </p>
       </div>
     </div>
   );
 }
-
-void portalCopy;

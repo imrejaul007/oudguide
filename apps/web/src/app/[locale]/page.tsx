@@ -334,7 +334,7 @@ export default async function HomePage({
             {/* Track 1: 4 Visual Pillar Cards */}
             <div className="visual-showcase-grid" style={{ marginTop: 0 }}>
               <Link href={`/${locale}/products/oud-wood`} className="visual-card">
-                <img src="/images/hero-oud-wood.svg" alt="Raw Agarwood Heartwood" className="visual-card-img" />
+                <img src="/images/hero-oud-wood.svg" alt="Raw Agarwood Heartwood" className="visual-card-img" loading="lazy" />
                 <div className="visual-card-overlay" />
                 <div className="visual-card-content">
                   <span className="visual-card-badge">{isAr ? 'خشب خام' : 'Heartwood'}</span>
@@ -344,7 +344,7 @@ export default async function HomePage({
               </Link>
 
               <Link href={`/${locale}/products/oud-oil`} className="visual-card">
-                <img src="/images/hero-dehn-al-oud.svg" alt="Artisan Dehn Al Oud" className="visual-card-img" />
+                <img src="/images/hero-dehn-al-oud.svg" alt="Artisan Dehn Al Oud" className="visual-card-img" loading="lazy" />
                 <div className="visual-card-overlay" />
                 <div className="visual-card-content">
                   <span className="visual-card-badge">{isAr ? 'تقطير نقي' : 'Distillate'}</span>
@@ -354,7 +354,7 @@ export default async function HomePage({
               </Link>
 
               <Link href={`/${locale}/products/oud-wood`} className="visual-card">
-                <img src="/images/hero-oud-chip.svg" alt="Wild Incense Chips" className="visual-card-img" />
+                <img src="/images/hero-oud-chip.svg" alt="Wild Incense Chips" className="visual-card-img" loading="lazy" />
                 <div className="visual-card-overlay" />
                 <div className="visual-card-content">
                   <span className="visual-card-badge">{isAr ? 'بخور بري' : 'Incense'}</span>
@@ -364,7 +364,7 @@ export default async function HomePage({
               </Link>
 
               <Link href={`/${locale}/products/attars`} className="visual-card">
-                <img src="/images/hero-attar-still.svg" alt="Traditional Copper Stills" className="visual-card-img" />
+                <img src="/images/hero-attar-still.svg" alt="Traditional Copper Stills" className="visual-card-img" loading="lazy" />
                 <div className="visual-card-overlay" />
                 <div className="visual-card-content">
                   <span className="visual-card-badge">{isAr ? 'تقطير ديغ' : 'Heritage'}</span>

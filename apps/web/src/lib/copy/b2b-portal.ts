@@ -18,8 +18,8 @@ export const quickLeadCopy = {
     ar: 'احصل على عروض أسعار بالجملة',
   },
   subtitle: {
-    en: 'Tell us what you need in under a minute. Matching verified suppliers respond with pricing; you approve every supplier before they see your contact details.',
-    ar: 'أخبرنا بما تحتاجه في أقل من دقيقة. يستجيب موردون معتمدون مناسبون بعروض الأسعار، وتُعتمِد كل مورد قبل أن ترى بيانات اتصالك.',
+    en: 'Tell us the material, quantity and destination. OudGuide reviews the request and asks you to approve each supplier before sharing your contact details.',
+    ar: 'اذكر المادة والكمية والوجهة. يراجع دليل العود طلبك ويطلب موافقتك على كل مورد قبل مشاركة بيانات اتصالك.',
   },
   material: {
     en: 'Material / Product Family',
@@ -78,8 +78,8 @@ export const quickLeadCopy = {
     ar: 'تم استلام طلبك',
   },
   receiptBody: {
-    en: 'Our team reviews every requirement. Matching verified suppliers will respond with pricing; you approve each supplier before they see your contact details.',
-    ar: 'تراجع فريقنا كل طلب. سيرد الموردون المعتمدون المناسبون بعروض الأسعار، وتُعتمِد كل مورد قبل أن ترى بيانات اتصالك.',
+    en: 'Our team reviews your request. You approve each proposed supplier before OudGuide shares your contact details. Suppliers set pricing and availability.',
+    ar: 'يراجع فريقنا طلبك. توافق على كل مورد مقترح قبل مشاركة بيانات اتصالك. يحدّد الموردون الأسعار والتوفر.',
   },
   receiptStatus: {
     en: 'Review',

@@ -10,9 +10,35 @@ import { resolvePublishedPath, resolveRedirect } from '../apps/web/src/lib/route
 
 import { detailedRfqHref, initialRfqValues } from '../apps/web/src/lib/rfq-context.ts';
 
+import { isRfqIntakeConfigured } from '../apps/web/src/lib/rfq-availability.ts';
+
 const SITE = 'https://www.oudguide.com';
 
 describe('SEO and public data audit regressions', () => {
+  test('production quote forms require storage, encryption and receipt signing configuration', (t) => {
+    const fixture = {
+      NODE_ENV: 'production',
+      DATABASE_URL: 'postgresql://localhost/fixture',
+      SESSION_SECRET: 's'.repeat(40),
+      PRIVATE_DATA_KEY: 'k'.repeat(40),
+    };
+    const previous = Object.entries(fixture).map(([key]) => [key, process.env[key]] as const);
+    t.after(() => {
+      for (const [key, value] of previous) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+    });
+    Object.assign(process.env, fixture);
+    assert.equal(isRfqIntakeConfigured(), true);
+
+    process.env.PRIVATE_DATA_KEY = '';
+    assert.equal(isRfqIntakeConfigured(), false);
+    process.env.PRIVATE_DATA_KEY = 'k'.repeat(40);
+    process.env.SESSION_SECRET = '';
+    assert.equal(isRfqIntakeConfigured(), false);
+  });
+
   test('sample links open the localized RFQ with the oil family and sample preference selected', () => {
     for (const locale of ['en', 'ar']) {
       const url = new URL(detailedRfqHref(locale, { family: 'perfume oil', samples: 'yes' }), SITE);
