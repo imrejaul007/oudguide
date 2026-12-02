@@ -3,9 +3,15 @@ import { getSessionSecret } from '../../permissions/src/session-token.ts';
 import type { LeadContact } from './lead-store.ts';
 
 const SALT = Buffer.from('oudguide-private-storage-v1');
+function privateDataSecret(): string {
+  const secret = process.env.PRIVATE_DATA_KEY;
+  if (secret && Buffer.byteLength(secret) >= 32) return secret;
+  if (process.env.NODE_ENV === 'production') throw new Error('PRIVATE_DATA_KEY is required for encrypted production storage');
+  return getSessionSecret();
+}
 function keyFor(purpose: string): Buffer {
   if (!/^[a-z0-9:-]{3,80}$/.test(purpose)) throw new Error('Invalid encryption purpose');
-  return Buffer.from(hkdfSync('sha256', Buffer.from(getSessionSecret(), 'utf8'), SALT, Buffer.from(purpose), 32));
+  return Buffer.from(hkdfSync('sha256', Buffer.from(privateDataSecret(), 'utf8'), SALT, Buffer.from(purpose), 32));
 }
 
 /** AES-GCM with independent HKDF keys per private-record purpose. */
