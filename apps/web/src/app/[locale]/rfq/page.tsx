@@ -59,7 +59,7 @@ export default async function RfqPage({
   const selectedIsPublishable = Boolean(selectedSummary?.publishable);
   // The current detailed intake has no production verification delivery.
   // Match the API's availability and never invite an unsendable submission.
-  const submissionAvailable = process.env.NODE_ENV !== 'production';
+  const submissionAvailable = Boolean(process.env.DATABASE_URL) || process.env.NODE_ENV !== 'production';
 
   return (
     <div className="section">
@@ -89,7 +89,7 @@ export default async function RfqPage({
               </span>
               <span className="badge badge-locked">
                 <Clock size={12} />
-                {isAr ? 'عادة خلال 1-2 يوم عمل' : 'typically 1-2 business days'}
+                {isAr ? 'محفوظ للمراجعة اليدوية' : 'Stored for manual review'}
               </span>
             </div>
           </div>
@@ -162,28 +162,28 @@ export default async function RfqPage({
             <ol style={{ paddingInlineStart: '20px', margin: 0, lineHeight: 1.75 }}>
               <li style={{ marginBottom: '8px' }}>
                 {isAr
-                  ? 'نرسل رمز تحقق إلى قناة الاتصال التي اخترتها. لا يُنشأ أي موجز قبل التحقق.'
-                  : 'We send a verification code to the contact channel you chose. No brief is created until it is verified.'}
+                  ? 'نحفظ طلبك كاملاً بأمان ونضعه في قائمة المراجعة اليدوية. لا يُرسل رمز تحقق آلي عبر هذا المسار.'
+                  : 'We store your full request securely and mark it unverified until an operator can review it. No OTP is sent by this manual-review route.'}
               </li>
               <li style={{ marginBottom: '8px' }}>
                 {isAr
-                  ? 'يتحول طلبك إلى موجز فني: الصنف والكمية والوجهة ونطاق السعر، دون اسمك وبيانات اتصالك.'
-                  : 'Your request becomes a technical brief — material, volume, destination, price band — with no name and no contact details.'}
+                  ? 'يبقى الطلب في قائمة المشغّل الخاصة ولا يُرسل تلقائياً إلى أي مورد.'
+                  : 'The request stays in the private operator queue. It is not automatically delivered to suppliers.'}
               </li>
               <li style={{ marginBottom: '8px' }}>
                 {isAr
-                  ? 'يرى الموردون المؤهلون الموجز ويعبّرون عن اهتمامهم. التعبير عن الاهتمام ليس موافقة ولا يمنحهم بياناتك.'
-                  : 'Eligible suppliers see the brief and may express interest. Expressing interest is not an approval and gives them nothing about you.'}
+                  ? 'يمكن للمشغّل مراجعة المتطلبات والتواصل معك يدوياً للتحقق من التفاصيل.'
+                  : 'An operator can review the requirement and contact you manually to verify its details.'}
               </li>
               <li style={{ marginBottom: '8px' }}>
                 {isAr
-                  ? 'تعتمد المورد الذي تختاره بالاسم، أو ترفضه. رفض مورد إضافي لا يؤثر على المورد الذي اخترته.'
-                  : 'You approve the supplier you want by name, or refuse them. Refusing an additional supplier does not affect the one you selected.'}
+                  ? 'أي تعريف لاحق بمورد يتطلب تحققاً وموافقة منفصلة منك على المورد المحدد بالاسم.'
+                  : 'A later supplier introduction requires separate verified consent and approval of the named recipient.'}
               </li>
               <li>
                 {isAr
-                  ? 'عندها فقط، وبالحقول والقناة التي وافقت عليها، تُسلَّم بيانات اتصالك.'
-                  : 'Only then, and only for the fields and channel you approved, are your contact details released.'}
+                  ? 'حتى يكتمل هذا الإجراء وتصبح الخدمة متاحة، تظل بيانات التواصل خاصة بقائمة مراجعة المشغّل.'
+                  : 'Until that workflow is available and completed, your buyer contact remains restricted to the operator review queue.'}
               </li>
             </ol>
 

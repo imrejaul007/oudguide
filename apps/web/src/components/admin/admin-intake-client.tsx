@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 type RequestState = 'received' | 'in_review' | 'resolved' | 'rejected';
-type Row = {id: string;kind: 'privacy'|'correction'|'partner';locale:string;state:RequestState;created_at:string};
+type Row = {id: string;kind: 'privacy'|'correction'|'partner'|'rfq';locale:string;state:RequestState;created_at:string};
 type Detailed = Row & {fields: Record<string,string>};
 
 export function AdminIntakeClient({isAr}:{isAr:boolean}) {

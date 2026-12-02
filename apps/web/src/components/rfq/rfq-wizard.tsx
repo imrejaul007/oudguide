@@ -208,7 +208,9 @@ export function RfqWizard({
         return;
       }
 
-      window.location.assign(`/${locale}/inquiries/${encodeURIComponent(data.inquiry_id)}`);
+      window.location.assign(data.manual_review
+        ? `/${locale}/inquiries/received?submitted=${encodeURIComponent(data.inquiry_id)}`
+        : `/${locale}/inquiries/${encodeURIComponent(data.inquiry_id)}`);
     } catch {
       setError(isAr ? 'تعذّر الاتصال بالخدمة. يرجى المحاولة بعد قليل.' : 'Could not reach the service. Please try again shortly.');
     } finally {

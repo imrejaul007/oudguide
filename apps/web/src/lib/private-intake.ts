@@ -1,7 +1,7 @@
 import { encryptPrivateJson, decryptPrivateJson } from '../../../../packages/db/src/contact-crypto.ts';
 import { privatePool } from './private-db';
 
-export type IntakeKind = 'privacy' | 'correction' | 'partner';
+export type IntakeKind = 'privacy' | 'correction' | 'partner' | 'rfq';
 export type IntakeState = 'received' | 'in_review' | 'resolved' | 'rejected';
 
 export interface IntakeSummary {

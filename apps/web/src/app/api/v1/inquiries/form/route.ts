@@ -4,6 +4,7 @@ import { domain } from '@/lib/data';
 import { NextResponse } from 'next/server';
 import { inquiryCookieHeader, type PersistedInquiry } from '@/lib/inquiry-store';
 import { getSessionSecret } from '../../../../../../../../packages/permissions/src/session-token.ts';
+import { submitManualRfq } from '@/lib/durable-rfq';
 
 import type { RfqFormValues } from '../../../../../../../../packages/contracts/src/rfq-fields.ts';
 
@@ -26,7 +27,7 @@ export async function POST(request: Request) {
   // The current outbox is process memory and has no delivery transport. Do not
   // collect production PII or promise a verification message that cannot arrive.
   if (process.env.NODE_ENV === 'production') {
-    return NextResponse.json({ error: 'Detailed verification requests are temporarily unavailable. Please use the quick quote form or contact the operator.' }, { status: 503 });
+    return submitManualRfq(request);
   }
   getSessionSecret();
   const formData = await readFormBody(request);
