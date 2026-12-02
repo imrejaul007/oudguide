@@ -26,12 +26,17 @@ if (!connectionString) {
 }
 
 const { Client } = pg;
+const parsed = new URL(connectionString);
+const isLocal = ['localhost', '127.0.0.1', '[::1]', '::1'].includes(parsed.hostname);
+if (!isLocal) {
+  for (const param of ['ssl', 'sslmode', 'sslcert', 'sslkey', 'sslrootcert']) parsed.searchParams.delete(param);
+}
 const client = new Client({
-  connectionString,
-  ssl:
-    connectionString.includes('localhost') || connectionString.includes('127.0.0.1')
-      ? undefined
-      : { rejectUnauthorized: false },
+  connectionString: parsed.toString(),
+  ssl: isLocal ? undefined : {
+    rejectUnauthorized: true,
+    ...(process.env.DATABASE_SSL_CA ? { ca: process.env.DATABASE_SSL_CA } : {}),
+  },
 });
 
 async function run() {
@@ -64,13 +69,24 @@ async function run() {
     }
 
     console.log(`▶️  Applying: ${file}...`);
-    const sql = readFileSync(join(migrationsDir, file), 'utf8');
-
-    await client.query(sql);
-    await client.query(
-      'INSERT INTO og_private.schema_migrations (filename) VALUES ($1)',
-      [file]
-    );
+    const rawSql = readFileSync(join(migrationsDir, file), 'utf8');
+    // The checked-in reference migrations contain their own BEGIN/COMMIT;
+    // remove those wrappers so DDL and migration tracking share one transaction.
+    const sql = rawSql
+      .replace(/^\s*BEGIN\s*;\s*/im, '')
+      .replace(/^\s*COMMIT\s*;\s*$/im, '');
+    await client.query('BEGIN');
+    try {
+      await client.query(sql);
+      await client.query(
+        'INSERT INTO og_private.schema_migrations (filename) VALUES ($1)',
+        [file]
+      );
+      await client.query('COMMIT');
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    }
     console.log(`✅  Applied: ${file}`);
   }
 

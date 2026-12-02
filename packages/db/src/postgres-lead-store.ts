@@ -21,6 +21,7 @@
  */
 
 import pg from 'pg';
+import { encryptLeadContact, decryptLeadContact } from './contact-crypto.ts';
 import { canShareLeadContact, assertAssignmentAllowed } from './lead-store.ts';
 import type {
   AssignmentState,
@@ -77,6 +78,7 @@ interface LeadRow {
   notes: string | null;
   samples_requested: boolean;
   selected_supplier_id: string | null;
+  encrypted_contact?: string | null;
   buyer_name: string;
   buyer_email: string | null;
   buyer_phone: string | null;
@@ -92,14 +94,16 @@ interface LeadRow {
 }
 
 function toLead(row: LeadRow): Lead {
-  const contact: LeadContact = {
-    buyer_name: row.buyer_name,
-    buyer_email: row.buyer_email ?? undefined,
-    buyer_phone: row.buyer_phone ?? undefined,
-    buyer_whatsapp: row.buyer_whatsapp ?? undefined,
-    company_name: row.company_name ?? undefined,
-    preferred_channel: row.preferred_channel,
-  };
+  const contact: LeadContact = row.encrypted_contact
+    ? decryptLeadContact(row.encrypted_contact)
+    : {
+        buyer_name: row.buyer_name,
+        buyer_email: row.buyer_email ?? undefined,
+        buyer_phone: row.buyer_phone ?? undefined,
+        buyer_whatsapp: row.buyer_whatsapp ?? undefined,
+        company_name: row.company_name ?? undefined,
+        preferred_channel: row.preferred_channel,
+      };
 
   return {
     id: row.id,
@@ -166,14 +170,14 @@ export class PostgresLeadStore implements LeadStore {
          samples_requested, selected_supplier_id,
          buyer_name, buyer_email, buyer_phone, buyer_whatsapp, company_name,
          preferred_channel, consent_to_contact, consent_to_quote,
-         created_at, updated_at, delete_after, max_recipients
+         created_at, updated_at, delete_after, max_recipients, encrypted_contact
        ) VALUES (
          $1,$2,$3,$4,$5,
          $6,$7,$8,$9,$10,
          $11,$12,
          $13,$14,$15,$16,$17,
          $18,$19,$20,
-         $21,$22,$23,$24
+         $21,$22,$23,$24,$25
        )`,
       [
         lead.id,
@@ -188,11 +192,11 @@ export class PostgresLeadStore implements LeadStore {
         r.notes ?? null,
         r.samples_requested,
         r.selected_supplier_id ?? null,
-        c.buyer_name,
-        c.buyer_email ?? null,
-        c.buyer_phone ?? null,
-        c.buyer_whatsapp ?? null,
-        c.company_name ?? null,
+        '[Encrypted contact]',
+        null,
+        null,
+        null,
+        null,
         c.preferred_channel,
         lead.consent_to_contact,
         lead.consent_to_quote,
@@ -200,6 +204,7 @@ export class PostgresLeadStore implements LeadStore {
         lead.updated_at,
         lead.delete_after,
         lead.max_recipients,
+        encryptLeadContact(c),
       ]
     );
 
