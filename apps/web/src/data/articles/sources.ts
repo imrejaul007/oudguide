@@ -21,6 +21,24 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  NZ_EPA_UPDATED_COSMETICS_RULES: {
+    id: 'NZ_EPA_UPDATED_COSMETICS_RULES',
+    label: 'Updated rules for cosmetics',
+    publisher: 'New Zealand Environmental Protection Authority',
+    url: 'https://www.epa.govt.nz/hazardous-substances/rules-notices-and-how-to-comply/specific-substance-guidance/cosmetics/updated-rules-for-cosmetics/',
+    retrievedOn: '2026-12-02',
+    scope: 'Explains the amended cosmetics group standard and transition dates. It does not assess the status of an individual perfume.',
+    kind: 'regulatory',
+  },
+  SG_HSA_COSMETIC_CLASSIFICATION: {
+    id: 'SG_HSA_COSMETIC_CLASSIFICATION',
+    label: 'Cosmetic product classification guide',
+    publisher: 'Singapore Health Sciences Authority',
+    url: 'https://www.hsa.gov.sg/cosmetic-products/classification/',
+    retrievedOn: '2026-12-02',
+    scope: 'Lists examples of products that may be cosmetics, including personal perfumes. It does not classify any specific wholesale ingredient.',
+    kind: 'regulatory',
+  },
   ...uaeFragranceSources,
   "FDA_COSMETIC_FACILITY_LISTING": {
     "id": "FDA_COSMETIC_FACILITY_LISTING",

@@ -176,4 +176,88 @@ export const internationalFragranceSourcingArticles = [
       nextSteps: ['Send the scent brief, formula rights needed, pilot format, filling preference and receiving location.'],
     },
   ]),
+  ...guides('new-zealand', ['NZ_EPA_COSMETICS', 'NZ_EPA_UPDATED_COSMETICS_RULES'], [
+    {
+      title: 'How to source fragrance concentrates in New Zealand',
+      summary: 'Compare concentrate grades and sample-to-bulk quotes for a New Zealand workshop.',
+      directAnswer: 'Ask for a coded trial in the format your workshop will use, then quote the same reference by net weight at production scale. Have the importer assess the concentrate’s own hazard classification and the finished cosmetic separately.',
+      sections: [
+        ['Price the approved dose', 'An Auckland studio testing a citrus concentrate for an alcohol spray should record the dilution and evaluate the drydown in the finished base. Request density if the trial is quoted by volume and production by weight. Ask which bulk lot matches the trial and what replacement process applies if it changes.'],
+        ['Give the importer separate descriptions', 'The EPA describes how the Cosmetic Products Group Standard applies to cosmetics within scope and publishes updated rules for manufacturers and importers. Give the importer the concentrate’s safety data and intended use rather than inferring its status from the final perfume. Ask the carrier to price the trial and commercial packs to the actual lab address.'],
+      ],
+      nextSteps: ['Send the concentrate use, trial and bulk quantities, and New Zealand delivery postcode.'],
+    },
+    {
+      title: 'How to source original branded perfumes wholesale in New Zealand',
+      summary: 'Compare saleable perfume cartons and confirm the exact pack for New Zealand resale.',
+      directAnswer: 'Match the boxed retail barcode, concentration and bottle size across local stock and import quotes. Ask for provenance records, then have the New Zealand importer review the presentation against the applicable group standard before reserving overseas stock.',
+      sections: [
+        ['Benchmark stock at a common address', 'A Christchurch retailer comparing a domestic case with an offshore quote should use the same retail pack and count testers separately. Include onward freight to the South Island receiving address. Ask which party credits short or damaged deliveries and photograph the lot markings when each case arrives.'],
+        ['Account for stock timing and product changes', 'The EPA distinguishes when updated rules apply to importing or manufacturing and when they apply to supply. Ask the responsible business to review dates and relevant product records for the exact packaged lot, especially when an offer involves old inventory or revised labels.'],
+      ],
+      nextSteps: ['Send the retail barcodes, sealed case quantities, receiving postcode and required delivery date.'],
+    },
+    {
+      title: 'White-label perfume sourcing for New Zealand brands',
+      summary: 'Select stock fragrance and packaging, then clear the New Zealand pack proof before print.',
+      directAnswer: 'Choose an existing scent and a stock bottle. Approve the filled proof with the New Zealand business responsible for the finished goods, and price each scent and decorated component separately.',
+      sections: [
+        ['Choose the product design you can reorder', 'A Wellington gifting studio can test one stock spray with a removable branded sleeve before ordering a printed carton. Get minimums for scent, glass and print, and ask who owns surplus decorated packaging. Use the real pump and bottle to check fit and legibility.'],
+        ['Review the selected stock formula and label together', 'Ask the supplier for ingredient and safety information for the version being filled. Use the EPA’s cosmetics guidance and updated rules to check the exact pack with the responsible business before paying for decoration. Record how a later scent reformulation is reported to the brand owner.'],
+      ],
+      nextSteps: ['Share the target scent, fill size, artwork, launch quantity and intended New Zealand channel.'],
+    },
+    {
+      title: 'How to commission custom perfume manufacturing for New Zealand',
+      summary: 'Set formula rights, pilot sign-off and New Zealand product documentation for a custom launch.',
+      directAnswer: 'Separate development fees from the commercial run. Approve a filled pilot and identify who owns the formula, reviews the finished cosmetic and releases the first commercial batch.',
+      sections: [
+        ['Compare two manufacturing routes', 'A Dunedin brand can ask for one quote covering an imported finished spray and another for a blend filled in New Zealand. Identify the factory, filling party and importer in each proposal. Specify the number of revisions, access to the formula and acceptance tests for the production pump and fill.'],
+        ['Schedule formula and label review before release', 'Give the responsible party the agreed formula revision, hazard information and packaging proof so it can assess applicability of the EPA cosmetic group standard and its updated rules. Require the manufacturer to identify the first production lot and obtain approval before substituting an ingredient or component.'],
+      ],
+      nextSteps: ['Send the development brief, production route, pilot criteria and responsible New Zealand contact.'],
+    },
+  ]),
+  ...guides('singapore', ['SINGAPORE_HSA_COSMETIC_NOTIFICATION', 'SG_HSA_COSMETIC_CLASSIFICATION'], [
+    {
+      title: 'How to source fragrance oil concentrates in Singapore',
+      summary: 'Choose a coded concentrate trial and prepare a separate Singapore bulk order.',
+      directAnswer: 'State whether the oil is a formulation input or a ready-to-wear perfume. Approve a coded trial in the intended base and ask for a repeat quotation for that exact revision and net quantity.',
+      sections: [
+        ['Price the same material at two scales', 'A Jurong workshop can compare two candidates in its intended alcohol base, recording the dilution and timed drydown. Ask which repeat packs match each sample code and whether the supplier will reserve the lot. Quote delivery to the actual workshop address and confirm commercial pack acceptance with the carrier.'],
+        ['Describe the intended application to the importer', 'HSA lists personal perfumes among possible cosmetics. Keep the importer’s description and technical records specific to the material ordered, especially if the finished perfume is manufactured separately. Ask the Singapore business to check notification obligations for the finished product it intends to supply.'],
+      ],
+      nextSteps: ['Send the intended application, trial size, bulk net weight and Singapore delivery address.'],
+    },
+    {
+      title: 'How to source original branded perfumes wholesale in Singapore',
+      summary: 'Compare exact perfume cartons and verify the notification handoff for Singapore resale.',
+      directAnswer: 'Match each sealed retail SKU across domestic and imported offers, then identify the Singapore importer who will check its own HSA notification obligation before supply.',
+      sections: [
+        ['Request the actual retail variant', 'A Singapore reseller can compare wholesale cases by EAN, fill, concentration and photographed retail box. Price delivery to the same warehouse, exclude testers from the saleable count and ask for available distributor invoices and batch records.'],
+        ['Confirm the importing company’s role', 'HSA’s guidance says a notification generally remains necessary when another company has already notified the same product. Ask the party importing the specific retail variant to confirm its process before shipment. Check batch identifiers on arrival and preserve the invoice trail after cases are split.'],
+      ],
+      nextSteps: ['Send SKU identifiers, sealed quantities, intended sales channel and the Singapore receiving address.'],
+    },
+    {
+      title: 'White-label perfume sourcing for Singapore brands',
+      summary: 'Approve a stock fragrance and retail pack, then assign Singapore cosmetic notification.',
+      directAnswer: 'Choose an existing fragrance and stock packaging. Ask the supplier to provide the finished version’s pack proof and assign the notification and variant review to the Singapore business before committing to print.',
+      sections: [
+        ['Price variations before commissioning artwork', 'A Singapore gifting brand can use one stock bottle across two scents. Ask which minimums apply per fragrance and per print file, and test the filled sample with its actual cap and label. Quote the reorder of one scent and agree who stores remaining decoration.'],
+        ['Check what counts as the notified presentation', 'HSA’s guidance discusses notification for different variants. Ask the responsible company how it will handle the exact fragrance range, local pack and product records. Approve the physical pack after the reviewer confirms the information it needs from the maker.'],
+      ],
+      nextSteps: ['Share the stock scent list, bottle format, artwork status, first quantity and planned Singapore channel.'],
+    },
+    {
+      title: 'How to commission custom perfume manufacturing for Singapore',
+      summary: 'Agree on fragrance development, pilot release and the Singapore product-file handover.',
+      directAnswer: 'Commission the fragrance in stages, approve a filled pilot and name the company handling local cosmetic responsibilities. Specify formula access and technical handover before agreeing to the commercial run.',
+      sections: [
+        ['Make the pilot the manufacturing reference', 'A Singapore brand commissioning a signature spray can price formula development, revision rounds and production separately. Define the acceptance checks for the production bottle and pump and agree what changes require reapproval. Record who can reproduce the formula if the filling site changes.'],
+        ['Match the first stock to the local filing', 'HSA distinguishes product classification from notification before supply. Give the local business the intended retail presentation, final formula version and manufacturing details in time to evaluate the applicable pathway. Name the person who receives batch and formula updates when a supplier proposes a substitution.'],
+      ],
+      nextSteps: ['Send the scent brief, pilot format, quantity, planned filling site and Singapore filing contact.'],
+    },
+  ]),
 ];
