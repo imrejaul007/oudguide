@@ -29,7 +29,7 @@ export const gccFragranceSources = [
     'Identifies the declaration service and supporting documents. It does not establish the commodity classification or final cost of a shipment.'),
 ];
 
-type Entry = Pick<Article, 'title' | 'summary' | 'directAnswer' | 'sourceIds' | 'nextSteps'> & {
+export type Entry = Pick<Article, 'title' | 'summary' | 'directAnswer' | 'sourceIds' | 'nextSteps'> & {
   service: string;
   sections: [heading: string, ...body: string[]][];
 };
@@ -350,7 +350,7 @@ const bahrain: Entry[] = [
 ];
 
 
-function makeArticles(country: string, entries: Entry[]): Article[] {
+export function makeArticles(country: string, entries: Entry[]): Article[] {
   const parent = `buying/in/${country}`;
   return entries.map(({ service, sections, ...entry }) => ({
     ...entry,

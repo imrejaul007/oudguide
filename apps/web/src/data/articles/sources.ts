@@ -22,6 +22,33 @@ import type { ArticleSource } from './types.ts';
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
   ...uaeFragranceSources,
+  "FDA_COSMETIC_FACILITY_LISTING": {
+    "id": "FDA_COSMETIC_FACILITY_LISTING",
+    "label": "Registration and listing of cosmetic product facilities and products",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-registration-and-listing-cosmetic-product-facilities-and-products",
+    "retrievedOn": "2026-12-02",
+    "scope": "Explains FDA facility registration, product listing and exemptions. It does not establish a particular facility or product’s status.",
+    "kind": "regulatory"
+  },
+  "UK_COSMETIC_NOTIFICATION_SERVICE": {
+    "id": "UK_COSMETIC_NOTIFICATION_SERVICE",
+    "label": "Submit a cosmetic product notification",
+    "publisher": "Office for Product Safety and Standards",
+    "url": "https://www.gov.uk/guidance/submit-a-cosmetic-product-notification",
+    "retrievedOn": "2026-12-02",
+    "scope": "Describes Great Britain notification and points to the separate Northern Ireland procedure. It does not establish that any specific product was notified.",
+    "kind": "regulatory"
+  },
+  "AU_COSMETICS_INGREDIENT_LABELLING": {
+    "id": "AU_COSMETICS_INGREDIENT_LABELLING",
+    "label": "Cosmetics ingredients labelling mandatory standard",
+    "publisher": "Australian Competition and Consumer Commission",
+    "url": "https://www.productsafety.gov.au/business/search-mandatory-standards/cosmetics-ingredients-labelling-mandatory-standard",
+    "retrievedOn": "2026-12-02",
+    "scope": "Describes Australian cosmetics ingredient labelling. It does not assess an individual retail pack.",
+    "kind": "regulatory"
+  },
   ...Object.fromEntries(gccFragranceSources.map((source) => [source.id, source])),
   "NIGERIA_NAFDAC_IMPORTED_COSMETICS": {
     "id": "NIGERIA_NAFDAC_IMPORTED_COSMETICS",

@@ -1,3 +1,4 @@
+import { internationalFragranceSourcingArticles } from '@/data/articles/international-fragrance-sourcing';
 import { gccFragranceSourcingArticles } from '@/data/articles/gcc-fragrance-sourcing';
 import { uaeFragranceSourcingArticles } from '@/data/articles/uae-fragrance-sourcing';
 import { detailedRfqHref } from '@/lib/rfq-context';
@@ -145,7 +146,7 @@ export default async function GuideArticlePage({
    A reviewed article
    ========================================================================== */
 
-const fragranceSourcingArticles = [...uaeFragranceSourcingArticles, ...gccFragranceSourcingArticles];
+const fragranceSourcingArticles = [...uaeFragranceSourcingArticles, ...gccFragranceSourcingArticles, ...internationalFragranceSourcingArticles];
 const fragranceSourcingDestinations: Record<string, string> = {
   'buying/in/united-arab-emirates': 'United Arab Emirates',
   'buying/in/saudi-arabia': 'Saudi Arabia',
@@ -153,6 +154,10 @@ const fragranceSourcingDestinations: Record<string, string> = {
   'buying/in/qatar': 'Qatar',
   'buying/in/kuwait': 'Kuwait',
   'buying/in/bahrain': 'Bahrain',
+  'buying/in/united-states': 'United States',
+  'buying/in/canada': 'Canada',
+  'buying/in/united-kingdom': 'United Kingdom',
+  'buying/in/australia': 'Australia',
 };
 
 const fragranceGuideSlugs = new Set([
