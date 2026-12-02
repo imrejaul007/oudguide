@@ -102,6 +102,16 @@ try {
   const sampleGuide = await (await get('/en/products/sample-sets')).text();
   assert.match(sampleGuide, /href="\/en\/rfq\?family=perfume\+oil&amp;samples=yes"/);
   assert.match(sampleGuide, /href="https:\/\/aromasouq\.shop\/order-sample"/);
+  for (const locale of ['en', 'ar']) {
+    const uaeGuide = await (await get(`/${locale}/guides/buying/in/united-arab-emirates`)).text();
+    assert.ok(uaeGuide.includes(`href="/${locale}/rfq?family=perfume+oil&amp;quantity=100+ml&amp;destination=United+Arab+Emirates"`));
+    assert.ok(uaeGuide.includes(`href="/${locale}/products/perfume-oils"`));
+    assert.ok(uaeGuide.includes(`href="/${locale}/products/sample-sets"`));
+  }
+  assert.ok(fragrance.includes('href="/en/guides/buying/in/united-arab-emirates"'));
+  assert.ok(sampleGuide.includes('href="/en/guides/sourcing/wholesale-sample-plan"'));
+  const samplePlan = await (await get('/en/guides/sourcing/wholesale-sample-plan')).text();
+  assert.ok(samplePlan.includes('href="/en/products/sample-sets"'));
   const filteredDirectory = await (await get('/en/directory?family=Perfume+oil')).text();
   assert.match(filteredDirectory, /<meta[^>]*name="robots"[^>]*content="noindex, follow"/);
   assert.match(filteredDirectory, /<link[^>]*rel="canonical"[^>]*href="[^"]+\/en\/directory"/);

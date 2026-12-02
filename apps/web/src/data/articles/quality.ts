@@ -242,6 +242,7 @@ export const qualityArticles: Article[] = [
       'افهم الحد الأدنى لكميات الطلب لدى الموردين',
     ],
     related: [
+      { slug: 'products/sample-sets', label: 'Request a sample set', labelAr: 'اطلب مجموعة عينات' },
       { slug: 'sourcing/sample-to-bulk-matching', label: 'Match samples to bulk batches' },
       { slug: 'sourcing/comparing-supplier-quotes', label: 'Compare supplier quotations without assuming equivalence' },
       { slug: 'sourcing/minimum-order-quantities', label: 'Understanding supplier minimum quantities' },

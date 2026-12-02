@@ -2,6 +2,7 @@
 const site = 'https://www.oudguide.com';
 const priorityPaths = [
   '/en', '/ar', '/en/products', '/en/products/perfume-oils', '/ar/products/perfume-oils',
+  '/en/guides/buying/in/united-arab-emirates', '/ar/guides/buying/in/united-arab-emirates',
   '/en/products/sample-sets', '/ar/products/sample-sets', '/en/b2b', '/en/b2b/quote', '/en/rfq',
 ];
 const fieldMetrics = ['LARGEST_CONTENTFUL_PAINT_MS', 'INTERACTION_TO_NEXT_PAINT', 'CUMULATIVE_LAYOUT_SHIFT_SCORE'];

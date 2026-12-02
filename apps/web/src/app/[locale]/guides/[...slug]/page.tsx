@@ -1,3 +1,4 @@
+import { detailedRfqHref } from '@/lib/rfq-context';
 import { destinationFragranceSections } from '@/data/articles/destination-fragrance-sections';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -293,6 +294,28 @@ function ReviewedArticle({
       )}
 
       {/* BODY */}
+      {article.slug === 'buying/in/united-arab-emirates' && (
+        <section className="card-frame" style={{ padding: 'clamp(16px, 4vw, 24px)', marginBottom: 28 }}>
+          <h2>{isAr ? 'طلب مركّز عطري بحجم 100 مل داخل الإمارات' : 'Ordering 100 ml of fragrance concentrate in the UAE'}</h2>
+          <p className="text-body">
+            {isAr
+              ? 'لشراء مركّز لصناعة العطور، اذكر الرائحة والاستخدام المقصود ومدينة التسليم. اطلب سعر عبوة 100 مل بالدرهم الإماراتي، وتأكيد توفر هذا الحجم، وتكلفة التوصيل وموعده، وما إذا كان الإجمالي يشمل الضريبة. إذا كنت تقيّم الزيت لطلب جملة، اطلب عينة مرقّمة من الدفعة نفسها وراجع وثائق التركيبة قبل الطلب.'
+              : 'For a perfumery concentrate, give the seller your scent, intended use and delivery city. Ask for the 100 ml price in AED, stock for that size, the delivery charge and estimate, and whether the total includes tax. If you are evaluating the oil for a bulk order, request a labeled sample from the proposed batch and review the formulation documents before ordering.'}
+          </p>
+          <div className="cluster" style={{ gap: 12 }}>
+            <Link className="btn btn-primary" href={detailedRfqHref(locale, {
+              family: 'perfume oil', quantity: '100 ml', destination: 'United Arab Emirates',
+            })}>{isAr ? 'اطلب تسعير 100 مل' : 'Request a 100 ml quote'}</Link>
+            <Link className="btn-link" href={`/${locale}/products/perfume-oils`}>
+              {isAr ? 'قارن أنواع الزيوت العطرية' : 'Compare fragrance oil formats'}
+            </Link>
+            <Link className="btn-link" href={`/${locale}/products/sample-sets`}>
+              {isAr ? 'اطلب عينات للمقارنة' : 'Request and compare samples'}
+            </Link>
+          </div>
+        </section>
+      )}
+
       <div className="text-body" style={{ fontSize: '1rem' }}>
         {articleSections(article, locale).map((section, index) => (
           <section key={index}>

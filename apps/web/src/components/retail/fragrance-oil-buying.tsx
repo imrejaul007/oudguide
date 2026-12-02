@@ -32,6 +32,14 @@ export function FragranceOilBuying({ locale, samples }: { locale: string; sample
         <Link href={`/${locale}/products/${samples ? 'perfume-oils' : 'sample-sets'}`} className="btn btn-outline">
           {samples ? (isAr ? 'دليل الزيوت العطرية' : 'Fragrance oil guide') : (isAr ? 'كيف تطلب العينات' : 'How to request samples')}
         </Link>
+        <Link
+          href={`/${locale}/guides/${samples ? 'sourcing/wholesale-sample-plan' : 'buying/in/united-arab-emirates'}`}
+          className="btn-link"
+        >
+          {samples
+            ? (isAr ? 'خطّة تقييم عينات الجملة' : 'Wholesale sample evaluation plan')
+            : (isAr ? 'شراء الزيوت العطرية في الإمارات' : 'Buying fragrance oils in the UAE')}
+        </Link>
         <a href={samples ? fragranceOilSampleStore : fragranceOilCollection} rel="sponsored" className="btn-link">
           {samples
             ? (isAr ? 'تسوّق العينات من أروما سوق (متجر تابع للمجموعة)' : 'Shop samples at Aroma Souq (affiliated retailer)')
