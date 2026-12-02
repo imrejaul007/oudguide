@@ -106,6 +106,9 @@ export function AdminTabs({
         <Link href={`/${locale}/admin/inquiries`} className="admin-tab">
           {isAr ? `الطلبات (${inquiryCount})` : `Inquiries (${inquiryCount})`}
         </Link>
+        <Link href={`/${locale}/admin/reviews`} className="admin-tab">
+          {isAr ? 'طلبات المراجعة' : 'Private Reviews'}
+        </Link>
         <Link href={`/${locale}/admin/leads`} className="admin-tab">
           {isAr ? 'طلبات الجملة' : 'Wholesale Leads'}
         </Link>
