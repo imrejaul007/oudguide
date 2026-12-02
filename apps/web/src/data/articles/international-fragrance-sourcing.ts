@@ -260,4 +260,152 @@ export const internationalFragranceSourcingArticles = [
       nextSteps: ['Send the scent brief, pilot format, quantity, planned filling site and Singapore filing contact.'],
     },
   ]),
+  ...guides("japan", ["JAPAN_JETRO_COSMETIC_IMPORT", "JP_MHLW_COSMETIC_STANDARDS"], [
+    {
+      "title": "How to source fragrance concentrates in Japan",
+      "summary": "Compare a concentrate at the working strength you actually use and get the replenishment quote for the same reference.",
+      "directAnswer": "Compare a concentrate at the working strength you actually use and get the replenishment quote for the same reference. Give the Japanese importer the actual composition and end use before asking it to estimate clearance.",
+      "sections": [
+        [
+          "Compare Tokyo workshop trials",
+          "A Tokyo formulator trialling two tea-style concentrates should record the base, dilution and drydown at set intervals. Request net mass and density where quotations mix volume and weight. Ask the supplier whether the bulk pack matches the trial lot or just the product code."
+        ],
+        [
+          "Separate concentrate and finished-perfume paperwork",
+          "JETRO advises using actual product details to check customs classification. Ask what information the importer needs for this concentrate and what data the finished perfume reviewer needs to assess the formula against Japan’s cosmetics standards."
+        ]
+      ],
+      "nextSteps": [
+        "Send the use, trial code, production amount and delivery postcode."
+      ]
+    },
+    {
+      "title": "How to buy original branded perfumes wholesale in Japan",
+      "summary": "Quote the exact boxed perfume and sealed saleable count.",
+      "directAnswer": "Quote the exact boxed perfume and sealed saleable count. For imported stock, have the Japanese business responsible for placing the goods on the market check the actual presentation before you commit to a case.",
+      "sections": [
+        [
+          "Match Japanese and overseas stock by variant",
+          "An Osaka retailer can compare a boxed 50 mL spray by barcode, concentration, bottle and carton images. Ask the vendor which invoices and lot markings it can provide. Price a domestic replacement case and an import quote at the same warehouse, excluding testers from the saleable total."
+        ],
+        [
+          "Ask who reviews the domestic retail pack",
+          "JETRO describes licensing and labelling considerations for importing cosmetics into Japan. Confirm who checks the Japanese pack and handles the relevant process for the exact SKU. Ask the responsible party to assess supplier records and composition information needed for the domestic market."
+        ]
+      ],
+      "nextSteps": [
+        "Send the product identifiers, sealed units, retail channel and Osaka or other receiving address."
+      ]
+    },
+    {
+      "title": "White-label perfume sourcing for Japanese brands",
+      "summary": "Choose an existing scent and a standard pack.",
+      "directAnswer": "Choose an existing scent and a standard pack. Approve a filled sample with the proposed Japanese retail artwork and identify the company responsible for the product before ordering decorated stock.",
+      "sections": [
+        [
+          "Price a first run that can be reordered",
+          "A Kyoto boutique can compare a stock atomizer with one applied label against the same bottle with a printed carton. Ask which minimum applies per fragrance and design, and whether the stock glass is available for a single-scent reorder."
+        ],
+        [
+          "Assign artwork and formula review before print",
+          "Give the Japanese reviewer the proposed bottle and carton proofs, finished composition information and supplier identity. JETRO’s import guidance and the MHLW standards are separate references for the review. Agree who reports formula or packaging changes after approval."
+        ]
+      ],
+      "nextSteps": [
+        "Share the fragrance, fill, pack proof, first and reorder quantities, and intended Japanese channel."
+      ]
+    },
+    {
+      "title": "How to commission custom perfume manufacturing for Japan",
+      "summary": "Define the development brief, approve a pilot in its production bottle and assign formula access and local documentation responsibilities before releasing the first run.",
+      "directAnswer": "Define the development brief, approve a pilot in its production bottle and assign formula access and local documentation responsibilities before releasing the first run.",
+      "sections": [
+        [
+          "Compare filling locations as separate production plans",
+          "A Yokohama brand can ask for one quote for finished boxed stock and another for a bulk blend to be filled in Japan. Price development revisions, filling and pilot sign-off separately. Record which party approves a material substitution and who can reproduce the formula later."
+        ],
+        [
+          "Schedule the Japanese technical handover",
+          "Ask the maker when it can provide composition records for review against the MHLW cosmetics standards. Use JETRO’s import guidance to brief the local operator on the finished-import option and confirm who handles product and label checks. Make batch identifiers and retained pilot samples part of release."
+        ]
+      ],
+      "nextSteps": [
+        "Send the brief, pilot format, quantity, filling location and party responsible for Japanese market review."
+      ]
+    }
+  ]),
+  ...guides("brazil", ["ANVISA_COSMETIC_LOOKUP", "ANVISA_COSMETIC_REGULARIZATION_RULES"], [
+    {
+      "title": "How to source fragrance concentrates in Brazil",
+      "summary": "Ask whether the offered essência is an ingredient for further formulation or a finished personal fragrance.",
+      "directAnswer": "Ask whether the offered essência is an ingredient for further formulation or a finished personal fragrance. Compare trial and bulk packs using the same product revision and an agreed net-weight basis.",
+      "sections": [
+        [
+          "Test the concentrate in the production base",
+          "A São Paulo perfumer can compare two oils by testing at the same dose, then pricing the one selected at its usable production strength. Request the bulk lot and density when the domestic quote is by volume and the overseas quote is by weight."
+        ],
+        [
+          "Keep concentrate and finished-product records distinct",
+          "Give the importer the safety data and intended use to check the concentrate’s route. Anvisa’s perfume lookup is a tool for checking finished products. If the blend becomes a Brazilian retail perfume, give the responsible business the actual product information to assess the applicable regularization process."
+        ]
+      ],
+      "nextSteps": [
+        "Send the intended formula use, evaluation amount, bulk net weight and receiving CEP."
+      ]
+    },
+    {
+      "title": "How to buy original branded perfumes wholesale in Brazil",
+      "summary": "Get the exact sealed retail SKU, lot traceability and delivered price.",
+      "directAnswer": "Get the exact sealed retail SKU, lot traceability and delivered price. Have the Brazilian buyer match the offered pack and responsible company to the applicable Anvisa lookup before reserving imported cartons.",
+      "sections": [
+        [
+          "Reconcile the Brazilian pack against the invoice",
+          "A Curitiba retailer can compare a domestic case with an overseas carton by barcode, concentration, fill and product name in the proposed Brazilian presentation. Quote the same destination in BRL and compare the number of saleable bottles after excluding testers. Ask what happens if a carton contains a different regional pack."
+        ],
+        [
+          "Use the product-specific lookup",
+          "Anvisa describes searches using product name, process number or the responsible company’s CNPJ and distinguishes registered products from those exempt from registration. Ask the importer to confirm the correct route and verify the exact product against the invoice and pack photographs."
+        ]
+      ],
+      "nextSteps": [
+        "Send the SKUs, box quantities, Brazilian store or warehouse CEP and replenishment deadline."
+      ]
+    },
+    {
+      "title": "White-label perfume sourcing for Brazilian brands",
+      "summary": "Choose a ready-made fragrance in stock packaging, then have the Brazilian business responsible for the product review its identity and label before you order printed stock.",
+      "directAnswer": "Choose a ready-made fragrance in stock packaging, then have the Brazilian business responsible for the product review its identity and label before you order printed stock.",
+      "sections": [
+        [
+          "Price Portuguese artwork against real pack dimensions",
+          "A Belo Horizonte brand can compare a 30 mL bottle with an applied label against one with a printed carton. Ask how artwork, fragrance and decorated glass each affect the minimum. Review the filled sample and decide who keeps leftover cartons after the launch."
+        ],
+        [
+          "Check the regularization path before artwork approval",
+          "Anvisa’s summary of its cosmetics rules describes classification, labelling and regularization. Give the local team the final product name, finished-pack proof and available factory records. Agree how the team will verify the finished product using Anvisa’s lookup after the applicable process."
+        ]
+      ],
+      "nextSteps": [
+        "Share the stock scent, pack, artwork, quantity and Brazilian sales channel."
+      ]
+    },
+    {
+      "title": "How to commission custom perfume manufacturing for Brazil",
+      "summary": "Separate formula development from filling and packaging.",
+      "directAnswer": "Separate formula development from filling and packaging. Approve a production-format pilot and identify who will deliver the formula records the Brazilian company needs to place the finished perfume on the market.",
+      "sections": [
+        [
+          "Price the pilot and production route independently",
+          "A São Paulo label commissioning a woody eau de parfum can request a bulk blend for local filling and a fully packaged import as separate proposals. Define the formula version, net fill and compatibility checks for the production pump, and write down what rights the buyer needs for repeat production."
+        ],
+        [
+          "Tie the technical handover to the Brazil launch",
+          "Have the local business assess the product against Anvisa’s regulatory framework and determine who handles the applicable submission and label review. Agree when the maker will provide its supporting records, how the product’s details will match Anvisa’s lookup and who signs off on formula or production changes."
+        ]
+      ],
+      "nextSteps": [
+        "Send the scent brief, sample and pilot requirements, launch quantity, filling site and Brazilian documentation contact."
+      ]
+    }
+  ]),
 ];

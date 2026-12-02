@@ -40,6 +40,24 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     kind: 'regulatory',
   },
   ...uaeFragranceSources,
+  "JP_MHLW_COSMETIC_STANDARDS": {
+    "id": "JP_MHLW_COSMETIC_STANDARDS",
+    "label": "Standards for cosmetic products",
+    "publisher": "Japan Ministry of Health, Labour and Welfare",
+    "url": "https://www.mhlw.go.jp/content/001257665.pdf",
+    "retrievedOn": "2026-12-02",
+    "scope": "Describes standards for cosmetic ingredients. It does not establish any specific product’s compliance.",
+    "kind": "regulatory"
+  },
+  "ANVISA_COSMETIC_REGULARIZATION_RULES": {
+    "id": "ANVISA_COSMETIC_REGULARIZATION_RULES",
+    "label": "Consolidated cosmetics regulations",
+    "publisher": "Anvisa",
+    "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2024/anvisa-revisa-e-consolida-normas-das-areas-de-cosmeticos-e-saneantes",
+    "retrievedOn": "2026-12-02",
+    "scope": "Summarizes the revised cosmetics framework, including labelling and regularization. It does not assess an individual perfume.",
+    "kind": "regulatory"
+  },
   "FDA_COSMETIC_FACILITY_LISTING": {
     "id": "FDA_COSMETIC_FACILITY_LISTING",
     "label": "Registration and listing of cosmetic product facilities and products",
