@@ -408,4 +408,308 @@ export const internationalFragranceSourcingArticles = [
       ]
     }
   ]),
+  ...guides("france", ["FR_DGCCRF_COSMETICS_LABEL", "EU_COSMETIC_REGULATION", "EU_COSMETIC_NOTIFICATION_PORTAL"], [
+    {
+      title: "How to source fragrance oil concentrates in France",
+      summary: "Grasse concentrate evaluation when sourcing fragrance products for France.",
+      directAnswer: "A Grasse formulator comparing two rose bases can run a blind trial in the intended alcohol base. Ask the supplier for the lot, density and allergen breakdown for the exact revision.",
+      sections: [
+        ["Grasse concentrate evaluation", "Compare euros per kilogram at the approved dose and specify when a revised blend needs a new trial."],
+      ],
+      nextSteps: ["Request a matched net-weight reorder and route the formula information to the cosmetic safety reviewer."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in France",
+      summary: "French retail pack and provenance when sourcing fragrance products for France.",
+      directAnswer: "A Paris retailer replenishing a 50 mL EDP should compare the EAN and photograph of the French-market box across offers. Ask who introduced the goods into the EEA and request invoices linking the cases to that supply chain.",
+      sections: [
+        ["French retail pack and provenance", "Use DGCCRF guidance to review label particulars and keep testers outside the unit-cost denominator."],
+      ],
+      nextSteps: ["Send exact EANs, saleable counts and the final warehouse address."],
+    },
+    {
+      title: "White-label perfume sourcing for brands in France",
+      summary: "French artwork on stock glass when sourcing fragrance products for France.",
+      directAnswer: "A Lyon gifting label can evaluate a stock scent in a 10 mL sprayer. Proof the French-language consumer information on the real bottle and carton before print.",
+      sections: [
+        ["French artwork on stock glass", "Quote a shared bottle and separate sleeves by scent and ask who pays for artwork changes if the allergen information is revised."],
+      ],
+      nextSteps: ["Include the scent, sales channel, art files and repeat-run quantity."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for France",
+      summary: "Technical handover for a Grasse development brief when sourcing fragrance products for France.",
+      directAnswer: "Separate fragrance development from alcohol blending and filling in the quote. Ask who owns the formula and which party can give the EU Responsible Person and safety assessor the records for the final concentration.",
+      sections: [
+        ["Technical handover for a Grasse development brief", "Approve atomizer performance and a coded retention sample in the production pack."],
+      ],
+      nextSteps: ["Name the filling site, Responsible Person and formula-change approval owner before authorizing the run."],
+    },
+  ]),
+  ...guides("germany", ["DE_BVL_COSMETICS_RETAIL", "EU_COSMETIC_REGULATION", "EU_COSMETIC_NOTIFICATION_PORTAL"], [
+    {
+      title: "How to source fragrance oil concentrates in Germany",
+      summary: "Compare laboratory and commercial packs when sourcing fragrance products for Germany.",
+      directAnswer: "A Hamburg studio can price an evaluation vial and a production drum separately. Ask for the product revision, SDS, commercial net weight and any different carrier conditions for the drum.",
+      sections: [
+        ["Compare laboratory and commercial packs", "Compare performance in the same base and save an approved sample linked to the reorder code."],
+      ],
+      nextSteps: ["Have the importer review the technical description and share the relevant ingredient records with the finished-product team."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Germany",
+      summary: "Check the German pack before listing online when sourcing fragrance products for Germany.",
+      directAnswer: "A Berlin reseller can compare a domestic case with identical imported EANs and photographs of the actual packaging. Use BVL’s retailer guidance to check distribution and labelling duties.",
+      sections: [
+        ["Check the German pack before listing online", "Ask which invoice and batch identifiers will survive when the wholesaler splits the mixed case."],
+      ],
+      nextSteps: ["Specify sealed units, exact variants and delivery cost to one German postcode."],
+    },
+    {
+      title: "White-label perfume sourcing for brands in Germany",
+      summary: "Proof the pack used by your fulfilment team when sourcing fragrance products for Germany.",
+      directAnswer: "A Cologne brand can ask for two filled proofs of the same stock fragrance, one with an adhesive label and one with a carton. Test how German consumer information reads on the actual pack.",
+      sections: [
+        ["Proof the pack used by your fulfilment team", "Put the artwork version on the quote and price replacement labels before reaching the first minimum order."],
+      ],
+      nextSteps: ["Confirm who reviews the pack and whether sale under your name changes your responsibilities."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Germany",
+      summary: "Define change control for your custom formula when sourcing fragrance products for Germany.",
+      directAnswer: "A Düsseldorf fragrance brand can compare local filling with a non-EU turnkey offer. Assign the EU Responsible Person and identify who can supply the safety dossier with underlying formula information.",
+      sections: [
+        ["Define change control for your custom formula", "Agree the tolerance for net fill, tests for the pump and the procedure for reapproval after a manufacturing change."],
+      ],
+      nextSteps: ["Give both bidders a common pilot specification and documentary sign-off date."],
+    },
+  ]),
+  ...guides("netherlands", ["NL_NVWA_COSMETICS_LABEL", "EU_COSMETIC_REGULATION", "EU_COSMETIC_NOTIFICATION_PORTAL"], [
+    {
+      title: "How to source fragrance oil concentrates in Netherlands",
+      summary: "Price to the workshop beyond the port when sourcing fragrance products for Netherlands.",
+      directAnswer: "A Rotterdam buyer should ask whether a concentrate quote ends at the terminal or the blending site. Give the broker the sample and bulk pack descriptions separately.",
+      sections: [
+        ["Price to the workshop beyond the port", "Compare the same grade at the intended dose and request the ingredient and allergen data needed for subsequent finished-pack review."],
+      ],
+      nextSteps: ["Record the test base, bulk pack net weight and actual Dutch receiving point."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Netherlands",
+      summary: "Review the Dutch market presentation when sourcing fragrance products for Netherlands.",
+      directAnswer: "An Amsterdam shop buying a familiar perfume should request the retail box photographs, barcode and sealed counts before agreeing a mixed-carton purchase. NVWA publishes a cosmetic labelling checklist.",
+      sections: [
+        ["Review the Dutch market presentation", "Have the local buyer use it for the actual stock and reconcile each lot to the supplier invoice."],
+      ],
+      nextSteps: ["Ask for resale provenance and separate testers from the saleable order lines."],
+    },
+    {
+      title: "White-label perfume sourcing for brands in Netherlands",
+      summary: "Separate packaging and SKU variations when sourcing fragrance products for Netherlands.",
+      directAnswer: "A Utrecht brand using one stock bottle across three scents can ask for a separate price for each sleeve and carton minimum. Review the Dutch-market consumer information and the correct ingredient text on each finished proof.",
+      sections: [
+        ["Separate packaging and SKU variations", "Have the responsible party confirm what needs updating when the scent or pack changes."],
+      ],
+      nextSteps: ["Send the final use, proof dimensions and planned stock-scent run by SKU."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Netherlands",
+      summary: "Assign importer and filling responsibilities when sourcing fragrance products for Netherlands.",
+      directAnswer: "An Eindhoven studio can compare importing a bulk blend for local filling with importing fully boxed units. Record formula ownership, sites, import roles and pilot release criteria in each offer.",
+      sections: [
+        ["Assign importer and filling responsibilities", "Ask the EU Responsible Person which records the factory needs to supply for the product information file."],
+      ],
+      nextSteps: ["Quote development stages and the first commercial delivery as separate milestones."],
+    },
+  ]),
+  ...guides("italy", ["IT_HEALTH_COSMETICS_IMPORT", "EU_COSMETIC_REGULATION", "EU_COSMETIC_NOTIFICATION_PORTAL"], [
+    {
+      title: "How to source fragrance oil concentrates in Italy",
+      summary: "Identify the ingredient and its commercial handoff when sourcing fragrance products for Italy.",
+      directAnswer: "A Milan perfume studio can record a concentrate’s application, supplier code and approved dose before requesting kilogram packs. Ask whether a bulk shipment is booked to the broker’s warehouse or the studio.",
+      sections: [
+        ["Identify the ingredient and its commercial handoff", "Give the importer separate descriptions for raw input and any finished perfume sent in the same project."],
+      ],
+      nextSteps: ["Compare trial and bulk quotes by matching the lot and the actual delivered amount."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Italy",
+      summary: "Make the retail comparison SKU-specific when sourcing fragrance products for Italy.",
+      directAnswer: "A Rome reseller can use EAN, fill and concentration to benchmark a boxed case from EU stock against a non-EU quote. Request photos of the Italian-market packaging and lot references, and ask the importer to review the Ministry’s import controls for the planned route before booking.",
+      sections: [
+        ["Make the retail comparison SKU-specific", "Request photos of the Italian-market packaging and lot references, and ask the importer to review the Ministry’s import controls for the planned route before booking."],
+      ],
+      nextSteps: ["Request a per-saleable-unit price to the same depot, excluding testers."],
+    },
+    {
+      title: "White-label perfume sourcing for brands in Italy",
+      summary: "Approve the Italian pack on the filled sample when sourcing fragrance products for Italy.",
+      directAnswer: "A Florence boutique can test a stock scent in a small travel sprayer and price bespoke cartons independently from filling. Request the exact glass, sprayer and label stock for the proof.",
+      sections: [
+        ["Approve the Italian pack on the filled sample", "Have the responsible business review the Italian-market consumer information and confirm who documents a later artwork revision."],
+      ],
+      nextSteps: ["List the minimums for the scent, label and carton and price a one-scent reorder."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Italy",
+      summary: "Set release criteria for Italian filling when sourcing fragrance products for Italy.",
+      directAnswer: "A Parma brand considering local filling and a factory-boxed alternative should ask which route gives the assessor access to the exact formula revision. Approve a pilot in the production atomizer and separate filling quality checks from the importer’s review of any finished overseas stock.",
+      sections: [
+        ["Set release criteria for Italian filling", "Approve a pilot in the production atomizer and separate filling quality checks from the importer’s review of any finished overseas stock."],
+      ],
+      nextSteps: ["Agree ownership, change permissions and technical handover dates before commercial production."],
+    },
+  ]),
+  ...guides("spain", ["ES_AEMPS_COSMETICS_ACTIVITIES", "EU_COSMETIC_REGULATION", "EU_COSMETIC_NOTIFICATION_PORTAL"], [
+    {
+      title: "How to source fragrance oil concentrates in Spain",
+      summary: "Trial the concentrate at the intended strength when sourcing fragrance products for Spain.",
+      directAnswer: "A Barcelona lab can compare two citrus concentrates on identical bases and quote the working cost of each at the approved dose. Obtain the formulation revision, density and net pack size, then ask the consignee to check the raw-material route separately from finished cosmetics activities described by AEMPS.",
+      sections: [
+        ["Trial the concentrate at the intended strength", "Obtain the formulation revision, density and net pack size, then ask the consignee to check the raw-material route separately from finished cosmetics activities described by AEMPS."],
+      ],
+      nextSteps: ["Give the broker the actual product description and the destination of the commercial pack."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Spain",
+      summary: "Identify the importer behind the boxed offer when sourcing fragrance products for Spain.",
+      directAnswer: "A Madrid buyer should match the exact boxed SKU by EAN and concentration, then ask which business first imports overseas goods into the EU. If the activity is in Spain, have that business check AEMPS’s declaration guidance.",
+      sections: [
+        ["Identify the importer behind the boxed offer", "Review the supplied pack for its intended market and reconcile lots against invoices."],
+      ],
+      nextSteps: ["Compare the original stock at a common warehouse address with charges and sellable units itemized."],
+    },
+    {
+      title: "White-label perfume sourcing for brands in Spain",
+      summary: "Review the Spanish retail proof before printing when sourcing fragrance products for Spain.",
+      directAnswer: "A Valencia gifting line can price stock glass with a pressure-sensitive label against a cartoned version. Ask which minimum applies per design, confirm the final Spanish-market information on the proof and get the ingredients record for the exact stock fragrance.",
+      sections: [
+        ["Review the Spanish retail proof before printing", "Identify who approves changes after the first run."],
+      ],
+      nextSteps: ["Agree who handles the EU product file and check applicable Spanish activity declarations before launch."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Spain",
+      summary: "Compare contract manufacture and finished imports when sourcing fragrance products for Spain.",
+      directAnswer: "A Málaga brand can request a locally filled pilot and a separately quoted factory-boxed import. Set the approved fill, pump and formula rights before deciding which route to commission.",
+      sections: [
+        ["Compare contract manufacture and finished imports", "AEMPS describes declarations for covered manufacturing and import activities, which the relevant business should assess before committing to production dates."],
+      ],
+      nextSteps: ["Require each offer to identify the production site, responsible operator and technical records schedule."],
+    },
+  ]),
+  ...guides("ireland", ["IE_HPRA_COSMETICS_LABEL", "EU_COSMETIC_REGULATION", "EU_COSMETIC_NOTIFICATION_PORTAL"], [
+    {
+      title: "How to source fragrance oil concentrates in Ireland",
+      summary: "Compare a Dublin lab trial with the production pack when sourcing fragrance products for Ireland.",
+      directAnswer: "A Dublin formulator can request samples by scent house and exact revision, then price the approved reference at a realistic net weight. Record the trial strength and ask for the ingredient and allergen information the finished label reviewer will need.",
+      sections: [
+        ["Compare a Dublin lab trial with the production pack", "Get separate carrier quotes for sample and bulk packaging."],
+      ],
+      nextSteps: ["Compare delivered costs to the same Irish postcode and confirm the technical description with the importer."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Ireland",
+      summary: "Check the Irish retail pack on cross-border offers when sourcing fragrance products for Ireland.",
+      directAnswer: "A Cork stockist can compare existing EU stock with a boxed shipment from Great Britain by EAN, volume and concentration. Ask which operator is responsible for the finished pack in the EU and compare actual labelling against HPRA guidance.",
+      sections: [
+        ["Check the Irish retail pack on cross-border offers", "Request invoices and batch evidence before splitting cartons across stores."],
+      ],
+      nextSteps: ["Specify saleable retail units and include broker and handling charges where applicable."],
+    },
+    {
+      title: "White-label perfume sourcing for brands in Ireland",
+      summary: "Sign off on the proof with the Irish market in mind when sourcing fragrance products for Ireland.",
+      directAnswer: "A Galway brand can price a stock 30 mL scent with an applied label and a separate premium carton. Request a filled proof and give the responsible party the exact pack and formula reference so it can review the Irish label.",
+      sections: [
+        ["Sign off on the proof with the Irish market in mind", "Ask who can reproduce the label when a single scent sells out."],
+      ],
+      nextSteps: ["Quote decoration and fragrance minimums separately and record what changes require fresh approval."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Ireland",
+      summary: "Set technical access before choosing a factory when sourcing fragrance products for Ireland.",
+      directAnswer: "An Irish brand commissioning an aromatic woody spray can separate creative revisions from the first boxed run. Set a pilot approval and a date for delivering formula information to the safety assessor.",
+      sections: [
+        ["Set technical access before choosing a factory", "If comparing a Northern Ireland factory with a Great Britain factory, check the actual route and market obligations with the operator for each option."],
+      ],
+      nextSteps: ["Record who owns the formula, who maintains consumer information and who can release the production lot."],
+    },
+  ]),
+  ...guides("portugal", ["PORTUGAL_INFARMED_COSMETICS", "EU_COSMETIC_REGULATION", "EU_COSMETIC_NOTIFICATION_PORTAL"], [
+    {
+      title: "How to source fragrance oil concentrates in Portugal",
+      summary: "Quote the concentrate to the actual blending site when sourcing fragrance products for Portugal.",
+      directAnswer: "A Porto laboratory can compare a domestic trial with a producer’s trial from abroad at the same dilution, then quote the chosen code by kilogram. Ask the vendor for density, lot availability and the ingredient information needed for the finished perfume.",
+      sections: [
+        ["Quote the concentrate to the actual blending site", "Separate carrier acceptance from sample approval."],
+      ],
+      nextSteps: ["Give your supplier the net quantity and use, and give the importer the exact product description."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Portugal",
+      summary: "Check the local presentation before buying cases when sourcing fragrance products for Portugal.",
+      directAnswer: "A Lisbon retailer can use boxed EAN and batch information to compare EU distribution with a proposed import. Review the Portuguese-market pack using Infarmed’s guidance.",
+      sections: [
+        ["Check the local presentation before buying cases", "Separate sealed retail units from testers and price receipt to the same local warehouse. Ask who traces a case after a return."],
+      ],
+      nextSteps: ["Send official variant identifiers, sealed case counts and intended store or warehouse handoff."],
+    },
+    {
+      title: "White-label perfume sourcing for brands in Portugal",
+      summary: "Price the Portuguese artwork on real packaging when sourcing fragrance products for Portugal.",
+      directAnswer: "A Braga brand can choose a ready-made scent and use a single glass format across two labels. Evaluate legibility on the filled sample and check the local consumer information with the responsible party before approving cartons.",
+      sections: [
+        ["Price the Portuguese artwork on real packaging", "Ask whether the printer can reproduce one scent’s packaging without another full run."],
+      ],
+      nextSteps: ["Specify each scent’s initial and repeat quantities and assign approval of later label revisions."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Portugal",
+      summary: "Plan the technical file around the approved formula when sourcing fragrance products for Portugal.",
+      directAnswer: "An Algarve hospitality brand can commission a custom perfume for retail sale and price development separately from filling. Have the maker provide the final formula information to the safety assessor and confirm how Infarmed’s domestic guidance affects the intended pack and records.",
+      sections: [
+        ["Plan the technical file around the approved formula", "Fix the pilot format and who can authorize formula substitutions."],
+      ],
+      nextSteps: ["Send the development brief, filling site, target unit cost and proposed EU Responsible Person."],
+    },
+  ]),
+  ...guides("india", ["INDIA_CDSCO_COSMETICS", "IN_CDSCO_COSMETICS_RULES"], [
+    {
+      title: "How to source fragrance oil concentrates in India",
+      summary: "Specify composition and application before comparing quotes when sourcing fragrance products for India.",
+      directAnswer: "A Mumbai formulator can compare an imported fragrance compound with locally sourced oil by testing each in the same finished base. Ask whether each material is a formulation input or a finished wearable perfume.",
+      sections: [
+        ["Specify composition and application before comparing quotes", "Require net weight and bulk references, especially when the retail sample was invoiced in millilitres."],
+      ],
+      nextSteps: ["Ask the importer to classify the exact material separately from any finished cosmetics sent for resale."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in India",
+      summary: "Match the finished pack and manufacturing site when sourcing fragrance products for India.",
+      directAnswer: "A Delhi wholesaler should compare domestic boxes and imported cases using exact retail barcode, concentration and bottle size. India’s Cosmetics Rules link import registration to product and manufacturing information.",
+      sections: [
+        ["Match the finished pack and manufacturing site", "Give the importer the precise variant, pack and source site for review before ordering. Request invoices and lot evidence for stock provenance."],
+      ],
+      nextSteps: ["Compare delivered INR per sealed saleable bottle and record who handles damaged or substituted units."],
+    },
+    {
+      title: "White-label perfume sourcing for brands in India",
+      summary: "Review local filling and finished import as distinct offers when sourcing fragrance products for India.",
+      directAnswer: "A Bengaluru brand can quote a stock fragrance in a standard bottle with a label and optional carton. Ask which factory fills and labels it, then have the responsible business review the applicable Indian manufacturing or import route and the actual retail proof.",
+      sections: [
+        ["Review local filling and finished import as distinct offers", "Compare the component minimums and cost of replenishing one scent."],
+      ],
+      nextSteps: ["Record the final stock fragrance revision and make label approval a condition before ordering decoration."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for India",
+      summary: "Make the production plan part of the India brief when sourcing fragrance products for India.",
+      directAnswer: "A Pune brand should compare formula development with the decision to fill domestically or import a finished custom spray. Identify the manufacturing site on both quotes, set a pilot acceptance test and negotiate access to the approved formula.",
+      sections: [
+        ["Make the production plan part of the India brief", "Confirm what evidence the responsible business needs under India’s Cosmetics Rules for the path selected."],
+      ],
+      nextSteps: ["Require approval of formula changes, traceable lots and delivery of the technical records before dispatch."],
+    },
+  ]),
 ];

@@ -40,6 +40,69 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     kind: 'regulatory',
   },
   ...uaeFragranceSources,
+  "FR_DGCCRF_COSMETICS_LABEL": {
+    "id": "FR_DGCCRF_COSMETICS_LABEL",
+    "label": "Cosmetics label guidance",
+    "publisher": "French DGCCRF",
+    "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/etiquetage-de-vos-produits-cosmetiques-comment-le-decrypter",
+    "retrievedOn": "2026-12-03",
+    "scope": "Explains local cosmetics guidance for the activity or presentation described. It does not establish compliance for an individual fragrance or shipment.",
+    "kind": "regulatory"
+  },
+  "DE_BVL_COSMETICS_RETAIL": {
+    "id": "DE_BVL_COSMETICS_RETAIL",
+    "label": "Cosmetics duties for online retailers",
+    "publisher": "German Federal Office of Consumer Protection and Food Safety",
+    "url": "https://www.bvl.bund.de/SharedDocs/Downloads/03_Verbraucherprodukte/FAQ/FAQ_Haendler_Kosmetik.pdf?__blob=publicationFile&v=9",
+    "retrievedOn": "2026-12-03",
+    "scope": "Explains local cosmetics guidance for the activity or presentation described. It does not establish compliance for an individual fragrance or shipment.",
+    "kind": "regulatory"
+  },
+  "NL_NVWA_COSMETICS_LABEL": {
+    "id": "NL_NVWA_COSMETICS_LABEL",
+    "label": "Cosmetics labelling guidance",
+    "publisher": "Netherlands Food and Consumer Product Safety Authority",
+    "url": "https://www.nvwa.nl/onderwerpen/productveiligheid/etikettering-van-non-food-producten/etikettering-cosmetica",
+    "retrievedOn": "2026-12-03",
+    "scope": "Explains local cosmetics guidance for the activity or presentation described. It does not establish compliance for an individual fragrance or shipment.",
+    "kind": "regulatory"
+  },
+  "IT_HEALTH_COSMETICS_IMPORT": {
+    "id": "IT_HEALTH_COSMETICS_IMPORT",
+    "label": "Operating procedure for cosmetics import controls",
+    "publisher": "Italian Ministry of Health",
+    "url": "https://www.salute.gov.it/new/sites/default/files/2026-08/POS12ver2.0_signed-signed_signed_signed.pdf",
+    "retrievedOn": "2026-12-03",
+    "scope": "Explains local cosmetics guidance for the activity or presentation described. It does not establish compliance for an individual fragrance or shipment.",
+    "kind": "regulatory"
+  },
+  "ES_AEMPS_COSMETICS_ACTIVITIES": {
+    "id": "ES_AEMPS_COSMETICS_ACTIVITIES",
+    "label": "Declaration of cosmetics manufacturing or import activities",
+    "publisher": "Spanish Agency for Medicines and Medical Devices",
+    "url": "https://www.aemps.gob.es/preguntas-y-respuestas-mas-frecuentes-sobre-la-declaracion-responsable-de-actividades-de-fabricacion-y-o-importacion-de-productos-cosmeticos/",
+    "retrievedOn": "2026-12-03",
+    "scope": "Explains local cosmetics guidance for the activity or presentation described. It does not establish compliance for an individual fragrance or shipment.",
+    "kind": "regulatory"
+  },
+  "IE_HPRA_COSMETICS_LABEL": {
+    "id": "IE_HPRA_COSMETICS_LABEL",
+    "label": "Cosmetic products labelling",
+    "publisher": "Health Products Regulatory Authority",
+    "url": "https://www.hpra.ie/regulation/cosmetics/labelling-and-claims/cosmetic-products-labelling",
+    "retrievedOn": "2026-12-03",
+    "scope": "Explains local cosmetics guidance for the activity or presentation described. It does not establish compliance for an individual fragrance or shipment.",
+    "kind": "regulatory"
+  },
+  "IN_CDSCO_COSMETICS_RULES": {
+    "id": "IN_CDSCO_COSMETICS_RULES",
+    "label": "Cosmetics Rules 2020",
+    "publisher": "Central Drugs Standard Control Organization",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/cos_rules/Cosmetics%20Rules%202020.pdf",
+    "retrievedOn": "2026-12-03",
+    "scope": "Provides the rules for cosmetics manufacturing and import registration. It does not establish the status of any product or factory.",
+    "kind": "regulatory"
+  },
   "JP_MHLW_COSMETIC_STANDARDS": {
     "id": "JP_MHLW_COSMETIC_STANDARDS",
     "label": "Standards for cosmetic products",
