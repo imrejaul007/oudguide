@@ -150,6 +150,9 @@ const fragranceSourcingDestinations: Record<string, string> = {
   'buying/in/united-arab-emirates': 'United Arab Emirates',
   'buying/in/saudi-arabia': 'Saudi Arabia',
   'buying/in/oman': 'Oman',
+  'buying/in/qatar': 'Qatar',
+  'buying/in/kuwait': 'Kuwait',
+  'buying/in/bahrain': 'Bahrain',
 };
 
 const fragranceGuideSlugs = new Set([
