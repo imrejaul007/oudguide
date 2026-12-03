@@ -40,6 +40,33 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     kind: 'regulatory',
   },
   ...uaeFragranceSources,
+  "MY_MOH_NOTIFIED_COSMETICS": {
+    "id": "MY_MOH_NOTIFIED_COSMETICS",
+    "label": "Notified cosmetic products dataset",
+    "publisher": "Malaysia Ministry of Health",
+    "url": "https://data.moh.gov.my/data-catalogue/cosmetic_notifications",
+    "retrievedOn": "2026-12-03",
+    "scope": "Provides official notification or commercial import information. It does not establish the status of an individual shipment.",
+    "kind": "regulatory"
+  },
+  "TH_FDA_COSMETIC_NOTIFICATION": {
+    "id": "TH_FDA_COSMETIC_NOTIFICATION",
+    "label": "How to apply for permission on cosmetics",
+    "publisher": "Thai Food and Drug Administration",
+    "url": "https://en.fda.moph.go.th/entrepreneurs-cosmetics/category/how-to-apply-for-permission-on-cosmetics/",
+    "retrievedOn": "2026-12-03",
+    "scope": "Provides official notification or commercial import information. It does not establish the status of an individual shipment.",
+    "kind": "regulatory"
+  },
+  "TH_FDA_COMMERCIAL_IMPORT": {
+    "id": "TH_FDA_COMMERCIAL_IMPORT",
+    "label": "Guideline of importation for sale",
+    "publisher": "Thai Food and Drug Administration",
+    "url": "https://en.fda.moph.go.th/import-inspection-service/guideline-of-importation-for-sale-01",
+    "retrievedOn": "2026-12-03",
+    "scope": "Provides official notification or commercial import information. It does not establish the status of an individual shipment.",
+    "kind": "regulatory"
+  },
   "CH_BLV_COSMETICS_FILE": {
     "id": "CH_BLV_COSMETICS_FILE",
     "label": "Cosmetics product information file, safety report and GMP",

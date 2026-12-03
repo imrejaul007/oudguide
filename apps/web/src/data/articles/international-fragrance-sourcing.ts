@@ -940,4 +940,80 @@ export const internationalFragranceSourcingArticles = [
       nextSteps: ["Send the scent brief, pilot requirements, factory location and technical handover responsibilities."],
     },
   ]),
+  ...guides("malaysia", ["MALAYSIA_NPRA_COSMETIC_NOTIFICATION", "MY_MOH_NOTIFIED_COSMETICS"], [
+    {
+      title: "How to source fragrance oil concentrates in Malaysia",
+      summary: "Match the approved concentrate to the reorder.",
+      directAnswer: "A Shah Alam blender should trial concentrates in the intended perfume base and ask the vendor to quote the approved revision by net kilogram.",
+      sections: [
+        ["Match the approved concentrate to the reorder", "Ask for density when the trial was sold by volume. Record the Malaysian receiving address, determine whether the supplier can reserve the trial lot, and give the importer the actual input description. Keep the ingredient transaction distinct from any finished cosmetic that the business will notify."],
+      ],
+      nextSteps: ["Send the application, sample reference, bulk net quantity and delivery address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Malaysia",
+      summary: "Match the local pack before comparing case prices.",
+      directAnswer: "A Kuala Lumpur wholesaler should request the actual retail barcode, boxed fill and count of sealed saleable bottles for each offer.",
+      sections: [
+        ["Match the local pack before comparing case prices", "The Malaysian Ministry of Health publishes a notified cosmetic products dataset. Ask the importer to confirm the correct finished product and notification holder using current NPRA records. Request provenance invoices separately and compare domestic and imported cases in MYR at the same warehouse."],
+      ],
+      nextSteps: ["Send the exact retail barcodes, sealed quantities and warehouse address."],
+    },
+    {
+      title: "White-label perfume sourcing in Malaysia",
+      summary: "Proof the label on the stock bottle.",
+      directAnswer: "A Johor Bahru brand can test a ready-made scent in a standard atomizer and quote the decorated carton as a separate component.",
+      sections: [
+        ["Proof the label on the stock bottle", "Ask how many units each artwork and scent requires, then price a realistic one-scent reorder. Give the Malaysian notification holder the exact finished pack proof and formula reference before print. Agree who updates the records if the factory revises the stock fragrance."],
+      ],
+      nextSteps: ["Send the scent, bottle, artwork and planned launch and reorder quantities."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Malaysia",
+      summary: "Tie the formula handover to pilot approval.",
+      directAnswer: "A Penang perfume brand should price formulation and overseas or local filling independently, using the same production-format pilot for comparison.",
+      sections: [
+        ["Tie the formula handover to pilot approval", "Agree formula ownership, pump compatibility and batch-release criteria. Identify the Malaysian notification holder and set deadlines for the manufacturer to supply formula and finished-pack records. Ask the holder how it will handle changes to the formula or production site."],
+      ],
+      nextSteps: ["Send the scent brief, filling site, pilot criteria and technical handover owner."],
+    },
+  ]),
+  ...guides("thailand", ["TH_FDA_COSMETIC_NOTIFICATION", "TH_FDA_COMMERCIAL_IMPORT"], [
+    {
+      title: "How to source fragrance oil concentrates in Thailand",
+      summary: "Quote the exact input for the intended blending site.",
+      directAnswer: "A Bangkok lab should compare oil trials in its intended spray base and request the production pack by the same material code and net weight.",
+      sections: [
+        ["Quote the exact input for the intended blending site", "Give the broker the safety data, intended use and product description before asking for a landed THB quote. Thai FDA guidance distinguishes commercial procedures for products in scope. Ask the broker to confirm the path for the concentrate separately from any finished perfume. Check carrier acceptance for both pack sizes."],
+      ],
+      nextSteps: ["Send the application, sample reference, bulk net quantity and delivery address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Thailand",
+      summary: "Check the finished SKU and Thai import handoff.",
+      directAnswer: "A Bangkok buyer can benchmark domestic original stock against a direct-import case by matching retail barcode, fill and concentration.",
+      sections: [
+        ["Check the finished SKU and Thai import handoff", "Request the actual retail carton and Thai-market label information, distinguish testers from saleable units, and obtain provenance and batch records. Ask who will handle the applicable cosmetic notification and commercial inspection steps described by Thai FDA. Include receiving and clearance charges in the delivered case comparison."],
+      ],
+      nextSteps: ["Send the exact retail barcodes, sealed quantities and warehouse address."],
+    },
+    {
+      title: "White-label perfume sourcing in Thailand",
+      summary: "Review the filled Thai-market proof before printing.",
+      directAnswer: "A Chiang Mai gifting business can select a stock fragrance and compare an adhesive label with a decorated folding carton.",
+      sections: [
+        ["Review the filled Thai-market proof before printing", "Ask the factory to price each artwork minimum and a second seasonal run. Give the Thai business handling notification the proof, intended use and exact fragrance identity before signing off on print. Confirm when and where the final Thai-market labelling will be applied."],
+      ],
+      nextSteps: ["Send the scent, bottle, artwork and planned launch and reorder quantities."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Thailand",
+      summary: "Put the production site and notification in the brief.",
+      directAnswer: "A Thai founder should compare local contract filling with imported finished units using a common formula brief, pilot size and pack specification.",
+      sections: [
+        ["Put the production site and notification in the brief", "Thai FDA’s guidance covers notification for manufacturing, contract manufacturing and importing cosmetics in scope. Ask who handles the process and who supplies the file for each option. Require a coded retention sample and written approval for formula, pump or filling-site changes."],
+      ],
+      nextSteps: ["Send the scent brief, filling site, pilot criteria and technical handover owner."],
+    },
+  ]),
 ];
