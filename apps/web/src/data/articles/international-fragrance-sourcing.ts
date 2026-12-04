@@ -1092,4 +1092,80 @@ export const internationalFragranceSourcingArticles = [
       nextSteps: ["Send the formula brief, pilot criteria, factory location and destination."],
     },
   ]),
+  ...guides("mexico", ["MEXICO_COFEPRIS_COSMETICS", "MX_NOM141_COSMETIC_LABELLING"], [
+    {
+      title: "How to source fragrance oil concentrates in Mexico",
+      summary: "Compare the concentrate at its intended dilution.",
+      directAnswer: "A Guadalajara perfume maker should trial the same grade it plans to order by kilogram and evaluate it at its target dilution in the production base.",
+      sections: [
+        ["Compare the concentrate at its intended dilution", "Ask for the lot, revision, density and net fill when quotes mix litres and kilograms. Have the Mexican importer classify the concentrate based on the actual intended use. COFEPRIS lists separate guidance for finished prepackaged cosmetics, so give the retail reviewer the proof for the final perfume rather than relying on the concentrate drum label."],
+      ],
+      nextSteps: ["Send the intended application, sample reference, net production quantity and delivery address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Mexico",
+      summary: "Check the exact Mexican retail pack.",
+      directAnswer: "A Monterrey wholesaler should match retail EAN, concentration, net fill and sellable quantity before comparing domestic stock and imported cartons.",
+      sections: [
+        ["Check the exact Mexican retail pack", "Request bottle and carton photos and confirm who reviews the Spanish label and any applicable requirements under NOM-141. Compare total delivered MXN per sealed retail unit, accounting for relabelling and tester exclusions. Request invoices and lot records to substantiate the supply chain."],
+      ],
+      nextSteps: ["Send exact retail barcodes, sealed counts, receiving address and delivery deadline."],
+    },
+    {
+      title: "White-label perfume sourcing in Mexico",
+      summary: "Review label space on the actual sample format.",
+      directAnswer: "A Mexico City brand should approve its ready-made scent and physical pack before agreeing to a minimum for a custom carton or label.",
+      sections: [
+        ["Review label space on the actual sample format", "Ask the factory to quote each scent, bottle and artwork minimum, plus a one-scent reorder. Have the Mexican operator review the latest NOM-141 text and amendments, especially if the launch uses miniature fragrance samples. Require written approval of the same pack design the factory will use."],
+      ],
+      nextSteps: ["Send the selected stock scent, packaging proof, artwork count and planned run size."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Mexico",
+      summary: "Tie the pilot to the commercial batch record.",
+      directAnswer: "A Querétaro brand should compare Mexican filling and imported retail production using the same approved formula revision, fill volume and pilot acceptance criteria.",
+      sections: [
+        ["Tie the pilot to the commercial batch record", "Assign formula-use rights, approval of substitutions, lot release and access to supporting records before commercial production. Ask each bidder to explain how it handles the COFEPRIS-listed manufacturing and import requirements applicable to its route and who checks the final Mexican artwork before dispatch."],
+      ],
+      nextSteps: ["Send the formula brief, filling site, release criteria and technical handover requirements."],
+    },
+  ]),
+  ...guides("colombia", ["COLOMBIA_INVIMA_COSMETICS", "CO_INVIMA_COSMETICS_FAQ"], [
+    {
+      title: "How to source fragrance oil concentrates in Colombia",
+      summary: "Compare local trial stock with a traceable bulk lot.",
+      directAnswer: "A Medellín workshop should request the selected concentrate by exact revision and net mass after testing it in the intended perfume base.",
+      sections: [
+        ["Compare local trial stock with a traceable bulk lot", "Price delivery to the blending site and request density if the supplier quotes by volume. Ask the broker to assess the raw input with its composition and use. If the project includes selling a finished personal perfume, have the Colombian operator separately check the applicable Invima notification pathway."],
+      ],
+      nextSteps: ["Send the intended application, sample reference, net production quantity and delivery address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Colombia",
+      summary: "Confirm the Colombian importer behind the exact SKU.",
+      directAnswer: "A Bogotá reseller should match the barcode, net fill, strength and retail carton before comparing local distribution and imported branded cases.",
+      sections: [
+        ["Confirm the Colombian importer behind the exact SKU", "Ask the importer to identify the applicable Notificación Sanitaria Obligatoria (NSO) and its role in that record. Invima’s FAQ explains that Colombia does not require the code itself on the label, so verify the record separately. Obtain supplier invoices and lot references and compare landed COP per saleable unit."],
+      ],
+      nextSteps: ["Send exact retail barcodes, sealed counts, receiving address and delivery deadline."],
+    },
+    {
+      title: "White-label perfume sourcing in Colombia",
+      summary: "Use a filled proof for the marketplace and notification review.",
+      directAnswer: "A Cali brand should price its stock scent in the actual bottle and obtain an artwork proof with the product name and presentation it expects to sell.",
+      sections: [
+        ["Use a filled proof for the marketplace and notification review", "Give the proposed product identity, final pack and supplier details to the Colombian operator handling the NSO. Invima addresses changes to notified product information and artwork, so agree who evaluates revisions to the selected scent or label. For gifting assortments, have the operator check the individual perfume variants before ordering sleeves."],
+      ],
+      nextSteps: ["Send the selected stock scent, packaging proof, artwork count and planned run size."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Colombia",
+      summary: "Agree who can update the finished-product file.",
+      directAnswer: "A Colombian founder commissioning a custom perfume should compare a locally filled pilot with finished imports using the same formula and release checks.",
+      sections: [
+        ["Agree who can update the finished-product file", "Put formula rights, retained samples, factory identity and technical handover dates into the agreement. Ask the Colombian operator to review how the selected site and final artwork are reflected in the applicable NSO. Require approval of later formula or site changes and traceability from the pilot reference to the first commercial lot."],
+      ],
+      nextSteps: ["Send the formula brief, filling site, release criteria and technical handover requirements."],
+    },
+  ]),
 ];

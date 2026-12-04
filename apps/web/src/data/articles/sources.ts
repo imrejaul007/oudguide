@@ -40,6 +40,24 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     kind: 'regulatory',
   },
   ...uaeFragranceSources,
+  "MX_NOM141_COSMETIC_LABELLING": {
+    "id": "MX_NOM141_COSMETIC_LABELLING",
+    "label": "NOM-141 labelling for prepackaged cosmetics",
+    "publisher": "Mexican Secretariat of Economy",
+    "url": "https://platiica.economia.gob.mx/normalizacion/nom-141-ssa1-scfi-2012/",
+    "retrievedOn": "2026-12-05",
+    "scope": "Identifies the Mexican prepackaged cosmetics labelling standard. It does not assess an individual retail pack.",
+    "kind": "regulatory"
+  },
+  "CO_INVIMA_COSMETICS_FAQ": {
+    "id": "CO_INVIMA_COSMETICS_FAQ",
+    "label": "Frequently asked questions about cosmetics",
+    "publisher": "Invima",
+    "url": "https://www.invima.gov.co/cosmeticos-aseo-plaguicidas/preguntas-frecuentes",
+    "retrievedOn": "2026-12-05",
+    "scope": "Addresses notification, labels, parallel imports and promotional sets. It does not establish a specific product’s compliance.",
+    "kind": "regulatory"
+  },
   "ID_BPOM_NOTIFICATION_GUIDE": {
     "id": "ID_BPOM_NOTIFICATION_GUIDE",
     "label": "Technical guidance on cosmetic notification",
