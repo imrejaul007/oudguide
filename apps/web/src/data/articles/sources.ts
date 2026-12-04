@@ -40,6 +40,24 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     kind: 'regulatory',
   },
   ...uaeFragranceSources,
+  "CL_ISP_PERFUME_NOTIFICATION": {
+    "id": "CL_ISP_PERFUME_NOTIFICATION",
+    "label": "Perfume importer and notification FAQ",
+    "publisher": "Instituto de Salud Pública de Chile",
+    "url": "https://www.ispch.cl/pregunta-frecuente/p-123/",
+    "retrievedOn": "2026-12-05",
+    "scope": "Describes the company and perfume notification pathway. It does not verify the status of a specific perfume.",
+    "kind": "regulatory"
+  },
+  "PE_DIGEMID_COSMETICS_NSO": {
+    "id": "PE_DIGEMID_COSMETICS_NSO",
+    "label": "Mandatory sanitary notification for cosmetics",
+    "publisher": "Peruvian Ministry of Health",
+    "url": "https://www.gob.pe/22921-solicitar-la-notificacion-sanitaria-obligatoria-nso-para-productos-cosmeticos",
+    "retrievedOn": "2026-12-05",
+    "scope": "Lists notification requirements and supporting records. It does not verify an individual product or filing.",
+    "kind": "regulatory"
+  },
   "MX_NOM141_COSMETIC_LABELLING": {
     "id": "MX_NOM141_COSMETIC_LABELLING",
     "label": "NOM-141 labelling for prepackaged cosmetics",

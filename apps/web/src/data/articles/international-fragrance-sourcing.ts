@@ -1168,4 +1168,80 @@ export const internationalFragranceSourcingArticles = [
       nextSteps: ["Send the formula brief, filling site, release criteria and technical handover requirements."],
     },
   ]),
+  ...guides("chile", ["CHILE_ISP_COSMETIC_PROCEDURES", "CL_ISP_PERFUME_NOTIFICATION"], [
+    {
+      title: "How to source fragrance oil concentrates in Chile",
+      summary: "Match the concentrate trial to the wholesale quote.",
+      directAnswer: "A Santiago formulator should compare concentrates at the intended dilution, then request the approved revision and net weight in the bulk quote.",
+      sections: [
+        ["Match the concentrate trial to the wholesale quote", "Record the base, reference and lot used in the trial. Obtain density if one vendor quotes litres and another kilograms. Give the Chilean broker the safety data and actual end use so it can assess the input separately from the finished perfume procedure described by ISP."],
+      ],
+      nextSteps: ["Send the intended use, sample reference, bulk net weight and receiving address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Chile",
+      summary: "Compare the sealed retail units that will reach Chile.",
+      directAnswer: "A Valparaíso reseller should match EAN, concentration, size and box photographs across domestic stock and imported offers before comparing landed costs.",
+      sections: [
+        ["Compare the sealed retail units that will reach Chile", "Ask for supply-chain invoices and batch identifiers. Have the Chilean operator verify the exact product in the applicable ISP process. ISP’s perfume FAQ points to company inscription and product notification for perfumes it covers. Price brokerage and delivery to the same address, and list testers separately."],
+      ],
+      nextSteps: ["Send exact retail barcodes, sealed counts and final warehouse address."],
+    },
+    {
+      title: "White-label perfume sourcing in Chile",
+      summary: "Approve the final Chilean pack on stock glass.",
+      directAnswer: "A Concepción brand can choose an existing fragrance and stock atomizer, then compare an applied label with a custom carton on the same filled sample.",
+      sections: [
+        ["Approve the final Chilean pack on stock glass", "Ask the factory to quote minimum quantities for each fragrance, label and carton. Have the Chilean party managing the ISP pathway check the perfume identity and final local artwork before printing. Price a single-scent reorder and agree who reviews a revised name or formula."],
+      ],
+      nextSteps: ["Send the stock fragrance, packaging proof, print quantities and first-order size."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Chile",
+      summary: "Specify who controls pilot release and notification.",
+      directAnswer: "A Chilean brand commissioning a signature spray should compare local filling with an imported boxed run using the same formula brief and acceptance criteria.",
+      sections: [
+        ["Specify who controls pilot release and notification", "Set revision rounds, reproduction rights, fill tolerance and pump tests. Ask both factories which formula and production records they can provide to the operator handling the applicable ISP procedure. Require a retained pilot and written approval before formula or site changes."],
+      ],
+      nextSteps: ["Send the development brief, filling site, pilot criteria and documentation responsibilities."],
+    },
+  ]),
+  ...guides("peru", ["PERU_DIGEMID_COSMETICS", "PE_DIGEMID_COSMETICS_NSO"], [
+    {
+      title: "How to source fragrance oil concentrates in Peru",
+      summary: "Price the approved oil to the Lima blending site.",
+      directAnswer: "A Lima lab should test a coded concentrate in its intended perfume base and request a repeat quote for the same revision by net kilogram.",
+      sections: [
+        ["Price the approved oil to the Lima blending site", "Compare the cost at the selected dilution and request carrier terms for the commercial pack. Give the importer the composition and actual use of the input. For a later retail perfume, separately ask the local operator to check the DIGEMID notification process and what ingredient data it needs."],
+      ],
+      nextSteps: ["Send the intended use, sample reference, bulk net weight and receiving address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Peru",
+      summary: "Check the pack and the applicable notification before ordering.",
+      directAnswer: "An Arequipa wholesaler should match sealed cartons by EAN, fill and concentration, then confirm the applicable notification for the exact finished perfume.",
+      sections: [
+        ["Check the pack and the applicable notification before ordering", "Ask the importer to check the product and lot information against the supplier’s proof and the applicable NSO record. Request provenance invoices separately. Benchmark local and imported stock in soles per saleable bottle delivered to the same warehouse, excluding testers and damaged units."],
+      ],
+      nextSteps: ["Send exact retail barcodes, sealed counts and final warehouse address."],
+    },
+    {
+      title: "White-label perfume sourcing in Peru",
+      summary: "Use the physical pack to prepare the Peruvian filing.",
+      directAnswer: "A Cusco retailer should approve a filled stock perfume and send the actual label artwork and planned net contents to the local notification team before printing.",
+      sections: [
+        ["Use the physical pack to prepare the Peruvian filing", "DIGEMID’s procedure lists formula and artwork details and may require a manufacturer declaration for contract manufacture. Set who supplies these records and who checks revisions to scent or presentation. Ask the printer and filler to break out their minimums and price one replacement run."],
+      ],
+      nextSteps: ["Send the stock fragrance, packaging proof, print quantities and first-order size."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Peru",
+      summary: "Tie the factory agreement to the product records.",
+      directAnswer: "A Peru brand should negotiate formula access and pilot approval before selecting domestic filling or a finished perfume import for the first production run.",
+      sections: [
+        ["Tie the factory agreement to the product records", "DIGEMID lists finished-product specifications and formulation information among notification requirements. Specify who supplies the records, where filling takes place and who authorizes changes. Test the pilot with the production sprayer and retain a lot-coded sample to compare with the first shipment."],
+      ],
+      nextSteps: ["Send the development brief, filling site, pilot criteria and documentation responsibilities."],
+    },
+  ]),
 ];
