@@ -1434,4 +1434,80 @@ export const internationalFragranceSourcingArticles = [
       nextSteps: ["Send the development brief, filling site, release criteria and responsible local operator."],
     },
   ]),
+  ...guides("costa-rica", ["COSTA_RICA_MOH_COSMETICS", "CR_MOH_COSMETIC_REGISTRATION"], [
+    {
+      title: "How to source fragrance oil concentrates in Costa Rica",
+      summary: "Compare the trial against the bulk delivery.",
+      directAnswer: "A San José blender should trial a coded concentrate in the intended perfume base before asking for a production quote by net kilogram.",
+      sections: [
+        ["Compare the trial against the bulk delivery", "Record the dosage and trial lot, and ask for density if the trial and bulk quotes use different units. Compare delivery to the blending site, including any brokerage, handling and repacking. Have the importer check the raw concentrate’s description separately from Costa Rica’s finished-cosmetic registration process."],
+      ],
+      nextSteps: ["Send the intended application, approved trial code, net bulk weight and delivery address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Costa Rica",
+      summary: "Verify the Costa Rican retail presentation.",
+      directAnswer: "A Heredia wholesaler should match barcode, net fill and concentration before comparing domestic stock with imported cartons.",
+      sections: [
+        ["Verify the Costa Rican retail presentation", "Ask for photographs of the actual retail pack, upstream invoices and lot information. The Ministry of Health describes a virtual cosmetic registration process. Ask the local operator to confirm the status and applicability of the registration for the exact presentation. Compare delivered cost per sealed saleable bottle and itemize testers separately."],
+      ],
+      nextSteps: ["Send exact retail barcodes, sealed counts and the destination warehouse."],
+    },
+    {
+      title: "White-label perfume sourcing in Costa Rica",
+      summary: "Approve a filled sample before ordering printed packs.",
+      directAnswer: "An Alajuela brand can choose an existing fragrance in a stock atomizer and compare an applied label with a custom carton.",
+      sections: [
+        ["Approve a filled sample before ordering printed packs", "Ask for a filled proof with the final artwork and intended retail name. Have the Costa Rican operator identify the records it needs for registration before print. Quote the label minimum, carton minimum and a single-scent reorder separately, and decide who pays for revisions if the supplier changes the stock fragrance."],
+      ],
+      nextSteps: ["Send the stock scent, finished pack proof and first and repeat quantities."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Costa Rica",
+      summary: "Price formula development separately from filling.",
+      directAnswer: "A Costa Rican brand commissioning a signature spray can compare local filling and an imported finished run using identical pilot acceptance criteria.",
+      sections: [
+        ["Price formula development separately from filling", "Identify the formulation and filling sites, who controls the final formula and who receives supporting records for the local cosmetic procedure. Test the pilot with the production sprayer and retain an approved sample. Require advance approval for changes to ingredients, packaging or factory before the first commercial release."],
+      ],
+      nextSteps: ["Send the development brief, proposed filling site, pilot criteria and local documentation responsibilities."],
+    },
+  ]),
+  ...guides("panama", ["PANAMA_MINSA_COSMETICS", "PA_DNFD_SANITARY_REGISTRATION"], [
+    {
+      title: "How to source fragrance oil concentrates in Panama",
+      summary: "Ask for a quote to the actual blending site.",
+      directAnswer: "A Panama City formulator should request a coded oil trial and price the matching production pack by net weight at the final workshop.",
+      sections: [
+        ["Ask for a quote to the actual blending site", "Record the dose, carrier base and lot used in the evaluation. Ask whether the quoted delivery ends at a Colón forwarder or includes onward freight. Give the broker the concentrate’s intended use and technical description, and separately assess any finished retail perfume under the applicable Panama procedure."],
+      ],
+      nextSteps: ["Send the intended application, approved trial code, net bulk weight and delivery address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Panama",
+      summary: "Distinguish domestic resale and onward trade before ordering.",
+      directAnswer: "A Colón buyer can request the same boxed EAN, concentration and fill for domestic resale and a separate quote for onward distribution.",
+      sections: [
+        ["Distinguish domestic resale and onward trade before ordering", "Ask for lot evidence, supply-chain invoices and sealed unit counts. Have the local operator check the DNFD registration pathway for units sold in Panama and confirm the destination requirements for onward trade separately. Compare landed cost per saleable bottle at the actual receiving point and agree on rejected-case credits."],
+      ],
+      nextSteps: ["Send exact retail barcodes, sealed counts and the destination warehouse."],
+    },
+    {
+      title: "White-label perfume sourcing in Panama",
+      summary: "Check the hotel’s retail pack before printing.",
+      directAnswer: "A Panama City hotel can select a ready-made scent and price the same stock spray with an applied label and an optional branded carton.",
+      sections: [
+        ["Check the hotel’s retail pack before printing", "Ask for the brand and product name on a filled proof. Give the local reviewer the artwork, formula reference and manufacturer identity early enough to confirm the applicable product procedure. Price decoration by design and estimate the cost to replenish a single scent without committing to another full print run."],
+      ],
+      nextSteps: ["Send the stock scent, finished pack proof and first and repeat quantities."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Panama",
+      summary: "Put factory records and first-lot release into the contract.",
+      directAnswer: "A Panamanian brand can compare local filling and overseas boxed production by requesting the same formula brief, pilot pack and acceptance tests.",
+      sections: [
+        ["Put factory records and first-lot release into the contract", "Record which site blends and fills, who can reproduce the approved formula and who provides the documents needed by the local operator for DNFD review. Distinguish the first Panama retail release from any proposed re-export route. Set dates for the pilot, batch traceability and approval of formula or component changes."],
+      ],
+      nextSteps: ["Send the development brief, proposed filling site, pilot criteria and local documentation responsibilities."],
+    },
+  ]),
 ];

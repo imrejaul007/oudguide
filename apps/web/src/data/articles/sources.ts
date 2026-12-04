@@ -40,6 +40,24 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     kind: 'regulatory',
   },
   ...uaeFragranceSources,
+  "CR_MOH_COSMETIC_REGISTRATION": {
+    "id": "CR_MOH_COSMETIC_REGISTRATION",
+    "label": "Cosmetic product registration",
+    "publisher": "Costa Rica Ministry of Health",
+    "url": "https://www.ministeriodesalud.go.cr/index.php/tramites/empresas?catid=34&id=157&view=article",
+    "retrievedOn": "2026-12-05",
+    "scope": "Describes the virtual cosmetic registration procedure. It does not verify an individual product or shipment.",
+    "kind": "regulatory"
+  },
+  "PA_DNFD_SANITARY_REGISTRATION": {
+    "id": "PA_DNFD_SANITARY_REGISTRATION",
+    "label": "Sanitary registration",
+    "publisher": "Panama National Directorate of Pharmacy and Drugs",
+    "url": "https://dnfd.minsa.gob.pa/registro-sanitario",
+    "retrievedOn": "2026-12-05",
+    "scope": "Identifies the department and registration resources for cosmetics. It does not verify an individual product or shipment.",
+    "kind": "regulatory"
+  },
   "UY_MSP_COSMETICS_SECTOR": {
     "id": "UY_MSP_COSMETICS_SECTOR",
     "label": "Cosmetics sector procedures",
