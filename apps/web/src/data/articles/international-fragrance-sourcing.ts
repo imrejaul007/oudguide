@@ -1016,4 +1016,80 @@ export const internationalFragranceSourcingArticles = [
       nextSteps: ["Send the scent brief, filling site, pilot criteria and technical handover owner."],
     },
   ]),
+  ...guides("indonesia", ["INDONESIA_BPOM_COSMETIC_IMPORT", "ID_BPOM_NOTIFICATION_GUIDE"], [
+    {
+      title: "How to source fragrance oil concentrates in Indonesia",
+      summary: "Quote the exact concentrate used in your trial.",
+      directAnswer: "A Surabaya studio should test a coded concentrate in its intended base, then request a commercial quote for the same revision by net kilogram. Ask for density if the samples are sold by volume.",
+      sections: [
+        ["Quote the exact concentrate used in your trial", "Before comparing a domestic quote with imported supply, give the Indonesian importer the actual composition description, safety data and intended use. Keep that input assessment separate from BPOM notification of a finished personal perfume. Confirm whether the bulk lot matches the sample and whether freight reaches the blending site."],
+      ],
+      nextSteps: ["Send the end use, sample reference, net bulk quantity and blending-site address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Indonesia",
+      summary: "Verify the Indonesian pack and notification details.",
+      directAnswer: "A Jakarta reseller should compare the same boxed barcode, concentration, fill and count of sealed bottles. Ask the importer which notification covers the exact product offered for sale in Indonesia.",
+      sections: [
+        ["Verify the Indonesian pack and notification details", "BPOM’s notification guide describes applicant and product documentation. Match the locally marketed product and its recorded responsible business before accepting an overseas case. Separately request seller invoices and batch references for provenance. Compare delivered IDR per saleable bottle, with testers and damaged-unit terms itemized."],
+      ],
+      nextSteps: ["Send matching retail barcodes, sealed case quantities and receiving address."],
+    },
+    {
+      title: "White-label perfume sourcing in Indonesia",
+      summary: "Approve the finished presentation before ordering labels.",
+      directAnswer: "A Bandung label can select a ready-made scent and use stock glass, then compare applied labels and custom cartons at the same fragrance quantity.",
+      sections: [
+        ["Approve the finished presentation before ordering labels", "Ask the supplier for a filled proof with the exact product name and pack artwork. Agree who holds the Indonesian cosmetic notification and can obtain the supporting records. Price artwork and fragrance minimums separately, and document who updates the file if the manufacturer changes the base fragrance or factory."],
+      ],
+      nextSteps: ["Send the stock scent, pack configuration, artwork and planned first and repeat quantities."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Indonesia",
+      summary: "Record formula ownership and review the production route.",
+      directAnswer: "A Bali brand can price pilot development separately from filling, and compare an Indonesian contract manufacturer with a fully packaged import using the same acceptance criteria.",
+      sections: [
+        ["Record formula ownership and review the production route", "Confirm who owns or can reproduce the approved formula and who receives factory and formulation records for the Indonesian product file. Ask the operator to review the applicable BPOM process for each manufacturing route. Approve the pilot in the production atomizer, retain a coded sample and require approval of substitutions."],
+      ],
+      nextSteps: ["Send the formula brief, pilot criteria, factory location and destination."],
+    },
+  ]),
+  ...guides("vietnam", ["VIETNAM_COSMETIC_PROCLAMATION", "VN_DAV_COSMETICS_CONSOLIDATED"], [
+    {
+      title: "How to source fragrance oil concentrates in Vietnam",
+      summary: "Compare the trial to the commercial input.",
+      directAnswer: "A Ho Chi Minh City perfumer should compare concentrates in the intended base and request a bulk quote using the supplier’s exact trial reference and net weight.",
+      sections: [
+        ["Compare the trial to the commercial input", "Record the dose and retained sample so the commercial lot can be checked. Provide the importer with the input specification and application before requesting a landed VND comparison. Vietnam’s cosmetic management guidance addresses finished cosmetics, including proclamation and labelling. Have the importer assess the raw input separately."],
+      ],
+      nextSteps: ["Send the end use, sample reference, net bulk quantity and blending-site address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Vietnam",
+      summary: "Compare saleable cartons by the actual Vietnamese presentation.",
+      directAnswer: "A Hanoi buyer should match the product name, boxed EAN, concentration and sealed unit count before benchmarking local inventory against a proposed direct import.",
+      sections: [
+        ["Compare saleable cartons by the actual Vietnamese presentation", "Ask the Vietnamese operator which product proclamation applies and have it review the actual label and packaging. The consolidated Ministry of Health text covers proclamation, product information and labelling. Separately request chain-of-supply invoices and lot identifiers. Divide the delivered amount by the saleable bottle count, excluding testers."],
+      ],
+      nextSteps: ["Send matching retail barcodes, sealed case quantities and receiving address."],
+    },
+    {
+      title: "White-label perfume sourcing in Vietnam",
+      summary: "Review Vietnamese artwork on the filled stock pack.",
+      directAnswer: "A Da Nang retailer can test a ready-made scent in a standard bottle and price a printed carton separately from the scent, filling and label.",
+      sections: [
+        ["Review Vietnamese artwork on the filled stock pack", "Give the local party responsible for placing the perfume on the market the finished proof, formula reference and manufacturer identity. Ask it to confirm what local label information is required before approving print. Include the cost of replenishing one fragrance in the quote and agree who updates the pack and records when the stock formula changes."],
+      ],
+      nextSteps: ["Send the stock scent, pack configuration, artwork and planned first and repeat quantities."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Vietnam",
+      summary: "Connect the pilot to the product information file.",
+      directAnswer: "A Vietnamese brand should compare a locally filled pilot with a fully packaged overseas run before deciding who controls formulation, production and release of finished stock.",
+      sections: [
+        ["Connect the pilot to the product information file", "Set the scent and packaging criteria for the same pilot in both proposals. Agree who can reproduce the approved formula and provide the supporting material to the Vietnamese operator responsible for the product information file and proclamation. Set this handover before batch release and require written approval of factory, ingredient or sprayer changes."],
+      ],
+      nextSteps: ["Send the formula brief, pilot criteria, factory location and destination."],
+    },
+  ]),
 ];

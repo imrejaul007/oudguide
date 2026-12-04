@@ -40,6 +40,24 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     kind: 'regulatory',
   },
   ...uaeFragranceSources,
+  "ID_BPOM_NOTIFICATION_GUIDE": {
+    "id": "ID_BPOM_NOTIFICATION_GUIDE",
+    "label": "Technical guidance on cosmetic notification",
+    "publisher": "Indonesia Food and Drug Authority (BPOM)",
+    "url": "https://pmpuotskkos.pom.go.id/storage/informasipublik/Direktorat-PMPU-OTSKK-Juknis%20No%20Notifikasi%20Kosmetik.pdf",
+    "retrievedOn": "2026-12-04",
+    "scope": "Provides official cosmetic product documentation and market requirements. It does not establish the status of an individual formula or product.",
+    "kind": "regulatory"
+  },
+  "VN_DAV_COSMETICS_CONSOLIDATED": {
+    "id": "VN_DAV_COSMETICS_CONSOLIDATED",
+    "label": "Consolidated cosmetic management circular",
+    "publisher": "Drug Administration of Vietnam",
+    "url": "https://dav.gov.vn/upload_images/files/VBHN%20TT%2006%2029%2034%2009%20155%20ve%20quan%20ly%20my%20pham%2023_7_2025_signed.pdf",
+    "retrievedOn": "2026-12-04",
+    "scope": "Provides official cosmetic product documentation and market requirements. It does not establish the status of an individual formula or product.",
+    "kind": "regulatory"
+  },
   "MY_MOH_NOTIFIED_COSMETICS": {
     "id": "MY_MOH_NOTIFIED_COSMETICS",
     "label": "Notified cosmetic products dataset",
