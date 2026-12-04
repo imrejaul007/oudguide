@@ -1244,4 +1244,80 @@ export const internationalFragranceSourcingArticles = [
       nextSteps: ["Send the development brief, filling site, pilot criteria and documentation responsibilities."],
     },
   ]),
+  ...guides("ecuador", ["ECUADOR_ARCSA_COSMETICS", "EC_ARCSA_FOREIGN_COSMETICS"], [
+    {
+      title: "How to source fragrance oil concentrates in Ecuador",
+      summary: "Compare the concentrate at the approved dose.",
+      directAnswer: "A Quito formulator can compare trial oils in the final base and ask each vendor to quote the same approved revision by net kilogram.",
+      sections: [
+        ["Compare the concentrate at the approved dose", "When the trial is sold by millilitre, request density before comparing cost. Record the net quantity that can reach the lab, the lot and the agreed reorder sample. Ask the importer to assess the actual raw input separately from a finished perfume sold under Ecuador’s cosmetic notification procedures."],
+      ],
+      nextSteps: ["Send the application, trial code, net bulk quantity and delivery address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Ecuador",
+      summary: "Identify the Ecuadorian retail pack and notification pathway.",
+      directAnswer: "A Guayaquil buyer should match barcode, size, strength and boxed presentation before comparing local and foreign stock by sealed saleable quantity.",
+      sections: [
+        ["Identify the Ecuadorian retail pack and notification pathway", "Have the local operator identify whether the exact goods use ARCSA’s foreign-manufacture notification or a recognition pathway for an existing Andean notification. Request the supplier’s invoices and carton lot records separately as evidence of provenance. Quote delivery to the same warehouse and exclude testers from the saleable total."],
+      ],
+      nextSteps: ["Send retail identifiers, sealed unit counts and the receiving address."],
+    },
+    {
+      title: "White-label perfume sourcing in Ecuador",
+      summary: "Review the stock perfume in the actual decorated pack.",
+      directAnswer: "A Cuenca brand can approve a filled stock spray and its artwork before ordering labels or cartons, then price a single-scent repeat order.",
+      sections: [
+        ["Review the stock perfume in the actual decorated pack", "Give the Ecuadorian operator the formula reference, manufacturer and final pack proof before committing to print. Ask what records it needs under the chosen ARCSA procedure. Set separate minimums for scented fill, decoration and box production and define who reviews later changes."],
+      ],
+      nextSteps: ["Send the stock scent, filled pack proof, artwork count and reorder size."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Ecuador",
+      summary: "Link the first production lot to the approved formula.",
+      directAnswer: "An Ecuadorian brand commissioning a custom spray can compare a locally filled pilot with a fully packaged overseas offer using identical release criteria.",
+      sections: [
+        ["Link the first production lot to the approved formula", "Ask who can reproduce the concentrate and who provides supporting formula and factory records to the responsible local business. Keep the approved pump, fill, packing proof and formula revision on one pilot record. For the foreign-made option, agree the ARCSA file handover before dispatch."],
+      ],
+      nextSteps: ["Send the formula brief, filling site, release criteria and documentation responsibilities."],
+    },
+  ]),
+  ...guides("argentina", ["ARGENTINA_ANMAT_COSMETICS", "AR_ANMAT_COSMETICS_ESTABLISHMENT"], [
+    {
+      title: "How to source fragrance oil concentrates in Argentina",
+      summary: "Compare delivery to the blending site.",
+      directAnswer: "A Buenos Aires lab can trial a stocked compound against an overseas concentrate at the same dosage and quote the winning product by net mass.",
+      sections: [
+        ["Compare delivery to the blending site", "Keep the supplier reference, intended application and production lot in the trial record. Obtain current freight and brokerage terms to the actual workshop. Have the receiving business review the import classification and safety data for the concentrate separately from any finished perfume in the project."],
+      ],
+      nextSteps: ["Send the application, trial code, net bulk quantity and delivery address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Argentina",
+      summary: "Compare the boxed variants at the same warehouse.",
+      directAnswer: "A Rosario buyer replenishing a branded perfume should ask for the same retail variant and sealed unit count in both domestic and direct-import quotes.",
+      sections: [
+        ["Compare the boxed variants at the same warehouse", "Request box photographs, EAN, batch identifiers and distributor invoices. Ask the importer to confirm the relevant ANMAT pathway for the specific finished presentation before reserving the cartons. Compare cost per saleable bottle at one receiving address and record quote currency, validity and damaged-case terms."],
+      ],
+      nextSteps: ["Send retail identifiers, sealed unit counts and the receiving address."],
+    },
+    {
+      title: "White-label perfume sourcing in Argentina",
+      summary: "Approve Spanish-facing artwork against the stock pack.",
+      directAnswer: "A Córdoba brand can start with a ready-made fragrance in a stock bottle and compare a printed carton with an applied label on a filled proof.",
+      sections: [
+        ["Approve Spanish-facing artwork against the stock pack", "Get separate minimums for bottle, fragrance and decoration and ask whether one scent can be replenished independently. Give the local reviewer the exact scent reference, finished pack and factory identity. Confirm which Argentine business is responsible for the product and who signs off on print and revisions."],
+      ],
+      nextSteps: ["Send the stock scent, filled pack proof, artwork count and reorder size."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Argentina",
+      summary: "Check the local filler’s route before releasing the pilot.",
+      directAnswer: "A Mendoza brand should compare Argentine contract filling with an imported finished perfume using the same formula revision and filled pilot specification.",
+      sections: [
+        ["Check the local filler’s route before releasing the pilot", "Identify the establishment responsible for each activity and ask the local operator how ANMAT’s establishment procedures apply. Make formula rights, manufacturing site, batch release checks and technical handover explicit. Ask both bidders to retain a coded pilot and flag material or component changes before substitution."],
+      ],
+      nextSteps: ["Send the formula brief, filling site, release criteria and documentation responsibilities."],
+    },
+  ]),
 ];

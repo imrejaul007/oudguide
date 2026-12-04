@@ -40,6 +40,24 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     kind: 'regulatory',
   },
   ...uaeFragranceSources,
+  "EC_ARCSA_FOREIGN_COSMETICS": {
+    "id": "EC_ARCSA_FOREIGN_COSMETICS",
+    "label": "Mandatory notification for foreign-manufactured cosmetic products",
+    "publisher": "ARCSA",
+    "url": "https://www.controlsanitario.gob.ec/notificacion-sanitaria-obligatoria-de-productos-cosmeticos-fabricacion-extranjera/",
+    "retrievedOn": "2026-12-05",
+    "scope": "Describes the notification procedure for foreign-manufactured cosmetic products. It does not verify a specific product or establishment.",
+    "kind": "regulatory"
+  },
+  "AR_ANMAT_COSMETICS_ESTABLISHMENT": {
+    "id": "AR_ANMAT_COSMETICS_ESTABLISHMENT",
+    "label": "Establishment authorization declaration under Provision 7939/2025",
+    "publisher": "ANMAT",
+    "url": "https://www.argentina.gob.ar/node/492971",
+    "retrievedOn": "2026-12-05",
+    "scope": "Describes the establishment authorization declaration procedure. It does not verify a specific product or establishment.",
+    "kind": "regulatory"
+  },
   "CL_ISP_PERFUME_NOTIFICATION": {
     "id": "CL_ISP_PERFUME_NOTIFICATION",
     "label": "Perfume importer and notification FAQ",
