@@ -1320,4 +1320,118 @@ export const internationalFragranceSourcingArticles = [
       nextSteps: ["Send the formula brief, filling site, release criteria and documentation responsibilities."],
     },
   ]),
+  ...guides("bolivia", ["BOLIVIA_AGEMED_COSMETICS", "ANDEAN_COSMETICS_DECISION"], [
+    {
+      title: "How to source fragrance oil concentrates in Bolivia",
+      summary: "Compare the commercial pack at the blending site.",
+      directAnswer: "A Santa Cruz workshop should test concentrates in the intended base, then ask each supplier to quote the approved revision by net kilogram.",
+      sections: [
+        ["Compare the commercial pack at the blending site", "Request stock and paid freight to the final inland delivery point. Ask what reference identifies the trial lot and request density before converting a volume quote. Have the importer classify the actual ingredient and give the local finished-perfume operator a separate product brief for its notification review."],
+      ],
+      nextSteps: ["Send the application, trial reference, bulk net weight and delivery address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Bolivia",
+      summary: "Trace the saleable cases to their source.",
+      directAnswer: "A La Paz wholesaler should compare the same branded EAN, concentration and net fill across domestic inventory and an overseas offer.",
+      sections: [
+        ["Trace the saleable cases to their source", "Get actual box photos and invoice evidence. Ask the Bolivian operator to check the appropriate sanitary notification against the exact finished variant and intended sourcing route. Calculate the landed amount per intact, saleable bottle and separate testers and damaged boxes at receipt."],
+      ],
+      nextSteps: ["Send exact variant identifiers, sealed counts and final receiving address."],
+    },
+    {
+      title: "White-label perfume sourcing in Bolivia",
+      summary: "Set the label review before placing the print order.",
+      directAnswer: "A Cochabamba brand can trial a stock fragrance in a standard bottle and ask for separate minimums for the scent, applied label and decorated carton.",
+      sections: [
+        ["Set the label review before placing the print order", "Show the local operator the marketed name, formula reference and filled packaging proof so it can check the applicable notification and retail artwork. Have the factory price one repeat order and agree who pays for revisions and who keeps unused components."],
+      ],
+      nextSteps: ["Send the selected scent, artwork proof and first and repeat quantities."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Bolivia",
+      summary: "Assign the local and imported production tasks.",
+      directAnswer: "A Bolivian founder commissioning a custom spray should price formula development separately from filling and compare both quotes against the same pilot specification.",
+      sections: [
+        ["Assign the local and imported production tasks", "Record where blending, filling and packing happen. Agree who can reproduce the formula and which operator maintains the notification records and technical file. Require a retained sample using the production sprayer and written acceptance of any changes before the first lot is released."],
+      ],
+      nextSteps: ["Send the development brief, filling site, release criteria and responsible local operator."],
+    },
+  ]),
+  ...guides("uruguay", ["URUGUAY_MSP_COSMETICS", "UY_MSP_COSMETICS_SECTOR"], [
+    {
+      title: "How to source fragrance oil concentrates in Uruguay",
+      summary: "Price the dosage and delivery to the Montevideo lab.",
+      directAnswer: "A Montevideo fragrance maker should test a coded concentrate at the intended usage level, then compare the bulk quotes by usable net weight delivered.",
+      sections: [
+        ["Price the dosage and delivery to the Montevideo lab", "Ask the supplier for density, lot and application records so it can quote the same grade at production scale. Give the importer the intended use and technical description. If the project is for a finished retail perfume, ask the responsible business to evaluate that product against the MSP classification and sale-authorization guidance."],
+      ],
+      nextSteps: ["Send the application, trial reference, bulk net weight and delivery address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Uruguay",
+      summary: "Check which domestic or imported pack is being sold.",
+      directAnswer: "A Canelones distributor should match the retail variant and compare landed prices by its exact EAN, bottle size and number of saleable units.",
+      sections: [
+        ["Check which domestic or imported pack is being sold", "Ask who can substantiate the supply chain through invoices and batch identification. The MSP provides separate routes for cosmetics by grade. Have the Uruguayan operator verify the pathway and authorization details for the actual item, even if a domestic distributor already sells a similar fragrance."],
+      ],
+      nextSteps: ["Send exact variant identifiers, sealed counts and final receiving address."],
+    },
+    {
+      title: "White-label perfume sourcing in Uruguay",
+      summary: "Use one decorated proof for operations and product review.",
+      directAnswer: "A Punta del Este gifting team can price a stock spray in a short seasonal run and quote the optional printed carton separately.",
+      sections: [
+        ["Use one decorated proof for operations and product review", "Review the finished package and product identity with the Uruguayan importer or manufacturer before printing. Ask which MSP procedure applies, what records support the final presentation, and which MOQ applies to artwork, scent and pack. Negotiate an independent reorder minimum so one scent can be replenished."],
+      ],
+      nextSteps: ["Send the selected scent, artwork proof and first and repeat quantities."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Uruguay",
+      summary: "Agree the dossier handover for the approved pilot.",
+      directAnswer: "A Uruguay brand can compare a locally filled prototype and an imported boxed run by requiring the same format, fill and atomizer performance.",
+      sections: [
+        ["Agree the dossier handover for the approved pilot", "Identify the factory, importer or local manufacturer for each scenario and agree who supplies records for the applicable MSP route. Document formula access and reapproval after substitutions. Keep a retained pilot and set a date for technical handover before committing to commercial filling."],
+      ],
+      nextSteps: ["Send the development brief, filling site, release criteria and responsible local operator."],
+    },
+  ]),
+  ...guides("paraguay", ["PARAGUAY_DINAVISA_COSMETICS", "PY_DINAVISA_DECREE_2942"], [
+    {
+      title: "How to source fragrance oil concentrates in Paraguay",
+      summary: "Quote the input separately from any finished perfume.",
+      directAnswer: "An Asunción lab should retain a coded trial, record the approved dilution and confirm that the net-weight production pack matches the selected revision.",
+      sections: [
+        ["Quote the input separately from any finished perfume", "Ask the supplier about carrier acceptance, commercial packing and receiving costs to the final workshop. Give the importer the actual formula-input description. Ask it to review that input separately from any finished product subject to DINAVISA’s cosmetics and perfume framework."],
+      ],
+      nextSteps: ["Send the application, trial reference, bulk net weight and delivery address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Paraguay",
+      summary: "Check the destination-market pack before reselling border stock.",
+      directAnswer: "A Ciudad del Este buyer should compare sealed originals by EAN, size and concentration and confirm which finished presentation will actually be delivered.",
+      sections: [
+        ["Check the destination-market pack before reselling border stock", "Request traceable seller invoices and match each lot at receiving. Ask the Paraguayan business to verify the relevant DINAVISA grade and corresponding procedure for the exact item. Price the offer to the same local warehouse and keep testers outside the saleable-unit calculation."],
+      ],
+      nextSteps: ["Send exact variant identifiers, sealed counts and final receiving address."],
+    },
+    {
+      title: "White-label perfume sourcing in Paraguay",
+      summary: "Proof the branded bottle before printing cartons.",
+      directAnswer: "A Luque brand can test a stock perfume in a standard atomizer and ask the factory to separate component minimums from the fragrance minimum.",
+      sections: [
+        ["Proof the branded bottle before printing cartons", "Give the operator handling Paraguay’s cosmetic or perfume procedure the marketed name, formula reference and a filled proof. Decree 2942 distinguishes procedures by grade, so the operator should determine the exact path before final artwork approval. Ask for reorder pricing and component storage terms."],
+      ],
+      nextSteps: ["Send the selected scent, artwork proof and first and repeat quantities."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Paraguay",
+      summary: "Define the factory handover and the product holder.",
+      directAnswer: "A Paraguayan founder commissioning a signature fragrance can compare local filling with a factory-boxed import by requesting the same pilot and product records.",
+      sections: [
+        ["Define the factory handover and the product holder", "Set ownership and access rights to the formula, identify who handles the applicable DINAVISA process and require written notice when the manufacturer, formula or atomizer changes. Keep a retained pilot, component specifications and batch-release procedure together so the first commercial lot can be checked."],
+      ],
+      nextSteps: ["Send the development brief, filling site, release criteria and responsible local operator."],
+    },
+  ]),
 ];

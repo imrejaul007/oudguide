@@ -40,6 +40,24 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     kind: 'regulatory',
   },
   ...uaeFragranceSources,
+  "UY_MSP_COSMETICS_SECTOR": {
+    "id": "UY_MSP_COSMETICS_SECTOR",
+    "label": "Cosmetics sector procedures",
+    "publisher": "Uruguay Ministry of Public Health",
+    "url": "https://www.gub.uy/ministerio-salud-publica/evaluacion-sanitaria/alimentos/sector-cosmeticos",
+    "retrievedOn": "2026-12-05",
+    "scope": "Lists cosmetic registration procedures by grade. It does not verify an individual product or shipment.",
+    "kind": "regulatory"
+  },
+  "PY_DINAVISA_DECREE_2942": {
+    "id": "PY_DINAVISA_DECREE_2942",
+    "label": "Decree 2942/2024 on cosmetics and perfumes",
+    "publisher": "DINAVISA",
+    "url": "https://dinavisa.gov.py/wp-content/uploads/2025/08/DECRETO-2942-2024.pdf",
+    "retrievedOn": "2026-12-05",
+    "scope": "Describes the cosmetics and perfume framework and procedures by grade. It does not verify an individual product or shipment.",
+    "kind": "regulatory"
+  },
   "EC_ARCSA_FOREIGN_COSMETICS": {
     "id": "EC_ARCSA_FOREIGN_COSMETICS",
     "label": "Mandatory notification for foreign-manufactured cosmetic products",
