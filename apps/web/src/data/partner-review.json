@@ -1,0 +1,253 @@
+{
+  "source": "Aroma Souq",
+  "affiliated": true,
+  "reviewed": "2026-12-05",
+  "scope": "Public oud category links. Operator review only.",
+  "offers": [
+    {
+      "source": "https://aromasouq.shop/product/al-mutalib-royal-reserve-boya-fat-oud-oil",
+      "name": "Al Mutalib Royal Reserve Assam Boya Fat Oud Oil (Pure White Wood Aquilaria Distillate)",
+      "sku": "BOYA-RRES-MASTER",
+      "variant": "var-al-mutalib-royal-reserve-boya-fat-oud-oil-6ml",
+      "currency": "AED",
+      "listedPrice": 220,
+      "availability": "InStock",
+      "issues": [
+        "confirm_pack_and_channel"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/al-mutalib-white-boya-oud-fat",
+      "name": "Al Mutalib White Boya Oud Fat (Aquilaria Sapwood Waxy Distillate)",
+      "sku": "BOYA-WBF-MASTER",
+      "variant": "var-white-boya-3g",
+      "currency": "AED",
+      "listedPrice": 115,
+      "availability": "InStock",
+      "issues": [
+        "confirm_pack_and_channel"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/oudh-assam-pure-hindi-vintage",
+      "name": "Oudh Assam Pure Hindi Vintage Dehn al Oudh",
+      "sku": "ASM-HINDI-VINTAGE-001",
+      "variant": "var-oudh-assam-vintage-3ml",
+      "currency": "AED",
+      "listedPrice": 650,
+      "availability": "PreOrder",
+      "issues": [
+        "confirm_pack_and_channel",
+        "conflicting_stock",
+        "conflicting_size"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/nusantara-oudh-wild-maroke-ancient",
+      "name": "Nusantara Oudh Wild Maroke Ancient Sinking Agarwood Oil",
+      "sku": "NUSANTARA-OUD-001",
+      "variant": "",
+      "currency": "AED",
+      "listedPrice": 850,
+      "availability": "PreOrder",
+      "issues": [
+        "confirm_pack_and_channel"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/al-majlis-oud-sweet-trat-honey",
+      "name": "Al Majlis Oud Sweet Trat Golden Honey Dehn al Oudh",
+      "sku": "MAJLIS-OUD-001",
+      "variant": "",
+      "currency": "AED",
+      "listedPrice": 590,
+      "availability": "PreOrder",
+      "issues": [
+        "confirm_pack_and_channel"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/al-mutalib-royal-trat-dehn-al-oudh",
+      "name": "Al Mutalib Royal Trat Pure Dehn al Oudh",
+      "sku": "MUTALIB-OUD-001",
+      "variant": "var-c2ce5fd5ceb69abd",
+      "currency": "AED",
+      "listedPrice": 520,
+      "availability": "PreOrder",
+      "issues": [
+        "confirm_pack_and_channel",
+        "conflicting_stock"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/colaba-oud-wild-maroke-aged",
+      "name": "Colaba Oud Wild Maroke Dehn al Oudh (Aged 12 Years)",
+      "sku": "COLABA-OUD-001",
+      "variant": "var-406007dd13f23815",
+      "currency": "AED",
+      "listedPrice": 780,
+      "availability": "PreOrder",
+      "issues": [
+        "confirm_pack_and_channel",
+        "conflicting_stock"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/kannauj-heritage-al-mutalib-papua-new-guinea-boya-oud-oil",
+      "name": "Kannauj Heritage Papua New Guinea Boya Oud Oil (Papua New Guinea Reserve)",
+      "sku": "SKU-KH-C3C06191F322C0DB",
+      "variant": "var-kh-34aa20da921f59cc",
+      "currency": "AED",
+      "listedPrice": 3930,
+      "availability": "InStock",
+      "issues": [
+        "confirm_pack_and_channel"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/al-mutalib-papua-new-guinea-boya-oud-oil",
+      "name": "Papua New Guinea Boya Oud Oil",
+      "sku": "SKU-C9B5B960144C2157",
+      "variant": "var-ad1467b6462ee58c",
+      "currency": "AED",
+      "listedPrice": 3930,
+      "availability": "InStock",
+      "issues": [
+        "confirm_pack_and_channel"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/kannauj-heritage-al-mutalib-brunei-boya-oud-oil",
+      "name": "Kannauj Heritage Brunei Boya Oud Oil (Brunei Reserve)",
+      "sku": "SKU-KH-971667A74BA2BB08",
+      "variant": "var-kh-dfe44c218030969e",
+      "currency": "AED",
+      "listedPrice": 4725,
+      "availability": "InStock",
+      "issues": [
+        "confirm_pack_and_channel"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/al-mutalib-brunei-boya-oud-oil",
+      "name": "Brunei Boya Oud Oil",
+      "sku": "SKU-164260EB40E29391",
+      "variant": "var-bcd21ac6fe25f6cd",
+      "currency": "AED",
+      "listedPrice": 4725,
+      "availability": "InStock",
+      "issues": [
+        "confirm_pack_and_channel"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/al-mutalib-hainan-boya-oud-oil",
+      "name": "Hainan Boya Oud Oil",
+      "sku": "SKU-5F718961DAC2E881",
+      "variant": "var-0f19bfd1b451d61c",
+      "currency": "AED",
+      "listedPrice": 4725,
+      "availability": "InStock",
+      "issues": [
+        "confirm_pack_and_channel"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/kannauj-heritage-al-mutalib-hainan-boya-oud-oil",
+      "name": "Kannauj Heritage Hainan Boya Oud Oil (China Reserve)",
+      "sku": "SKU-KH-FD3B00622DF74067",
+      "variant": "var-kh-61518b6adde55c26",
+      "currency": "AED",
+      "listedPrice": 4725,
+      "availability": "InStock",
+      "issues": [
+        "confirm_pack_and_channel"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/kannauj-heritage-al-mutalib-laos-boya-oud-oil",
+      "name": "Kannauj Heritage Laos Boya Oud Oil (Laos Reserve)",
+      "sku": "SKU-KH-FA259A4CF200530E",
+      "variant": "var-kh-ab58ec5430551b88",
+      "currency": "AED",
+      "listedPrice": 4275,
+      "availability": "InStock",
+      "issues": [
+        "confirm_pack_and_channel"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/al-mutalib-laos-boya-oud-oil",
+      "name": "Laos Boya Oud Oil",
+      "sku": "SKU-72BF55181605A7C9",
+      "variant": "var-6097cf1084b593b5",
+      "currency": "AED",
+      "listedPrice": 4275,
+      "availability": "InStock",
+      "issues": [
+        "confirm_pack_and_channel"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/kannauj-heritage-al-mutalib-vietnam-boya-oud-oil",
+      "name": "Kannauj Heritage Vietnam Boya Oud Oil (Vietnam Reserve)",
+      "sku": "SKU-KH-6C63E349A5E12F9A",
+      "variant": "var-kh-d88bfdf059467ae1",
+      "currency": "AED",
+      "listedPrice": 4275,
+      "availability": "InStock",
+      "issues": [
+        "confirm_pack_and_channel"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/al-mutalib-vietnam-boya-oud-oil",
+      "name": "Vietnam Boya Oud Oil",
+      "sku": "SKU-90A85A7B15068D2F",
+      "variant": "var-f0933fb5b9bd3a3e",
+      "currency": "AED",
+      "listedPrice": 4275,
+      "availability": "InStock",
+      "issues": [
+        "confirm_pack_and_channel"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/kannauj-heritage-mindanao-reserves-philippines-boya-oud-oil",
+      "name": "Kannauj Heritage Philippines Boya Oud Oil (Philippines Reserve)",
+      "sku": "SKU-KH-CB24917B8E8274AB",
+      "variant": "var-kh-c2d00fe2f402b74d",
+      "currency": "AED",
+      "listedPrice": 4725,
+      "availability": "InStock",
+      "issues": [
+        "confirm_pack_and_channel"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/mindanao-reserves-philippines-boya-oud-oil",
+      "name": "Philippines Boya Oud Oil",
+      "sku": "SKU-8BD5DE0B42464E8D",
+      "variant": "var-86316edc6552f2e4",
+      "currency": "AED",
+      "listedPrice": 4725,
+      "availability": "InStock",
+      "issues": [
+        "confirm_pack_and_channel"
+      ]
+    },
+    {
+      "source": "https://aromasouq.shop/product/kachin-reserves-kachin-boya-oud-oil",
+      "name": "Kachin Boya Oud Oil",
+      "sku": "SKU-9991BC6C8B4959E7",
+      "variant": "var-3fd105a1fc1ecc74",
+      "currency": "AED",
+      "listedPrice": 4725,
+      "availability": "InStock",
+      "issues": [
+        "confirm_pack_and_channel"
+      ]
+    }
+  ],
+  "failed": []
+}

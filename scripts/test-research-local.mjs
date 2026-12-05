@@ -65,3 +65,22 @@ assert.ok((await page.text()).includes(candidates[0].name));
 console.log(
   'Research access, evidence, conflict, history and public isolation passed.',
 );
+for (const locale of ['en', 'ar']) {
+  for (const suffix of ['', '/inquiries']) {
+    const url = base + '/' + locale + '/admin' + suffix;
+    const anonymous = await fetch(url, { redirect: 'manual' });
+    assert.ok([302, 303, 307, 308, 401, 403].includes(anonymous.status));
+    const res = await fetch(url, { headers });
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(!html.includes(notes));
+    assert.ok(!html.includes('inq_assamm_wood_01'));
+    assert.ok(!html.includes('dispatch-form'));
+    assert.ok(!html.includes('Database totals unavailable'));
+    assert.ok(!html.includes('Queue unavailable'));
+    assert.ok(
+      html.includes(suffix ? 'BOYA-RRES-MASTER' : '/admin/suppliers/research'),
+    );
+  }
+}
+console.log('Protected dashboard and partner review passed in both languages.');

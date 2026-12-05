@@ -1,156 +1,113 @@
-import { ShieldCheck, ArrowLeft } from 'lucide-react';
+import candidates from '@/data/supplier-candidates.json';
 import Link from 'next/link';
-import { domain } from '@/lib/data';
-import { AdminTabs } from '@/components/admin/admin-tabs';
-import { AdminDashboard } from '@/components/admin/admin-dashboard';
 import { requireOperatorPage } from '@/lib/operator-auth';
-
-export default async function AdminPage({
+import { operations } from '@/lib/operations';
+import { directoryCounts } from '@/lib/data';
+export const dynamic = 'force-dynamic';
+export const metadata = {
+  title: 'Operator workspace | Oud Guide',
+  robots: { index: false, follow: false },
+};
+export default async function Admin({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
   await requireOperatorPage(locale);
-  const isAr = locale === 'ar';
-
-  const businesses = domain.listBusinesses();
-  const outbox = domain.getOutbox();
-
-  const claims = businesses.map((b: any) => ({
-    id: b.id,
-    slug: b.slug,
-    name: b.name,
-    category: b.category ?? null,
-    city: b.city ?? null,
-    country_name: b.country_name ?? null,
-    is_claimed: !!b.is_claimed,
-    has_active_membership: !!b.has_active_membership,
-    contact_unlocked: !!b.contact_unlocked,
-    established_year: b.established_year ?? null,
-  }));
-
-  const memberships = businesses.map((b: any) => ({
-    id: b.id,
-    slug: b.slug,
-    name: b.name,
-    country_name: b.country_name ?? null,
-    has_active_membership: !!b.has_active_membership,
-    contact_unlocked: !!b.contact_unlocked,
-  }));
-
-  // Pending work surfaces as an explicit call-out, mirroring IndexOrbit's
-  // "Pending Actions" card which only renders when there is something to do.
-  const unclaimed = businesses.filter((b: any) => !b.is_claimed).length;
-  const pendingActions = [
-    {
-      label: 'unclaimed profiles awaiting a claim decision',
-      labelAr: 'ملفات غير موثّقة تنتظر قرار التوثيق',
-      count: unclaimed,
-      href: `/${locale}/admin`,
-    },
-    {
-      label: 'introduction releases in the dispatch outbox',
-      labelAr: 'إصدارات تعريف في طابور الإرسال',
-      count: outbox.length,
-      href: `/${locale}/admin/inquiries`,
-    },
-  ].filter((a) => a.count > 0);
-
-  const recentProducers = businesses.map((b: any) => ({
-    id: b.id,
-    name: b.name,
-    slug: b.slug,
-    country_name: b.country_name ?? null,
-    is_claimed: !!b.is_claimed,
-    contact_unlocked: !!b.contact_unlocked,
-  }));
-
+  const t = (e: string, a: string) => (locale === 'ar' ? a : e),
+    s = await operations();
+  const cards = [
+    ['leads', t('Open wholesale leads', 'طلبات الجملة المفتوحة'), s?.leads],
+    [
+      'reviews',
+      t('Private requests awaiting review', 'الطلبات الخاصة بانتظار المراجعة'),
+      s?.reviews,
+    ],
+    [
+      'suppliers',
+      t('Pending supplier accounts', 'حسابات الموردين المعلّقة'),
+      s?.accounts,
+    ],
+    [
+      'suppliers',
+      t('Pending product listings', 'المنتجات بانتظار المراجعة'),
+      s?.listings,
+    ],
+    [
+      'suppliers/research',
+      t('Supplier reviews due', 'مراجعات الموردين المستحقة'),
+      s?.overdue,
+    ],
+    [
+      'suppliers/research',
+      t('Ready for editorial decision', 'جاهز للقرار التحريري'),
+      s?.ready,
+    ],
+    [
+      'reviews',
+      t(
+        'Community publications within retention',
+        'مشاركات منشورة ضمن مدة الاحتفاظ',
+      ),
+      s?.published,
+    ],
+    [
+      'inquiries',
+      t('Failed or interrupted jobs', 'مهام فشلت أو توقفت'),
+      s ? (s.queue?.failed ?? 0) + (s.queue?.interrupted ?? 0) : null,
+    ],
+  ] as const;
   return (
-    <div className="section">
-      <div className="container" style={{ maxWidth: 1080 }}>
-        {/* HERO */}
-        <section className="masthead">
-          <div className="masthead-inner">
-            <div className="hero-tag">
-              <ShieldCheck size={13} />
-              <span>{isAr ? 'مساحة المشغّل' : 'Operator Workspace'}</span>
-            </div>
-            <h1>
-              {isAr ? 'لوحة إدارة دليل العود' : 'OudGuide Operator Dashboard'}
-              <span className="accent">{isAr ? 'التوثيق · العضويات · الطلبات' : 'Claims · Memberships · Inquiries'}</span>
-            </h1>
-            <p className="hero-lead">
-              {isAr
-                ? 'مساحة المشغّل لمراجعة طلبات التوثيق، وإدارة العضويات السنوية، ومراجعة طلبات التوريد الصادرة. كل عمليات التعديل تستدعي سياسة الإفراج الفاشلة-الإغلاق نفسها المستخدمة في الإنتاج.'
-                : 'The operator workspace for reviewing ownership claims, managing annual memberships, and auditing outbound sourcing inquiries. Every mutation calls the same fail-closed lead policy used in production.'}
-            </p>
-            <div style={{ marginTop: 20 }}>
-              <Link href={`/${locale}/admin/inquiries`} className="btn btn-outline btn-sm">
-                <ArrowLeft size={14} />
-                {isAr ? '← لوحة الطلبات' : '← Inquiries dashboard'}
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <div style={{ marginTop: 40 }}>
-          <AdminDashboard
-            locale={locale}
-            isAr={isAr}
-            stats={[
-              {
-                key: 'producers',
-                label: 'Registered producers',
-                labelAr: 'منتجون مسجلون',
-                value: businesses.length,
-                icon: 'building',
-                href: `/${locale}/directory`,
-                tone: 'green',
-              },
-              {
-                key: 'claimed',
-                label: 'Claimed profiles',
-                labelAr: 'ملفات موثّقة',
-                value: businesses.filter((b: any) => b.is_claimed).length,
-                icon: 'shield',
-                href: `/${locale}/admin`,
-                tone: 'green',
-              },
-              {
-                key: 'members',
-                label: 'Annual members',
-                labelAr: 'أعضاء سنويون',
-                value: businesses.filter((b: any) => b.has_active_membership).length,
-                icon: 'users',
-                href: `/${locale}/admin`,
-                tone: 'brass',
-              },
-              {
-                key: 'contacts',
-                label: 'Contact records unlocked',
-                labelAr: 'سجلات اتصال مفتوحة',
-                value: businesses.filter((b: any) => b.contact_unlocked).length,
-                icon: 'file',
-                href: `/${locale}/admin`,
-                tone: 'neutral',
-              },
-            ]}
-            pendingActions={pendingActions}
-            recentProducers={recentProducers}
-          />
-
-          <div style={{ marginTop: 40 }}>
-            <AdminTabs
-              locale={locale}
-              claims={claims}
-              memberships={memberships}
-              inquiryCount={outbox.length}
-              isAr={isAr}
-            />
-          </div>
+    <main className="container">
+      <div className="og-work">
+        <h1>{t('Operator workspace', 'مساحة المشغّل')}</h1>
+        <p>
+          {t('Directory profiles', 'ملفات الدليل')} {directoryCounts.published}{' '}
+          · {t('Research candidates', 'مرشحون للبحث')} {candidates.length}
+        </p>
+        {!s && (
+          <p role="alert">
+            {t(
+              'Database totals unavailable. Check connectivity and migrations through 008.',
+              'تعذّر عرض الأعداد. تحقق من الاتصال وتحديث قاعدة البيانات حتى الإصدار ٠٠٨.',
+            )}
+          </p>
+        )}
+        {s?.expired > 0 && (
+          <p role="alert">
+            {t(
+              'Expired intake records awaiting retention cleanup',
+              'سجلات منتهية بانتظار الحذف وفق سياسة الاحتفاظ',
+            )}{' '}
+            {s.expired}
+          </p>
+        )}
+        <div className="og-grid">
+          {cards.map(([href, title, count]) => (
+            <Link
+              className="og-panel"
+              key={title}
+              href={'/' + locale + '/admin/' + href}
+            >
+              <strong style={{ fontSize: '2rem' }}>{count ?? '—'}</strong>
+              <h2>{title}</h2>
+            </Link>
+          ))}
         </div>
+        <p>
+          {t(
+            'Counts refresh when you reload. Review ownership evidence before changing a public listing. Research decisions do not publish profiles or release contacts.',
+            'تتحدث الأعداد عند إعادة تحميل الصفحة. راجع إثبات الملكية قبل تعديل الملف العام. قرارات البحث لا تنشر الملفات ولا تكشف بيانات التواصل.',
+          )}
+        </p>
+        <Link className="og-action" href={'/' + locale + '/admin/inquiries'}>
+          {t(
+            'Delivery queue and partner prices',
+            'طابور الإرسال وأسعار الشريك',
+          )}
+        </Link>
       </div>
-    </div>
+    </main>
   );
 }

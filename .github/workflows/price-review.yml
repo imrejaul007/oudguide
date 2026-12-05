@@ -24,12 +24,17 @@ jobs:
           node-version: 24
       - name: Collect public offers for editorial review
         run: node scripts/collect-uae-prices.mjs > review.json
+      - name: Collect affiliated listings separately
+        if: always()
+        run: node scripts/collect-aroma-souq.mjs > partner-review.json
       - name: Preserve proposals and any manual checks
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: uae-listing-review
-          path: review.json
+          path: |
+            review.json
+            partner-review.json
           if-no-files-found: error
           retention-days: 21
       - name: Check coverage
