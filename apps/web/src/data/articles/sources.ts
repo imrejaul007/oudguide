@@ -2029,6 +2029,18 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     kind: 'regulatory',
   },
 
+  NIST_WEIGHT_TABLES: {
+    id: 'NIST_WEIGHT_TABLES',
+    label: 'Handbook 44, Appendix C, General Tables of Units of Measurement',
+    labelAr: 'جداول وحدات القياس في الملحق ج من الدليل ٤٤',
+    url: 'https://www.nist.gov/system/files/documents/2024/01/14/NIST%20HB%2044%202024%20Appendix%20C%20General%20Tables%20of%20Units%20of%20Measurement.pdf',
+    publisher: 'National Institute of Standards and Technology',
+    publisherAr: 'المعهد الوطني الأمريكي للمعايير والتقنية',
+    retrievedOn: '2026-12-05',
+    scope: 'The ordinary ounce conversion uses 28.349523125 grams. The calculator separately assumes 11.6638 grams per tola. The table does not establish the net fill of a particular bottle.',
+    scopeAr: 'نعتمد ٢٨٫٣٤٩٥٢٣١٢٥ غراماً للأونصة العادية. وتفترض الحاسبة على حدة ١١٫٦٦٣٨ غراماً للتولة. ولا يثبت الجدول وزن الدهن الصافي في عبوة محددة.',
+    kind: 'regulatory',
+  },
   FAOLEX: {
     id: 'FAOLEX',
     label: 'FAOLEX — the FAO legal and policy database',

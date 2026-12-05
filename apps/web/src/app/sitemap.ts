@@ -1,3 +1,4 @@
+import { answerUpdated } from '../lib/search-copy.ts';
 import { SITE_URL } from '@/lib/metadata';
 import { MetadataRoute } from 'next';
 import { publishableBusinesses, seed } from '@/lib/data';
@@ -145,7 +146,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const businesses = publishableBusinesses.filter((business) => business.publishable && business.isDirectoryRecord);
   for (const locale of locales) {
     for (const article of articles) {
-      if (isIndexableInLocale(article, locale)) push(articlePath(locale, article.slug), article.reviewedOn);
+      if (isIndexableInLocale(article, locale)) push(articlePath(locale, article.slug), answerUpdated(article.slug) ?? article.reviewedOn);
     }
     for (const business of businesses) {
       push(`/${locale}/directory/${business.slug}`);
@@ -153,6 +154,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
+  const included = new Set(urls.map(row => row.url));
+  for (const row of urls) {
+    const path = new URL(row.url).pathname;
+    if (!/^\/(en|ar)(?:\/|$)/.test(path)) continue;
+    const en = SITE_URL + '/en' + path.slice(3);
+    const ar = SITE_URL + '/ar' + path.slice(3);
+    if (included.has(en) && included.has(ar)) {
+      row.alternates = { languages: { en, ar, 'x-default': en } };
+    }
+  }
   return urls;
 }
 

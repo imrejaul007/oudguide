@@ -40,6 +40,23 @@ function inspect(path, html) {
   }
 }
 const sitemapUrls = new Set(urls);
+const xmlLanguages = new Map();
+for (const [,block] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const url = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
+  xmlLanguages.set(url,languageLinks(block.replaceAll('<xhtml:link','<link')));
+}
+for (const locale of ['en','ar']) {
+  const res = await fetch(base+'/data/answers-'+locale+'.json',{redirect:'manual'});
+  if (!res.ok || !res.headers.get('x-robots-tag')?.includes('noindex'))
+    throw Error('Invalid answer feed response for '+locale+' '+res.status);
+  const feed = await res.json();
+  if (feed.language!==locale || !feed.count || feed.count!==feed.answers.length)
+    throw Error('Invalid feed count or language');
+  for (const row of feed.answers) {
+    if (!sitemapUrls.has(row.url) || (row.alternate && !sitemapUrls.has(row.alternate)))
+      throw Error('Unlisted answer or translation '+row.url);
+  }
+}
 let i = 0;
 async function worker() {
   while (i < urls.length) {
@@ -53,7 +70,9 @@ async function worker() {
       const html = await r.text(),
         errors = [];
       const expected = expectedLanguageLinks(canonical, sitemapUrls);
-      if (expected && !isDeepStrictEqual(languageLinks(html), expected))
+      if (!isDeepStrictEqual(xmlLanguages.get(canonical),expected ?? {}))
+        errors.push('incorrect XML hreflang');
+      if (!isDeepStrictEqual(languageLinks(html), expected ?? {}))
         errors.push('incorrect hreflang');
       if (/noindex/i.test(r.headers.get('x-robots-tag') ?? ''))
         errors.push('noindex header');

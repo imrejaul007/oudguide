@@ -149,6 +149,9 @@ export default async function GuidesIndexPage({
           </div>
         </section>
 
+        <p><a href={`/data/answers-${locale}.json`} type="application/json">
+          {isAr ? 'الإجابات العربية ومصادرها بصيغة JSON' : 'English answers and their sources (JSON)'}
+        </a></p>
         {/* RECENTLY REVIEWED */}
         <section style={{ marginTop: 40, marginBottom: 48 }}>
           <div className="row-between" style={{ marginBottom: 18 }}>

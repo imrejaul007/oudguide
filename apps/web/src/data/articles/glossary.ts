@@ -116,7 +116,7 @@ export const glossaryArticles: Article[] = [
   glossaryEntry({
     slug: 'glossary/tola',
     title: 'Tola',
-    titleAr: 'تولا',
+    titleAr: 'تولة العود (تولا)',
     summary: 'The weight unit in the oud trade, and why the unit itself is worth confirming.',
     summaryAr: 'وحدة الوزن في تجارة العود، ولماذا يستحق إما الوحدة نفسها التأكيد.',
     directAnswer:
@@ -136,7 +136,7 @@ export const glossaryArticles: Article[] = [
       { slug: 'buying/comparing-oud-oil-offers', label: 'Comparing oud oil offers' },
       { slug: 'glossary/dehn-al-oud', label: 'Dehn Al Oud' },
     ],
-    sourceIds: ['FAOLEX', 'CITES_APPENDICES', 'AGARWOOD_REVIEW_2014'],
+    sourceIds: ['NIST_WEIGHT_TABLES', 'FAOLEX', 'CITES_APPENDICES', 'AGARWOOD_REVIEW_2014'],
   }),
 
   glossaryEntry({
@@ -194,7 +194,7 @@ export const glossaryArticles: Article[] = [
   glossaryEntry({
     slug: 'glossary/gaharu',
     title: 'Gaharu',
-    titleAr: 'gaharu',
+    titleAr: 'غاهارو',
     summary: 'The Malay and Indonesian word for agarwood, and what the Indonesian trade uses it for.',
     summaryAr: 'الكلمة الملايوية والإندونيسية للعود، وما تستعملها التجارة الإندونيسية له.',
     directAnswer:

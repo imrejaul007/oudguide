@@ -40,8 +40,8 @@ describe('Article JSON-LD', () => {
 
     assert.equal(schema.headline, article.title);
     assert.equal(schema.description, article.summary);
-    assert.equal(schema.datePublished, article.reviewedOn);
-    assert.equal(schema.dateModified, article.reviewedOn);
+    assert.equal(schema.datePublished, undefined);
+    assert.equal(schema.dateModified, undefined);
     // Author is the confirmed named reviewer registered in REVIEWER_REGISTER
     assert.equal((schema.author as any)['@type'], 'Person');
     assert.equal((schema.author as any).name, 'Rejaul Karim');
@@ -68,7 +68,7 @@ describe('Article JSON-LD', () => {
     // A schema that claimed a more recent modification than the page
     // shows would be the same defect the audit found in the copy.
     assert.equal(schema.dateModified, schema.datePublished);
-    assert.equal(schema.dateModified, article.reviewedOn);
+    assert.equal(schema.mainEntityOfPage.lastReviewed, article.reviewedOn);
   });
 
   test('the citations come from the source registry, with the scope-bearing fields', () => {

@@ -1,6 +1,7 @@
+import { answerUpdated } from './search-copy.ts';
 import type { Article } from '../data/articles/types.ts';
 import { resolveSources } from '../data/articles/sources.ts';
-import { articleBreadcrumbs, articleSummary, articleTitle } from './articles.ts';
+import { articleDirectAnswer, articleBreadcrumbs, articleSummary, articleTitle } from './articles.ts';
 import {
   REVIEWER_REGISTER,
   articleSchemaAuthor,
@@ -148,10 +149,7 @@ export interface JsonLdOptions {
 /**
  * The Article schema for a reviewed guide.
  *
- * `datePublished` and `dateModified` are both the review date. The page
- * has one date on it — the date the content was reviewed — and a schema
- * that claims a more recent modification than the page shows would be
- * the same class of defect the audit found in the copy.
+ * Review, publication and revision are separate events.
  */
 function articleSchema(
   options: JsonLdOptions,
@@ -195,8 +193,10 @@ function articleSchema(
     headline,
     description: articleSummary(article, language),
     inLanguage: language === 'ar' ? 'ar' : 'en',
-    datePublished: article.reviewedOn,
-    dateModified: article.reviewedOn,
+    '@id': siteUrl + options.path + '#article',
+    url: siteUrl + options.path,
+    abstract: articleDirectAnswer(article, language),
+    ...(answerUpdated(article.slug) ? { dateModified: answerUpdated(article.slug) } : {}),
     author,
     publisher: {
       '@type': 'Organization',
@@ -209,10 +209,10 @@ function articleSchema(
      * content and no address for it; the canonical the page itself
      * declares, so the two cannot drift.
      */
-    mainEntityOfPage: { '@type': 'WebPage', url: `${siteUrl}${options.path}` },
+    mainEntityOfPage: { '@type': 'WebPage', lastReviewed: article.reviewedOn, url: `${siteUrl}${options.path}` },
     citation: sources.map((source) => ({
       '@type': 'CreativeWork',
-      name: source.label,
+      name: (language === 'ar' && source.labelAr) || source.label,
       url: source.url,
       dateAccessed: source.retrievedOn,
     })),

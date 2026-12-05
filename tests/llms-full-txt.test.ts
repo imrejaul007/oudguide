@@ -52,8 +52,8 @@ describe('The served document is machine-readable', () => {
     const text = await servedBody();
     assert.ok(text.startsWith('# OudGuide'), 'must open with the H1');
     assert.ok(
-      /independent reference/i.test(text),
-      'the description must place the site'
+      text.includes('/en/about/ownership') && text.includes('/data/answers-ar.json') && text.includes('/data/answers-en.json'),
+      'the map must disclose ownership and link both answer feeds'
     );
     assert.ok(
       /direct answer/i.test(text),

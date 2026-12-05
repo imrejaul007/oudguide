@@ -1,3 +1,4 @@
+import { AnswerContext } from '@/components/answer-context';
 import { internationalFragranceSourcingArticles } from '@/data/articles/international-fragrance-sourcing';
 import { gccFragranceSourcingArticles } from '@/data/articles/gcc-fragrance-sourcing';
 import { uaeFragranceSourcingArticles } from '@/data/articles/uae-fragrance-sourcing';
@@ -292,7 +293,7 @@ function ReviewedArticle({
           )}
           <span className="badge badge-locked">
             <Clock size={11} />
-            {isAr ? `آخر تدقيق ${article.reviewedOn}` : `Audited ${article.reviewedOn}`}
+            {isAr ? `آخر تدقيق ${article.reviewedOn}` : `Reviewed ${article.reviewedOn}`}
           </span>
         </div>
 
@@ -301,14 +302,16 @@ function ReviewedArticle({
       </div>
 
       {/* THE DIRECT ANSWER — clear authoritative summary */}
-      <div className="direct-answer-box">
+      <div id="answer" className="direct-answer-box">
         <h3>
           <CheckCircle2 size={17} style={{ color: 'var(--green-700)' }} />
-          <span>{isAr ? 'الجواب المباشر والملخص التنفيذي' : 'Direct Answer & Executive Summary'}</span>
+          <span>{isAr ? 'الجواب المختصر' : 'Short answer'}</span>
         </h3>
         <p>{articleDirectAnswer(article, locale)}</p>
       </div>
 
+      {sources.length > 0 && <a href="#references">{isAr ? "عرض المصادر" : "See sources and what they cover"}</a>}
+      <AnswerContext slug={article.slug} locale={locale}/>
       <ComparisonGuide locale={locale} slug={article.slug}/>
 
       {/* HUB CONTENTS — a hub lists the articles beneath it */}
@@ -539,18 +542,18 @@ function ReviewedArticle({
 
       {/* SOURCES — Citation Grid */}
       {sources.length > 0 && (
-        <section style={{ marginTop: 44 }}>
+        <section id="references" style={{ marginTop: 44 }}>
           <div className="row-between" style={{ marginBottom: 14 }}>
             <div>
               <span className="eyebrow" style={{ display: 'block', marginBottom: 4 }}>
                 {isAr ? 'المصادر والوثائق المرجعية' : 'Cited Scientific & Trade Sources'}
               </span>
               <h3 style={{ margin: 0, fontSize: '1.2rem', fontFamily: 'var(--font-display)' }}>
-                {isAr ? 'سجل المصادر المحكّمة' : 'Verification Bibliography'}
+                {isAr ? 'المراجع' : 'References'}
               </h3>
             </div>
             <span className="badge badge-locked">
-              {sources.length} {isAr ? 'مصادر موثقة' : 'Verified Sources'}
+              {sources.length} {isAr ? 'مصادر' : 'Sources'}
             </span>
           </div>
           <div className="citation-grid">

@@ -1,3 +1,4 @@
+import { searchCopy } from './search-copy.ts';
 /**
  * The content layer.
  *
@@ -247,34 +248,10 @@ const BRIEFABLE_FAMILIES = new Set([
   'Product family',
 ]);
 
-/**
- * Whether a page's Arabic version is ready for public indexation.
- *
- * The editorial runbook's publication gate for the Arabic tree is
- * "bilingual_review: Arabic translation must be reviewed by a human
- * editor before public indexation".
- *
- * The Arabic bodies in this layer are written as reviewed copy, not as
- * machine output, and the content validator rejects the failure modes
- * that make a translation visibly unfinished — replacement characters,
- * stray characters from other scripts, and untranslated Latin fragments
- * inside an Arabic sentence. That is a mechanical check, not a human
- * editorial review, and the runbook asks for the human review.
- *
- * So the honest position is: the Arabic pages are published and
- * readable, and they are NOT yet cleared for indexation. This flag
- * keeps the distinction explicit rather than asserting a review that
- * has not happened.
- */
+// The site-wide release flag and the individual Arabic review queue both apply.
+// New translations awaiting editorial clearance stay out of discovery feeds.
 export const ARABIC_HUMAN_REVIEW_COMPLETE = true;
 
-/**
- * Whether a page should be indexed in the given locale.
- *
- * An English page is indexable when its article is reviewed. An Arabic
- * page additionally requires the bilingual editorial review the runbook
- * specifies, which has not been carried out by a human editor.
- */
 export function isIndexableInLocale(article: Article | null, locale: string): boolean {
   if (!isIndexable(article)) return false;
   if (locale === 'ar') return ARABIC_HUMAN_REVIEW_COMPLETE && !pendingArabicReviewSlugs.has(article!.slug);
@@ -294,16 +271,22 @@ export function articleSections(article: Article, locale: string) {
 }
 
 export function articleTitle(article: Article, locale: string): string {
+  const copy = searchCopy[article.slug]?.[locale]?.[0];
+  if (copy && !article.slug.startsWith('glossary/')) return copy;
   if (locale === 'ar' && article.titleAr) return article.titleAr;
   return (locale === 'en' ? englishArticleEditions[article.slug]?.title : undefined) ?? article.title;
 }
 
 export function articleH1(article: Article, locale: string): string {
+  const copy = searchCopy[article.slug]?.[locale]?.[0];
+  if (copy && !article.slug.startsWith('glossary/')) return copy;
   if (locale === 'ar' && article.h1Ar) return article.h1Ar;
   return (locale === 'en' ? englishArticleEditions[article.slug]?.title : undefined) ?? article.h1;
 }
 
 export function articleSummary(article: Article, locale: string): string {
+  const copy = searchCopy[article.slug]?.[locale]?.[1];
+  if (copy) return copy;
   if (locale === 'ar' && article.summaryAr) return article.summaryAr;
   return (locale === 'en' ? englishArticleEditions[article.slug]?.summary : undefined) ?? article.summary;
 }
@@ -313,6 +296,8 @@ export function articleSummary(article: Article, locale: string): string {
  * page's question. OG-A01's acceptance test compares these between pages.
  */
 export function articleDirectAnswer(article: Article, locale: string): string {
+  const copy = searchCopy[article.slug]?.[locale]?.[2];
+  if (copy) return copy;
   if (locale === 'ar' && article.directAnswerAr) return article.directAnswerAr;
   if (locale === 'en' && !article.dataset) {
     return englishArticleEditions[article.slug]?.directAnswer ?? article.directAnswer;

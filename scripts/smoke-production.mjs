@@ -139,7 +139,7 @@ try {
   let crawled = 0;
   if (process.argv.includes('--crawl')) {
     // The server must keep running while the independent rendered checks execute.
-    for (const script of ['check-comparison-pages.mjs', 'audit-rendered.mjs']) {
+    for (const script of ['check-comparison-pages.mjs', 'check-answer-discovery.mjs', 'audit-rendered.mjs']) {
       const child=spawn(process.execPath,[fileURLToPath(new URL(script,import.meta.url)),origin],{stdio:'inherit'});
       const [code]=await once(child,'exit');
       assert.equal(code,0,script+' failed');

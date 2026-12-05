@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { answerResponse } from '../apps/web/src/lib/answer-feed.ts';
+import {
+  articlePath,
+  articleDirectAnswer,
+  isIndexableInLocale,
+  listReviewedArticles,
+} from '../apps/web/src/lib/articles.ts';
+import { SITE_URL } from '../apps/web/src/lib/metadata.ts';
+import { buildJsonLd } from '../apps/web/src/lib/jsonld.ts';
+
+for (const locale of ['en', 'ar'] as const) {
+  test(
+    locale +
+      ' answers match eligible articles, with reciprocal translations and traceable edits',
+    async () => {
+      const other = locale === 'ar' ? 'en' : 'ar';
+      const response = answerResponse(locale);
+      assert.equal(response.headers.get('x-robots-tag'), 'noindex');
+      const feed = await response.json();
+      const eligible = listReviewedArticles().filter((a) =>
+        isIndexableInLocale(a, locale),
+      );
+      assert.equal(feed.count, eligible.length);
+      assert.equal(feed.answers.length, eligible.length);
+      assert.equal(
+        new Set(feed.answers.map((a) => a.url)).size,
+        eligible.length,
+      );
+      for (const [i, a] of eligible.entries()) {
+        const row = feed.answers[i],
+          path = articlePath(locale, a.slug);
+        assert.equal(row.url, SITE_URL + path);
+        assert.equal(
+          row.alternate,
+          isIndexableInLocale(a, other)
+            ? SITE_URL + articlePath(other, a.slug)
+            : undefined,
+        );
+        assert.equal(row.answer, articleDirectAnswer(a, locale));
+        assert.ok(
+          row.references.length &&
+            row.references.every((s) => s.url && s.title && s.scope),
+        );
+        assert.equal(row.reviewedOn, a.reviewedOn);
+        if (a.slug === 'trade/agarwood-documentation') {
+          const schema = buildJsonLd(
+            {
+              path,
+              locale,
+              article: a,
+              title: row.title,
+              description: row.answer,
+            },
+            SITE_URL,
+          ).find((x) => x['@type'] === 'Article') as any;
+          assert.equal(schema.abstract, row.answer);
+          assert.equal(schema.dateModified, '2026-12-05');
+          assert.equal(schema.dateModified, row.answerUpdated);
+          assert.equal(schema.mainEntityOfPage.lastReviewed, row.reviewedOn);
+          assert.deepEqual(
+            schema.citation.map((s) => s.name),
+            row.references.map((s) => s.title),
+          );
+        }
+      }
+    },
+  );
+}

@@ -28,8 +28,7 @@ export const dynamic = 'force-static';
  * grouped by its topical section — so an engine that reads this in one
  * request sees the entity layer (species, country, region) and the
  * high-intent question content, not just the hubs and the top of two
- * sections. The AR tree is excluded: it carries noindex and is not in the
- * sitemap, so surfacing it would be a claim the site does not make.
+ * sections. The localized feeds follow each language’s eligibility rules.
  *
  * A sibling, /llms-full.txt, carries the same corpus with each entry's
  * direct answer inlined, for RAG systems that want a single fetchable
@@ -77,11 +76,13 @@ export function GET() {
 
   // The site, in the three sentences an LLM needs to place it.
   lines.push(`# OudGuide`);
-  lines.push(``);
+  lines.push(``, `Commercial relationships and ownership — ${SITE_URL}/en/about/ownership`,
+    `English answers with references — ${SITE_URL}/data/answers-en.json`,
+    `Arabic answers with references — ${SITE_URL}/data/answers-ar.json`, ``);
   lines.push(
-    `${SITE_URL} is an independent reference for natural agarwood (oud): ` +
+    `${SITE_URL} is a reference for natural agarwood (oud): ` +
       `an encyclopedia of how the resin forms, is distilled, is graded and is traded; ` +
-      `a documented producer directory; and a neutral wholesale matching service. ` +
+      `a documented producer directory; and a wholesale matching service. ` +
       `It publishes original, dated, source-cited datasets — a grade-label catalogue and a Gulf price-observation baseline — and states plainly what each claim does and does not establish.`
   );
   lines.push(``);
@@ -164,7 +165,7 @@ export function GET() {
   // The directory and the service pages — the commercial surfaces.
   lines.push(`## Producer directory & services`);
   lines.push(`- [Producer directory](${SITE_URL}/en/directory) — documented suppliers by family, role, origin and destination`);
-  lines.push(`- [Sourcing assistant](${SITE_URL}/en/sourcing) — a neutral wholesale matching service`);
+  lines.push(`- [Sourcing assistant](${SITE_URL}/en/sourcing) — a wholesale matching service`);
   lines.push(`- [Wholesale RFQ](${SITE_URL}/en/rfq) — state a requirement and be matched to approved suppliers`);
   lines.push(``);
 

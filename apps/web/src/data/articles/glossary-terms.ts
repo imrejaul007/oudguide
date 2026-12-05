@@ -1165,7 +1165,7 @@ termEntry({
   termEntry({
     slug: 'glossary/kinam',
     title: 'Kinam',
-    titleAr: 'كيمام',
+    titleAr: 'كينام (كيمام)',
     summary:
       'A near-spelling recorded alongside Kynam, and the documents that would settle the relationship.',
     summaryAr:

@@ -1,3 +1,5 @@
+import { articleLimitations } from '../../lib/articles.ts';
+import { resolveSources } from '../../data/articles/sources.ts';
 import { NextResponse } from 'next/server.js';
 import { SITE_URL } from '../../lib/metadata.ts';
 import {
@@ -21,9 +23,7 @@ export const dynamic = 'force-static';
  * paragraph written to be the answer to the page's question — so the
  * engine has the substance, not just the pointer.
  *
- * The entries are the EN pages only. The AR tree carries noindex and is not
- * in the sitemap, so surfacing it here would be a claim the site does not
- * make, the same exclusion llms.txt honors.
+ * The English map links to separate English and Arabic answer feeds.
  *
  * It is generated from the live corpus at build time, not hand-maintained:
  * a new reviewed article appears here without anyone remembering. It is a
@@ -59,23 +59,24 @@ const SECTIONS: Array<{ key: string; heading: string }> = [
  * One entry: the answer up front, then the source the engine can fetch for
  * the full page, so the record is self-contained but stays attributable.
  */
-function entry(slug: string): string {
-  const reviewed = listReviewedArticles().find((a) => a.slug === slug);
-  if (!reviewed) return '';
+function entry(reviewed: ReturnType<typeof listReviewedArticles>[number]): string {
   const url = `${SITE_URL}${articlePath('en', reviewed.slug)}`;
   const answer = articleDirectAnswer(reviewed, 'en');
   const title = articleTitle(reviewed, 'en');
-  return `### ${title}\n${answer}\n\nSource: ${url}\n`;
+  return `### ${title}\n${answer}\n\nSource: ${url}\nReviewed: ${reviewed.reviewedOn}\nScope: ${articleLimitations(reviewed, "en")}\nReferences: ${resolveSources(reviewed.sourceIds).map(s=>s.url).join(" ")}\n`;
 }
 
 export function GET() {
   const reviewed = listReviewedArticles();
+  const bySlug = new Map(reviewed.map(a=>[a.slug,a]));
   const lines: string[] = [];
 
   lines.push(`# OudGuide — full corpus`);
-  lines.push(``);
+  lines.push(``, `Commercial relationships and ownership — ${SITE_URL}/en/about/ownership`,
+    `English answers with references — ${SITE_URL}/data/answers-en.json`,
+    `Arabic answers with references — ${SITE_URL}/data/answers-ar.json`, ``);
   lines.push(
-    `${SITE_URL} is an independent reference for natural agarwood (oud). This file inlines the direct answer to every reviewed question in the corpus, grouped the way the topical sections are grouped on the site, so a RAG system can read the whole answer surface in one fetch instead of crawling the HTML tree. Each entry ends with the page it came from; the original data assets are OudGuide-compiled, dated records, not a market index or average.`
+    `${SITE_URL} is a reference for natural agarwood (oud). This file inlines the direct answer to every reviewed question in the corpus, grouped the way the topical sections are grouped on the site, so a RAG system can read the whole answer surface in one fetch instead of crawling the HTML tree. Each entry includes the page it came from; the original data assets are OudGuide-compiled, dated records, not a market index or average.`
   );
   lines.push(``);
 
@@ -92,7 +93,7 @@ export function GET() {
     lines.push(`## ${heading}`);
     lines.push(``);
     for (const slug of slugs) {
-      const text = entry(slug);
+      const text = entry(bySlug.get(slug)!);
       if (text) {
         lines.push(text);
         lines.push(``);
@@ -108,7 +109,7 @@ export function GET() {
     lines.push(`## Other guides`);
     lines.push(``);
     for (const a of unsectioned) {
-      const text = entry(a.slug);
+      const text = entry(a);
       if (text) {
         lines.push(text);
         lines.push(``);

@@ -1,3 +1,5 @@
+import { AnswerContext } from '@/components/answer-context';
+import { searchCopy } from '@/lib/search-copy';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -41,9 +43,9 @@ export async function generateMetadata({
 
   return buildMetadata({
     path: `/${locale}/glossary/${slug}`,
-    title: locale === 'ar'
+    title: searchCopy[article.slug]?.[locale]?.[0] || (locale === 'ar'
       ? `${articleTitle(article, locale)}${['mori', 'muri'].includes(slug) ? ' (' + slug + ')' : ''} · معجم العود`
-      : `${articleTitle(article, locale)} · Oud glossary`,
+      : `${articleTitle(article, locale)} · Oud glossary`),
     description: articleSummary(article, locale),
     locale,
     type: 'article',
@@ -131,7 +133,13 @@ export default async function GlossaryTermPage({
           {isAr ? 'مصطلح تجاري' : 'Trade term'}
         </span>
         <h1 style={{ marginBottom: 16, maxWidth: '22ch' }}>{articleTitle(article, locale)}</h1>
-        <p className="lede">{articleDirectAnswer(article, locale)}</p>
+        {isAr && searchCopy[article.slug] && (
+          <p lang="en" dir="ltr" style={{ textAlign: 'right' }}>
+            {slug === 'kinam' ? 'Kinam / Kynam' : slug === 'muri' ? 'Muri / Mori' : articleTitle(article, 'en')}
+          </p>
+        )}
+        <p id="answer" className="lede">{articleDirectAnswer(article, locale)}</p>
+        <AnswerContext slug={article.slug} locale={locale}/>
       </header>
 
       <div className="text-body" style={{ fontSize: '1rem' }}>
