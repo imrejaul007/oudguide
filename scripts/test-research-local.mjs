@@ -84,3 +84,14 @@ for (const locale of ['en', 'ar']) {
   }
 }
 console.log('Protected dashboard and partner review passed in both languages.');
+for (const locale of ['en', 'ar']) {
+  const path = base + '/' + locale + '/admin/suppliers/research';
+  const marker = 'Match the LLC in the terms';
+  const denied = await fetch(path, { redirect: 'manual' });
+  assert.ok([302, 303, 307, 308, 401, 403].includes(denied.status));
+  assert.ok(!(await denied.text()).includes(marker));
+  assert.ok((await (await fetch(path, { headers })).text()).includes(marker));
+  const html = await (await fetch(base + '/' + locale + '/sourcing')).text();
+  assert.ok(!html.includes(marker));
+  assert.ok(html.includes('id="brief"'));
+}

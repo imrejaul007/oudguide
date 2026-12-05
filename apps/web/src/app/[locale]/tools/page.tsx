@@ -26,6 +26,11 @@ export default async function Tools({
           ? 'أدخل تكاليف الدفعة كاملة وسعر الصرف اليدوي. لا تُجلب الأسعار والرسوم تلقائياً. تأكد من تطابق الجودة وشروط التسليم.'
           : 'Enter costs for the whole lot. Rates and import costs are manual estimates. Compare lots of similar quality on the same delivery terms.'}
       </p>
+      <p>
+        <a className="og-action" href={`/${locale}/sourcing#brief`}>
+          {ar ? 'جهّز طلب عينة حسب السوق' : 'Prepare a sample request by market'}
+        </a>
+      </p>
       <Quotes ar={ar} />
       <h2>{ar ? 'كيف نحسب السعر؟' : 'How is the price calculated?'}</h2>
       <p>

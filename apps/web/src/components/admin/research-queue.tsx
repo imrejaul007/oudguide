@@ -16,6 +16,10 @@ type Candidate = {
   market: string;
   task: string;
   discovered: string;
+  kind: string;
+  lead: string;
+  followUp: string;
+  screened: string;
 };
 type Summary = {
   candidate: string;
@@ -46,6 +50,13 @@ export function ResearchQueue({
     ready: t('Ready for editorial decision', 'جاهز للقرار التحريري'),
     due: t('Review due', 'حان موعد المراجعة'),
   };
+  const kinds: Record<string, string> = {
+    business: t('Business website', 'موقع المنشأة'),
+    external: t('Third-party listing', 'دليل خارجي'),
+    ambiguous: t('Identity unclear', 'الهوية غير مؤكدة'),
+    missing: t('No lead yet', 'لا يوجد مصدر إضافي'),
+  };
+  const [kind, setKind] = useState('');
   const checkLabels = {
     identity: t('Business identity checked', 'التحقق من هوية المنشأة'),
     location: t(
@@ -108,7 +119,11 @@ export function ResearchQueue({
       (c) =>
         (!market || c.market === market) &&
         (!status || status === c.state) &&
-        c.name.toLowerCase().includes(q.toLowerCase().trim()),
+        (!kind || kind === c.kind) &&
+        [c.name, c.task, c.followUp, c.lead, c.source]
+          .join(' ')
+          .toLowerCase()
+          .includes(q.toLowerCase().trim()),
     );
   async function open(c: Candidate) {
     setBusy(true);
@@ -201,7 +216,31 @@ export function ResearchQueue({
                 {t('Discovery source', 'مصدر البحث')}
               </a>
             </p>
-            <p lang="en">{active.task}</p>
+            <p lang="en" dir="ltr">
+              {active.task}
+            </p>
+            {active.lead && (
+              <aside className="og-panel">
+                <strong>
+                  {kinds[active.kind]} · {active.screened}
+                </strong>
+                <p>
+                  <a href={active.lead} target="_blank" rel="noreferrer">
+                    {t('Inspect source', 'راجع المصدر')} (
+                    {new URL(active.lead).hostname})
+                  </a>
+                </p>
+                <p>
+                  {t(
+                    'Search lead only. Check the original record before recording evidence.',
+                    'هذا رابط للبحث فقط. راجع السجل الأصلي قبل توثيق أي دليل.',
+                  )}
+                </p>
+                <p lang="en" dir="ltr">
+                  {active.followUp}
+                </p>
+              </aside>
+            )}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -310,7 +349,10 @@ export function ResearchQueue({
           <>
             <div className="og-grid">
               <label>
-                {t('Business', 'المنشأة')}
+                {t(
+                  'Business, source or notes',
+                  'المنشأة أو المصدر أو الملاحظات',
+                )}
                 <input
                   type="search"
                   value={q}
@@ -326,6 +368,17 @@ export function ResearchQueue({
                     .map((m) => (
                       <option key={m}>{m}</option>
                     ))}
+                </select>
+              </label>
+              <label>
+                {t('Source type', 'نوع المصدر')}
+                <select value={kind} onChange={(e) => setKind(e.target.value)}>
+                  <option value="">{t('All', 'الكل')}</option>
+                  {Object.entries(kinds).map(([k, v]) => (
+                    <option key={k} value={k}>
+                      {v} ({candidates.filter((c) => c.kind === k).length})
+                    </option>
+                  ))}
                 </select>
               </label>
               <label>
@@ -361,6 +414,7 @@ export function ResearchQueue({
                     {c.market} · {labels[c.state]} · {c.due}
                   </small>
                   <h3>{c.name}</h3>
+                  <p>{kinds[c.kind]}</p>
                   <button disabled={busy} onClick={() => void open(c)}>
                     {t('Review', 'مراجعة')}
                   </button>

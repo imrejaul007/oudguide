@@ -6,7 +6,7 @@ from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:3492/"
-PATHS = ["", "/tools", "/compare", "/collection", "/community", "/market", "/market/uae", "/directory"]
+PATHS = ["", "/tools", "/compare", "/collection", "/community", "/market", "/market/uae", "/directory", "/sourcing"]
 
 
 def visit(page, path):
@@ -102,6 +102,23 @@ with sync_playwright() as p:
                 page = fresh_page()
                 visit(page, locale + suffix)
                 assert page.locator("html").get_attribute("dir") == ("rtl" if locale == "ar" else "ltr")
+                if suffix == "/sourcing":
+                    brief = page.locator("#brief")
+                    assert brief.locator("details").count() == 9
+                    brief.locator("details").last.locator("summary").click()
+                    brief.locator("details").last.locator("button").click()
+                    assert brief.locator("select").first.input_value() == "VN"
+                    brief.locator("select").last.select_option("oud oil")
+                    brief.locator("input").first.fill("200 g")
+                    brief.locator("input").last.fill("عمان")
+                    with page.expect_download() as saved:
+                        brief.locator("a[download]").click()
+                    body = saved.value.path().read_text()
+                    assert ("Vietnam" if locale=="en" else "فيتنام") in body
+                    assert "200 g" in body and "عمان" in body
+                    link = brief.locator('a[href*="/rfq?"]').get_attribute("href")
+                    assert parse_qs(urlsplit(link).query) == dict(family=["oud oil"], quantity=["200 g"], destination=["عمان"], samples=["yes"])
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 print(width, locale + suffix, flush=True)
                 page.context.close()
             if locale == "en":

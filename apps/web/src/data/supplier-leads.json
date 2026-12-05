@@ -1,0 +1,338 @@
+{
+  "ae-my-perfumes-factory": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://myperfumes.ae/pages/terms-conditions",
+    "followUp": "Match the LLC in the terms to the factory licence and request a raw wood product sheet."
+  },
+  "ae-aura-fragrances": {
+    "screened": "2026-12-05",
+    "kind": "external",
+    "lead": "https://beautyworld-dubai.ae.messefrankfurt.com/dubai/en/exhibitor-search.detail.html/aura-fragrances-llc-soc.html",
+    "followUp": "Check the exhibitor manufacturing claim against a facility record and separate distribution."
+  },
+  "ae-nabeel-perfumes": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://www.nabeel.com/",
+    "followUp": "Separate bottled oils and incense from bulk distillate in the catalogue."
+  },
+  "ae-dehnee-perfumes-ward-al-barari-perfumes-cosmetics-trading": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://dehnee.com/pages/terms-condition",
+    "followUp": "Match Ward Al Barari on the terms page to the invoicing entity behind Dehnee."
+  },
+  "ae-fragrance-network-factory": {
+    "screened": "2026-12-05",
+    "kind": "external",
+    "lead": "https://overit.ae/company/fragrance-network-factory-816534",
+    "followUp": "Check the licence with its issuer before relying on the directory classification."
+  },
+  "ae-oudh-al-anfar": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://www.anfarlondon.com/about-us/",
+    "followUp": "Resolve the Anfar London relationship and identify the entity selling this lot."
+  },
+  "ae-khalis-perfumes": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://khalisperfumes.com/pages/about-us",
+    "followUp": "Document which Khalis facility makes perfume and who supplies the wood."
+  },
+  "ae-ahmed-al-maghribi-perfumes": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://ae.ahmedalmaghribi.com/en/about",
+    "followUp": "Match the UAE storefront to a local licence before linking overseas distributors."
+  },
+  "ae-al-asrar-perfumes": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://alasrarperfumes.com/about-us/",
+    "followUp": "Confirm the trading name behind the brand and request a current wholesale list."
+  },
+  "ae-shaikh-mohd-saeed-est-shaikh-saeed-perfumes": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://www.shaikhsaeed.com/pages/dhammasons",
+    "followUp": "Reconcile Dhammasons and Shaikh Saeed with the establishment name on invoices."
+  },
+  "ae-smell-smile-trading": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://smellandsmile.ae/terms-conditions/",
+    "followUp": "Check the trading terms and keep Smile Perfumes separate pending a licence match."
+  },
+  "ae-attar-de-astana": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://attardeastana.com/pages/ingredients",
+    "followUp": "Ingredient descriptions alone leave wood availability open. Request a lot sheet."
+  },
+  "ae-ajmal-perfumes": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://in.ajmal.com/pages/about-us/",
+    "followUp": "The India story gives brand context. Identify the UAE contracting entity separately."
+  },
+  "ae-swiss-arabian-perfumes-group": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://swissarabian.com/pages/our-story",
+    "followUp": "Map the group history to the specific factory and wholesale entity."
+  },
+  "ae-al-haramain-perfumes": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://shop.alharamainperfumes.com/default/about-new",
+    "followUp": "Distinguish the perfume house from similarly named traders using invoice details."
+  },
+  "ae-l-orientale-fragrances": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://lorientalefragrances.com/",
+    "followUp": "Check whether the finished fragrance range extends to raw oil."
+  },
+  "ae-orientica-perfumes": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://www.orientica.co.uk/pages/about-us",
+    "followUp": "The UK profile needs a separate UAE entity and facility match."
+  },
+  "ae-luxodor-oils": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://luxodor.com/pages/about-us",
+    "followUp": "Distinguish fragrance concentrates from distilled oud in the bulk specification."
+  },
+  "ae-smile-perfumes": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://smileperfumes.com/pages/about-us",
+    "followUp": "Match the retail network to its own legal entity before resolving the Smile alias."
+  },
+  "ae-taif-al-emarat-perfumes": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://taifgroup.ae/assets/pdf/taif_9_10_25.pdf#page=8",
+    "followUp": "Identify the Taif subsidiary responsible for the quoted stock."
+  },
+  "ae-khadlaj-perfumes": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://khadlaj-perfumes.com/pages/about-us/nuha-collection-women-fragrances-online-dubai-uae",
+    "followUp": "Confirm which Khadlaj entity invoices bulk orders and whether oil is blended."
+  },
+  "ae-yas-perfumes-yas-the-royal-name-of-perfumes": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://yasperfumes.com/pages/about",
+    "followUp": "Match the Royal Name alias to the licensed seller and record its supply role."
+  },
+  "in-sa-enterprise": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://www.saentp.co.in/",
+    "followUp": "Separate Hojai planting stock from harvested wood and oil lots."
+  },
+  "in-assam-agarwood": {
+    "screened": "2026-12-05",
+    "kind": "ambiguous",
+    "lead": "https://assamagarwood.shop/contact-us/",
+    "followUp": "The regional name is ambiguous. Match the shop address and registered entity."
+  },
+  "in-oudh-al-chowdhury": {
+    "screened": "2026-12-05",
+    "kind": "ambiguous",
+    "lead": "https://linktr.ee/Oudhalchowdhury",
+    "followUp": "Social links are a starting point. Obtain an independent business identity record."
+  },
+  "in-indian-agarwood": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://indianagarwood.in/product",
+    "followUp": "Distinguish similarly named domains and trace chips and oil to separate batches."
+  },
+  "in-a-h-traders": {
+    "screened": "2026-12-05",
+    "kind": "external",
+    "lead": "https://www.tradeindia.com/a-h-traders-24574733/",
+    "followUp": "Match the Hojai marketplace entry by registration number and material."
+  },
+  "in-lehus-exports": {
+    "screened": "2026-12-05",
+    "kind": "external",
+    "lead": "https://www.go4worldbusiness.com/member/view/4582842/lehus-exports.html",
+    "followUp": "Check exporter identity and request a recent lot record for the claimed product."
+  },
+  "lk-pintanna-plantations": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://pintannaplantations.lk/about-us/",
+    "followUp": "Link a specific plantation harvest to the processor and sale lot."
+  },
+  "lk-haritha-lanka": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://harithalanka.com/products/",
+    "followUp": "Trace the processing and export claims to a dated dispatch record."
+  },
+  "lk-sadaharitha-plantations": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://www.sadaharitha.com/",
+    "followUp": "Separate forestry investment activity from physical stock offered for sale."
+  },
+  "my-ral-plantations": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://www.ralp.my/our-products/",
+    "followUp": "Match the oil catalogue to a distillation site and batch."
+  },
+  "my-mega-agarwood": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://www.megaagarwood.co/about-us",
+    "followUp": "Check whether the Melaka distillery processed the quoted lot."
+  },
+  "my-ayuga-agarwood": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://www.ayugawood.com/",
+    "followUp": "Confirm present availability separately for chips and oil."
+  },
+  "bd-sadia-enterprise": {
+    "screened": "2026-12-05",
+    "kind": "external",
+    "lead": "https://www.go4worldbusiness.com/member/view/3411890/sadia-enterprise.html",
+    "followUp": "Exclude the networking equipment namesake. Match the marketplace entry to a registration."
+  },
+  "bd-maruf-enterprise": {
+    "screened": "2026-12-05",
+    "kind": "ambiguous",
+    "lead": "https://www.go4worldbusiness.com/member/view/3152573/maruf-enterprise.html",
+    "followUp": "Resolve the common trading name with district and registration evidence."
+  },
+  "bd-aynfaa": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://www.aynfaa.com/about/about-aynfaa/",
+    "followUp": "Distinguish finished perfume from raw oud and document the invoicing entity."
+  },
+  "bd-agar-bangladesh": {
+    "screened": "2026-12-05",
+    "kind": "external",
+    "lead": "https://www.go4worldbusiness.com/member/view/4784415/agar-bangladesh.html",
+    "followUp": "Match the marketplace name to a registered business and current stock."
+  },
+  "id-ravi-gaharu": {
+    "screened": "2026-12-05",
+    "kind": "external",
+    "lead": "https://www.go4worldbusiness.com/member/view/4196709/ravi-gaharu.html",
+    "followUp": "Check the marketplace seller identity and the island of harvest separately."
+  },
+  "id-pt-berkah-wana-nusantara": {
+    "screened": "2026-12-05",
+    "kind": "external",
+    "lead": "https://www.inaexport.id/front_end/listeksportir/cetakpdfnew/191502#page=1",
+    "followUp": "Match the export profile to the current company registration and specific material."
+  },
+  "id-pt-guna-graha-gemilang": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://grahaoud.com/about-us-2/",
+    "followUp": "Confirm the Graha Oud trading name and the processor for the quoted lot."
+  },
+  "id-pt-gaharu-bumi-sejahtera": {
+    "screened": "2026-12-05",
+    "kind": "external",
+    "lead": "https://www.go4worldbusiness.com/member/view/4541546/pt-gaharu-bumi-sejahtera.html",
+    "followUp": "Separate buying and selling roles on the marketplace and verify current supply."
+  },
+  "th-oudimension": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://www.oudimension.com/",
+    "followUp": "Resolve the Ameenah relationship and identify the distiller on the batch sheet."
+  },
+  "th-alkhalis-arabian-oud": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://www.alkhalisoud.com/contact/",
+    "followUp": "A Phuket shop address leaves harvest and processing locations open."
+  },
+  "th-abd-majid-oud": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://abdmajidoud.com/",
+    "followUp": "Match the trading name to a Thai entity and request a dated grade sample."
+  },
+  "th-annaagarwood": {
+    "screened": "2026-12-05",
+    "kind": "external",
+    "lead": "https://www.go4worldbusiness.com/member/view/4053863/annaagarwood-ltd-.html",
+    "followUp": "Confirm the Trat marketplace identity and which lots are actually for sale."
+  },
+  "vn-vietnamese-oud": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://www.vietnameseoud.com/products/",
+    "followUp": "Match each catalogue form to its processor and traceable lot."
+  },
+  "vn-hoang-giang-agarwood": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://hgagarwood.com/about-us",
+    "followUp": "Check the HAGA alias against the legal name and dispatch documents."
+  },
+  "vn-oud-vietnam": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://oudvietnam.com/pages/about-us",
+    "followUp": "Keep the unhyphenated domain separate from Thien Phu pending entity checks."
+  },
+  "vn-thien-phu-agarwood": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://oud-vietnam.com/about-us",
+    "followUp": "Match Thien Phu to the hyphenated domain and invoice issuer."
+  },
+  "vn-phu-luan-agarwood": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://phuluan.com/product-page/",
+    "followUp": "Separate contract manufacturing from own-stock oil and document the batch owner."
+  },
+  "sa-awoad-india": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://awoadindia.com/en/",
+    "followUp": "Record Riyadh as a possible sales location and check harvest origin separately."
+  },
+  "sa-abdul-samad-al-qurashi": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://sa.abdulsamadalqurashi.com/en/Contact-us/page-916805776",
+    "followUp": "Identify the Saudi trade desk and distinguish retail packs from bulk supply."
+  },
+  "sa-oud-summit": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://oud-summit.com/contact-us-page/",
+    "followUp": "Match the Arabic trading name and Riyadh location to a registration."
+  },
+  "sa-al-khudair-for-rare-oud": {
+    "screened": "2026-12-05",
+    "kind": "business",
+    "lead": "https://alkhudiroud.com/",
+    "followUp": "Check the Arabic spelling and registration before merging transliteration variants."
+  },
+  "sa-suroor-for-oud-and-ambergris": {
+    "screened": "2026-12-05",
+    "kind": "external",
+    "lead": "https://mahally.com/ar/stores/1624087107/",
+    "followUp": "Match the marketplace storefront to the Jeddah entity and confirm the wood range."
+  }
+}
