@@ -195,6 +195,13 @@ const fragranceSourcingDestinations: Record<string, string> = {
   'buying/in/nigeria': 'Nigeria',
 };
 
+const sourcingServicePrefills = new Map([
+  ['fragrance-oils', { family: 'perfume oil' }],
+  ['wholesale-perfumes', { family: 'finished perfume', purpose: 'wholesale/resale' }],
+  ['white-label-perfume', { family: 'finished perfume', purpose: 'private label' }],
+  ['perfume-manufacturing', { family: 'finished perfume', purpose: 'manufacturing' }],
+]);
+
 const fragranceGuideSlugs = new Set([
   ...Object.keys(destinationFragranceSections),
   ...Object.keys(fragranceProcurementEdition),
@@ -227,9 +234,8 @@ function ReviewedArticle({
   const breadcrumbs = articleBreadcrumbs(article, locale);
   const related = resolvedRelated(article, locale);
   const sourcingGuide = fragranceSourcingArticles.find((guide) => guide.slug === article.slug);
-  const sourcingLinks = !isAr
-    ? fragranceSourcingArticles.filter((guide) => guide.parent === article.slug)
-    : [];
+  const sourcingService = sourcingGuide && sourcingServicePrefills.get(sourcingGuide.slug.split('/').at(-1) ?? '');
+  const sourcingLinks = fragranceSourcingArticles.filter((guide) => guide.parent === article.slug);
   const children = hubChildren(article, locale);
   const isHub = article.kind === 'hub';
   /* Origin pages list the region pages the register documents for the
@@ -631,10 +637,12 @@ function ReviewedArticle({
 
       {sourcingLinks.length > 0 && (
         <section>
-          <h2>Fragrance sourcing in {fragranceSourcingDestinations[article.slug]}</h2>
+          <h2>{isAr
+            ? 'أدلة توريد العطور لهذا السوق (بالإنجليزية)'
+            : `Fragrance sourcing in ${fragranceSourcingDestinations[article.slug]}`}</h2>
           <ul>
             {sourcingLinks.map((guide) => (
-              <li key={guide.slug}><Link href={articlePath(locale, guide.slug)}>{guide.title}</Link></li>
+              <li key={guide.slug}><Link href={articlePath('en', guide.slug)} lang="en" hrefLang="en">{guide.title}</Link></li>
             ))}
           </ul>
         </section>
@@ -705,7 +713,10 @@ function ReviewedArticle({
           </p>
           <Link
             href={sourcingGuide?.parent
-              ? detailedRfqHref(locale, { destination: fragranceSourcingDestinations[sourcingGuide.parent] })
+              ? detailedRfqHref(locale, {
+                  destination: fragranceSourcingDestinations[sourcingGuide.parent],
+                  ...sourcingService,
+                })
               : `/${locale}/rfq`}
             className="btn btn-primary btn-lg"
           >

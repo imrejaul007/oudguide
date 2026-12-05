@@ -39,6 +39,17 @@ describe('SEO and public data audit regressions', () => {
     assert.equal(isRfqIntakeConfigured(), false);
   });
 
+  test('service-specific quote links carry a valid purchase purpose into the wizard', () => {
+    const url = new URL(detailedRfqHref('en', {
+      family: 'finished perfume', destination: 'Costa Rica', purpose: 'private label',
+    }), SITE);
+    const values = initialRfqValues(Object.fromEntries(url.searchParams));
+    assert.equal(values.product_family, 'finished perfume');
+    assert.equal(values.destination_country, 'Costa Rica');
+    assert.equal(values.purchase_purpose, 'private label');
+    assert.equal(initialRfqValues({ purpose: 'unknown' }).purchase_purpose, undefined);
+  });
+
   test('sample links open the localized RFQ with the oil family and sample preference selected', () => {
     for (const locale of ['en', 'ar']) {
       const url = new URL(detailedRfqHref(locale, { family: 'perfume oil', samples: 'yes' }), SITE);

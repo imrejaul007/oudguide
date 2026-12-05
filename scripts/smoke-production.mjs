@@ -113,6 +113,10 @@ try {
   assert.ok(sampleGuide.includes('href="/en/guides/sourcing/wholesale-sample-plan"'));
   const samplePlan = await (await get('/en/guides/sourcing/wholesale-sample-plan')).text();
   assert.ok(samplePlan.includes('href="/en/products/sample-sets"'));
+  const serviceGuide = await (await get('/en/guides/buying/in/costa-rica/white-label-perfume')).text();
+  assert.ok(serviceGuide.includes('destination=Costa+Rica&amp;family=finished+perfume&amp;purpose=private+label'));
+  const arabicMarket = await (await get('/ar/guides/buying/in/costa-rica')).text();
+  assert.ok(arabicMarket.includes('href="/en/guides/buying/in/costa-rica/white-label-perfume"'));
   const filteredDirectory = await (await get('/en/directory?family=Perfume+oil')).text();
   assert.match(filteredDirectory, /<meta[^>]*name="robots"[^>]*content="noindex, follow"/);
   assert.match(filteredDirectory, /<link[^>]*rel="canonical"[^>]*href="[^"]+\/en\/directory"/);
