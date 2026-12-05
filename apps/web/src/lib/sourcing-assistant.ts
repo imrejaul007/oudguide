@@ -499,8 +499,8 @@ export function createSourcingAssistant(data: AssistantDataSource) {
         return {
           intent,
           answer: isAr
-            ? `وجدت ${producers.length} منتجين مطابقين. جميع البيانات أدناه مصدرها من السجل العام الموثق:\n\n${lines.map((l) => `• ${l}`).join('\n')}${reasonsText}${reasonBlocks}\n\nلعرض بيانات الاتصال الكاملة، يجب أن يكون المورد عضواً سنوياً معتمداً، ويجب أن توافق على اسمه صراحةً بعد التحقق برمز التحقق.`
-            : `I found ${producers.length} matching producers. All of the below comes from the public verified registry:\n\n${lines.map((l) => `• ${l}`).join('\n')}${reasonsText}${reasonBlocks}\n\nFull contact details are only released to a supplier holding an active annual membership, and only after you explicitly approve them by name following OTP verification.`,
+            ? `وجدت ${producers.length} منتجين مطابقين. جميع البيانات أدناه مصدرها من الدليل العام:\n\n${lines.map((l) => `• ${l}`).join('\n')}${reasonsText}${reasonBlocks}\n\nاستخدم نموذج المتطلبات للجملة وتحقق من مستندات الدفعة قبل الشراء.`
+            : `I found ${producers.length} matching producers. All of the below comes from the public directory:\n\n${lines.map((l) => `• ${l}`).join('\n')}${reasonsText}${reasonBlocks}\n\nUse the requirement form for wholesale enquiries. Check the evidence for the specific lot before purchase.`,
           suggestions,
           producers,
         };
@@ -537,8 +537,8 @@ export function createSourcingAssistant(data: AssistantDataSource) {
           return {
             intent,
             answer: isAr
-              ? 'تتوفر 83 رسالة إرشادية موثقة. يمكنك تصفح الموسوعة الكاملة أو طرح سؤال محدد مثل: «كيف أتحقق من دهن العود؟»'
-              : 'There are 83 documented editorial guides. You can browse the full encyclopedia, or ask something specific like "how do I verify oud oil?"',
+            ? 'جرّب البحث باسم المادة أو المنشأ، أو تصفح الموسوعة.'
+            : 'Try a material or origin name, or browse the encyclopedia.',
             suggestions,
             references: [{ label: isAr ? 'الموسوعة الكاملة' : 'Full encyclopedia', href: '/guides' }],
           };
@@ -557,10 +557,10 @@ export function createSourcingAssistant(data: AssistantDataSource) {
         return {
           intent,
           answer: isAr
-            ? 'أشيع أربعة أشكال من الغش التجاري في العود:\n\n• خشب غطاس مزيف: حقن الرصاص أو الشمع في خشب منخفض الجودة. يُكشف بالأشعة السينية وفحص رائحة الاحتراق.\n• تخفيف بمذيب صناعي (بروبيلين غلايكول ثنائي) ومواد كيميائية أخرى: يُكشف بالتحليل الكروماتوغرافي.\n• انتحال المنشأ النباتي: بيع A. crassna المستزرع على أنه A. agallocha البري من أسام.\n• وثائق تصدير سايتس مزورة: تُكشف بالمطابقة مع سجلات الغابات الوطنية.\n\nاطلب دائماً تحليلاً كروماتوغرافياً ووثائق منشأ موثقة قبل أي دفعة كبيرة.'
-            : 'The four most common commercial deceptions in oud:\n\n• Fake sinking wood: lead or wax injected into low-grade timber. Detected by X-ray and burning-aroma testing.\n• Plasticizer (DPG) and chemical adulteration: detected by GC-MS chromatography.\n• Misrepresented botanical origin: plantation A. crassna sold as wild Assam A. agallocha.\n• Fabricated CITES export documents: caught by cross-checking national forestry registries.\n\nAlways request a GC-MS panel and documented origin before any sizeable payment.',
+            ? 'راجع أربع نقاط قبل الشراء. للخشب الغطاس اسأل عن المعالجة وزيادة الوزن. للدهن اسأل عن التخفيف واطلب فحصاً يناسب الملدّنات والإضافات المحتملة ويرتبط بالعينة. للمنشأ طابق رقم الدفعة في الفاتورة مع سجلات المصدر. ولوثائق سايتس راجع الجهة المصدرة وتأكد من ارتباط الوثيقة بالشحنة.'
+            : 'Check four claims before buying. For sinking wood, ask about added weight or treatment. For oil, ask about dilution. Plasticizers and other undeclared additives need a relevant test tied to the sample. For origin, match the lot code on the invoice to sourcing records. For CITES paperwork, confirm the document with its issuer and check that it covers this shipment.',
           suggestions,
-          references: [{ label: isAr ? 'دليل الأصالة الكامل' : 'Full authenticity guide', href: '/guides' }],
+          references: [{label:isAr?'فهم الدرجات':'Check grade claims',href:'/tools#finder'},{label:isAr?'سجل العينات':'Sample journal',href:'/collection'}],
         };
 
       case 'cites':
@@ -580,10 +580,10 @@ export function createSourcingAssistant(data: AssistantDataSource) {
         return {
           intent,
           answer: isAr
-            ? 'تحدَّد أسعار العود عبر ثلاثة عوامل رئيسية:\n\n• كثافة الراتنج ودرجة الغطاس: الخشب الغاطس أثمن بكثير من الخشب الطافٍ في نفس منشأ الراتنج.\n• عمر التقطير وطريقة الاستخلاص: دهن النحاس التقليدي أعلى قيمة من البخار الميكانيكي.\n• المنشأ وسجل التوثيق: المصدر الموثق بسجل سايتس وسلسلة التوريد يرفع السعر.\n\nاطلب تسعيراً محدداً عبر نموذج طلب التوريد المحايد للحصول على عروض من موردين مطابقين.'
-            : 'Oud pricing is driven by three primary factors:\n\n• Resin density and sinking grade: sinking wood commands far more than floating wood from the same resin-bearing source.\n• Age of distillation and extraction method: traditional copper-deg is valued above mechanical steam.\n• Provenance and documentation trail: CITES-traceable origin and a documented supply chain raise the price.\n\nSubmit a neutral RFQ to receive comparable quotes from matched suppliers.',
+            ? 'قارن الشكل والدفعة والوزن الصافي وتكلفة التسليم بالعملة نفسها. افصل عروض الجملة عن أسعار التجزئة. تأكد من وزن التولة لدى البائع ومن كثافة الدهن قبل تحويل الحجم إلى وزن.'
+            : 'Compare the same material, lot size and delivery terms in one currency. Separate wholesale quotes from retail listings. Confirm the seller’s tola weight and obtain batch density before converting oil volume to mass.',
           suggestions,
-          references: [{ label: isAr ? 'تقديم طلب تسعير' : 'Request a quote', href: '/rfq' }],
+          references: [{label:isAr?'أسعار الإمارات':'UAE price observations',href:'/market/uae'},{label:isAr?'حاسبة الأسعار':'Compare delivered costs',href:'/tools'},{label:isAr?'طلب سعر':'Request a quote',href:'/rfq'}],
         };
 
       case 'help':
@@ -591,8 +591,8 @@ export function createSourcingAssistant(data: AssistantDataSource) {
         return {
           intent: 'help',
           answer: isAr
-            ? 'المساعد يعمل على سجل OudGuide الموثق بالكامل: 249 دولة وإقليماً، 772 مسار بحثي، 67 مواصفة توريد شرطية، ودليل المنتجين.\n\nيمكنني مساعدتك في:\n• تحديد المنتجين المطابقين لمتطلباتك\n• مقارنة الأقاليم وبصماتها الشمية\n• شرح طرق التقطير ودرجات التقييم\n• توضيح سياسات سايتس وحماية البيانات\n\nجرّب أحد الاقتراحات أدناه.'
-            : 'The assistant reads OudGuide\'s complete documented register: 249 territories, 772 researched route briefs, 67 conditional RFQ specifications, and the producer directory.\n\nI can help you:\n• Match producers to your requirements\n• Compare terroirs and their olfactory signatures\n• Explain distillation methods and grading standards\n• Clarify CITES rules and the contact-protection policy\n\nTry one of the suggestions below.',
+            ? 'أساعدك في البحث عن الموردين ومقارنة أنواع العود وفهم أوصاف الدرجات والأسعار. تحقّق من مستندات كل دفعة وتوفرها لدى المورد.'
+            : 'I can help you find directory listings, compare materials, interpret grade descriptions and review recorded prices. Confirm evidence and availability for the specific batch.',
           suggestions,
         };
     }

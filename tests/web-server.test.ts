@@ -78,13 +78,13 @@ describe('Web Server HTTP Route Integration Tests (Stage B)', () => {
     assert.equal(res.body.includes('+6639500000'), false);
   });
 
-  test('GET /en/directory/al-mutalib-perfumes/ renders contacts on subscribed member profile', async () => {
+  test('GET /en/directory/al-mutalib-perfumes/ keeps paid wholesale contacts private', async () => {
     const res = await fetchHttp('/en/directory/al-mutalib-perfumes/');
     assert.equal(res.statusCode, 200);
     assert.match(res.body, /Al Mutalib Perfumes/);
-    assert.match(res.body, /Contact Information/);
-    assert.match(res.body, /wholesale@almutalib\.com/);
-    assert.match(res.body, /\+97142260000/);
+    assert.match(res.body, /Contact hidden/);
+    assert.doesNotMatch(res.body, /wholesale@almutalib\.com/);
+    assert.doesNotMatch(res.body, /\+97142260000/);
   });
 
   test('GET /en/rfq/ renders neutral wholesale inquiry form', async () => {

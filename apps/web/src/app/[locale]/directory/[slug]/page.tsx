@@ -96,8 +96,8 @@ export async function generateMetadata({
           ? 'سجل قيد التحقق'
           : 'record pending verification';
   const description = isAr
-    ? `${biz.name}: ${role} في ${locationLabel}. ${verificationCopy} — ملف OudGuide: عائلات المواد، الأدوار، الأقاليم المعالَجة والوجهات الموثّقة.`
-    : `${biz.name} is a ${role.toLowerCase()} in ${locationLabel} (${verificationCopy}). OudGuide profile: material families, roles, origins handled and documented destinations.`;
+    ? `${biz.name}: ${role} في ${locationLabel}. ${verificationCopy} — ملف OudGuide: عائلات المواد، الأدوار، الأقاليم المعالَجة والوجهات المذكورة.`
+    : `${biz.name} is a ${role.toLowerCase()} in ${locationLabel} (${verificationCopy}). OudGuide profile: material families, roles, origins handled and reported destinations.`;
 
   /**
    * The sibling-locale alternate.
@@ -163,8 +163,8 @@ export default async function BusinessProfilePage({
     {
       question: isAr ? 'لماذا لا تظهر بيانات الاتصال مباشرة؟' : 'Why are contact details not shown directly?',
       answer: isAr
-        ? 'سياسة حماية البيانات في OudGuide تحجب أرقام الهواتف والبريد الإلكتروني وعناوين الشوارع في جميع الملفات الأساسية. تظهر البيانات الكاملة فقط لمورد عضو سنوي معتمد، وبعد موافقتك الصريحة عليه بالاسم والتحقق برمز التحقق.'
-        : 'OudGuide’s contact-projection policy strips phone, email, and street address from every basic profile. Full contact details appear only for an annual member, and only after you explicitly approve them by name following verification by code.',
+        ? 'طلبات الجملة تمر عبر نموذج المتطلبات. العضوية لا تتيح نشر بيانات تواصل تجار الجملة.'
+        : 'Wholesale enquiries go through the requirement form. Membership does not release wholesale contact details.',
     },
     {
       question: isAr ? 'كيف أطلب عينة؟' : 'How do I request a sample?',
@@ -285,7 +285,7 @@ export default async function BusinessProfilePage({
           {/* Quick actions bar */}
           <div style={{ padding: '20px 28px', borderTop: '1px solid var(--line-strong)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
             <div className="cluster" style={{ gap: 8 }}>
-              {biz.is_claimed && (
+              {biz.verification_state === 'owner_verified' && (
                 <span className="badge badge-emerald">
                   <CheckCircle2 size={12} />
                   {isAr ? 'ملكية موثقة' : 'Verified Claim'}
@@ -328,8 +328,8 @@ export default async function BusinessProfilePage({
             </h2>
             <p className="lede" style={{ marginBottom: 16 }}>
               {isAr
-                ? 'يملك بعض الموردين ملفاً موثقاً من المالك، وتُعرض الحقول التي لم تُتحقق بعد بوصفها معلومات يقدّمها المورد نفسه.'
-                : 'Some producers have an owner-verified record. Any field without a verification record is shown as supplier-declared, not as a checked fact.'}
+                ? 'تعامل مع كل معلومة كإفادة ما لم يتضمن سجل التحقق دليلاً سارياً يخصها.'
+                : 'Treat each claim as a declaration unless the verification record lists current evidence for that specific field.'}
             </p>
             <p>{isAr?'العضوية تخص الحساب. اطلب مستند منشأ ورقم دفعة يطابق العينة، وتحقق من نطاق أي تقرير وتاريخه مع الجهة المصدرة.':'Membership concerns the account. Ask for origin evidence and a lot number matching the sample. Confirm the scope and date of any report with its issuer.'}</p>
             <div className="cluster"><Link className="btn btn-outline" href={`/${locale}/compare?a=${biz.slug}#suppliers`}>{isAr?'قارن هذا المورد':'Compare this supplier'}</Link><Link href={`/${locale}/verification`}>{isAr?'مستويات التحقق':'Evidence policy'}</Link></div>
@@ -423,7 +423,7 @@ export default async function BusinessProfilePage({
             {biz.facilities && biz.facilities.length > 0 && (
               <div className="card" style={{ padding: 24, marginTop: 20 }}>
                 <span className="eyebrow" style={{ display: 'block', marginBottom: 12 }}>
-                  {isAr ? 'المعامل والمنشآت الموثقة' : 'Documented Facilities & Stills'}
+                  {isAr ? 'المعامل والمنشآت المذكورة' : 'Reported facilities and stills'}
                 </span>
                 <div className="stack-2">
                   {biz.facilities.map((fac, idx) => (

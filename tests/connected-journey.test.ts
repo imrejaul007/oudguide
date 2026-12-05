@@ -48,9 +48,8 @@ describe('Stage B: End-to-End Connected Journey', () => {
     assert.ok(almutalib);
     assert.equal(almutalib.is_claimed, true);
     assert.equal(almutalib.has_active_membership, true);
-    assert.equal(almutalib.contact_unlocked, true);
-    assert.equal(almutalib.phone, '+97142260000');
-    assert.equal(almutalib.email, 'wholesale@almutalib.com');
+    assert.equal(almutalib.contact_unlocked, false);
+    for (const key of ['phone','email','whatsapp','street_address','website_url']) assert.ok(!(key in almutalib));
   });
 
   test('Step 3: Profile claim and membership subscription lifecycle', () => {

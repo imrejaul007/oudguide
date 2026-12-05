@@ -162,12 +162,14 @@ export interface PublicBusinessProjection {
 /**
  * Checks whether this business is entitled to display direct contact information publicly.
  *
- * Owner permission, paid membership and factual verification are three
- * distinct states. Only the first two gate contact publication — a profile
- * that has not been fact-checked can still publish its own contacts, because
- * the owner supplied them.
+ * Wholesale enquiries always go through the requirement form, including
+ * mixed wholesale and retail businesses. Membership cannot override this.
  */
+function hasTradeRole(b:RawBusinessProfile,role:'wholesale'|'retail'){
+  return new RegExp('\\b'+role+'(?:r|rs)?\\b','i').test([...(b.roles??[]),b.business_type,b.category].join(' '));
+}
 export function isContactDisplayEntitled(business: RawBusinessProfile): boolean {
+  if (hasTradeRole(business,'wholesale')) return false;
   if (business.is_suspended) {
     return false;
   }
@@ -232,7 +234,7 @@ export function projectPublicBusiness(business: RawBusinessProfile): PublicBusin
     projection.phone = business.phone ?? null;
     projection.whatsapp = business.whatsapp ?? null;
     projection.street_address = business.street_address ?? null;
-    projection.website_url = business.website_url ?? null;
+    if (!hasTradeRole(business,'retail')) projection.website_url = business.website_url ?? null;
   }
 
   return projection;

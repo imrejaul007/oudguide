@@ -1,7 +1,6 @@
 /**
- * OudGuide Durable Outbox & Notification Worker
- * Processes og_private.outbox events with idempotency and retry handling.
- * Satisfies Section 26, V4-LEAD-02, QA-019.
+ * In-memory development simulator. Production integrations use durable.mjs
+ * with an explicit authorized adapter. This simulator cannot deliver messages.
  */
 
 export interface OutboxItem {

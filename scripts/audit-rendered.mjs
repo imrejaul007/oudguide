@@ -1,3 +1,8 @@
+import { isDeepStrictEqual } from 'node:util';
+import {
+  expectedLanguageLinks,
+  languageLinks,
+} from './search-language-links.mjs';
 // Run against a local production build. No remote links are requested.
 const base = process.argv[2] || 'http://127.0.0.1:3000';
 if (!['localhost', '127.0.0.1'].includes(new URL(base).hostname))
@@ -9,6 +14,32 @@ if (!urls.length || new Set(urls).size !== urls.length)
 const issues = [],
   links = new Set(),
   titles = new Map();
+const ids = new Map(),
+  anchors = new Map(),
+  alternates = new Map(),
+  redirects = [];
+const origin = new URL(urls[0]).origin;
+function inspect(path, html) {
+  ids.set(
+    path,
+    new Set(Array.from(html.matchAll(/\sid="([^"]+)"/g), (m) => m[1])),
+  );
+  const languages = new Map();
+  for (const m of html.matchAll(/<link\s[^>]*rel="alternate"[^>]*>/gi)) {
+    const lang = m[0].match(/hreflang="([^"]+)"/i)?.[1],
+      href = m[0].match(/href="([^"]+)"/i)?.[1];
+    if (lang && href && lang !== 'x-default')
+      languages.set(lang, new URL(href, origin).pathname);
+  }
+  alternates.set(path, languages);
+  for (const m of html.matchAll(/<a\s[^>]*?href="([^"]+)"/gi)) {
+    const u = new URL(m[1].replaceAll('&amp;', '&'), origin + path);
+    if (u.origin !== origin || u.pathname.startsWith('//')) continue;
+    links.add(u.pathname);
+    if (u.hash && !u.search) anchors.set(u.pathname + u.hash, path);
+  }
+}
+const sitemapUrls = new Set(urls);
 let i = 0;
 async function worker() {
   while (i < urls.length) {
@@ -21,6 +52,11 @@ async function worker() {
       });
       const html = await r.text(),
         errors = [];
+      const expected = expectedLanguageLinks(canonical, sitemapUrls);
+      if (expected && !isDeepStrictEqual(languageLinks(html), expected))
+        errors.push('incorrect hreflang');
+      if (/noindex/i.test(r.headers.get('x-robots-tag') ?? ''))
+        errors.push('noindex header');
       if (r.status !== 200) errors.push('HTTP ' + r.status);
       if (!html.includes('rel="canonical" href="' + canonical + '"'))
         errors.push('canonical');
@@ -37,8 +73,7 @@ async function worker() {
         /<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs,
       ))
         JSON.parse(m[1]);
-      for (const m of html.matchAll(/<a\s[^>]*?href="(\/[^"?#]*)/g))
-        links.add(m[1]);
+      inspect(path, html);
       if (errors.length) issues.push({ path, errors });
     } catch (e) {
       issues.push({ path, error: String(e) });
@@ -46,9 +81,60 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: 4 }, worker));
+const extra = [...links].filter((p) => !ids.has(p));
+async function checkLinks() {
+  while (extra.length) {
+    const path = extra.pop();
+    try {
+      const r = await fetch(base + path, {
+        redirect: 'manual',
+        signal: AbortSignal.timeout(30000),
+      });
+      if (r.status >= 300 && r.status < 400)
+        redirects.push({ path, to: r.headers.get('location') });
+      else if (r.status !== 200) issues.push({ path, status: r.status });
+      else if (r.headers.get('content-type')?.includes('text/html'))
+        ids.set(
+          path,
+          new Set(
+            Array.from(
+              (await r.text()).matchAll(/\sid="([^"]+)"/g),
+              (m) => m[1],
+            ),
+          ),
+        );
+      if (!r.bodyUsed) await r.body?.cancel();
+    } catch (e) {
+      issues.push({ path, error: String(e) });
+    }
+  }
+}
+await Promise.all(Array.from({ length: 4 }, checkLinks));
+for (const [href, from] of anchors) {
+  const u = new URL(href, origin);
+  if (
+    ids.has(u.pathname) &&
+    !ids.get(u.pathname).has(decodeURIComponent(u.hash.slice(1)))
+  )
+    issues.push({ from, missingAnchor: href });
+}
+for (const [path, langs] of alternates)
+  for (const [lang, target] of langs) {
+    if (
+      !alternates.has(target) ||
+      ![...alternates.get(target).values()].includes(path)
+    )
+      issues.push({ path, lang, nonreciprocal: target });
+  }
 console.log(
   JSON.stringify(
-    { pages: urls.length, linkedPaths: links.size, issues },
+    {
+      pages: urls.length,
+      linkedPaths: links.size,
+      fragments: anchors.size,
+      redirects,
+      issues,
+    },
     null,
     2,
   ),

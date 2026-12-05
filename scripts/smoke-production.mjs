@@ -1,11 +1,11 @@
 /** Exercise the built Next application, including middleware and route handlers. */
 import assert from 'node:assert/strict';
+import { once } from 'node:events';
 import { spawn } from 'node:child_process';
 import { randomBytes, createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
-import { expectedLanguageLinks, languageLinks } from './search-language-links.mjs';
 
 const webRoot = fileURLToPath(new URL('../apps/web/', import.meta.url));
 const require = createRequire(new URL('../apps/web/package.json', import.meta.url));
@@ -121,33 +121,30 @@ try {
   assert.match(filteredDirectory, /<meta[^>]*name="robots"[^>]*content="noindex, follow"/);
   assert.match(filteredDirectory, /<link[^>]*rel="canonical"[^>]*href="[^"]+\/en\/directory"/);
 
+  for(const locale of ['en','ar']){
+    for(const section of ['directory','b2b/suppliers']){
+      const html=await (await get('/'+locale+'/'+section+'/al-mutalib-perfumes')).text();
+      assert.doesNotMatch(html,/wholesale@almutalib\.com|97142260000|Al Sabkha Road/i,'Wholesale contacts leaked');
+      assert.ok(html.includes('/'+locale+'/rfq'),'Missing requirement route');
+    }
+  }
+  const publicDirectory=await (await get('/api/v1/directory/businesses')).text();
+  assert.doesNotMatch(publicDirectory,/wholesale@almutalib\.com|97142260000|Al Sabkha Road/i);
   const sitemapResponse = await get('/sitemap.xml');
   const sitemap = await sitemapResponse.text();
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-  const sitemapUrls = new Set(urls);
   const paths = urls.map((url) => new URL(url).pathname);
   assert.ok(paths.length > 600, 'Expected the complete published bilingual article sitemap');
   assert.equal(paths.length, new Set(paths).size, 'Duplicate sitemap destinations');
   let crawled = 0;
   if (process.argv.includes('--crawl')) {
-    let next = 0;
-    await Promise.all(Array.from({ length: 4 }, async () => {
-      while (next < paths.length) {
-        const index = next++;
-        const path = paths[index];
-        const response = await get(path);
-        const body = await response.text();
-        const canonical = body.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/);
-        assert.ok(canonical, `${path}: missing canonical`);
-        assert.equal(canonical[1], urls[index], `${path}: canonical mismatch`);
-        assert.ok(!/<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/.test(body), `${path}: sitemap contains a noindex page`);
-        assert.doesNotMatch(response.headers.get('x-robots-tag') ?? '', /noindex/i, path);
-        const expected = expectedLanguageLinks(urls[index], sitemapUrls);
-        if (expected) assert.deepEqual(languageLinks(body), expected, `${path}: incorrect hreflang links`);
-        for (const match of body.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(match[1]);
-        crawled++;
-      }
-    }));
+    // The server must keep running while the independent rendered checks execute.
+    for (const script of ['check-comparison-pages.mjs', 'audit-rendered.mjs']) {
+      const child=spawn(process.execPath,[fileURLToPath(new URL(script,import.meta.url)),origin],{stdio:'inherit'});
+      const [code]=await once(child,'exit');
+      assert.equal(code,0,script+' failed');
+    }
+    crawled=paths.length;
   }
   console.log(JSON.stringify({ success: true, httpChecks: checks, homepageHtmlBytes: homeBytes, sitemapUrls: paths.length, sitemapUrlsCrawled: crawled }, null, 2));
 } finally {

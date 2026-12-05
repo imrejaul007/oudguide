@@ -1,3 +1,4 @@
+import MarketArchive from '@/components/tools/market-archive';
 import RetailExplorer from '@/components/tools/retail-explorer';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -58,7 +59,23 @@ export default async function Report({
                 contentUrl: SITE_URL + '/data/uae-retail-prices',
                 encodingFormat: 'application/json',
               },
-              citation: rows.map((r) => r.source),
+              citation: [...new Set(rows.map((r) => r.source))],
+              temporalCoverage: [
+                rows.map((r) => r.reviewed).sort()[0],
+                rows
+                  .map((r) => r.reviewed)
+                  .sort()
+                  .at(-1),
+              ].join('/'),
+              spatialCoverage: {
+                '@type': 'Country',
+                name: 'United Arab Emirates',
+              },
+              creator: {
+                '@type': 'Organization',
+                name: 'Oud Guide',
+                url: SITE_URL,
+              },
               variableMeasured: ['AED', 'g', 'AED/g'],
             }),
           }}
@@ -71,8 +88,8 @@ export default async function Report({
         <div className="og-result">
           <h2>
             {t(
-              'How pack size changes the price',
-              'كيف يؤثر حجم العبوة في السعر؟',
+              'Pack size example · 5 December 2026',
+              'مثال على حجم العبوة · ٥ ديسمبر ٢٠٢٦',
             )}
           </h2>
           <p>
@@ -89,6 +106,7 @@ export default async function Report({
           )}
         </p>
         <RetailExplorer ar={ar} />
+        <MarketArchive ar={ar} />
         <a href="/data/uae-retail-prices" download>
           {t(
             'Download machine-readable records',

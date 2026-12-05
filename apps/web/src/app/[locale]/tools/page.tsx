@@ -1,3 +1,6 @@
+import { MaterialFinder } from '@/components/tools/material-finder';
+import { buyerComparisons } from '@/data/buyer-comparisons';
+import { articlePath } from '@/lib/articles';
 import { BuyerShell, buyerMeta } from '@/components/tools/buyer-shell';
 import {
   Quotes,
@@ -13,6 +16,11 @@ export default async function Tools({
     ar = locale === 'ar';
   return (
     <BuyerShell locale={locale} section="tools">
+      <a className="og-action" href="#finder">
+        {ar
+          ? 'اختيار نوع العود والتحقق من الدرجة'
+          : 'Find a material and check grade claims'}
+      </a>
       <p>
         {ar
           ? 'أدخل تكاليف الدفعة كاملة وسعر الصرف اليدوي. لا تُجلب الأسعار والرسوم تلقائياً. تأكد من تطابق الجودة وشروط التسليم.'
@@ -26,6 +34,12 @@ export default async function Tools({
           : 'Add price and expenses, multiply by the exchange rate and divide by net grams. For example, AED 1,200 plus AED 50 shipping for 100 g works out to AED 12.50/g. A sample may cost more per gram than the bulk lot.'}
       </p>
       <OudUnitConverter locale={locale} />
+      <MaterialFinder
+        locale={locale}
+        paths={Object.fromEntries(
+          buyerComparisons.map((c) => [c.slug, articlePath(locale, c.slug)]),
+        )}
+      />
     </BuyerShell>
   );
 }

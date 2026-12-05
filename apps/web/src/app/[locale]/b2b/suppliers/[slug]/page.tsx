@@ -8,7 +8,6 @@ import {
   PackageOpen,
   Quote,
   MapPin,
-  CheckCircle2,
   FileText,
 } from 'lucide-react';
 import { buildMetadata } from '@/lib/metadata';
@@ -34,8 +33,8 @@ export async function generateMetadata({
         ? 'متجر جملة'
         : 'Wholesale Storefront',
     description: isAr
-      ? 'متجر جملة لمورد معتمد في دليل العود.'
-      : 'Wholesale storefront for a verified supplier in the OudGuide directory.',
+      ? 'متجر جملة لمورد مدرج في دليل العود.'
+      : 'Wholesale storefront for a listed supplier in the OudGuide directory.',
     locale,
     alternateLocalePath: `/${locale === 'ar' ? 'en' : 'ar'}/b2b/suppliers/${slug}`,
     noindex: !summary?.publishable,
@@ -64,12 +63,6 @@ export default async function B2bSupplierStorefrontPage({
   }
 
   const listings = await domain.listPublishedListings({ business_id: raw.id });
-  // The "Request a quote" CTA is offered only to a supplier that holds an
-  // active membership — the same entitlement that lets the operator assign
-  // them a lead. Read from the raw record, which is the authority; the
-  // summary projection is a display label and does not carry it.
-  const contactUnlocked = Boolean(raw.has_active_membership);
-
   const location = [raw.city, raw.country_name].filter(Boolean).join(', ');
 
   return (
@@ -166,31 +159,9 @@ export default async function B2bSupplierStorefrontPage({
           </div>
         </div>
 
-        {/* Contact. Only what the entitlement has released. */}
         <div className="card-frame supplier-contact" style={{ padding: 20, marginTop: 16 }}>
-          <h4 style={{ margin: '0 0 12px' }}>
-            {isAr ? 'الاتصال' : 'Contact'}
-          </h4>
-          {contactUnlocked ? (
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 6 }}>
-              {raw.website_url ? (
-                <li>
-                  <a href={raw.website_url} target="_blank" rel="sponsored noopener noreferrer">
-                    {raw.website_url.replace(/^https?:\/\//, '')}
-                  </a>
-                </li>
-              ) : null}
-              {raw.email ? <li style={{ direction: 'ltr', textAlign: isAr ? 'right' : 'left' }}>{raw.email}</li> : null}
-              {raw.phone ? <li style={{ direction: 'ltr', textAlign: isAr ? 'right' : 'left' }}>{raw.phone}</li> : null}
-            </ul>
-          ) : (
-            <p className="discipline-body">
-              <CheckCircle2 size={14} style={{ verticalAlign: '-2px', color: 'var(--green-700)' }} />{' '}
-              {isAr
-                ? 'تبقى تفاصيل الاتصال حصرية للأعضاء المسجّلين. اطلب عرض سعر وسيصلك المورد نفسه.'
-                : 'Contact details are reserved for enrolled members. Request a quote and this supplier will reach you directly.'}
-            </p>
-          )}
+          <p>{isAr ? 'أرسل متطلباتك عبر النموذج. يخضع توجيه الطلب للمراجعة ولا نضمن الرد.' : 'Use the requirement form for supplier enquiries. Routing is reviewed and a reply is not guaranteed.'}</p>
+          <Link className="btn btn-outline" href={`/${locale}/rfq?supplier=${encodeURIComponent(slug)}`}>{isAr ? 'إرسال المتطلبات' : 'Submit requirements'}</Link>
         </div>
 
         {/* The supplier's own published listings. */}

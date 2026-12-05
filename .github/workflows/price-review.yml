@@ -1,0 +1,45 @@
+name: UAE listing review
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uae-price-review
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Collect public offers for editorial review
+        run: node scripts/collect-uae-prices.mjs > review.json
+      - name: Preserve proposals and any manual checks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uae-listing-review
+          path: review.json
+          if-no-files-found: error
+          retention-days: 21
+      - name: Check coverage
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,appendFileSync} from 'node:fs';
+          const {rows}=JSON.parse(readFileSync('review.json','utf8'));
+          const proposals=rows.filter(r=>r.status==='needs_editor_review');
+          const changed=proposals.filter(r=>r.proposal.price!==r.previous.price);
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            '## UAE price review\n\n'+proposals.length+' proposals, '+changed.length+' price differences, '+(rows.length-proposals.length)+' manual checks. Download the review artifact and confirm every listing before import. No prices were published.\n');
+          if(proposals.length!==rows.length)process.exitCode=1;
+          JS

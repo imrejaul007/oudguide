@@ -233,6 +233,11 @@ for (const locale of ['en', 'ar']) {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Keep type checking enabled on small build hosts. Isolate compilation so
+  // webpack memory is released before Next starts type and route workers.
+  ...(process.env.OUDGUIDE_LOW_MEMORY_BUILD === '1' ? {
+    experimental: { cpus: 1, webpackBuildWorker: true, webpackMemoryOptimizations: true },
+  } : {}),
   reactStrictMode: true,
   poweredByHeader: false,
   // The app serves slash-free URLs. Without this the default also strips
@@ -243,6 +248,10 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   webpack(config) {
+    if (process.env.OUDGUIDE_LOW_MEMORY_BUILD === '1') {
+      config.cache = false;
+      config.parallelism = 1;
+    }
     config.resolve.alias['@'] = path.resolve(__dirname, 'src');
     return config;
   },

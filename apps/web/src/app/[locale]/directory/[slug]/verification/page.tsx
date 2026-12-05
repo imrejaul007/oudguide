@@ -157,6 +157,7 @@ export default async function BusinessVerificationPage({
                   : 'Seller declared'}
             </h2>
           </div>
+          {!verification.evidence && <p>{isAr?'لا توجد أدلة سارية منشورة لهذا الملف. تحقّق من هوية المورد ووثائق الدفعة قبل الاعتماد على المعلومات.':'No current supporting evidence is published for this record. Confirm supplier identity and batch documents before relying on these claims.'}</p>}
           {verification.evidence && (
             <p className="text-body" style={{ marginBottom: 8 }}>
               <strong>{isAr ? 'الدليل:' : 'Evidence:'}</strong> {verification.evidence}

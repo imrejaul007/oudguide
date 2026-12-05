@@ -123,13 +123,13 @@ describe('Match reasons (IndexOrbit service-layer pattern)', () => {
     );
   });
 
-  test('an entitled member is labelled as such', () => {
+  test('a private wholesale listing does not advertise contact entitlement', () => {
     const results = assistant.matchProducers('Cambodia Koh Kong', 5);
     const member = results.find((p) => p.slug === 'al-mutalib-perfumes');
     assert.ok(member);
     assert.ok(
-      member.match_reasons!.some((r) => /annual member/i.test(r)),
-      'expected the verified-member reason'
+      !member.match_reasons!.some((r) => /annual member/i.test(r)),
+      'membership must not imply contact access'
     );
   });
 

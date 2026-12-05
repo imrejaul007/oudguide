@@ -3,12 +3,14 @@ import { useState } from 'react';
 import { MARKET_RECORDS } from '@/data/market';
 import { csv } from '@/lib/buyer-math';
 export function MarketFilter({ ar }: { ar: boolean }) {
+  const [market, setMarket] = useState('');
   const [q, query] = useState(''),
     [currency, setCurrency] = useState(''),
     [kind, setKind] = useState(''),
     [form, setForm] = useState('');
   const rows = MARKET_RECORDS.filter(
     (r) =>
+      (!market || r.market === market) &&
       (!currency || r.currency === currency) &&
       (!kind || r.kind === kind) &&
       (!form || r.form === form) &&
@@ -66,12 +68,31 @@ export function MarketFilter({ ar }: { ar: boolean }) {
             ]),
           ),
         )}
+        {filter(
+          t('Market or source area', 'السوق أو نطاق المصدر'),
+          market,
+          setMarket,
+          Object.fromEntries(
+            MARKET_RECORDS.map((r) => [r.market, ar ? r.marketAr : r.market]),
+          ),
+        )}
         {filter(t('Record type', 'نوع السجل'), kind, setKind, kinds)}
         {filter(t('Material', 'المادة'), form, setForm, {
           oil: t('Oil', 'دهن'),
           wood: t('Wood', 'خشب'),
         })}
       </div>
+      <button
+        onClick={() => {
+          query('');
+          setCurrency('');
+          setKind('');
+          setForm('');
+          setMarket('');
+        }}
+      >
+        {t('Clear market filters', 'مسح خيارات السوق')}
+      </button>
       <span role="status">
         {rows.length} {t('matching records', 'سجل مطابق')}
       </span>

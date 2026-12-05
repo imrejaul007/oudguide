@@ -1,3 +1,4 @@
+import {applyEvidence} from './directory-evidence.ts';
 import countries from '../data/country_registry.json' with { type: 'json' };
 import routes from '../data/route_manifest.json' with { type: 'json' };
 import templates from '../data/page_templates.json' with { type: 'json' };
@@ -37,7 +38,7 @@ import type { RawBusinessProfile, VerificationState } from '../../../../packages
  * almutalib.com resolves and serves, assamheritageoud.in does not resolve,
  * and tratagarwood.example.th is an RFC 2606 reserved name.
  */
-export const initialBusinesses: RawBusinessProfile[] = [
+const directoryRecords: RawBusinessProfile[] = [
   {
     id: 'biz_almutalib_01',
     slug: 'al-mutalib-perfumes',
@@ -383,6 +384,9 @@ export const initialBusinesses: RawBusinessProfile[] = [
     demo: false,
   },
 ];
+
+// No dated independent decisions have been supplied for these legacy records.
+export const initialBusinesses = directoryRecords.map(b=>applyEvidence(b,[]));
 
 export const seed = {
   countries,

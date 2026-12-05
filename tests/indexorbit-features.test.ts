@@ -190,13 +190,10 @@ describe('Sourcing Assistant (IndexOrbit conversational pattern, rule-based)', (
     }
   });
 
-  test('strips contacts even from an entitled annual member', () => {
-    // Al Mutalib holds an active membership, so the public projection DOES
-    // include its email and phone. The assistant must still withhold them.
-    const entitled = projectedProducers.find((p) => p.slug === 'al-mutalib-perfumes')!;
-    assert.equal(entitled.contact_unlocked, true, 'fixture should be an entitled member');
-    assert.ok((entitled as any).email, 'projection exposes email for entitled member');
-
+  test('withholds wholesale contacts for paid members in both projections', () => {
+    const member = projectedProducers.find(p=>p.slug==='al-mutalib-perfumes')!;
+    assert.equal(member.contact_unlocked,false);
+    assert.ok(!('email' in member));
     const matched = matchProducers('Al Mutalib Perfumes', 5);
     const record = matched.find((p) => p.slug === 'al-mutalib-perfumes');
     assert.ok(record, 'expected the entitled member to be matched');

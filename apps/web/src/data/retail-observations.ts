@@ -13,6 +13,7 @@ const fields = [
   'grams',
   'price',
   'source',
+  'availability',
 ];
 export function prepareRetail(input: unknown): RetailRow[] {
   if (!Array.isArray(input) || !input.length)
@@ -24,6 +25,8 @@ export function prepareRetail(input: unknown): RetailRow[] {
     if (
       !r ||
       Object.keys(r).some((k) => !fields.includes(k)) ||
+      (r.availability !== undefined &&
+        !['InStock', 'OutOfStock', 'Unknown'].includes(r.availability)) ||
       r.market !== 'AE' ||
       r.currency !== 'AED' ||
       !['cached retail listing', 'public retail listing'].includes(r.basis)
@@ -47,7 +50,11 @@ export function prepareRetail(input: unknown): RetailRow[] {
       !/[\u0600-\u06ff]/.test(r.ar)
     )
       invalid();
-    return { ...r, perGram: r.price / r.grams };
+    return {
+      ...r,
+      availability: r.availability ?? 'Unknown',
+      perGram: r.price / r.grams,
+    };
   });
   histories(rows);
   return rows;

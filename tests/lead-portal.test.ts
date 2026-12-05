@@ -406,9 +406,10 @@ describe('Postgres lead store contract (skipped without DATABASE_URL)', () => {
   let store;
   let domain;
 
-  test('the store satisfies the same contract as the in-memory one', async () => {
+  test('the store satisfies the same contract as the in-memory one', async (t) => {
     const { PostgresLeadStore } = await import('../packages/db/src/postgres-lead-store.ts');
     store = new PostgresLeadStore(connectionString);
+    t.after(() => store.close());
     domain = new OudGuideDomainService([
       supplier({
         id: 'biz_entitled_01',
@@ -417,7 +418,7 @@ describe('Postgres lead store contract (skipped without DATABASE_URL)', () => {
         commercial_entitlement: true,
         has_active_membership: true,
       }),
-    ]);
+    ], store);
 
     const { lead_id } = await domain.submitLead({ consent_to_contact: true, consent_to_quote: true,
       product_family: 'Oud oil',

@@ -11,6 +11,9 @@ export function ComparisonIndex({ locale }: { locale: string }) {
       <h2>
         {ar ? 'مقارنات تساعدك على الاختيار' : 'Choose by origin, grade or use'}
       </h2>
+      <Link className="og-action" href={'/' + locale + '/tools#finder'}>
+        {ar ? 'اختيار العود وفهم الدرجات' : 'Find a material and check grades'}
+      </Link>
       <div className="og-grid">
         {buyerComparisons.map((c) => (
           <Link

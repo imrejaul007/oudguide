@@ -1,5 +1,7 @@
 """Run with Python Playwright against a local production build on port 3492."""
 import os
+import json
+import hashlib
 from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright
 
@@ -20,6 +22,9 @@ def journeys(page):
     page.get_by_label("Net quantity").first.fill("100")
     page.locator(".og-panel select").first.select_option("g")
     assert "12.5 / g" in page.locator(".og-result").first.inner_text()
+    page.get_by_label("Search names in English or Arabic").fill("بُويَة")
+    assert page.locator("#finder article").count() == 1
+    assert "family=oud+oil" in page.locator("#finder article a.og-action").get_attribute("href")
     visit(page, "en/collection")
     page.get_by_label("Sample name").fill("Test batch")
     page.get_by_text("Save sample", exact=True).click()
@@ -28,13 +33,41 @@ def journeys(page):
     with page.expect_download() as download:
         page.get_by_text("Export CSV").click()
     assert "Test batch" in download.value.path().read_text()
+    with page.expect_download() as backup:
+        page.get_by_text("Save private backup", exact=True).click()
+    saved = backup.value.path().read_bytes()
     page.on("dialog", lambda dialog: dialog.accept())
     page.get_by_text("Delete", exact=True).click()
     assert "Test batch" not in page.locator(".og-work").inner_text()
+    page.get_by_text("Restore a journal backup", exact=True).click()
+    page.get_by_label("Backup file").set_input_files({"name":"backup.json","mimeType":"application/json","buffer":saved})
+    page.get_by_text("Test batch",exact=True).wait_for()
+    page.get_by_label("Sample name").fill("Second sample")
+    page.get_by_text("Save sample",exact=True).click()
+    for _ in range(2):
+        page.get_by_text("Compare sample",exact=True).first.click()
+    assert "Test batch" in page.locator(".og-result").inner_text()
+    page.get_by_label("Search samples and notes").fill("Second")
+    assert page.locator("article.og-panel").count()==1
     visit(page, "en/market")
     page.get_by_label("Material, market or date").fill("zzzz")
     assert "0 matching" in page.locator(".og-work").inner_text()
     visit(page, "en/market/uae")
+    page.locator("#editions summary").first.click()
+    with page.expect_download() as archive:
+        page.locator("#editions").get_by_text("Download JSON",exact=True).first.click()
+    payload=archive.value.path().read_bytes()
+    assert len(json.loads(payload))>0
+    assert hashlib.sha256(payload).hexdigest() in page.locator("#editions").inner_text()
+    stock=page.get_by_label("Availability on the review date")
+    stock.select_option("InStock")
+    assert page.locator("article.og-panel").count()>0
+    for card in page.locator("article.og-panel").all():
+        assert "Listed in stock" in card.inner_text()
+    stock.select_option("")
+    page.get_by_label("Maximum pack price (AED)").fill("1")
+    assert page.locator("article.og-panel").count()==0
+    page.get_by_text("Clear filters",exact=True).click()
     page.get_by_label("Product or listing ID").fill("Hindi Salla")
     assert page.locator("article.og-panel").count() == 2
     page.get_by_label("Target AED/g").first.fill("17")
