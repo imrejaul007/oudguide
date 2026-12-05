@@ -117,7 +117,7 @@ with sync_playwright() as p:
                     assert ("Vietnam" if locale=="en" else "فيتنام") in body
                     assert "200 g" in body and "عمان" in body
                     link = brief.locator('a[href*="/rfq?"]').get_attribute("href")
-                    assert parse_qs(urlsplit(link).query) == dict(family=["oud oil"], quantity=["200 g"], destination=["عمان"], samples=["yes"])
+                    assert parse_qs(urlsplit(link).query) == dict(family=["oud oil"], quantity=["200 g"], destination=["عمان"], samples=["yes"], market=["VN"])
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 print(width, locale + suffix, flush=True)
                 page.context.close()

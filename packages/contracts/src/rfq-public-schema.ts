@@ -297,8 +297,8 @@ export const PUBLIC_FIELDS: Record<string, PublicField> = {
     required: true,
     label: { en: 'Do you want samples first?', ar: 'هل تريد عينات أولاً؟' },
     help: {
-      en: 'Answering "advice needed" opens a short sample-planning section.',
-      ar: 'الإجابة بـ "أحتاج نصيحة" يفتح قسماً قصيراً لتخطيط العينات.',
+      en: 'Choose advice if you are unsure. Only a yes opens the sample delivery questions.',
+      ar: 'إذا كنت متردداً فاختر طلب النصيحة. تظهر أسئلة تسليم العينات عند اختيار نعم.',
     },
     options: [
       opt('yes', 'Yes, send samples', 'نعم، أرسل عينات'),
@@ -876,8 +876,8 @@ export const PUBLIC_FIELDS: Record<string, PublicField> = {
     required: false,
     label: { en: 'How your request is processed', ar: 'كيف يُعالَج طلبك' },
     help: {
-      en: 'When you approve a request, a technical brief with no buyer identity in it is sent to the suppliers you approve. Producer names are shown on your screen before final approval, and your contact details are released only to a supplier you approve by name for that request.',
-      ar: 'عند اعتمادك لطلب، يُرسَل موجز فني خالٍ من أي هوية للمشتري إلى الموردين الذين تعتمدهم. تُعرض أسماء الموردين على شاشتك قبل الموافقة النهائية، ولا تُسلَّم بيانات اتصالك إلا لمورد تعتمد عليه بالاسم لهذا الطلب.',
+      en: 'Oud Guide stores your answers for private manual review. A reviewer may contact you to confirm details. Sending this form does not contact suppliers. Any later introduction needs separate approval for the named supplier.',
+      ar: 'يحفظ دليل العود إجاباتك للمراجعة الخاصة. قد يتواصل معك المراجع لتأكيد التفاصيل. لا يُرسل النموذج إلى الموردين، وأي تعريف لاحق بمورد يتطلب موافقتك المنفصلة عليه بالاسم.',
     },
     options: [],
   },
@@ -957,8 +957,8 @@ export const PUBLIC_FIELDS: Record<string, PublicField> = {
     required: false,
     label: { en: 'Send my request without my identifying details', ar: 'إرسال طلبي دون بيانات هويتي' },
     help: {
-      en: 'The supplier receives a technical brief with no buyer identity in it. Your name is released only if you approve the supplier by name.',
-      ar: 'يتلقى المورد موجزاً فنياً خالياً من هوية المشتري. ولا يُسلَّم اسمك إلا إذا اعتمدت المورد باسمه.',
+      en: 'This records your preference for a future introduction. Leave identifying details out of product and sample notes.',
+      ar: 'يُسجَّل تفضيلك لأي تعريف مستقبلي بمورد. تجنب ذكر بيانات هويتك في ملاحظات المنتج والعينة.',
     },
     options: [],
   },

@@ -5,6 +5,7 @@ export function queryText(value: unknown, maxLength = 200): string {
 }
 
 interface RfqContext {
+  market?: string;
   family?: string;
   destination?: string;
   quantity?: string;

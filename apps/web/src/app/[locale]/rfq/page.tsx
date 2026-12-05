@@ -42,10 +42,11 @@ export default async function RfqPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ profile?: string; supplier?: string; country?: string; destination?: string; family?: string; quantity?: string; volume?: string; samples?: string; purpose?: string }>;
+  searchParams: Promise<{ market?: string; profile?: string; supplier?: string; country?: string; destination?: string; family?: string; quantity?: string; volume?: string; samples?: string; purpose?: string }>;
 }) {
   const { locale } = await params;
   const sp = await searchParams;
+  const market = queryText(sp.market, 8);
   const country = queryText(sp.destination || sp.country);
   const family = queryText(sp.family, 60);
   const quantity = queryText(sp.quantity || sp.volume);
@@ -138,10 +139,12 @@ export default async function RfqPage({
         <div style={{ marginTop: 36 }}>
           {!submissionAvailable && <UnavailableIntake isAr={isAr} subject="OudGuide detailed sourcing request" allowDraft />}
           <RfqWizard
-            key={[supplierSlug, family, country, quantity, samples, purpose].join('|')}
+            key={[supplierSlug, family, country, quantity, samples, purpose, market].join('|')}
             locale={locale}
             isAr={isAr}
             selectedSupplier={selectedIsPublishable ? supplierSlug : undefined}
+            selectedName={selectedIsPublishable ? selectedName : undefined}
+            initialMarket={market}
             initialFamily={family}
             initialDestination={country}
             initialQuantity={quantity}

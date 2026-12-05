@@ -3,7 +3,6 @@
 import { useState, useMemo, useRef } from 'react';
 import {
   PUBLIC_FIELD_LIST,
-  PUBLIC_FIELD_EXTRA_KEYS,
   PUBLIC_STAGES,
   PUBLIC_STAGE_LABELS,
   publicLabel,
@@ -12,16 +11,9 @@ import {
   type PublicField,
 } from '../../../../../packages/contracts/src/rfq-public-schema.ts';
 import { isFieldVisibleByKey } from '../../../../../packages/contracts/src/rfq-visibility.ts';
+import { plannerDefaults, reviewAnswers, submissionBody } from '../../lib/rfq-review.ts';
 import { initialRfqValues } from '../../lib/rfq-context.ts';
-import {
-  ChevronRight,
-  ChevronLeft,
-  Check,
-  Loader2,
-  ShieldCheck,
-  Info,
-  Lock,
-} from 'lucide-react';
+import { ChevronRight, ChevronLeft, Check, Loader2, ShieldCheck, Info, Lock } from 'lucide-react';
 
 /**
  * Dynamic 67-field RFQ wizard.
@@ -52,9 +44,12 @@ import {
 const FIELDS = PUBLIC_FIELD_LIST;
 
 /** Stages the buyer walks through, in order. */
-const BUYER_STAGES = PUBLIC_STAGES as readonly string[];
+const BUYER_STAGES = [...PUBLIC_STAGES.filter((s) => s !== 'Consent'), 'Consent', 'Review'];
 
-const STAGE_LABELS = PUBLIC_STAGE_LABELS;
+const STAGE_LABELS: typeof PUBLIC_STAGE_LABELS = {
+  ...PUBLIC_STAGE_LABELS,
+  Review: { en: 'Review request', ar: 'مراجعة الطلب' },
+};
 
 /** Stages that only appear when their branch is triggered. */
 const CONDITIONAL_STAGES = new Set(['Wood', 'Oil', 'Perfume', 'Sample']);
@@ -80,6 +75,8 @@ export function RfqWizard({
   locale,
   isAr,
   selectedSupplier,
+  selectedName,
+  initialMarket,
   initialFamily,
   initialDestination,
   initialQuantity,
@@ -90,6 +87,8 @@ export function RfqWizard({
   locale: string;
   isAr: boolean;
   selectedSupplier?: string;
+  selectedName?: string;
+  initialMarket?: string;
   initialFamily?: string;
   initialDestination?: string;
   initialQuantity?: string;
@@ -97,13 +96,16 @@ export function RfqWizard({
   initialPurpose?: string;
   submissionAvailable?: boolean;
 }) {
-  const [values, setValues] = useState<Record<string, any>>(() => initialRfqValues({
-    supplier: selectedSupplier,
-    family: initialFamily,
-    destination: initialDestination,
-    quantity: initialQuantity,
-    samples: initialSamples,
-    purpose: initialPurpose,
+  const [values, setValues] = useState<Record<string, any>>(() => ({
+    ...plannerDefaults(isAr, initialMarket, initialFamily, initialSamples),
+    ...initialRfqValues({
+      supplier: selectedSupplier,
+      family: initialFamily,
+      destination: initialDestination,
+      quantity: initialQuantity,
+      samples: initialSamples,
+      purpose: initialPurpose,
+    }),
   }));
   const [stageIndex, setStageIndex] = useState(0);
   const [submitting, setSubmitting] = useState(false);
@@ -115,9 +117,7 @@ export function RfqWizard({
   const visibleStages = useMemo(() => {
     return BUYER_STAGES.filter((stage) => {
       if (!CONDITIONAL_STAGES.has(stage)) return true;
-      return FIELDS.some(
-        (f) => f.stage === stage && isFieldVisibleByKey(f.key, values as any)
-      );
+      return FIELDS.some((f) => f.stage === stage && isFieldVisibleByKey(f.key, values as any));
     });
   }, [values]);
 
@@ -125,29 +125,36 @@ export function RfqWizard({
 
   const stageFields = useMemo(
     () => FIELDS.filter((f) => f.stage === currentStage && isFieldVisibleByKey(f.key, values as any)),
-    [currentStage, values]
+    [currentStage, values],
   );
 
   const totalVisible = useMemo(
-    () => FIELDS.filter((f) => isFieldVisibleByKey(f.key, values as any)).length,
-    [values]
+    () => FIELDS.filter((f) => isFieldVisibleByKey(f.key, values as any)).length +
+      Number(values.samples_requested === 'yes') +
+      Number(values.request_mode === 'selected_supplier' && !selectedSupplier),
+    [values,selectedSupplier],
   );
 
   const setValue = (key: string, value: any) => {
-    // Store under the semantic key the domain service reads. The two
-    // vocabularies had drifted apart once — the wizard posted `Q01=…`
-    // while the domain read `product_family` — which meant every answer
-    // the buyer gave was discarded on submit. The projection carries the
-    // public key, so the two cannot drift apart again.
-    const extras = PUBLIC_FIELD_EXTRA_KEYS[key] ?? [];
     setValues((prev) => {
-      const next: Record<string, any> = { ...prev, [key]: value };
-      for (const extra of extras) next[extra] = value;
+      const next = { ...prev, [key]: value };
+      if (key === 'product_family' && value !== prev.product_family) {
+        next.questionDrafts = { ...prev.questionDrafts, [prev.product_family]: prev.sample_questions ?? '' };
+        next.sample_questions =
+          next.questionDrafts[value] ??
+          plannerDefaults(isAr, initialMarket, value, 'yes').sample_questions ??
+          '';
+      }
+      if (currentStage !== 'Consent' && prev.consent_approved) next.consent_approved = false;
       return next;
     });
   };
+  const answers = reviewAnswers(values, selectedSupplier);
+  const questionLabel = isAr ? 'أسئلة للبائع عن الدفعة' : 'Lot questions for the seller';
+  const supplierLabel = isAr ? 'اسم المورد المطلوب' : 'Requested supplier name';
 
-  const isRequired = (f: PublicField) => f.required;
+  // Production intake requires acknowledgement even though the legacy field map marks it optional.
+  const isRequired = (f: PublicField) => f.required || f.key === 'consent_approved';
 
   const isLast = stageIndex >= visibleStages.length - 1;
 
@@ -172,32 +179,14 @@ export function RfqWizard({
       setError(
         isAr
           ? 'يلزم الموافقة على معالجة بيانات الطلب للمتابعة.'
-          : 'You must acknowledge the inquiry processing notice to continue.'
+          : 'You must acknowledge the inquiry processing notice to continue.',
       );
       return;
     }
 
     setSubmitting(true);
     try {
-      const body = new URLSearchParams();
-      body.set('locale', locale);
-      for (const [k, v] of Object.entries(values)) {
-        if (v === undefined || v === null || v === '') continue;
-        if (typeof v === 'boolean') {
-          body.set(k, v ? 'true' : 'false');
-          continue;
-        }
-        body.set(k, Array.isArray(v) ? v.join(', ') : String(v));
-      }
-      // "advice needed" is a valid answer that is NOT a request for samples,
-      // so the answer must be compared against the Yes/no options rather
-      // than tested for truthiness.
-      const sampleAnswer = values.samples_requested;
-      const wantsSamples =
-        sampleAnswer === true || sampleAnswer === 'Yes' || sampleAnswer === 'yes';
-      body.set('samples_requested', wantsSamples ? 'true' : 'false');
-      body.set('preferred_contact_channel', values.preferred_contact_channel || 'email');
-      if (selectedSupplier) body.set('selected_supplier_slug', selectedSupplier);
+      const body = submissionBody(answers, locale);
 
       const res = await fetch('/api/v1/inquiries/form', {
         method: 'POST',
@@ -214,11 +203,17 @@ export function RfqWizard({
         return;
       }
 
-      window.location.assign(data.manual_review
-        ? `/${locale}/inquiries/received?submitted=${encodeURIComponent(data.inquiry_id)}`
-        : `/${locale}/inquiries/${encodeURIComponent(data.inquiry_id)}`);
+      window.location.assign(
+        data.manual_review
+          ? `/${locale}/inquiries/received?submitted=${encodeURIComponent(data.inquiry_id)}`
+          : `/${locale}/inquiries/${encodeURIComponent(data.inquiry_id)}`,
+      );
     } catch {
-      setError(isAr ? 'تعذّر الاتصال بالخدمة. يرجى المحاولة بعد قليل.' : 'Could not reach the service. Please try again shortly.');
+      setError(
+        isAr
+          ? 'تعذّر الاتصال بالخدمة. يرجى المحاولة بعد قليل.'
+          : 'Could not reach the service. Please try again shortly.',
+      );
     } finally {
       setSubmitting(false);
     }
@@ -266,13 +261,13 @@ export function RfqWizard({
               key={s}
               type="button"
               onClick={() => navigateStage(i)}
-              disabled={i > stageIndex}
+              disabled={submitting || i > stageIndex}
               aria-current={i === stageIndex ? 'step' : undefined}
               className={`filter-chip ${i === stageIndex ? 'active' : ''}`}
               style={{ fontSize: '0.72rem', padding: '5px 11px' }}
             >
               {i < stageIndex ? <Check size={11} /> : null}
-              {isAr ? STAGE_LABELS[s]?.ar ?? s : STAGE_LABELS[s]?.en ?? s}
+              {isAr ? (STAGE_LABELS[s]?.ar ?? s) : (STAGE_LABELS[s]?.en ?? s)}
             </button>
           ))}
         </div>
@@ -282,10 +277,23 @@ export function RfqWizard({
       <section className="card-frame rfq-stage-card">
         <div className="row-between" style={{ marginBottom: 22 }}>
           <h2 className="h3" ref={stageHeading} tabIndex={-1} style={{ margin: 0 }}>
-            {isAr ? STAGE_LABELS[currentStage]?.ar ?? currentStage : STAGE_LABELS[currentStage]?.en ?? currentStage}
+            {isAr
+              ? (STAGE_LABELS[currentStage]?.ar ?? currentStage)
+              : (STAGE_LABELS[currentStage]?.en ?? currentStage)}
           </h2>
           <span className="badge badge-locked">
-            {stageFields.length} {isAr ? 'حقل' : 'fields'}
+            {isLast
+              ? isAr
+                ? 'قبل الإرسال'
+                : 'Before sending'
+              : stageFields.length +
+                Number(
+                  currentStage === 'Sample' ||
+                    (currentStage === 'Matching' &&
+                      values.request_mode === 'selected_supplier' &&
+                      !selectedSupplier),
+                ) +
+                (isAr ? ' حقول' : ' fields')}
           </span>
         </div>
 
@@ -302,7 +310,106 @@ export function RfqWizard({
           ))}
         </div>
 
-        {stageFields.length === 0 && (
+        {currentStage === 'Sample' && (
+          <div className="form-field">
+            <label className="form-label" htmlFor="lot-questions">
+              {questionLabel}
+            </label>
+            <p id="lot-help">
+              {isAr
+                ? 'عدّل الأسئلة أو احذفها. راجعها إذا غيّرت المادة. لا تضف بيانات اتصال هنا.'
+                : 'Edit or remove these questions. Check them again if you change material. Leave contact details out.'}
+            </p>
+            <textarea
+              id="lot-questions"
+              className="form-textarea"
+              rows={8}
+              maxLength={1800}
+              aria-describedby="lot-help"
+              value={values.sample_questions ?? ''}
+              onChange={(e) => setValue('sample_questions', e.target.value)}
+            />
+          </div>
+        )}
+        {currentStage === 'Matching' &&
+          values.request_mode === 'selected_supplier' &&
+          (selectedSupplier ? (
+            <p>
+              {supplierLabel} · {selectedName || selectedSupplier}
+            </p>
+          ) : (
+            <label className="form-label">
+              {supplierLabel}
+              <input
+                className="form-input"
+                name="requested_supplier_name"
+                required
+                pattern=".*\S.*"
+                maxLength={160}
+                value={values.requested_supplier_name ?? ''}
+                onChange={(e) => setValue('requested_supplier_name', e.target.value)}
+              />
+            </label>
+          ))}
+        {isLast && (
+          <div className="og-work">
+            <p>
+              {isAr
+                ? 'راجع الإجابات قبل إرسالها لفريق دليل العود. الإرسال لا يؤكد الطلبية ولا يرسلها مباشرة إلى المورد.'
+                : 'Check your answers before sending them to Oud Guide for review. Submission does not place an order or send it directly to a supplier.'}
+            </p>
+            {visibleStages.slice(0, -1).map((stage, index) => {
+              const rows = FIELDS.filter((f) => f.stage === stage && Object.hasOwn(answers, f.key)).map(
+                (f) => {
+                  const value = answers[f.key];
+                  return [
+                    publicLabel(f.key, isAr),
+                    typeof value === 'boolean'
+                      ? value
+                        ? isAr
+                          ? 'نعم'
+                          : 'Yes'
+                        : isAr
+                          ? 'لا'
+                          : 'No'
+                      : publicOptionLabel(f.key, String(value), isAr),
+                  ];
+                },
+              );
+              if (stage === 'Sample' && answers.sample_questions)
+                rows.push([questionLabel, String(answers.sample_questions)]);
+              if (stage === 'Matching' && answers.request_mode === 'selected_supplier')
+                rows.push([
+                  supplierLabel,
+                  selectedName || String(answers.requested_supplier_name || selectedSupplier || ''),
+                ]);
+              const title = isAr ? STAGE_LABELS[stage].ar : STAGE_LABELS[stage].en;
+              return (
+                <section className="og-panel" key={stage}>
+                  <h3>{title}</h3>
+                  {rows.length ? (
+                    <dl>
+                      {rows.map(([label, answer]) => (
+                        <div key={label} style={{ marginBlock: 12 }}>
+                          <dt style={{ fontWeight: 600 }}>{label}</dt>
+                          <dd dir="auto" style={{ margin: 0, whiteSpace: 'pre-wrap' }}>
+                            {answer}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : (
+                    <p>{isAr ? 'لم تُضف تفاصيل' : 'No details added'}</p>
+                  )}
+                  <button type="button" disabled={submitting} onClick={() => navigateStage(index)}>
+                    {isAr ? 'تعديل' : 'Edit'} {title}
+                  </button>
+                </section>
+              );
+            })}
+          </div>
+        )}
+        {!isLast && stageFields.length === 0 && (
           <p className="text-body" style={{ fontSize: '0.88rem' }}>
             {isAr
               ? 'لا توجد حقول إضافية لهذه المرحلة بناءً على إجاباتك الحالية.'
@@ -337,7 +444,7 @@ export function RfqWizard({
         <button
           type="button"
           onClick={() => navigateStage(stageIndex - 1)}
-          disabled={stageIndex === 0}
+          disabled={submitting || stageIndex === 0}
           className="btn btn-outline btn-sm rfq-nav-back"
         >
           <ChevronLeft size={14} className="icon-dir-flip" />
@@ -354,7 +461,11 @@ export function RfqWizard({
         </div>
 
         {isLast ? (
-          <button type="submit" disabled={submitting || !submissionAvailable} className="btn btn-primary btn-lg rfq-nav-submit">
+          <button
+            type="submit"
+            disabled={submitting || !submissionAvailable}
+            className="btn btn-primary btn-lg rfq-nav-submit"
+          >
             {submitting ? <Loader2 size={16} className="spin" /> : <ShieldCheck size={16} />}
             {isAr ? 'إرسال الطلب ←' : 'Submit inquiry →'}
           </button>
@@ -405,11 +516,12 @@ function RfqField({
   const name = field.key;
   const id = name;
   const label = publicLabel(field.key, isAr);
-  const help = field.inputType === 'File'
-    ? (isAr
-      ? 'رفع الملفات غير متاح حالياً. صف المرجع في خانة المواصفات؛ لن يتم إرسال أي ملف.'
-      : 'File uploads are not available yet. Describe your reference in the specification fields; no file will be sent.')
-    : publicHelp(field.key, isAr);
+  const help =
+    field.inputType === 'File'
+      ? isAr
+        ? 'رفع الملفات غير متاح حالياً. صف المرجع في خانة المواصفات؛ لن يتم إرسال أي ملف.'
+        : 'File uploads are not available yet. Describe your reference in the specification fields; no file will be sent.'
+      : publicHelp(field.key, isAr);
   const isChoice = field.inputType === 'Select';
 
   // Affirmative controls (consent, opt-ins, redaction permission) must be
@@ -421,10 +533,7 @@ function RfqField({
 
   if (isNotice) {
     return (
-      <div
-        className="privacy-shield"
-        style={{ margin: 0, display: 'block' }}
-      >
+      <div className="privacy-shield" style={{ margin: 0, display: 'block' }}>
         <div className="privacy-shield-body">
           <h4>{label}</h4>
           <p>{help}</p>

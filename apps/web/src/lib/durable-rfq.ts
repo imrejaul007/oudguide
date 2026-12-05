@@ -1,3 +1,4 @@
+import {intakeAnswers} from './rfq-review';
 import { isRfqIntakeConfigured } from '@/lib/rfq-availability';
 import { NextResponse } from 'next/server';
 import { readFormBody } from './request-body';
@@ -43,8 +44,10 @@ export async function submitManualRfq(request: Request) {
       allowSharedAttempt('rfq:contact:' + identity),
     ]);
     if (!checks.every(Boolean)) return NextResponse.json({error:'Too many requests. Try again later.'},{status:429});
-    delete fields.locale;
-    const id = await createIntakeRequest('rfq', locale, fields);
+    const answers=intakeAnswers(fields);
+    if(answers.request_mode==='selected_supplier'&&!answers.selected_supplier_id&&!answers.requested_supplier_name)
+      return NextResponse.json({error:locale==='ar'?'حدد اسم المورد المطلوب.':'Enter the requested supplier name.'},{status:400});
+    const id = await createIntakeRequest('rfq', locale, answers);
     const response = NextResponse.json({inquiry_id:id,manual_review:true,status:'received_unverified'},{status:201,headers:{'Cache-Control':'private, no-store'}});
     response.headers.append('Set-Cookie',intakeReceiptCookie('rfq',id));
     return response;
