@@ -28,6 +28,7 @@ export function Header({ locale }: HeaderProps) {
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchGuides, setSearchGuides] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
@@ -90,7 +91,9 @@ export function Header({ locale }: HeaderProps) {
     } catch {}
     setIsSearchOpen(false);
     setIsMenuOpen(false);
-    router.push(`/${locale}/directory?search=${encodeURIComponent(trimmed)}`);
+    router.push(searchGuides
+      ? `/${locale}/guides?q=${encodeURIComponent(trimmed)}#results`
+      : `/${locale}/directory?search=${encodeURIComponent(trimmed)}`);
   };
 
   const clearRecent = () => {
@@ -313,7 +316,16 @@ export function Header({ locale }: HeaderProps) {
               searchTrigger.current?.focus();
             }}
           >
-            <Dialog.Title className="sr-only">{isAr ? 'بحث في الدليل' : 'Search the directory'}</Dialog.Title>
+            <Dialog.Title className="sr-only">{isAr ? 'بحث في دليل العود' : 'Search Oud Guide'}</Dialog.Title>
+            <div className="cluster" role="group" aria-label={isAr ? 'نطاق البحث' : 'Search in'} style={{padding:'20px 24px 0',gap:8}}>
+              {[false,true].map(guides => (
+                <button key={String(guides)} type="button" aria-pressed={searchGuides===guides}
+                  className={searchGuides===guides?'btn btn-primary':'btn btn-outline'}
+                  onClick={()=>setSearchGuides(guides)}>
+                  {guides ? (isAr?'الموسوعة':'Guides') : (isAr?'الموردون':'Suppliers')}
+                </button>
+              ))}
+            </div>
             <div className="mihrab-modal-header">
               <form className="header-search-form" onSubmit={(event) => {
                 event.preventDefault();
@@ -321,10 +333,10 @@ export function Header({ locale }: HeaderProps) {
               }}>
                 <input
                   type="search"
-                  aria-label={isAr ? 'اسم المورد أو الصنف' : 'Supplier or material'}
+                  aria-label={searchGuides ? (isAr?'موضوع أو سؤال':'Topic or question') : isAr ? 'اسم المورد أو الصنف' : 'Supplier or material'}
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
-                  placeholder={isAr ? 'ابحث عن مورد أو صنف' : 'Supplier or material'}
+                  placeholder={searchGuides ? (isAr?'مثلاً تولة أو كينام':'Try tola or Kinam') : isAr ? 'ابحث عن مورد أو صنف' : 'Supplier or material'}
                   className="form-input"
                   maxLength={160}
                 />
@@ -362,7 +374,10 @@ export function Header({ locale }: HeaderProps) {
                 </div>
               )}
 
-              {!searchQuery && (
+              {searchGuides && <Link href={`/${locale}/guides`} onClick={()=>setIsSearchOpen(false)} className="btn-link">
+                {isAr?'تصفّح كل المواضيع':'Browse all topics'}
+              </Link>}
+              {!searchGuides && !searchQuery && (
                 <div style={{ marginBottom: 24 }}>
                   <span className="meta" style={{ display: 'block', marginBottom: 12 }}>
                     {isAr ? 'عمليات بحث شائعة' : 'Popular Sourcing Searches'}

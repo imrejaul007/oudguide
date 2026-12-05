@@ -1,3 +1,4 @@
+import { uaeDrafts } from './uae-fragrance-ar.ts';
 import type { Article, ArticleSource } from './types.ts';
 
 const checkedOn = '2026-12-02';
@@ -9,6 +10,9 @@ const catalogue = 'VEDAOILS_UAE_CATALOGUE';
 export const uaeFragranceSources: Record<string, ArticleSource> = {
   [dubaiGuide]: {
     id: dubaiGuide,
+    labelAr: 'الإرشادات الفنية لمنتجات العطور',
+    publisherAr: 'بلدية دبي',
+    scopeAr: 'تشرح التسجيل والتعديلات والتتبع للمنتجات المشمولة في دبي، ولا تثبت تسجيل صنف بعينه.',
     label: 'Technical Guidelines for Fragrance Products',
     publisher: 'Dubai Municipality',
     url: 'https://www.dm.gov.ae/wp-content/uploads/2024/07/DM-HSD-GU117-FP2_Technical-Guidelines-for-Fragrance-Products_V2.0.pdf',
@@ -18,6 +22,9 @@ export const uaeFragranceSources: Record<string, ArticleSource> = {
   },
   [federalGuide]: {
     id: federalGuide,
+    labelAr: 'بطاقة خدمة شهادة المطابقة لمنتجات العطور',
+    publisherAr: 'وزارة الصناعة والتكنولوجيا المتقدمة',
+    scopeAr: 'تبيّن الفئات وأمثلة المستندات ولا تثبت حصول منتج بعينه على الشهادة.',
     label: 'Conformity certificate service card for perfume products',
     publisher: 'UAE Ministry of Industry and Advanced Technology',
     url: 'https://eservices.moiat.gov.ae/backend/api/v1.1/UploadAttachment/GetAttachmentByRecordId?download=true&recordAttachmentId=645147',
@@ -27,6 +34,9 @@ export const uaeFragranceSources: Record<string, ArticleSource> = {
   },
   [catalogue]: {
     id: catalogue,
+    labelAr: 'كتالوج الزيوت العطرية بالجملة للإمارات',
+    publisherAr: 'فيدا أويلز',
+    scopeAr: 'مثال تجاري موجّه للمشترين في الإمارات ولا يثبت توفر المخزون أو التوصيل إلى عنوان محدد.',
     label: 'UAE wholesale fragrance oils catalogue',
     publisher: 'VedaOils',
     url: 'https://www.vedaoils.com/pages/wholesale-fragrance-oils-in-uae',
@@ -113,6 +123,12 @@ const entries = [
 
 export const uaeFragranceSourcingArticles: Article[] = entries.map(({ service, ...entry }) => ({
   ...entry,
+  ...uaeDrafts[service],
+  h1Ar: uaeDrafts[service].titleAr,
+  sections: entry.sections.map((section, i) => ({ ...section, ...uaeDrafts[service].sections[i] })),
+  reviewerAr: 'فريق تحرير دليل العود',
+  reviewMethodAr: 'قارن الفريق خطوات التوريد بالإرشادات الإماراتية أو المرجع التجاري المذكور في النسخة الإنجليزية. الترجمة العربية قيد المراجعة.',
+  limitationsAr: 'تحقّق من تصنيف المنتج وتوفره وشروط توصيل طلبك مع الجهات المعنية والمورد.',
   slug: `${parent}/${service}`,
   kind: 'destination',
   state: 'reviewed',
@@ -123,10 +139,11 @@ export const uaeFragranceSourcingArticles: Article[] = entries.map(({ service, .
   limitations: 'Confirm product classification, merchant availability and delivery terms for the exact order with the responsible parties.',
   parent,
   related: [
-    { slug: parent, label: 'UAE oud buying guide' },
+    { slug: parent, label: 'UAE oud buying guide', labelAr: 'دليل شراء العود في الإمارات' },
     ...entries.filter((candidate) => candidate.service !== service).map((candidate) => ({
       slug: `${parent}/${candidate.service}`,
       label: candidate.title,
+      labelAr: uaeDrafts[candidate.service].titleAr,
     })),
   ],
 }));

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { domain, directoryCounts } from '@/lib/data';
 import {
   articleCounts,
+  isIndexableInLocale,
   getArticle,
   hubChildren,
   listReviewedArticles,
@@ -78,11 +79,12 @@ export default async function HomePage({
   const isAr = locale === 'ar';
 
   // Honest, computed counts — no hard-coded figures.
-  const reviewed = articleCounts().reviewed;
+  const reviewedArticles = listReviewedArticles().filter(a => isIndexableInLocale(a, locale));
+  const reviewed = reviewedArticles.length;
   const briefs = articleCounts().briefs;
   const publishedRecords = directoryCounts.published;
 
-  const reviewedArticles = listReviewedArticles();
+
   const productCount = reviewedArticles.filter((a) => a.kind === 'product').length;
   const glossaryCount = getArticle('glossary')
     ? hubChildren(getArticle('glossary')!, locale).length
@@ -211,7 +213,7 @@ export default async function HomePage({
                 <Link href={`/${locale}/community`}>{isAr ? 'أسئلة وتقييمات' : 'Questions and reviews'}</Link>
                 <Link href={`/${locale}/collection`}>{isAr ? 'مجموعتي' : 'My collection'}</Link>
                 <Link href={`/${locale}/directory`}><List size={18} />{isAr ? 'الموردون' : 'Suppliers'}</Link>
-                <Link href={`/${locale}/guides`}><BookOpen size={18} />{isAr ? 'الأدلة' : 'Guides'}</Link>
+                <Link href={`/${locale}/guides`}><BookOpen size={18} />{isAr ? 'البحث في الموسوعة' : 'Search guides'}</Link>
                 <Link href={`/${locale}/market`}><BarChart3 size={18} />{isAr ? 'أسعار السوق' : 'Market prices'}</Link>
                 <Link href={`/${locale}/rfq`}><FileText size={18} />{isAr ? 'طلب توريد' : 'Request a quote'}</Link>
               </nav>

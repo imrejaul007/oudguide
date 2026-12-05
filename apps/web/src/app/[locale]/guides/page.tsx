@@ -1,347 +1,302 @@
-import Link from 'next/link';
-import type { Metadata } from 'next';
 import { buildMetadata, SITE_URL } from '@/lib/metadata';
-import { articleCounts, hubChildren, listReviewedArticles, articlePath, articleTitle, articleSummary } from '@/lib/articles';
-import { getArticle } from '@/lib/articles';
 import { jsonLdScript } from '@/lib/jsonld';
-import { FileText, BookOpen, ArrowRight, Package, ScrollText, Globe } from 'lucide-react';
+import type { Props } from '@/lib/guide-search';
+import { guideIndex, findGuides } from '@/lib/guide-search';
+import { articleCounts } from '@/lib/articles';
+import styles from './library.module.css';
 
-/**
- * The encyclopedia index.
- *
- * The audit found this page rendering "Peer-Reviewed Knowledge Base" and
- * "83 independent editorial and scientific guides" while serving the same
- * fallback body for all of them. The page now states what it actually
- * holds: the published articles, grouped by hub, with the research
- * briefs counted separately rather than folded into the total.
- */
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const isAr = locale === 'ar';
-  const counts = articleCounts();
-
+const first = (value: string | string[] | undefined) =>
+  (Array.isArray(value) ? value[0] : value) ?? '';
+async function state(props: Props) {
+  const { locale } = await props.params,
+    params = await props.searchParams;
+  const { rows, groups } = guideIndex(locale),
+    ar = locale === 'ar',
+    path = '/' + locale + '/guides';
+  const q = first(params.q).trim().slice(0, 160),
+    topic = first(params.topic);
+  const filtered = !!(q || topic || first(params.page));
+  const title = ar ? 'موسوعة العود والعطور' : 'Oud and fragrance encyclopedia';
+  const description = ar
+    ? `ابحث في ${rows.length} مادة عربية عن أنواع العود ومناشئه وأسعاره وطرق تقييمه، مع المصادر وحدود كل إجابة.`
+    : `Search ${rows.length} English guides on oud origins, grades, oils, prices and buying. Read the evidence and limitations behind each answer.`;
+  return {
+    locale,
+    ar,
+    path,
+    rows,
+    groups,
+    q,
+    topic,
+    filtered,
+    title,
+    description,
+    page: first(params.page),
+  };
+}
+export async function generateMetadata(context: Props) {
+  const data = await state(context);
+  const locale = data.locale;
   return buildMetadata({
     path: `/${locale}/guides`,
-    title: isAr
-      ? `الموسوعة — ${counts.reviewed} مقالاً مُراجَعاً`
-      : `Encyclopedia — ${counts.reviewed} reviewed articles`,
-    description: isAr
-      ? 'أدلة تحريرية مُراجَعة عن العود الطبيعي: المادة والتقطير والتقييم والشراء والتجارة والاستخدام، مع المصادر ونطاق كل ادعاء.'
-      : 'Reviewed editorial guides on natural oud: the material, distillation, grading, buying, trade and use — with sources and a stated scope for every claim.',
     locale,
-    alternateLocalePath: `/${locale === 'ar' ? 'en' : 'ar'}/guides`,
+    title: data.filtered
+      ? data.ar
+        ? 'نتائج البحث في الموسوعة'
+        : 'Encyclopedia search results'
+      : data.title,
+    description: data.description,
+    noindex: data.filtered,
+    alternateLocalePath: data.ar ? '/en/guides' : '/ar/guides',
   });
 }
-
-export default async function GuidesIndexPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  const isAr = locale === 'ar';
-  const counts = articleCounts();
-
-  // The hubs, in the order a reader meets them.
-  const hubSlugs = [
-    'oud-basics',
-    'quality',
-    'buying',
-    'using-oud',
-    'production',
-    'sourcing',
-    'trade',
-    'fragrance',
-    'origins',
-    'comparisons',
-    'culture',
-    'collecting',
-  ];
-
-  const hubs = hubSlugs
-    .map((slug) => getArticle(slug))
-    .filter((a): a is NonNullable<typeof a> => Boolean(a));
-
-  /**
-   * The sections the index renders, and the articles under each.
-   *
-   * The page draws a card for every hub and, under it, a card for every
-   * article the hub contains. The ItemList describes that same
-   * structure: one entry per section, each carrying the articles it
-   * lists. The child arrays are the ones the page renders from — the
-   * list is not recomputed, so the schema cannot name an article the
-   * page does not link to.
-   */
-  const sectionList = hubs
-    .map((hub) => ({
-      label: isAr && hub.titleAr ? hub.titleAr : hub.title,
-      href: `/${locale}/guides/${hub.slug}`,
-      children: hubChildren(hub, locale),
-    }))
-    .filter((section) => section.children.length > 0);
-
-  // Any reviewed article that is not a hub and has no hub parent still
-  // deserves to be reachable from the index.
-  const orphans = listReviewedArticles().filter(
-    (a) => a.kind !== 'hub' && (!a.parent || a.parent === 'guides-index')
-  );
-
-  // The most recently reviewed finished articles, newest first.
-  const recent = listReviewedArticles()
-    .filter((a) => a.kind !== 'hub')
-    .sort((a, b) => (b.reviewedOn || '').localeCompare(a.reviewedOn || ''))
-    .slice(0, 6);
-
+export default async function Guides(props: Props) {
+  const {
+    locale,
+    ar,
+    path,
+    rows,
+    groups,
+    q,
+    topic,
+    page,
+    filtered,
+    title,
+    description,
+  } = await state(props);
+  const results = filtered ? findGuides(locale, q, topic, page) : null;
+  const other = ar ? 'en' : 'ar';
+  const href = (n: number, lang = locale) =>
+    '/' +
+    lang +
+    '/guides?' +
+    new URLSearchParams({
+      q,
+      topic: results?.topic ?? '',
+      page: String(n),
+    }).toString() +
+    '#results';
+  const featured = [
+    'glossary/tola',
+    'using-oud/oud-shelf-life-and-longevity',
+    'trade/agarwood-documentation',
+    'buying/in/thailand',
+  ]
+    .map((slug) => rows.find((r) => r.slug === slug))
+    .filter((r) => !!r);
+  const list = groups.map((g) => ({
+    label: g.label,
+    href: g.hub?.href ?? path + '#topic-' + g.id,
+    children: g.items
+      .filter((r) => r !== g.hub)
+      .map((r) => ({ label: r.title, href: r.href })),
+  }));
   return (
-    <div className="section">
-      <div className="container">
-        {/* STRUCTURED DATA — the index lists sections and the articles
-            under them; the ItemList declares that structure, built from
-            the same arrays the page renders. */}
+    <div className={'container ' + styles.library}>
+      {!filtered && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html:
               jsonLdScript(
                 {
-                  path: `/${locale}/guides`,
+                  path,
                   locale,
-                  itemList: sectionList.length > 0 ? sectionList : null,
-                  title: isAr
-                    ? `الموسوعة — ${counts.reviewed} مقالاً مُراجَعاً`
-                    : `Encyclopedia — ${counts.reviewed} reviewed articles`,
-                  description: isAr
-                    ? 'أدلة تحريرية مُراجَعة عن العود الطبيعي: المادة والتقطير والتقييم والشراء والتجارة والاستخدام، مع المصادر ونطاق كل ادعاء.'
-                    : 'Reviewed editorial guides on natural oud: the material, distillation, grading, buying, trade and use — with sources and a stated scope for every claim.',
+                  title,
+                  description,
+                  itemList: list,
                   breadcrumbs: [
-                    { label: isAr ? 'الرئيسية' : 'Home', href: `/${locale}` },
-                    { label: isAr ? 'الموسوعة' : 'Encyclopedia', href: `/${locale}/guides` },
+                    { label: ar ? 'الرئيسية' : 'Home', href: '/' + locale },
+                    { label: title, href: path },
                   ],
                 },
-                SITE_URL
+                SITE_URL,
               ) ?? '',
           }}
         />
-
-        <section className="masthead">
-          <div className="masthead-inner">
-            <div className="hero-tag">
-              <BookOpen size={13} />
-              <span>{isAr ? 'الموسوعة' : 'The Encyclopedia'}</span>
-            </div>
-            <h1>
-              {isAr ? 'مرجع العود والعطور' : 'The Oud and Fragrance Reference'}
-              <span className="accent">
-                {isAr
-                  ? `${counts.reviewed} مقالاً مُراجَعاً، و${counts.briefs} موجزاً بحثياً قيد الإعداد.`
-                  : `${counts.reviewed} reviewed articles, and ${counts.briefs} research briefs in preparation.`}
-              </span>
-            </h1>
-            <p className="hero-lead">
-              {isAr
-                ? 'كل مقال هنا يحمل جوابه الخاص، ومصادره، وحدود ما يثبته. والموجزات البحثية صفحات لم تُكتب بعد، وهي موسومة بوضوح كموجزات وليست مقالات مكتملة.'
-                : 'Every article here carries its own answer, its sources, and the limits of what it establishes. The research briefs are pages that have not been written yet; they are labelled as briefs and are not presented as finished articles.'}
-            </p>
-          </div>
-        </section>
-
-        <p><a href={`/data/answers-${locale}.json`} type="application/json">
-          {isAr ? 'الإجابات العربية ومصادرها بصيغة JSON' : 'English answers and their sources (JSON)'}
-        </a></p>
-        {/* RECENTLY REVIEWED */}
-        <section style={{ marginTop: 40, marginBottom: 48 }}>
-          <div className="row-between" style={{ marginBottom: 18 }}>
-            <div>
-              <span className="eyebrow" style={{ display: 'block', marginBottom: 6 }}>
-                {isAr ? 'الأحدث مراجعةً' : 'Recently reviewed'}
-              </span>
-              <h2 className="h2" style={{ margin: 0 }}>
-                {isAr ? 'آخر ما أُنهي من المقالات' : 'The latest finished articles'}
-              </h2>
-            </div>
-          </div>
-          {recent.length > 0 ? (
-            <div className="grid-3">
-              {recent.map((a) => {
-                const Kind =
-                  a.kind === 'product' ? Package : a.kind === 'glossary' ? ScrollText : BookOpen;
-                const kindLabel =
-                  a.kind === 'product'
-                    ? (isAr ? 'صيغة' : 'Product')
-                    : a.kind === 'glossary'
-                      ? (isAr ? 'مصطلح' : 'Term')
-                      : (isAr ? 'دليل' : 'Guide');
-                return (
-                  <Link
-                    key={a.slug}
-                    href={articlePath(locale, a.slug)}
-                    className="card"
-                    style={{ padding: 20, textDecoration: 'none', display: 'block' }}
-                  >
-                    <div className="cluster" style={{ gap: 8, marginBottom: 10 }}>
-                      <span className="badge badge-accent">
-                        <Kind size={11} />
-                        {kindLabel}
-                      </span>
-                      {a.reviewedOn && <span className="meta">{a.reviewedOn}</span>}
-                    </div>
-                    <h3 style={{ fontSize: '1rem', margin: '0 0 6px' }}>
-                      {articleTitle(a, locale)}
-                    </h3>
-                    <p
-                      className="text-body"
-                      style={{
-                        margin: 0,
-                        fontSize: '0.88rem',
-                        color: 'var(--ink-muted)',
-                        display: '-webkit-box',
-                        WebkitLineClamp: 2,
-                        WebkitBoxOrient: 'vertical',
-                        overflow: 'hidden',
-                      }}
-                    >
-                      {articleSummary(a, locale)}
-                    </p>
-                  </Link>
-                );
-              })}
-            </div>
-          ) : null}
-        </section>
-
-        {/* CROSS-LINK STRIP: discovery is not hub-only */}
-        <section style={{ marginBottom: 48 }}>
-          <div className="cluster" style={{ gap: 10, flexWrap: 'wrap' }}>
-            <Link href={`/${locale}/glossary`} className="btn btn-outline btn-sm">
-              <ScrollText size={13} />
-              {isAr ? 'قاموس المصطلحات' : 'The glossary'}
-            </Link>
-            <Link href={`/${locale}/products`} className="btn btn-outline btn-sm">
-              <Package size={13} />
-              {isAr ? 'عائلات المنتجات' : 'Product families'}
-            </Link>
-            <Link href={`/${locale}/world`} className="btn btn-outline btn-sm">
-              <Globe size={13} />
-              {isAr ? 'السجل الجغرافي' : 'The geographic register'}
-            </Link>
-          </div>
-        </section>
-
-        {/* SECTIONS */}
-        <div style={{ marginTop: 48 }}>
-          {hubs.map((hub) => {
-            const children = hubChildren(hub, locale);
-            if (children.length === 0) return null;
-
-            return (
-              <section key={hub.slug} style={{ marginBottom: 48 }}>
-                <div className="row-between" style={{ marginBottom: 8 }}>
-                  <div>
-                    <span className="eyebrow" style={{ display: 'block', marginBottom: 6 }}>
-                      {isAr ? 'قسم' : 'Section'}
-                    </span>
-                    <h2 className="h2" style={{ margin: 0 }}>
-                      <Link href={`/${locale}/guides/${hub.slug}`}>
-                        {isAr && hub.titleAr ? hub.titleAr : hub.title}
-                      </Link>
-                    </h2>
-                  </div>
-                  <Link
-                    href={`/${locale}/guides/${hub.slug}`}
-                    className="btn btn-outline btn-sm"
-                  >
-                    <span>{isAr ? 'فتح القسم' : 'Open the section'}</span>
-                    <ArrowRight size={13} className="icon-dir-flip" />
-                  </Link>
-                </div>
-                <p className="lede" style={{ marginBottom: 20, maxWidth: 820 }}>
-                  {isAr && hub.summaryAr ? hub.summaryAr : hub.summary}
-                </p>
-
-                <div className="grid-3">
-                  {children.map((child) => (
-                    <Link
-                      key={child.slug}
-                      href={child.href}
-                      className="card"
-                      style={{ padding: 24, textDecoration: 'none' }}
-                    >
-                      <h3 style={{ fontSize: '1.05rem', marginBottom: 8 }}>{child.label}</h3>
-                      <p
-                        className="text-body"
-                        style={{ margin: 0, fontSize: '0.92rem', color: 'var(--ink-soft)' }}
-                      >
-                        {child.blurb}
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-              </section>
-            );
-          })}
-        </div>
-
-        {/* ARTICLES OUTSIDE A HUB */}
-        {orphans.length > 0 && (
-          <section style={{ marginBottom: 48 }}>
-            <span className="eyebrow" style={{ display: 'block', marginBottom: 12 }}>
-              {isAr ? 'أخرى' : 'Other articles'}
-            </span>
-            <div className="grid-3">
-              {orphans.map((article) => (
-                <Link
-                  key={article.slug}
-                  href={`/${locale}/guides/${article.slug}`}
-                  className="card"
-                  style={{ padding: 22, textDecoration: 'none' }}
+      )}
+      <header className={styles.intro}>
+        <span className="eyebrow">{ar ? 'دليل العود' : 'Oud Guide'}</span>
+        <h1>{title}</h1>
+        <p>{description}</p>
+        <form
+          action={path + '#results'}
+          method="get"
+          role="search"
+          className={styles.form}
+        >
+          <label>
+            {ar ? 'كلمة أو سؤال' : 'Word or question'}
+            <input
+              type="search"
+              name="q"
+              dir="auto"
+              maxLength={160}
+              defaultValue={q}
+              placeholder={
+                ar
+                  ? 'مثلاً تولة أو دهن العود'
+                  : 'Try tola, oud shelf life or Kinam'
+              }
+            />
+          </label>
+          <label>
+            {ar ? 'الموضوع' : 'Topic'}
+            <select name="topic" defaultValue={results?.topic ?? ''}>
+              <option value="">{ar ? 'كل المواضيع' : 'All topics'}</option>
+              {groups.map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g.label} ({g.items.length})
+                </option>
+              ))}
+            </select>
+          </label>
+          <button className="btn btn-primary" type="submit">
+            {ar ? 'بحث' : 'Search guides'}
+          </button>
+        </form>
+      </header>
+      <div id="results" className={styles.results} tabIndex={-1}>
+        {results ? (
+          <>
+            <div className={styles.links}>
+              <a href={path}>{ar ? 'عرض جميع الأدلة' : 'Browse all guides'}</a>
+              <a href={href(1, other)} hrefLang={other}>
+                {ar ? 'البحث نفسه بالإنجليزية' : 'Search the Arabic collection'}
+              </a>
+              {q && (
+                <a
+                  href={
+                    '/' + locale + '/directory?search=' + encodeURIComponent(q)
+                  }
                 >
-                  <h3 style={{ fontSize: '1rem', marginBottom: 6 }}>
-                    {isAr && article.titleAr ? article.titleAr : article.title}
-                  </h3>
-                  <p
-                    className="text-body"
-                    style={{ margin: 0, fontSize: '0.9rem', color: 'var(--ink-soft)' }}
-                  >
-                    {isAr && article.summaryAr ? article.summaryAr : article.summary}
-                  </p>
-                </Link>
+                  {ar ? 'البحث عن موردين' : 'Search suppliers instead'}
+                </a>
+              )}
+            </div>
+            <h2>
+              {ar ? 'عدد النتائج' : 'Matching guides'} ({results.total})
+            </h2>
+            {!results.total && (
+              <p>
+                {ar
+                  ? 'جرّب كلمة أقصر أو اختر كل المواضيع. تتوفر بعض الأدلة بالإنجليزية ريثما تكتمل المراجعة العربية.'
+                  : 'Try fewer words or select all topics. You can also search the other language.'}
+              </p>
+            )}
+            {results.items.map((r) => (
+              <article key={r.slug} className={styles.result}>
+                <h3>
+                  <a href={r.href}>{r.title}</a>
+                </h3>
+                <p>{r.answer}</p>
+                <small>
+                  {ar ? 'تاريخ المراجعة' : 'Reviewed'} {r.reviewed}
+                </small>
+              </article>
+            ))}
+            {results.pages > 1 && (
+              <nav
+                className={styles.links}
+                aria-label={ar ? 'صفحات النتائج' : 'Result pages'}
+              >
+                {results.current > 1 && (
+                  <a rel="prev" href={href(results.current - 1)}>
+                    {ar ? 'السابق' : 'Previous'}
+                  </a>
+                )}
+                <span>
+                  {results.current} / {results.pages}
+                </span>
+                {results.current < results.pages && (
+                  <a rel="next" href={href(results.current + 1)}>
+                    {ar ? 'التالي' : 'Next'}
+                  </a>
+                )}
+              </nav>
+            )}
+          </>
+        ) : (
+          <>
+            <h2>
+              {ar ? 'أسئلة شائعة عند شراء العود' : 'Common buying questions'}
+            </h2>
+            <div className={styles.cards}>
+              {featured.map((r, i) => (
+                <a key={r.slug} href={r.href}>
+                  <strong>
+                    {i === 0
+                      ? ar
+                        ? 'كم غراماً في التولة؟'
+                        : 'How many grams are in a tola?'
+                      : r.title}
+                  </strong>
+                  <span>{r.summary}</span>
+                </a>
               ))}
             </div>
-          </section>
-        )}
-
-        {/* THE BRIEFS, COUNTED HONESTLY */}
-        <section
-          style={{
-            marginTop: 24,
-            padding: '26px 30px',
-            border: '1px solid var(--line)',
-            borderRadius: 6,
-            background: 'var(--bg-pearl)',
-          }}
-        >
-          <div className="cluster" style={{ gap: 10, marginBottom: 10, alignItems: 'flex-start' }}>
-            <FileText size={18} style={{ color: 'var(--green-600)', flexShrink: 0, marginTop: 2 }} />
-            <div>
-              <h3 style={{ marginBottom: 6, fontSize: '1.15rem' }}>
-                {isAr ? 'الموجزات البحثية' : 'Research briefs'}
-              </h3>
-              <p className="text-body" style={{ margin: 0 }}>
-                {isAr
-                  ? `هناك ${counts.briefs} موجزاً بحثياً إضافياً في السجل لم يُكتب بعد. كل موجز قابل للوصول على عنوانه الخاص ويبيّن ما يحتاجه، لكن لا واحد منهم يُعرض كمقال، ولا يُقدَّم لمحركات البحث على أنه جواب.`
-                  : `There are ${counts.briefs} further pages in the register that have not been written yet. Each one is reachable by its own address and states what it still needs, but none of them is presented as an article, and none of them is offered to search engines as an answer.`}
-              </p>
+            <h2>{ar ? 'أحدث المراجعات' : 'Recently reviewed'}</h2>
+            <div className={styles.cards}>
+              {[...rows]
+                .filter((r) => r.slug !== r.group)
+                .sort((a, b) => b.reviewed.localeCompare(a.reviewed))
+                .slice(0, 4)
+                .map((r) => (
+                  <a key={r.slug} href={r.href}>
+                    <small>{r.reviewed}</small>
+                    <strong>{r.title}</strong>
+                  </a>
+                ))}
             </div>
-          </div>
-          <Link href={`/${locale}/guides/oud-basics`} className="btn btn-outline btn-sm" style={{ marginTop: 14 }}>
-            <span>{isAr ? 'ابدأ بالمقالات المنشورة' : 'Start with the published articles'}</span>
-            <ArrowRight size={13} className="icon-dir-flip" />
-          </Link>
-        </section>
+            <h2>{ar ? 'تصفّح حسب الموضوع' : 'Browse by topic'}</h2>
+            {groups.map((g) => (
+              <details key={g.id} id={'topic-' + g.id}>
+                <summary>
+                  {g.label} <small>({g.items.length})</small>
+                </summary>
+                {g.hub && (
+                  <p>
+                    <a href={g.hub.href}>
+                      {ar ? 'مدخل إلى القسم' : 'Read the introduction'}
+                    </a>{' '}
+                    · {g.hub.summary}
+                  </p>
+                )}
+                <ul>
+                  {g.items
+                    .filter((r) => r !== g.hub)
+                    .map((r) => (
+                      <li key={r.slug}>
+                        <a href={r.href}>{r.title}</a>
+                      </li>
+                    ))}
+                </ul>
+              </details>
+            ))}
+            <div className={styles.links}>
+              <a
+                href={'/data/answers-' + locale + '.json'}
+                type="application/json"
+              >
+                {ar
+                  ? 'تحميل الإجابات والمصادر بصيغة JSON'
+                  : 'Download answers and references (JSON)'}
+              </a>
+              <a href={'/' + locale + '/world'}>
+                {ar ? 'دليل البلدان' : 'Country register'}
+              </a>
+              <a href={'/' + locale + '/corrections'}>
+                {ar ? 'اقترح تصحيحاً' : 'Suggest a correction'}
+              </a>
+            </div>
+            <small>
+              {ar
+                ? 'عدد الموجزات البحثية قيد الإعداد خارج هذه القائمة'
+                : 'Research briefs in preparation and excluded from these results'}{' '}
+              ({articleCounts().briefs})
+            </small>
+          </>
+        )}
       </div>
     </div>
   );

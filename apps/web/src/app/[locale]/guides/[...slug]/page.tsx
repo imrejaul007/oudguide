@@ -231,6 +231,7 @@ function ReviewedArticle({
   locale: string;
   isAr: boolean;
 }) {
+  const pendingArabic = isAr && !isIndexableInLocale(article, locale);
   const relatedBrands = oudBrands.filter((brand) => brand.guide === article.slug);
   const sources = resolveSources(article.sourceIds);
   const breadcrumbs = articleBreadcrumbs(article, locale);
@@ -252,7 +253,7 @@ function ReviewedArticle({
   return (
     <article className="container container-narrow" style={{ paddingTop: 40, paddingBottom: 60 }}>
       {/* STRUCTURED DATA — built from the same record the page renders from */}
-      <ArticleJsonLd article={article} locale={locale} />
+      {!pendingArabic && <ArticleJsonLd article={article} locale={locale} />}
 
       {/* BREADCRUMB — parent hubs, then the article */}
       <nav
@@ -278,6 +279,12 @@ function ReviewedArticle({
         ))}
       </nav>
 
+      {pendingArabic && (
+        <aside className="card" style={{padding:20,marginBottom:20}}>
+          {article.directAnswerAr ? 'هذه الترجمة العربية قيد المراجعة التحريرية.' : 'هذا الدليل متاح حالياً بالإنجليزية. لم تكتمل الترجمة العربية بعد.'}{' '}
+          <a href={`/en/guides/${article.slug}`} hrefLang="en">اقرأ النسخة الإنجليزية</a>
+        </aside>
+      )}
       <div className="editorial-hero-card">
         <div className="cluster" style={{ gap: 8, marginBottom: 16 }}>
           {isHub ? (
@@ -288,12 +295,12 @@ function ReviewedArticle({
           ) : (
             <span className="badge badge-emerald">
               <CheckCircle2 size={11} />
-              {isAr ? 'مقال تحريري مُراجَع' : 'Reviewed Editorial Guide'}
+              {pendingArabic ? 'النسخة الإنجليزية مراجعة' : isAr ? 'مقال تحريري مُراجَع' : 'Reviewed Editorial Guide'}
             </span>
           )}
           <span className="badge badge-locked">
             <Clock size={11} />
-            {isAr ? `آخر تدقيق ${article.reviewedOn}` : `Reviewed ${article.reviewedOn}`}
+            {pendingArabic ? `مراجعة الأصل الإنجليزي ${article.reviewedOn}` : isAr ? `آخر تدقيق ${article.reviewedOn}` : `Reviewed ${article.reviewedOn}`}
           </span>
         </div>
 
@@ -565,7 +572,7 @@ function ReviewedArticle({
                     <ExternalLink size={12} style={{ flexShrink: 0 }} />
                   </a>
                   <span className="meta" style={{ display: 'block', margin: '6px 0', textTransform: 'none', fontSize: '0.78rem' }}>
-                    {source.publisher} · {isAr ? 'اطلاع' : 'Retrieved'} {source.retrievedOn}
+                    {isAr && source.publisherAr ? source.publisherAr : source.publisher} · {isAr ? 'اطلاع' : 'Retrieved'} {source.retrievedOn}
                   </span>
                   <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--ink-muted)', lineHeight: 1.5 }}>
                     {isAr && source.scopeAr ? source.scopeAr : source.scope}
@@ -589,7 +596,7 @@ function ReviewedArticle({
           <ShieldCheck size={18} style={{ color: 'var(--green-600)', flexShrink: 0, marginTop: 2 }} />
           <div>
             <span className="eyebrow" style={{ display: 'block', marginBottom: 4 }}>
-              {isAr ? 'سجل المراجعة' : 'Review record'}
+              {pendingArabic ? 'سجل مراجعة النسخة الإنجليزية' : isAr ? 'سجل المراجعة' : 'Review record'}
             </span>
             <p className="text-body" style={{ margin: 0, fontSize: '0.93rem' }}>
               <strong>{articleReviewer(article, locale)}</strong> · {article.reviewedOn}
@@ -644,11 +651,12 @@ function ReviewedArticle({
       {sourcingLinks.length > 0 && (
         <section>
           <h2>{isAr
-            ? 'أدلة توريد العطور لهذا السوق (بالإنجليزية)'
+            ? 'أدلة توريد العطور لهذا السوق'
             : `Fragrance sourcing in ${fragranceSourcingDestinations[article.slug]}`}</h2>
           <ul>
             {sourcingLinks.map((guide) => (
-              <li key={guide.slug}><Link href={articlePath('en', guide.slug)} lang="en" hrefLang="en">{guide.title}</Link></li>
+              <li key={guide.slug}><Link href={articlePath('en', guide.slug)} lang="en" hrefLang="en">{guide.title}</Link>
+                {isAr && guide.directAnswerAr && <> · <Link href={articlePath('ar',guide.slug)}>{guide.titleAr} (مسودة قيد المراجعة)</Link></>}</li>
             ))}
           </ul>
         </section>
