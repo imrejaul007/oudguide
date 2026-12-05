@@ -1,3 +1,4 @@
+import countries from '@/data/country_registry.json';
 import { MarketBrief } from '@/components/sourcing/market-brief';
 import { Sparkles, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
@@ -26,9 +27,7 @@ export async function generateMetadata({
 
   return buildMetadata({
     path: `/${locale}/sourcing`,
-    title: isAr
-      ? 'مساعد التوريد — اسأل عن إمداد العود'
-      : 'Sourcing Assistant — Ask About Oud Supply',
+    title: isAr ? 'مساعد التوريد — اسأل عن إمداد العود' : 'Sourcing Assistant — Ask About Oud Supply',
     description: isAr
       ? 'اسأل عن مواد العود والأقاليم والتقطير ومتطلبات التوريد بالجملة. يقرأ المساعد السجل العلني، ولا يعرض بيانات اتصال أي مورد.'
       : "Ask about agarwood materials, origins, distillation and wholesale requirements. The assistant reads the public register and does not display a producer's contact details.",
@@ -39,10 +38,15 @@ export async function generateMetadata({
 
 export default async function SourcingPage({
   params,
+  searchParams,
 }: {
+  searchParams: Promise<{ market?: string; to?: string }>;
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const query = await searchParams;
+  const to = countries.find((c) => c.iso2 === query.to);
+  const market = typeof query.market === 'string' ? query.market : '';
   const isAr = locale === 'ar';
 
   return (
@@ -56,9 +60,7 @@ export default async function SourcingPage({
             </div>
             <h1>
               {isAr ? 'اسأل عن العود والتوريد' : 'Ask about oud sourcing'}
-              <span className="accent">
-                {isAr ? 'من السجل العلني' : 'From the public register'}
-              </span>
+              <span className="accent">{isAr ? 'من السجل العلني' : 'From the public register'}</span>
             </h1>
             <p className="hero-lead">
               {isAr
@@ -75,19 +77,20 @@ export default async function SourcingPage({
           <SourcingAssistant locale={locale} />
         </div>
         <div className="og-work">
-          <MarketBrief ar={isAr} />
+          <MarketBrief
+            key={market + '-' + to?.iso2}
+            ar={isAr}
+            market={market}
+            destinationName={to ? (isAr ? to.arabic_seed : to.english_seed) : ''}
+          />
         </div>
 
         <div className="privacy-shield" style={{ marginTop: 32 }}>
           <ShieldCheck size={24} className="privacy-shield-icon" />
           <div className="privacy-shield-body">
-            <h4>
-              {isAr ? 'ماذا يضمنه هذا فعلاً' : 'What this actually guarantees'}
-            </h4>
+            <h4>{isAr ? 'ماذا يضمنه هذا فعلاً' : 'What this actually guarantees'}</h4>
             <p>{pick(securityClaimCopy.actualControls, locale)}</p>
-            <p style={{ marginTop: 10, marginBottom: 0 }}>
-              {pick(securityClaimCopy.notClaimed, locale)}
-            </p>
+            <p style={{ marginTop: 10, marginBottom: 0 }}>{pick(securityClaimCopy.notClaimed, locale)}</p>
           </div>
         </div>
 
@@ -123,31 +126,15 @@ export default async function SourcingPage({
               ? 'راجع أدلة التجارة أدناه، وتأكد من الجهات المختصة في بلد الإرسال وبلد الاستلام من المستندات المطلوبة للشحنة والعينة.'
               : 'Use these guides to prepare questions. Confirm the current requirements for your sample and bulk shipment with the authorities at both ends of the route.'}
           </p>
-          <div
-            className="cluster"
-            style={{ marginTop: 0, gap: 10, flexWrap: 'wrap' }}
-          >
-            <Link
-              href={`/${locale}/guides/trade/agarwood-documentation`}
-              className="btn btn-outline btn-sm"
-            >
-              {isAr
-                ? 'وثائق الحماية والتجارة'
-                : 'Conservation & trade documentation'}
+          <div className="cluster" style={{ marginTop: 0, gap: 10, flexWrap: 'wrap' }}>
+            <Link href={`/${locale}/guides/trade/agarwood-documentation`} className="btn btn-outline btn-sm">
+              {isAr ? 'وثائق الحماية والتجارة' : 'Conservation & trade documentation'}
             </Link>
-            <Link
-              href={`/${locale}/guides/trade/cites-import-by-market`}
-              className="btn btn-outline btn-sm"
-            >
+            <Link href={`/${locale}/guides/trade/cites-import-by-market`} className="btn btn-outline btn-sm">
               {isAr ? 'استيراد سايتس حسب السوق' : 'CITES import by market'}
             </Link>
-            <Link
-              href={`/${locale}/guides/trade/document-review-limits`}
-              className="btn btn-outline btn-sm"
-            >
-              {isAr
-                ? 'ما تثبته مراجعة وثيقة'
-                : 'What reviewing a document establishes'}
+            <Link href={`/${locale}/guides/trade/document-review-limits`} className="btn btn-outline btn-sm">
+              {isAr ? 'ما تثبته مراجعة وثيقة' : 'What reviewing a document establishes'}
             </Link>
           </div>
         </div>

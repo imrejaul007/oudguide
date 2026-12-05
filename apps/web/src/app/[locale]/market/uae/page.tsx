@@ -1,3 +1,4 @@
+import { PackPlanner } from '@/components/tools/pack-planner';
 import MarketArchive from '@/components/tools/market-archive';
 import RetailExplorer from '@/components/tools/retail-explorer';
 import type { Metadata } from 'next';
@@ -17,26 +18,17 @@ export async function generateMetadata({
     locale,
     path: `/${locale}/market/uae`,
     alternateLocalePath: '/' + (ar ? 'en' : 'ar') + '/market/uae',
-    title: ar
-      ? 'أسعار خشب العود في الإمارات بالغرام'
-      : 'UAE oud wood prices per gram',
+    title: ar ? 'أسعار خشب العود في الإمارات بالغرام' : 'UAE oud wood prices per gram',
     description: ar
       ? 'قارن أسعار عبوات العود في الإمارات حسب البائع والوزن وحدد سعراً مستهدفاً للغرام.'
       : 'Compare UAE oud listings by seller, pack weight and AED per gram. Save price targets and download dated sources.',
   });
 }
-export default async function Report({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function Report({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params,
     ar = locale === 'ar',
     t = (e: string, a: string) => (ar ? a : e);
-  const title = t(
-    'UAE oud wood prices per gram',
-    'أسعار خشب العود في الإمارات بالغرام',
-  );
+  const title = t('UAE oud wood prices per gram', 'أسعار خشب العود في الإمارات بالغرام');
   const note = t(
     'These cached UAE retail listings include unavailable packs. The date records when we reviewed the source. The seller may have changed the price since the captured listing. The sample cannot establish current stock, wholesale rates, origin or a national average.',
     'تشمل هذه الأسعار الإماراتية المحفوظة عبوات غير متوفرة. يشير التاريخ إلى يوم مراجعة المصدر وقد يكون البائع غيّر السعر. لا تثبت العينة توفر المخزون أو سعر الجملة أو المنشأ أو متوسط السوق.',
@@ -80,38 +72,14 @@ export default async function Report({
             }),
           }}
         />
-        <Link href={'/' + locale + '/market'}>
-          {t('Market records', 'سجلات السوق')}
-        </Link>
+        <Link href={'/' + locale + '/market'}>{t('Market records', 'سجلات السوق')}</Link>
         <h1>{title}</h1>
         <p>{note}</p>
-        <div className="og-result">
-          <h2>
-            {t(
-              'Pack size example · 5 December 2026',
-              'مثال على حجم العبوة · ٥ ديسمبر ٢٠٢٦',
-            )}
-          </h2>
-          <p>
-            {t(
-              'For Cambodian Oud 800 the 30 g pack works out to AED 7.17/g. The 125 g pack is AED 5.60/g, about 22% less per gram. Buying the larger pack still costs AED 485 more upfront. Ask whether both packs come from the same lot before comparing quality.',
-              'في العود الكمبودي ٨٠٠ يبلغ سعر الغرام ٧٫١٧ درهم في عبوة ٣٠ غراماً و٥٫٦٠ درهم في عبوة ١٢٥ غراماً. ينخفض سعر الغرام بنحو ٢٢٪ مع زيادة المبلغ المدفوع بمقدار ٤٨٥ درهماً. اسأل إن كانت العبوتان من الدفعة نفسها قبل مقارنة الجودة.',
-            )}
-          </p>
-        </div>
-        <p>
-          {t(
-            'The larger pack can also cost more per gram. Gulf Aroma listed Hindi Salla at AED 300 for 22 g and AED 475 for 32 g. That works out to AED 13.64 and AED 14.84 per gram respectively. Confirm the lot and terms before assuming a volume discount.',
-            'قد يرتفع سعر الغرام في العبوة الأكبر أيضاً. عرضت غلف أروما عود هندي سلة بسعر ٣٠٠ درهم مقابل ٢٢ غراماً و٤٧٥ درهماً مقابل ٣٢ غراماً. أي ١٣٫٦٤ و١٤٫٨٤ درهماً للغرام على الترتيب. تأكد من الدفعة والشروط قبل افتراض خصم الكمية.',
-          )}
-        </p>
+        <PackPlanner ar={ar} />
         <RetailExplorer ar={ar} />
         <MarketArchive ar={ar} />
         <a href="/data/uae-retail-prices" download>
-          {t(
-            'Download machine-readable records',
-            'تنزيل البيانات بصيغة قابلة للقراءة آلياً',
-          )}
+          {t('Download machine-readable records', 'تنزيل البيانات بصيغة قابلة للقراءة آلياً')}
         </a>
         <p>
           {t(
@@ -122,16 +90,11 @@ export default async function Report({
         <a
           className="og-action"
           download="uae-oud-prices.csv"
-          href={
-            'data:text/csv;charset=utf-8,' +
-            encodeURIComponent('\uFEFF' + csv(rows))
-          }
+          href={'data:text/csv;charset=utf-8,' + encodeURIComponent('\uFEFF' + csv(rows))}
         >
           {t('Download prices and sources', 'تنزيل الأسعار والمصادر')}
         </a>
-        <Link href={'/' + locale + '/tools'}>
-          {t('Compare your own offers', 'قارن عروضك')}
-        </Link>
+        <Link href={'/' + locale + '/tools'}>{t('Compare your own offers', 'قارن عروضك')}</Link>
       </article>
     </div>
   );

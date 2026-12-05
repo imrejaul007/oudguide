@@ -1,9 +1,9 @@
+import { marketOptions } from '@/lib/market-questions';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { seed } from '@/lib/data';
+import { seed, businessSummaryBySlug } from '@/lib/data';
 import { buildMetadata } from '@/lib/metadata';
-import { editorialCopy, pick } from '@/lib/copy/policy';
 import { resolvePublishedPath, publishedLabel } from '@/lib/route-resolver';
 import { getArticle } from '@/lib/articles';
 import { countrySlugForCode } from '@/lib/country-registry';
@@ -24,16 +24,17 @@ export async function generateMetadata({
   params: Promise<{ locale: string; iso2: string }>;
 }): Promise<Metadata> {
   const { locale, iso2 } = await params;
-  const country = (seed.countries as any[]).find(
-    (c: any) => c.iso2.toUpperCase() === iso2.toUpperCase()
-  );
+  const country = (seed.countries as any[]).find((c: any) => c.iso2.toUpperCase() === iso2.toUpperCase());
 
   if (!country) {
     return { title: 'Territory not found · OudGuide' };
   }
 
   const name = locale === 'ar' ? country.arabic_seed : country.english_seed;
-  const title = `${name} — Oud and Fragrance Territory · OudGuide`;
+  const title =
+    locale === 'ar'
+      ? `العود والعطور في ${name} · دليل العود`
+      : `${name} — Oud and Fragrance Territory · OudGuide`;
   const description =
     locale === 'ar'
       ? `صفحة الإقليم لـ ${country.arabic_seed}: تغطية العود والعطور، ومنشأ المنتجين، وخيارات التوريد للمشترين الذين يشحنون إلى ${country.arabic_seed}.`
@@ -76,10 +77,11 @@ export default async function CountryDetailPage({
     notFound();
   }
 
+  const market = marketOptions(isAr).markets.find((m) => m[0] === code);
   // The businesses physically located in this country. Development
   // fixtures are excluded: a fixture is not a producer in a country.
   const businesses = (seed.businesses as any[]).filter(
-    (b: any) => !b.demo && b.country_id.toUpperCase() === code
+    (b: any) => !b.demo && businessSummaryBySlug[b.slug]?.publishable && b.country_id.toUpperCase() === code,
   );
 
   // Routes associated with this country. Only links that resolve to a
@@ -89,7 +91,7 @@ export default async function CountryDetailPage({
     .filter(
       (r: any) =>
         r.path.includes(`/${country.proposed_slug}/`) ||
-        r.title_brief.toLowerCase().includes(country.english_seed.toLowerCase())
+        r.title_brief.toLowerCase().includes(country.english_seed.toLowerCase()),
     )
     .slice(0, 12)
     .map((r: any) => {
@@ -184,7 +186,18 @@ export default async function CountryDetailPage({
     <div className="section">
       <div className="container" style={{ maxWidth: 960 }}>
         {/* BREADCRUMB */}
-        <nav className="meta" style={{ margin: '20px 0 16px', color: 'var(--ink-soft)', textTransform: 'none', letterSpacing: '0.02em', display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <nav
+          className="meta"
+          style={{
+            margin: '20px 0 16px',
+            color: 'var(--ink-soft)',
+            textTransform: 'none',
+            letterSpacing: '0.02em',
+            display: 'flex',
+            gap: 8,
+            flexWrap: 'wrap',
+          }}
+        >
           <Link href={`/${locale}`}>{isAr ? 'الرئيسية' : 'Home'}</Link>
           <span>›</span>
           <Link href={`/${locale}/world`}>{isAr ? 'سجل الأقاليم' : 'Territory Register'}</Link>
@@ -197,9 +210,13 @@ export default async function CountryDetailPage({
           <div className="masthead-inner">
             <div className="row-between" style={{ marginBottom: 14, gap: 10 }}>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                <span className="badge badge-forest">ISO {country.iso2} · {country.iso3}</span>
-                <span className="badge badge-crimson">{country.role_status}</span>
-                <span className="badge badge-locked">{country.public_readiness}</span>
+                <span className="badge badge-forest">
+                  ISO {country.iso2} · {country.iso3}
+                </span>
+                <span className="badge badge-crimson">
+                  {isAr ? 'لم يكتمل تقييم السوق' : country.role_status}
+                </span>
+                <span className="badge badge-locked">{isAr ? 'مرجع جغرافي' : country.public_readiness}</span>
               </div>
             </div>
 
@@ -219,7 +236,10 @@ export default async function CountryDetailPage({
             </p>
 
             <div className="masthead-actions">
-              <Link href={`/${locale}/rfq?country=${encodeURIComponent(country.english_seed)}`} className="btn btn-primary btn-sm">
+              <Link
+                href={`/${locale}/rfq?country=${encodeURIComponent(country.english_seed)}`}
+                className="btn btn-primary btn-sm"
+              >
                 <FileText size={13} />
                 {isAr ? `طلب توريد إلى ${country.arabic_seed}` : `Submit RFQ for ${country.english_seed}`}
               </Link>
@@ -227,9 +247,52 @@ export default async function CountryDetailPage({
           </div>
         </section>
 
+        <section className="og-work">
+          <h2>{isAr ? 'خطط لطلب العود' : 'Plan an oud request'}</h2>
+          <div className="og-grid">
+            <div className="og-panel">
+              <h3>{isAr ? 'الشراء للتسليم هنا' : 'Buying for delivery here'}</h3>
+              <p>
+                {isAr
+                  ? 'حدّد سوق البائع واطلب عرضين منفصلين للعينة والجملة. تحقق من الشحن والمستندات قبل الدفع.'
+                  : 'Choose the seller market and request separate sample and bulk quotes. Check freight and paperwork before paying.'}
+              </p>
+              <Link className="og-action" href={`/${locale}/sourcing?to=${code}#brief`}>
+                {isAr ? 'استخدم وجهة التسليم' : 'Use as delivery destination'}
+              </Link>
+            </div>
+            {market && (
+              <div className="og-panel">
+                <h3>{isAr ? 'إذا كان البائع هنا' : 'If the seller is here'}</h3>
+                <p>{market[2]}</p>
+                <Link className="og-action" href={`/${locale}/sourcing?market=${code}#brief`}>
+                  {isAr ? 'استخدم سوق البائع' : 'Use as seller market'}
+                </Link>
+              </div>
+            )}
+          </div>
+          <div className="cluster">
+            <Link href={`/${locale}/tools`}>{isAr ? 'حساب التكلفة' : 'Compare quote costs'}</Link>
+            <Link href={`/${locale}/collection`}>{isAr ? 'سجل العينات' : 'Sample journal'}</Link>
+            {code === 'AE' && (
+              <Link href={`/${locale}/market/uae#packs`}>
+                {isAr ? 'مقارنة العبوات' : 'Compare UAE packs'}
+              </Link>
+            )}
+          </div>
+        </section>
         {/* METADATA PROFILE */}
         <div className="card-frame" style={{ padding: 28, marginBottom: 28 }}>
-          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 500, margin: '0 0 14px', borderBottom: '1px solid var(--line)', paddingBottom: 10 }}>
+          <h3
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: '1.05rem',
+              fontWeight: 500,
+              margin: '0 0 14px',
+              borderBottom: '1px solid var(--line)',
+              paddingBottom: 10,
+            }}
+          >
             {isAr ? 'المواصفات القياسية' : 'Standard Specifications'}
           </h3>
           <div className="grid-3" style={{ gap: 16 }}>
@@ -243,31 +306,39 @@ export default async function CountryDetailPage({
             </div>
             <div>
               <span className="data-card-fact-label">{isAr ? 'المصدر القياسي' : 'Standard source'}</span>
-              <span className="data-card-fact-value" style={{ fontSize: '0.78rem' }}>{country.source_version}</span>
+              <span className="data-card-fact-value" style={{ fontSize: '0.78rem' }}>
+                {country.source_version}
+              </span>
             </div>
           </div>
         </div>
 
         {/* DOCUMENTED PRODUCERS */}
-        <div className="card-frame" style={{ padding: 28, marginBottom: 28, borderColor: 'var(--line-strong)' }}>
+        <div
+          className="card-frame"
+          style={{ padding: 28, marginBottom: 28, borderColor: 'var(--line-strong)' }}
+        >
           <div className="row-between" style={{ marginBottom: 18, gap: 10 }}>
-            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 500, margin: 0 }}>
+            <h3
+              style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 500, margin: 0 }}
+            >
               {isAr
-                ? `المنتجون والمقطرون المسجلون في ${country.arabic_seed}`
-                : `Documented producers & distillers in ${country.english_seed}`}
+                ? `المنشآت المدرجة في ${country.arabic_seed}`
+                : `Listed businesses in ${country.english_seed}`}
             </h3>
           </div>
 
           {businesses.length > 0 ? (
             <div className="grid-2" style={{ gap: 16 }}>
               {businesses.map((b: any) => (
-                <div key={b.id} className="data-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                <div
+                  key={b.id}
+                  className="data-card"
+                  style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
+                >
                   <div>
                     <div className="data-card-cover" style={{ height: 95 }}>
-                      <img
-                        src={producerCovers[b.slug] || '/images/hero-oud-chip.svg'}
-                        alt={b.name}
-                      />
+                      <img src={producerCovers[b.slug] || '/images/hero-oud-chip.svg'} alt={b.name} />
                       <div className="data-card-cover-overlay" />
                     </div>
                     <div className="row-between" style={{ marginBottom: 8, gap: 8 }}>
@@ -275,9 +346,13 @@ export default async function CountryDetailPage({
                         <Link href={`/${locale}/directory/${b.slug}`}>{b.name}</Link>
                       </h4>
                       {b.contact_unlocked ? (
-                        <span className="badge badge-emerald"><Award size={10} /> {isAr ? 'عضو' : 'Member'}</span>
+                        <span className="badge badge-emerald">
+                          <Award size={10} /> {isAr ? 'عضو' : 'Member'}
+                        </span>
                       ) : (
-                        <span className="badge badge-locked"><Lock size={10} /> {isAr ? 'محمي' : 'Protected'}</span>
+                        <span className="badge badge-locked">
+                          <Lock size={10} /> {isAr ? 'محمي' : 'Protected'}
+                        </span>
                       )}
                     </div>
                     <div className="biz-location" style={{ marginBottom: 8 }}>
@@ -285,11 +360,19 @@ export default async function CountryDetailPage({
                       {b.city} · {b.category}
                     </div>
                   </div>
-                  <div className="row-between" style={{ gap: 10, marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--line)' }}>
+                  <div
+                    className="row-between"
+                    style={{ gap: 10, marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--line)' }}
+                  >
                     <span style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
-                      {isAr ? 'الحد الأدنى' : 'MOQ'}: {b.minimum_order_quantity || (isAr ? 'مرونة' : 'Flexible')}
+                      {isAr ? 'الحد الأدنى' : 'MOQ'}:{' '}
+                      {b.minimum_order_quantity || (isAr ? 'غير مذكور' : 'Not stated')}
                     </span>
-                    <Link href={`/${locale}/directory/${b.slug}`} className="btn btn-outline btn-sm" style={{ padding: '4px 10px', gap: 5 }}>
+                    <Link
+                      href={`/${locale}/directory/${b.slug}`}
+                      className="btn btn-outline btn-sm"
+                      style={{ padding: '4px 10px', gap: 5 }}
+                    >
                       {isAr ? 'الملف' : 'Profile'}
                       <ArrowRight size={11} className="icon-dir-flip" />
                     </Link>
@@ -303,8 +386,8 @@ export default async function CountryDetailPage({
               <div>
                 <p className="privacy-shield-text" style={{ margin: 0 }}>
                   {isAr
-                    ? `لا توجد شركات مدرجة بشكل مستقل في ${country.arabic_seed} حالياً. يمكنك تقديم طلب توريد وسيتم ربطك بمورد وافق على العمل مع هذه الوجهة — لا يُعرّف مورد وجهة إلا بعد توثيقها له.`
-                    : `${pick(editorialCopy.coverageGap, locale)} You can submit an RFQ requirement and OudGuide will introduce you to suppliers that have documented this destination — a supplier is introduced to a destination only where it has documented one.`}
+                    ? 'لا توجد منشآت مدرجة هنا حالياً. يمكنك إرسال طلب للمراجعة، ويخضع التوفر والشحن للتأكيد.'
+                    : 'There are no published businesses here yet. You can submit a request for review. Availability and shipping need confirmation.'}
                 </p>
               </div>
             </div>
@@ -314,7 +397,17 @@ export default async function CountryDetailPage({
         {/* RELATED GUIDES — only links that resolve to a published page */}
         {relatedRoutes.length > 0 && (
           <div className="card-frame" style={{ padding: 28, marginBottom: 32 }}>
-            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 500, margin: '0 0 14px', display: 'flex', alignItems: 'center', gap: 8 }}>
+            <h3
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: '1.05rem',
+                fontWeight: 500,
+                margin: '0 0 14px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+              }}
+            >
               <BookOpen size={15} style={{ color: 'var(--green-600)' }} />
               {isAr ? 'الأدلة والتقارير المرتبطة بهذا السوق' : 'Related Market Briefs & Research Guides'}
             </h3>
@@ -331,7 +424,17 @@ export default async function CountryDetailPage({
         {/* ON THIS TERRITORY — the deterministic outbound block */}
         {territoryBlock.length > 0 && (
           <div className="card-frame" style={{ padding: 28, marginBottom: 32 }}>
-            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 500, margin: '0 0 14px', display: 'flex', alignItems: 'center', gap: 8 }}>
+            <h3
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: '1.05rem',
+                fontWeight: 500,
+                margin: '0 0 14px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+              }}
+            >
               <Globe size={15} style={{ color: 'var(--green-600)' }} />
               {isAr ? 'في هذا الإقليم' : 'On this territory'}
             </h3>
@@ -346,13 +449,37 @@ export default async function CountryDetailPage({
         )}
 
         {/* CTA */}
-        <div className="card-frame card-frame-accent" style={{ background: 'var(--green-900)', color: 'var(--ink-on-green)', padding: 40, textAlign: 'center' }}>
-          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', fontWeight: 600, color: '#ffffff', margin: '0 0 10px' }}>
+        <div
+          className="card-frame card-frame-accent"
+          style={{
+            background: 'var(--green-900)',
+            color: 'var(--ink-on-green)',
+            padding: 40,
+            textAlign: 'center',
+          }}
+        >
+          <h3
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: '1.4rem',
+              fontWeight: 600,
+              color: '#ffffff',
+              margin: '0 0 10px',
+            }}
+          >
             {isAr
               ? `طلب توريد إلى ${country.arabic_seed}`
               : `Request a supplier introduction for ${country.english_seed}`}
           </h3>
-          <p style={{ color: 'rgba(233,243,239,0.72)', fontSize: '0.9rem', maxWidth: '640px', margin: '0 auto 18px', lineHeight: 1.65 }}>
+          <p
+            style={{
+              color: 'rgba(233,243,239,0.72)',
+              fontSize: '0.9rem',
+              maxWidth: '640px',
+              margin: '0 auto 18px',
+              lineHeight: 1.65,
+            }}
+          >
             {isAr
               ? 'حدد متطلباتك. يتولى دليل العود مطابقتك مع موردين، ولا يقدّم طلبك إلا لمن تعتمدهم بالاسم. وتُراجع متطلبات التوثيق لكل منتج ومسار ووجهة على حدة.'
               : 'Specify your requirement. OudGuide matches you with suppliers, and nothing is sent to one unless you approve them by name. Documentation requirements are assessed per product, route and destination.'}

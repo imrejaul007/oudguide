@@ -66,6 +66,126 @@ export function marketOptions(ar: boolean) {
       ),
     ],
     [
+      'KW',
+      t('Kuwait', 'الكويت'),
+      t(
+        'For a Kuwait dinar quote, request the exact net grams behind each local weight label. Ask whether the display box and sample credit are included in the quoted total.',
+        'إذا كان السعر بالدينار الكويتي، اطلب الوزن الصافي بالغرام لكل مسمى محلي، واسأل هل يشمل السعر العلبة وهل تخصم قيمة العينة.',
+      ),
+    ],
+    [
+      'QA',
+      t('Qatar', 'قطر'),
+      t(
+        'For a Doha collection price, ask for the delivered price separately. Record the pickup branch, pack seal and the lot reserved after sample approval.',
+        'إذا كان السعر للاستلام في الدوحة، اطلب سعر التوصيل منفصلاً وسجّل الفرع وختم العبوة ورقم الدفعة المحجوزة بعد اعتماد العينة.',
+      ),
+    ],
+    [
+      'OM',
+      t('Oman', 'عُمان'),
+      t(
+        'When oud and frankincense appear in one incense offer, ask for separate weights and a description of the base. Confirm the dispatch city and delivery charge to your area.',
+        'إذا جمع عرض البخور بين العود واللبان، اطلب وزن كل منهما ووصف القاعدة، وتأكد من مدينة الإرسال وتكلفة التوصيل لمنطقتك.',
+      ),
+    ],
+    [
+      'BH',
+      t('Bahrain', 'البحرين'),
+      t(
+        'Ask whether the Bahraini dinar price covers a sealed bottle or a refill. Record net contents, filling location and the reference used to match a later refill.',
+        'اسأل هل السعر بالدينار البحريني لزجاجة مختومة أم لإعادة التعبئة. سجّل الكمية الصافية ومكان التعبئة والمرجع لمطابقة الدفعة لاحقاً.',
+      ),
+    ],
+    [
+      'KH',
+      t('Cambodia', 'كمبوديا'),
+      t(
+        'For Cambodian or Kambodi labels, request the harvest province, processing site and lot record. Ask whether the term describes a scent style or a documented source.',
+        'إذا ورد وصف كمبودي، اطلب محافظة الحصاد وموقع المعالجة وسجل الدفعة. اسأل هل الاسم وصف للرائحة أم لمنشأ موثق.',
+      ),
+    ],
+    [
+      'CN',
+      t('China', 'الصين'),
+      t(
+        'Request the original Chinese product label and its translation. Separate the workshop that shaped beads or incense from the source of the wood and ask about binders or finishes.',
+        'اطلب الملصق الصيني وترجمته وميّز ورشة تشكيل الخرز أو البخور عن مصدر الخشب. اسأل عن المواد الرابطة والطلاء.',
+      ),
+    ],
+    [
+      'JP',
+      t('Japan', 'اليابان'),
+      t(
+        'For incense sold by box or stick count, ask for net weight, dimensions and any fragrant additives. Keep the original Japanese description alongside the translated wood grade.',
+        'للبخور المباع بالعلبة أو بعدد الأعواد، اطلب الوزن الصافي والأبعاد والإضافات العطرية. احتفظ بالوصف الياباني مع ترجمة درجة الخشب.',
+      ),
+    ],
+    [
+      'US',
+      t('United States', 'الولايات المتحدة'),
+      t(
+        'For an ounce quote, establish whether it means weight or fluid volume. Ask for the original metric label and an itemized delivery estimate to your state.',
+        'إذا كان السعر بالأونصة، تحقق هل المقصود الوزن أم الحجم السائل. اطلب بيانات العبوة بالنظام المتري وتفصيل تكلفة التوصيل إلى ولايتك.',
+      ),
+    ],
+    [
+      'CA',
+      t('Canada', 'كندا'),
+      t(
+        'Confirm Canadian or US dollars in writing. Ask for a quote to your province that separates domestic stock from a shipment dispatched overseas and identifies excluded charges.',
+        'حدّد كتابياً هل العملة دولار كندي أم أمريكي. اطلب عرضاً لمقاطعتك يميز المخزون المحلي عن الشحن من الخارج ويوضح التكاليف المستثناة.',
+      ),
+    ],
+    [
+      'GB',
+      t('United Kingdom', 'المملكة المتحدة'),
+      t(
+        'For a sterling quote, separate the sample vial, full bottle and postage. Ask where returns go and whether the quoted total includes any taxes charged by the seller.',
+        'في عرض الجنيه الإسترليني، افصل تكلفة العينة والزجاجة الكاملة والبريد. اسأل عن وجهة الإرجاع وما إذا كان السعر يشمل الضرائب التي يفرضها البائع.',
+      ),
+    ],
+    [
+      'DE',
+      t('Germany', 'ألمانيا'),
+      t(
+        'Ask whether the euro quote is net or gross. For a repacked oil, request the German product description and the link between the fill code and original drum lot.',
+        'اسأل هل السعر باليورو شامل للضريبة. للدهن المعاد تعبئته، اطلب وصف المنتج بالألمانية وما يربط رمز التعبئة برقم دفعة العبوة الأصلية.',
+      ),
+    ],
+    [
+      'FR',
+      t('France', 'فرنسا'),
+      t(
+        'If the description says accord oud or parfum, request the exact product category and concentration. Ask separately about any declared distilled oil and its batch reference.',
+        'إذا وصف العرض المنتج بأنه توليفة عود أو عطر، اطلب الفئة الدقيقة والتركيز. اسأل بشكل منفصل عن وجود دهن مقطر ومرجع دفعته.',
+      ),
+    ],
+    [
+      'IT',
+      t('Italy', 'إيطاليا'),
+      t(
+        'For a bottled fragrance offer, record the Italian label, bottling site and composition reference. Ask whether a sample uses the same concentration as the production run.',
+        'لعرض عطر معبأ، سجّل الملصق الإيطالي وموقع التعبئة ومرجع التركيبة، وتأكد من تطابق تركيز العينة مع دفعة الإنتاج.',
+      ),
+    ],
+    [
+      'NL',
+      t('Netherlands', 'هولندا'),
+      t(
+        'For stock dispatched from a Dutch warehouse, identify the original packer and any relabelling. Request the inbound lot code and a separate quote for onward freight.',
+        'للبضاعة المرسلة من مستودع هولندي، حدّد جهة التعبئة الأصلية وأي تغيير للملصق. اطلب رقم الدفعة الواردة وسعر الشحن التالي منفصلاً.',
+      ),
+    ],
+    [
+      'AU',
+      t('Australia', 'أستراليا'),
+      t(
+        'Confirm Australian dollars and the dispatch country. Ask for a description of the wood form and packaging, then check the exact material and route with the receiving authority before paying.',
+        'أكد أن السعر بالدولار الأسترالي وحدّد بلد الإرسال. اطلب وصف شكل الخشب والتغليف، ثم تحقق من المادة ومسار الشحنة لدى جهة الاستلام المختصة قبل الدفع.',
+      ),
+    ],
+    [
       'VN',
       t('Vietnam', 'فيتنام'),
       t(

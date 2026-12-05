@@ -27,7 +27,7 @@ export default async function Page({
     ['cancelled', 'Cancelled', 'ملغاة'],
   ];
   return (
-    <main className="container">
+    <div className="container">
       <div className="og-work">
         <nav className="cluster">
           <Link href={'/' + locale + '/admin'}>
@@ -67,6 +67,6 @@ export default async function Page({
         )}
         <PartnerReview ar={ar} />
       </div>
-    </main>
+    </div>
   );
 }

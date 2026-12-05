@@ -1,3 +1,7 @@
+import { appendFileSync } from 'node:fs';
+import baseline from '../apps/web/src/data/partner-review.json' with { type: 'json' };
+import { parseReview } from '../apps/web/src/lib/partner-review.ts';
+import { partnerChanges } from '../apps/web/src/lib/partner-changes.ts';
 // Public storefront observations only. Never treat variant IDs as pack sizes.
 import { pathToFileURL } from 'node:url';
 import { setTimeout as wait } from 'node:timers/promises';
@@ -138,19 +142,47 @@ if (
       failed.push(url);
     }
   }
+  const report = {
+    source: 'Aroma Souq',
+    affiliated: true,
+    reviewed: new Date().toISOString().slice(0, 10),
+    scope: 'Public oud category links. Operator review only.',
+    offers,
+    failed,
+  };
+  const comparison = partnerChanges(parseReview(baseline), parseReview(report));
   console.log(
     JSON.stringify(
-      {
-        source: 'Aroma Souq',
-        affiliated: true,
-        reviewed: new Date().toISOString().slice(0, 10),
-        scope: 'Public oud category links. Operator review only.',
-        offers,
-        failed,
-      },
+      { ...report, baseline: baseline.reviewed, comparison },
       null,
       2,
     ),
   );
+  if (
+    process.env.GITHUB_ACTIONS === 'true' &&
+    process.env.GITHUB_STEP_SUMMARY
+  ) {
+    const counts = [
+      'added',
+      'changed',
+      'identity',
+      'absent',
+      'failed',
+      'same',
+    ].map(
+      (status) =>
+        status + ' ' + comparison.filter((r) => r.status === status).length,
+    );
+    appendFileSync(
+      process.env.GITHUB_STEP_SUMMARY,
+      '## Affiliated listing review\n\nCompared with ' +
+        baseline.reviewed +
+        '. ' +
+        counts.join(', ') +
+        '. ' +
+        failed.length +
+        ' source checks failed. Missing listings do not establish sales or availability. Inspect the comparison in partner-review.json before making any editorial changes.\n',
+    );
+  }
   if (!offers.length || failed.length) process.exitCode = 1;
 }

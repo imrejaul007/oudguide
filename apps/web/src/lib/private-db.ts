@@ -20,5 +20,8 @@ export function privatePool(): pg.Pool {
       ...(process.env.DATABASE_SSL_CA ? { ca: process.env.DATABASE_SSL_CA } : {}),
     },
   });
+  // pg evicts broken idle clients itself. Handle the event without logging
+  // connection details or turning a transient disconnect into a process crash.
+  pool.on('error', () => console.error('[private-db] Idle connection lost'));
   return pool;
 }

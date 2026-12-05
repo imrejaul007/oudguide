@@ -104,7 +104,7 @@ with sync_playwright() as p:
                 assert page.locator("html").get_attribute("dir") == ("rtl" if locale == "ar" else "ltr")
                 if suffix == "/sourcing":
                     brief = page.locator("#brief")
-                    assert brief.locator("details").count() == 9
+                    assert brief.locator("details").count() == 24
                     brief.locator("details").last.locator("summary").click()
                     brief.locator("details").last.locator("button").click()
                     assert brief.locator("select").first.input_value() == "VN"

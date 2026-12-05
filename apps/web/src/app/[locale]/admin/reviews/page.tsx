@@ -10,7 +10,7 @@ export default async function AdminReviewsPage({params}:{params:Promise<{locale:
   const {locale}=await params;
   await requireOperatorPage(locale);
   const isAr=locale==='ar';
-  return <main className="section"><div className="container" style={{maxWidth:980}}>
+  return <div className="section"><div className="container" style={{maxWidth:980}}>
     <div className="masthead"><div className="masthead-inner">
       <span className="eyebrow">{isAr?'مساحة المشغّل':'Operator only'}</span>
       <h1>{isAr?'الطلبات الخاصة ومراجعة المشاركات':'Private requests and community moderation'}</h1>
@@ -18,5 +18,5 @@ export default async function AdminReviewsPage({params}:{params:Promise<{locale:
       <Link className="btn btn-outline btn-sm" href={`/${locale}/admin`}>{isAr?'العودة للإدارة':'Back to dashboard'}</Link>
     </div></div>
     <AdminIntakeClient isAr={isAr}/>
-  </div></main>;
+  </div></div>;
 }

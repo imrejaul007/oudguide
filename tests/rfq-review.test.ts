@@ -8,7 +8,7 @@ import {
   intakeAnswers,
 } from '../apps/web/src/lib/rfq-review.ts';
 
-test('All 72 localized planner combinations survive review and intake without setting origin or sample destination', () => {
+test('All 192 localized planner combinations survive review and intake without setting origin or sample destination', () => {
   const versions = new Set();
   for (const ar of [true, false]) {
     const { markets, products } = marketOptions(ar);
@@ -21,22 +21,16 @@ test('All 72 localized planner combinations survive review and intake without se
           samples_requested: 'yes',
           destination_country: 'Oman',
         });
-        const saved = intakeAnswers(
-          Object.fromEntries(submissionBody(review, ar ? 'ar' : 'en')),
-        );
-        for (const text of [name, market, product])
-          assert.ok(saved.sample_questions.includes(text));
-        assert.equal(
-          saved.same_batch_requirement,
-          'require bulk from sampled batch',
-        );
+        const saved = intakeAnswers(Object.fromEntries(submissionBody(review, ar ? 'ar' : 'en')));
+        for (const text of [name, market, product]) assert.ok(saved.sample_questions.includes(text));
+        assert.equal(saved.same_batch_requirement, 'require bulk from sampled batch');
         assert.equal(saved.destination_country, 'Oman');
         assert.equal(saved.origin_preference, undefined);
         assert.equal(saved.sample_destination, undefined);
         versions.add(saved.sample_questions);
       }
   }
-  assert.equal(versions.size, 72);
+  assert.equal(versions.size, 192);
   assert.deepEqual(plannerDefaults(false, 'ZZ', 'oud oil', 'yes'), {});
   assert.deepEqual(plannerDefaults(false, 'VN', 'oud oil', 'no'), {});
 });
@@ -63,8 +57,7 @@ test('Changing branches excludes previous contact, permission, material and samp
     product_family: 'oud oil',
   };
   for (const result of [reviewAnswers(values, 'old'), intakeAnswers(values)]) {
-    for (const key of Object.keys(hidden))
-      assert.equal(result[key], undefined, key);
+    for (const key of Object.keys(hidden)) assert.equal(result[key], undefined, key);
     assert.equal(result.buyer_email, values.buyer_email);
   }
 });
@@ -98,9 +91,7 @@ test('Removing questions keeps them out of the record and a directory selection 
     },
     'directory-id',
   );
-  const saved = intakeAnswers(
-    Object.fromEntries(submissionBody(answers, 'en')),
-  );
+  const saved = intakeAnswers(Object.fromEntries(submissionBody(answers, 'en')));
   assert.equal(saved.sample_questions, undefined);
   assert.equal(saved.requested_supplier_name, undefined);
   assert.equal(saved.selected_supplier_slug, 'directory-id');

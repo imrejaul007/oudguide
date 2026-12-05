@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import snapshot from '@/data/partner-review.json';
 import { parseReview } from '@/lib/partner-review';
+import { partnerChanges } from '@/lib/partner-changes';
 import { csv } from '@/lib/buyer-math';
 export default function PartnerReview({ ar }: { ar: boolean }) {
   const t = (e: string, a: string) => (ar ? a : e);
@@ -9,11 +10,28 @@ export default function PartnerReview({ ar }: { ar: boolean }) {
     [q, search] = useState(''),
     [issue, filter] = useState(''),
     [error, fail] = useState(false);
+  const [change, selectChange] = useState('');
+  const baseline = parseReview(snapshot);
+  const differences = partnerChanges(baseline, data);
+  const categories: Record<string, string> = {
+    added: t('New in file', 'جديد في الملف'),
+    absent: t('Missing from file', 'غائب عن الملف'),
+    failed: t('Source check failed', 'تعذرت مراجعة المصدر'),
+    identity: t('Name or SKU changed', 'تغيّر الاسم أو الرمز'),
+    changed: t('Price, stock label or flags changed', 'تغيّر السعر أو وصف التوفر أو التنبيهات'),
+    same: t('Unchanged', 'دون تغيير'),
+  };
+  const changes = differences.filter(
+    (r) =>
+      (change ? r.status === change : r.status !== 'same') &&
+      (!issue || [r.flags, r.previousFlags].some((v) => v.split('|').includes(issue))) &&
+      [r.name, r.sku, r.variant, r.previousName, r.previousSKU]
+        .join(' ')
+        .toLowerCase()
+        .includes(q.trim().toLowerCase()),
+  );
   const labels: Record<string, string> = {
-    confirm_pack_and_channel: t(
-      'Confirm pack size and sales channel',
-      'تحقق من حجم العبوة وقناة البيع',
-    ),
+    confirm_pack_and_channel: t('Confirm pack size and sales channel', 'تحقق من حجم العبوة وقناة البيع'),
     conflicting_size: t('Size conflict', 'تعارض الحجم'),
     conflicting_stock: t('Stock conflict', 'تعارض التوفر'),
   };
@@ -27,10 +45,7 @@ export default function PartnerReview({ ar }: { ar: boolean }) {
   const rows = data.offers.filter(
     (r) =>
       (!issue || r.issues.includes(issue)) &&
-      [r.name, r.sku, r.variant]
-        .join(' ')
-        .toLowerCase()
-        .includes(q.trim().toLowerCase()),
+      [r.name, r.sku, r.variant].join(' ').toLowerCase().includes(q.trim().toLowerCase()),
   );
   return (
     <section>
@@ -42,10 +57,7 @@ export default function PartnerReview({ ar }: { ar: boolean }) {
         )}
       </p>
       <label>
-        {t(
-          'Open a weekly partner review file on this device',
-          'افتح ملف المراجعة الأسبوعي على هذا الجهاز',
-        )}
+        {t('Open a weekly partner review file on this device', 'افتح ملف المراجعة الأسبوعي على هذا الجهاز')}
         <input
           type="file"
           accept=".json"
@@ -55,7 +67,10 @@ export default function PartnerReview({ ar }: { ar: boolean }) {
             if (!file) return;
             try {
               if (file.size > 2000000) throw Error();
-              set(parseReview(JSON.parse(await file.text())));
+              const report = parseReview(JSON.parse(await file.text()));
+              if (report.reviewed < baseline.reviewed) throw Error();
+              set(report);
+              selectChange('');
               fail(false);
               filter('');
               search('');
@@ -68,8 +83,8 @@ export default function PartnerReview({ ar }: { ar: boolean }) {
       {error && (
         <p role="alert">
           {t(
-            'Invalid review file. The previous report remains open.',
-            'ملف غير صالح. بقي التقرير السابق مفتوحاً.',
+            'Invalid file or earlier than the baseline. The previous report remains open.',
+            'ملف غير صالح أو أقدم من النسخة المرجعية. بقي التقرير السابق مفتوحاً.',
           )}
         </p>
       )}
@@ -82,11 +97,7 @@ export default function PartnerReview({ ar }: { ar: boolean }) {
       <div className="og-grid">
         <label>
           {t('Product, SKU or variant', 'المنتج أو الرمز أو الخيار')}
-          <input
-            type="search"
-            value={q}
-            onChange={(e) => search(e.target.value)}
-          />
+          <input type="search" value={q} onChange={(e) => search(e.target.value)} />
         </label>
         <label>
           {t('Review flag', 'سبب المراجعة')}
@@ -96,21 +107,74 @@ export default function PartnerReview({ ar }: { ar: boolean }) {
               .slice(1)
               .map((k) => (
                 <option key={k} value={k}>
-                  {labels[k]} (
-                  {data.offers.filter((r) => r.issues.includes(k)).length})
+                  {labels[k]} ({data.offers.filter((r) => r.issues.includes(k)).length})
                 </option>
               ))}
           </select>
         </label>
       </div>
+      <details className="og-panel">
+        <summary>
+          {t('Compare with bundled report', 'مقارنة بالنسخة المرجعية')} · {baseline.reviewed} →{' '}
+          {data.reviewed}
+        </summary>
+        <p>
+          {t(
+            'Load a new file above. Missing rows do not establish a sale or stock change. Price differences compare matching public labels only. Confirm the pack, channel and date before use. Same-day files show revisions only.',
+            'حمّل ملفاً جديداً أعلاه. غياب العرض لا يثبت البيع أو تغير المخزون. فروق الأسعار تقارن الأوصاف العامة المتطابقة فقط. تحقق من العبوة والقناة والتاريخ. ملفات اليوم نفسه تعرض المراجعات فقط.',
+          )}
+        </p>
+        <label>
+          {t('Difference', 'نوع التغير')}
+          <select value={change} onChange={(e) => selectChange(e.target.value)}>
+            <option value="">{t('All differences', 'كل الفروق')}</option>
+            {Object.entries(categories).map(([k, v]) => (
+              <option key={k} value={k}>
+                {v} ({differences.filter((r) => r.status === k).length})
+              </option>
+            ))}
+          </select>
+        </label>
+        <p role="status">
+          {changes.length} {t('matching rows', 'نتيجة مطابقة')}
+        </p>
+        {!!changes.length && (
+          <a
+            download="partner-comparison.csv"
+            href={'data:text/csv;charset=utf-8,' + encodeURIComponent('\uFEFF' + csv(changes))}
+          >
+            {t('Download comparison', 'تنزيل المقارنة')}
+          </a>
+        )}
+        {changes.map((r) => (
+          <section key={r.source + '|' + r.variant}>
+            <h3>{r.name}</h3>
+            <p>
+              {categories[r.status]} · <bdi>{r.variant}</bdi>
+            </p>
+            <p>
+              {t('Recorded AED', 'السعر المرصود بالدرهم')}{' '}
+              <bdi>
+                {r.previousAED || '—'} → {r.observedAED || '—'}
+              </bdi>{' '}
+              · {t('Difference', 'الفرق')} {r.differenceAED ?? t('Check manually', 'تحقق يدوياً')}
+            </p>
+            <p>
+              {stocks[r.previousStock] || '—'} → {stocks[r.observedStock] || '—'}
+            </p>
+            <a href={r.source} rel="noreferrer">
+              {t('Inspect listing', 'مراجعة العرض')}
+            </a>
+          </section>
+        ))}
+      </details>
       <p role="status">
         {data.reviewed} · {rows.length} / {data.offers.length}
       </p>
       {!!data.failed.length && (
         <details>
           <summary>
-            {t('Sources requiring manual checks', 'مصادر تحتاج مراجعة يدوية')} (
-            {data.failed.length})
+            {t('Sources requiring manual checks', 'مصادر تحتاج مراجعة يدوية')} ({data.failed.length})
           </summary>
           {data.failed.map((u) => (
             <p key={u}>{u}</p>

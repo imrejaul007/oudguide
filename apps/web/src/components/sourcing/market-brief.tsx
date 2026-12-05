@@ -3,14 +3,24 @@ import { marketOptions, marketQuestions } from '@/lib/market-questions';
 import { useState } from 'react';
 import { detailedRfqHref } from '@/lib/rfq-context';
 
-export function MarketBrief({ ar }: { ar: boolean }) {
+export function MarketBrief({
+  ar,
+  market = '',
+  destinationName = '',
+}: {
+  ar: boolean;
+  market?: string;
+  destinationName?: string;
+}) {
   const t = (en: string, arabic: string) => (ar ? arabic : en),
     locale = ar ? 'ar' : 'en';
   const { markets, products } = marketOptions(ar);
-  const [code, setCode] = useState('AE'),
+  const [code, setCode] = useState(
+      markets.some((m) => m[0] === market) ? market : destinationName ? '' : 'AE',
+    ),
     [family, setFamily] = useState('oud wood'),
     [quantity, setQuantity] = useState(''),
-    [destination, setDestination] = useState('');
+    [destination, setDestination] = useState(destinationName);
   const product = products.find((m) => m[0] === family)!;
   const brief = [
     t('Sample request', 'طلب عينة') + ' — ' + product[1],
@@ -34,6 +44,9 @@ export function MarketBrief({ ar }: { ar: boolean }) {
           <label>
             {t('Seller market', 'سوق البائع')}
             <select value={code} onChange={(e) => setCode(e.target.value)}>
+              <option value="" disabled>
+                {t('Choose seller market', 'اختر سوق البائع')}
+              </option>
               {markets.map(([k, n]) => (
                 <option key={k} value={k}>
                   {n}
@@ -70,34 +83,46 @@ export function MarketBrief({ ar }: { ar: boolean }) {
             />
           </label>
         </div>
-        <div className="og-result" style={{ whiteSpace: 'pre-line' }}>
-          {brief}
-        </div>
-        <a
-          className="og-action"
-          download={'oud-' + code + '.txt'}
-          href={'data:text/plain;charset=utf-8,' + encodeURIComponent(brief.toWellFormed())}
-        >
-          {t('Download checklist', 'تنزيل قائمة الأسئلة')}
-        </a>
-        <p>
-          {t(
-            'The link includes your market, material, quantity and delivery country. Keep personal details out. Edit or remove the questions in the Samples step and review the request before sending.',
-            'يتضمن الرابط السوق والمادة والكمية وبلد التسليم. تجنب البيانات الشخصية. يمكنك تعديل الأسئلة أو حذفها في خطوة العينات ومراجعة الطلب قبل إرساله.',
-          )}
-        </p>
-        <a
-          className="og-action"
-          href={detailedRfqHref(locale, {
-            family,
-            quantity: quantity.trim(),
-            destination: destination.trim(),
-            samples: 'yes',
-            market: code,
-          })}
-        >
-          {t('Review request form', 'مراجعة نموذج الطلب')}
-        </a>
+        {!code ? (
+          <p role="status">
+            {t(
+              'Select the seller market above to prepare your checklist. The delivery destination can be different.',
+              'اختر سوق البائع لإعداد قائمة الأسئلة. قد تختلف وجهة التسليم.',
+            )}
+          </p>
+        ) : (
+          <>
+            {' '}
+            <div className="og-result" style={{ whiteSpace: 'pre-line' }}>
+              {brief}
+            </div>
+            <a
+              className="og-action"
+              download={'oud-' + code + '.txt'}
+              href={'data:text/plain;charset=utf-8,' + encodeURIComponent(brief.toWellFormed())}
+            >
+              {t('Download checklist', 'تنزيل قائمة الأسئلة')}
+            </a>
+            <p>
+              {t(
+                'The link includes your market, material, quantity and delivery country. Keep personal details out. Edit or remove the questions in the Samples step and review the request before sending.',
+                'يتضمن الرابط السوق والمادة والكمية وبلد التسليم. تجنب البيانات الشخصية. يمكنك تعديل الأسئلة أو حذفها في خطوة العينات ومراجعة الطلب قبل إرساله.',
+              )}
+            </p>
+            <a
+              className="og-action"
+              href={detailedRfqHref(locale, {
+                family,
+                quantity: quantity.trim(),
+                destination: destination.trim(),
+                samples: 'yes',
+                market: code,
+              })}
+            >
+              {t('Review request form', 'مراجعة نموذج الطلب')}
+            </a>
+          </>
+        )}{' '}
       </div>
       <h3>{t('What to check in each market', 'ما الذي تسأل عنه في كل سوق؟')}</h3>
       {markets.map(([k, n, q]) => (
