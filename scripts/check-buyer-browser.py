@@ -1,5 +1,6 @@
 """Run with Python Playwright against a local production build on port 3492."""
 import os
+from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:3492/"
@@ -33,10 +34,23 @@ def journeys(page):
     visit(page, "en/market")
     page.get_by_label("Material, market or date").fill("zzzz")
     assert "0 matching" in page.locator(".og-work").inner_text()
+    visit(page, "en/market/uae")
+    page.get_by_label("Product or listing ID").fill("Hindi Salla")
+    assert page.locator("article.og-panel").count() == 2
+    page.get_by_label("Target AED/g").first.fill("17")
+    page.get_by_text("Save target", exact=True).first.click()
+    page.reload(wait_until="networkidle")
+    page.get_by_text("Saved targets only", exact=True).click()
+    assert page.locator("article.og-panel").count() == 1
+    assert "At or below target" in page.locator("article.og-panel").inner_text()
+    page.get_by_text("Remove", exact=True).click()
+    assert page.locator("article.og-panel").count() == 0
+    visit(page, "en/directory?samples=yes&family=Oud%20wood")
+    assert page.get_by_role("checkbox", name="Only suppliers listing samples").is_checked()
     visit(page, "en/compare")
     selected = page.locator(".og-panel select").first.select_option(index=2)[0]
     page.get_by_text("Update supplier comparison").click()
-    page.wait_for_url("**/compare?*")
+    page.wait_for_url(lambda url: urlsplit(url).path == "/en/compare" and parse_qs(urlsplit(url).query).get("a") == [selected])
     assert selected in page.url
     assert selected in page.locator(".og-panel h3 a").first.get_attribute("href")
 

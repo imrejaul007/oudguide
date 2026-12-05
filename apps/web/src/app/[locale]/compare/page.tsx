@@ -1,3 +1,4 @@
+import { ComparisonIndex } from '@/components/tools/comparison-guides';
 import Link from 'next/link';
 import { BuyerShell, buyerMeta } from '@/components/tools/buyer-shell';
 import { initialBusinesses } from '@/lib/data';
@@ -43,7 +44,14 @@ export default async function Compare({
   const unknown = t('Confirm with supplier', 'اسأل المورد');
   return (
     <BuyerShell locale={locale} section="compare">
-      <h2>{t('Supplier records', 'سجلات الموردين')}</h2>
+      <nav className="cluster">
+        <a href="#suppliers">{t('Compare suppliers', 'قارن الموردين')}</a>
+        <a href="#guides">{t('Search all guides', 'ابحث في الأدلة')}</a>
+      </nav>
+      <ComparisonIndex locale={locale} />
+      <h2 id="suppliers" style={{ scrollMarginTop: '7rem' }}>
+        {t('Supplier records', 'سجلات الموردين')}
+      </h2>
       <p>
         {t(
           'A business address, a material origin and a shipping destination answer three different questions. Confirm terms and request evidence for the specific lot.',
@@ -53,7 +61,7 @@ export default async function Compare({
           {t('Commercial relationships', 'العلاقات التجارية')}
         </Link>
       </p>
-      <form>
+      <form action="#suppliers">
         {keep(['search', 'left', 'right'])}
         <div className="og-grid">
           {['a', 'b'].map((k, i) => {

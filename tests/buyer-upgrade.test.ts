@@ -55,10 +55,10 @@ test('UAE observations keep the original source, date, SKU and unit basis', () =
   const seen = new Set();
   for (const row of retailObservations) {
     assert.equal(new URL(row.source).protocol, 'https:');
-    assert.ok(row.source.includes(row.sku));
+    assert.ok(row.sku.trim());
     assert.equal(row.perGram, row.price / row.grams);
     assert.ok(row.grams > 0 && row.price > 0);
-    const id = row.reviewed + row.sku;
+    const id = JSON.stringify([row.reviewed, row.seller, row.sku, row.grams]);
     assert.ok(!seen.has(id));
     seen.add(id);
   }

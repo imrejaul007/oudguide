@@ -1,49 +1,85 @@
-// Keep a new dated row for each subsequent review. A cached listing may be older than the review.
-export const retailObservations = [
-  ['0201020037', 'Oud 350', 'عود ٣٥٠', 125, 430, 'oud-350-125-gm'],
-  [
-    '0201020040',
-    'Cambodian Oud 800',
-    'العود الكمبودي ٨٠٠',
-    30,
-    215,
-    'cambodian-oud-800-30-gm',
-  ],
-  [
-    '0201020041',
-    'Cambodian Oud 800',
-    'العود الكمبودي ٨٠٠',
-    125,
-    700,
-    'cambodian-oud-800-125-gm',
-  ],
-  [
-    '0201020039',
-    'Cambodian Oud 1200',
-    'العود الكمبودي ١٢٠٠',
-    125,
-    970,
-    'cambodian-oud-1200-125-gm',
-  ],
-  [
-    '0201020024',
-    'Super Cambodian Oud',
-    'العود الكمبودي سوبر',
-    30,
-    290,
-    'super-cambodian-oud-30-gm',
-  ],
-].map(([sku, name, ar, grams, price, path]) => ({
-  reviewed: '2026-12-05',
-  basis: 'cached retail listing',
-  seller: 'Arabian Oud',
-  market: 'AE',
-  currency: 'AED',
-  sku: String(sku),
-  name: String(name),
-  ar: String(ar),
-  grams: Number(grams),
-  price: Number(price),
-  perGram: Number(price) / Number(grams),
-  source: 'https://ae.arabianoud.com/en/' + sku + '-' + path,
-}));
+import records from './uae-retail.json' with { type: 'json' };
+type Input = (typeof records)[number];
+export type RetailRow = Input & { perGram: number };
+const fields = [
+  'reviewed',
+  'basis',
+  'seller',
+  'market',
+  'currency',
+  'sku',
+  'name',
+  'ar',
+  'grams',
+  'price',
+  'source',
+];
+export function prepareRetail(input: unknown): RetailRow[] {
+  if (!Array.isArray(input) || !input.length)
+    throw Error('Supply a nonempty array of public observations');
+  const rows = input.map((r: Input, i) => {
+    const invalid = () => {
+      throw Error('Invalid public retail listing at row ' + (i + 1));
+    };
+    if (
+      !r ||
+      Object.keys(r).some((k) => !fields.includes(k)) ||
+      r.market !== 'AE' ||
+      r.currency !== 'AED' ||
+      !['cached retail listing', 'public retail listing'].includes(r.basis)
+    )
+      invalid();
+    for (const s of [r.seller, r.sku, r.name, r.ar, r.source, r.reviewed])
+      if (
+        typeof s !== 'string' ||
+        !s.trim() ||
+        s.trim() !== s ||
+        s.length > 1200
+      )
+        invalid();
+    const url = new URL(r.source);
+    if (
+      url.protocol !== 'https:' ||
+      url.password ||
+      url.username ||
+      url.search ||
+      url.hash ||
+      !/[\u0600-\u06ff]/.test(r.ar)
+    )
+      invalid();
+    return { ...r, perGram: r.price / r.grams };
+  });
+  histories(rows);
+  return rows;
+}
+export function seriesId(r: RetailRow) {
+  return JSON.stringify([r.market, r.currency, r.seller, r.sku, r.grams]);
+}
+export function histories(rows: RetailRow[]) {
+  const groups = new Map<string, RetailRow[]>();
+  for (const row of rows) {
+    const id = seriesId(row),
+      series = groups.get(id) ?? [];
+    if (
+      !Number.isFinite(row.price) ||
+      row.price <= 0 ||
+      !Number.isFinite(row.grams) ||
+      row.grams <= 0 ||
+      !Number.isFinite(row.perGram) ||
+      row.perGram <= 0 ||
+      row.perGram !== row.price / row.grams ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(row.reviewed) ||
+      !Number.isFinite(Date.parse(row.reviewed)) ||
+      new Date(row.reviewed).toISOString().slice(0, 10) !== row.reviewed ||
+      series.some((r) => r.reviewed === row.reviewed)
+    )
+      throw Error('Invalid or duplicate retail observation ' + id);
+    series.push(row);
+    groups.set(id, series);
+  }
+  return [...groups.values()].map((series) =>
+    series.sort((a, b) => a.reviewed.localeCompare(b.reviewed)),
+  );
+}
+
+export const retailObservations = prepareRetail(records);

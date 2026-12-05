@@ -58,6 +58,7 @@ export default async function AdminSuppliersPage({
           </div>
         </section>
 
+        <Link className="btn btn-primary" href={`/${locale}/admin/suppliers/research`}>{isAr ? "مراجعة الموردين المرشحين" : "Review supplier candidates"}</Link>
         <AdminSuppliersClient locale={locale} isAr={isAr} />
       </div>
     </div>

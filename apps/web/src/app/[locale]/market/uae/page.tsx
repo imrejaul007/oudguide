@@ -1,3 +1,4 @@
+import RetailExplorer from '@/components/tools/retail-explorer';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { retailObservations as rows } from '@/data/retail-observations';
@@ -19,8 +20,8 @@ export async function generateMetadata({
       ? 'أسعار خشب العود في الإمارات بالغرام'
       : 'UAE oud wood prices per gram',
     description: ar
-      ? 'مقارنة خمس عبوات من العربية للعود مع السعر والوزن ومصدر كل رقم.'
-      : 'Compare five Arabian Oud UAE listings by pack weight and AED per gram, with sources and limitations.',
+      ? 'قارن أسعار عبوات العود في الإمارات حسب البائع والوزن وحدد سعراً مستهدفاً للغرام.'
+      : 'Compare UAE oud listings by seller, pack weight and AED per gram. Save price targets and download dated sources.',
   });
 }
 export default async function Report({
@@ -36,8 +37,8 @@ export default async function Report({
     'أسعار خشب العود في الإمارات بالغرام',
   );
   const note = t(
-    'We reviewed five cached Arabian Oud UAE retail listings on 5 December 2026. The listings may be older and include unavailable packs. These figures describe one seller. They cannot establish current stock, wholesale rates, material origin or a UAE market average.',
-    'راجعنا في ٥ ديسمبر ٢٠٢٦ نسخاً محفوظة لخمس عبوات في متجر العربية للعود الإماراتي. قد تكون الأسعار أقدم وبعض العبوات غير متوفر. تخص الأرقام بائعاً واحداً ولا تثبت توفر المخزون أو سعر الجملة أو المنشأ أو متوسط السوق الإماراتية.',
+    'These cached UAE retail listings include unavailable packs. The date records when we reviewed the source. The seller may have changed the price since the captured listing. The sample cannot establish current stock, wholesale rates, origin or a national average.',
+    'تشمل هذه الأسعار الإماراتية المحفوظة عبوات غير متوفرة. يشير التاريخ إلى يوم مراجعة المصدر وقد يكون البائع غيّر السعر. لا تثبت العينة توفر المخزون أو سعر الجملة أو المنشأ أو متوسط السوق.',
   );
   return (
     <div className="container">
@@ -52,6 +53,11 @@ export default async function Report({
               description: note,
               url: SITE_URL + '/' + locale + '/market/uae',
               inLanguage: locale,
+              distribution: {
+                '@type': 'DataDownload',
+                contentUrl: SITE_URL + '/data/uae-retail-prices',
+                encodingFormat: 'application/json',
+              },
               citation: rows.map((r) => r.source),
               variableMeasured: ['AED', 'g', 'AED/g'],
             }),
@@ -76,27 +82,19 @@ export default async function Report({
             )}
           </p>
         </div>
-        <h2>{t('Listed prices by pack', 'الأسعار المعلنة حسب العبوة')}</h2>
-        <div className="og-grid">
-          {rows.map((r) => (
-            <section key={r.sku + r.reviewed} className="og-panel">
-              <small>
-                {r.reviewed} · {r.sku}
-              </small>
-              <h3>{ar ? r.ar : r.name}</h3>
-              <p>
-                {r.grams} {t('g', 'غرام')} · {r.price} {t('AED', 'درهم')}
-              </p>
-              <strong>
-                {r.perGram.toFixed(2)} {t('AED/g', 'درهم للغرام')}
-              </strong>
-              <p>
-                {t('Source', 'المصدر')} ·{' '}
-                <bdi>{new URL(r.source).hostname}</bdi>
-              </p>
-            </section>
-          ))}
-        </div>
+        <p>
+          {t(
+            'The larger pack can also cost more per gram. Gulf Aroma listed Hindi Salla at AED 300 for 22 g and AED 475 for 32 g. That works out to AED 13.64 and AED 14.84 per gram respectively. Confirm the lot and terms before assuming a volume discount.',
+            'قد يرتفع سعر الغرام في العبوة الأكبر أيضاً. عرضت غلف أروما عود هندي سلة بسعر ٣٠٠ درهم مقابل ٢٢ غراماً و٤٧٥ درهماً مقابل ٣٢ غراماً. أي ١٣٫٦٤ و١٤٫٨٤ درهماً للغرام على الترتيب. تأكد من الدفعة والشروط قبل افتراض خصم الكمية.',
+          )}
+        </p>
+        <RetailExplorer ar={ar} />
+        <a href="/data/uae-retail-prices" download>
+          {t(
+            'Download machine-readable records',
+            'تنزيل البيانات بصيغة قابلة للقراءة آلياً',
+          )}
+        </a>
         <p>
           {t(
             'Divide the displayed pack price by the stated grams. Delivery is excluded. Numbers in product names are seller labels. The export includes the original listing URLs for reproducibility.',

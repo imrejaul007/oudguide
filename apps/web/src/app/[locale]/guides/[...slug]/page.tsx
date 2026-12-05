@@ -48,6 +48,7 @@ import {
   oldestCompiledOn,
 } from '@/data/datasets/price-snapshot-lineage';
 import { ShopWithPartner } from '@/components/retail/shop-with-partner';
+import { ComparisonGuide } from '@/components/tools/comparison-guides';
 import { OudUnitConverter } from '@/components/tools/oud-unit-converter';
 import { ArrowRight, FileText, ShieldCheck, ExternalLink, BookOpenCheck, CheckCircle2, Clock } from 'lucide-react';
 
@@ -307,6 +308,8 @@ function ReviewedArticle({
         </h3>
         <p>{articleDirectAnswer(article, locale)}</p>
       </div>
+
+      <ComparisonGuide locale={locale} slug={article.slug}/>
 
       {/* HUB CONTENTS — a hub lists the articles beneath it */}
       {isHub && children.length > 0 && (

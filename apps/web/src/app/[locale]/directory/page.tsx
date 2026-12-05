@@ -32,7 +32,7 @@ import { queryText } from '@/lib/rfq-context';
 type DirectoryFilters = Record<string, string | string[] | undefined>;
 
 function hasDirectoryFilters(filters: DirectoryFilters): boolean {
-  return ['country', 'role', 'search', 'family', 'origin', 'destination', 'city', 'area']
+  return ['country', 'role', 'search', 'family', 'origin', 'destination', 'city', 'area', 'samples']
     .some((key) => Boolean(queryText(filters[key])));
 }
 
@@ -71,6 +71,7 @@ export default async function DirectoryPage({
     destination?: string;
     city?: string;
     area?: string;
+    samples?: string;
   }>;
 }) {
   const { locale } = await params;
@@ -344,6 +345,7 @@ export default async function DirectoryPage({
             samples={sampleRecords}
             locale={locale}
             isAr={isAr}
+            initialSamplesOnly={sp.samples === 'yes'}
             initialSearch={search ?? ''}
             initialCountry={countryCode ?? ''}
             initialFamily={family ?? 'all'}

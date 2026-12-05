@@ -142,6 +142,7 @@ export function DirectoryBrowser({
   locale,
   isAr,
   initialSearch = '',
+  initialSamplesOnly = false,
   initialCountry = '',
   initialFamily = 'all',
   initialRole = '',
@@ -161,6 +162,7 @@ export function DirectoryBrowser({
   locale: string;
   isAr: boolean;
   initialSearch?: string;
+  initialSamplesOnly?: boolean;
   /** An ISO2 code: where the business is located. */
   initialCountry?: string;
   initialFamily?: string;
@@ -181,6 +183,7 @@ export function DirectoryBrowser({
   /** The display name for each location code. */
   locationNames?: Record<string, string>;
 }) {
+  const [samplesOnly, setSamplesOnly] = useState(initialSamplesOnly);
   const [query, setQuery] = useState(initialSearch);
   const [debounced, setDebounced] = useState(initialSearch);
   const [family, setFamily] = useState(initialFamily);
@@ -203,6 +206,7 @@ export function DirectoryBrowser({
   // published filter link changes only the query string. Reapply that route
   // context so the displayed results do not keep the previous search.
   useEffect(() => {
+    setSamplesOnly(initialSamplesOnly);
     setQuery(initialSearch);
     setDebounced(initialSearch);
     setFamily(initialFamily);
@@ -214,7 +218,7 @@ export function DirectoryBrowser({
     setRole(isDirectoryRole(initialRole) ? initialRole : '');
     setLetter('');
     setPage(1);
-  }, [initialSearch, initialFamily, initialCountry, initialCity, initialArea, initialOrigin, initialDestination, initialRole]);
+  }, [initialSamplesOnly, initialSearch, initialFamily, initialCountry, initialCity, initialArea, initialOrigin, initialDestination, initialRole]);
 
   // Debounced search — 300ms, matching IndexOrbit's directory behaviour.
   useEffect(() => {
@@ -234,6 +238,7 @@ export function DirectoryBrowser({
     // three separate facts: a Dubai company that ships to Saudi
     // Arabia is not in Saudi Arabia, and one that handles Cambodian
     // agarwood is not in Cambodia.
+    if (samplesOnly && (b.demo || b.sample_availability !== true)) return false;
     if (!tradesFamily(b, family)) return false;
     if (!holdsRole(b, role)) return false;
     if (!isLocatedIn(b, country)) return false;
@@ -265,7 +270,7 @@ export function DirectoryBrowser({
   const filtered = useMemo(
     () => sortRecords(businesses.filter(filterOne), sort),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [businesses, debounced, family, country, city, area, origin, destination, role, letter, sort]
+    [businesses, debounced, samplesOnly, family, country, city, area, origin, destination, role, letter, sort]
   );
 
   /**
@@ -277,7 +282,7 @@ export function DirectoryBrowser({
   const sampleMatches = useMemo(
     () => samples.filter((s) => s.demo !== true || !query).filter(filterOne),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [samples, debounced, family, country, city, area, origin, destination, role, letter]
+    [samples, debounced, samplesOnly, family, country, city, area, origin, destination, role, letter]
   );
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
@@ -287,6 +292,7 @@ export function DirectoryBrowser({
   const resetFilters = () => {
     setQuery('');
     setDebounced('');
+    setSamplesOnly(false);
     setFamily('all');
     setCountry('');
     setCity('');
@@ -299,7 +305,7 @@ export function DirectoryBrowser({
   };
 
   const hasFilters = Boolean(
-    query ||
+    samplesOnly || query ||
     family !== 'all' ||
     country ||
     city ||
@@ -573,6 +579,10 @@ export function DirectoryBrowser({
           </div>
         )}
 
+        <label className="cluster" style={{minHeight:44,marginBottom:12,cursor:'pointer'}}>
+          <input type="checkbox" checked={samplesOnly} onChange={e=>{setSamplesOnly(e.target.checked);setPage(1)}}/>
+          {isAr?'عرض الموردين الذين يذكرون توفر عينات فقط. تأكد من توفر الدفعة.':'Only suppliers listing samples. Confirm availability for your lot.'}
+        </label>
         {/* Material Family Quick Pills */}
         <div className="filter-chip-row" style={{ marginBottom: 12 }}>
           {FAMILY_FILTERS.map((f) => {

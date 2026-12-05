@@ -73,9 +73,9 @@ export function ShortlistPanel({
           {saved.length} {isAr ? 'منتج محفوظ' : 'saved producers'}
         </span>
         <div className="cluster" style={{ gap: 8 }}>
-          <Link href={`/${locale}/directory`} className="btn btn-outline btn-sm">
+          <Link href={`/${locale}/compare?a=${encodeURIComponent(saved[0].slug)}&b=${encodeURIComponent(saved[1]?.slug ?? "")}#suppliers`} className="btn btn-outline btn-sm">
             <GitCompare size={14} />
-            {isAr ? 'قارن في الدليل' : 'Compare in directory'}
+            {isAr ? 'قارن الموردين' : 'Compare suppliers'}
           </Link>
           <button onClick={clearAll} className="btn btn-ghost btn-sm">
             <Trash2 size={13} />
