@@ -1510,4 +1510,80 @@ export const internationalFragranceSourcingArticles = [
       nextSteps: ["Send the development brief, proposed filling site, pilot criteria and local documentation responsibilities."],
     },
   ]),
+  ...guides("guatemala", ["GUATEMALA_MSPAS_COSMETICS", "GT_MSPAS_COSMETICS_RTCA"], [
+    {
+      title: "How to source fragrance oil concentrates in Guatemala",
+      summary: "Match your trial to the production pack.",
+      directAnswer: "A Guatemala City perfumer should trial the concentrate in its intended base and ask for a quote by net kilogram for the exact revision selected.",
+      sections: [
+        ["Match your trial to the production pack", "Record the trial code, dose and lot. Request density if the sample was sold by volume. Give the broker the material description and intended use before arranging freight. Have the Guatemalan operator assess any later finished perfume separately under the applicable cosmetics procedure."],
+      ],
+      nextSteps: ["Send the application, trial code, bulk net quantity and delivery address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Guatemala",
+      summary: "Verify the exact boxed fragrance and local filing route.",
+      directAnswer: "A Guatemalan wholesaler should match the barcode, bottle size, concentration and sealed retail count before comparing a domestic offer with imported stock.",
+      sections: [
+        ["Verify the exact boxed fragrance and local filing route", "Request pack photos, invoice provenance and batch identifiers. MSPAS lists separate RTCA resources for registration and mutual recognition. Ask the local importer which route applies to the exact presentation and compare delivered GTQ per saleable bottle at the same warehouse."],
+      ],
+      nextSteps: ["Send exact variants, sealed unit counts and destination warehouse."],
+    },
+    {
+      title: "White-label perfume sourcing in Guatemala",
+      summary: "Review the filled stock bottle before ordering artwork.",
+      directAnswer: "An Antigua gifting brand can choose a ready-made fragrance in a standard sprayer and request separate quotes for a label and a decorated carton.",
+      sections: [
+        ["Review the filled stock bottle before ordering artwork", "Give the operator handling domestic market review the filled proof, stock fragrance reference and intended product name before printing. Ask what the applicable RTCA paperwork needs for that presentation. Price a one-scent reorder separately and agree how factory or artwork changes will be reviewed."],
+      ],
+      nextSteps: ["Send the stock scent, filled pack proof, artwork and first and repeat quantities."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Guatemala",
+      summary: "Test the actual sprayer and set a document deadline.",
+      directAnswer: "A Guatemalan brand should compare local filling and fully packaged imports with the same pilot specification, formula revision and fill acceptance criteria.",
+      sections: [
+        ["Test the actual sprayer and set a document deadline", "Identify the factory and local operator for each offer. Set deadlines for delivering formula and label records needed for the applicable registration or recognition process. Agree who may reproduce the approved fragrance and require written approval for substitutions before the first commercial lot."],
+      ],
+      nextSteps: ["Send the development brief, filling site, pilot criteria and technical handover responsibilities."],
+    },
+  ]),
+  ...guides("nigeria", ["NIGERIA_NAFDAC_IMPORTED_COSMETICS", "NG_NAFDAC_LOCAL_COSMETIC_REGISTRATION"], [
+    {
+      title: "How to source fragrance oil concentrates in Nigeria",
+      summary: "Evaluate the commercial pack at the intended dose.",
+      directAnswer: "A Lagos workshop should approve a coded concentrate in its production base and request the same revision by net kilogram before comparing landed prices.",
+      sections: [
+        ["Evaluate the commercial pack at the intended dose", "Keep the dosage, trial lot and proposed receiving site on the quote. Ask the carrier to confirm the commercial pack and give the broker the technical description for classification. Have the local operator review NAFDAC’s finished-cosmetic route separately where the project includes retail perfume."],
+      ],
+      nextSteps: ["Send the application, trial code, bulk net quantity and delivery address."],
+    },
+    {
+      title: "How to buy original branded perfumes wholesale in Nigeria",
+      summary: "Ask the importer to identify the exact retail presentation.",
+      directAnswer: "An Abuja retailer should compare local and overseas stock by barcode, concentration, fill and sealed unit count before reserving imported cases.",
+      sections: [
+        ["Ask the importer to identify the exact retail presentation", "Request invoices and lot markings, then ask the Nigerian importer to check the applicable NAFDAC registration for the actual finished SKU. Benchmark delivered NGN per saleable bottle, with testers and clearance expenses separate. Agree who covers damaged or substituted units."],
+      ],
+      nextSteps: ["Send exact variants, sealed unit counts and destination warehouse."],
+    },
+    {
+      title: "White-label perfume sourcing in Nigeria",
+      summary: "Check the marketed presentation before buying decoration.",
+      directAnswer: "A Port Harcourt gifting label can evaluate a stock perfume in a standard bottle and price an applied label and retail carton independently.",
+      sections: [
+        ["Check the marketed presentation before buying decoration", "Show the filled proof and fragrance reference to the Nigerian operator and identify whether the finished product will be made locally or imported. Ask which NAFDAC documentation applies. Confirm the MOQ per artwork and specify who reviews changes to the scent, carton or site after approval."],
+      ],
+      nextSteps: ["Send the stock scent, filled pack proof, artwork and first and repeat quantities."],
+    },
+    {
+      title: "How to commission custom perfume manufacturing for Nigeria",
+      summary: "Compare Nigerian filling with a boxed import as distinct routes.",
+      directAnswer: "An Ibadan brand should request the same scent brief, filled pilot and first-batch tests from a Nigerian factory and an overseas manufacturer.",
+      sections: [
+        ["Compare Nigerian filling with a boxed import as distinct routes", "Use NAFDAC’s separate guidance for locally manufactured and imported cosmetics when assigning technical handover. Set who can reproduce the formula, who supplies site and product records, and who signs off on material substitutions. Retain a coded pilot to check the first commercial run."],
+      ],
+      nextSteps: ["Send the development brief, filling site, pilot criteria and technical handover responsibilities."],
+    },
+  ]),
 ];

@@ -191,6 +191,8 @@ const fragranceSourcingDestinations: Record<string, string> = {
   'buying/in/paraguay': 'Paraguay',
   'buying/in/costa-rica': 'Costa Rica',
   'buying/in/panama': 'Panama',
+  'buying/in/guatemala': 'Guatemala',
+  'buying/in/nigeria': 'Nigeria',
 };
 
 const fragranceGuideSlugs = new Set([

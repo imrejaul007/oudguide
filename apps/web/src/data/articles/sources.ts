@@ -40,6 +40,24 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     kind: 'regulatory',
   },
   ...uaeFragranceSources,
+  "GT_MSPAS_COSMETICS_RTCA": {
+    "id": "GT_MSPAS_COSMETICS_RTCA",
+    "label": "Central American technical regulations for cosmetics",
+    "publisher": "Guatemala Ministry of Public Health and Social Assistance",
+    "url": "https://medicamentos.mspas.gob.gt/index.php/legislacion-vigente/resoluciones-comieco",
+    "retrievedOn": "2026-12-05",
+    "scope": "Lists the cosmetics registration and mutual recognition instruments. It does not verify an individual product or shipment.",
+    "kind": "regulatory"
+  },
+  "NG_NAFDAC_LOCAL_COSMETIC_REGISTRATION": {
+    "id": "NG_NAFDAC_LOCAL_COSMETIC_REGISTRATION",
+    "label": "Guidelines for registration of cosmetics made in Nigeria",
+    "publisher": "NAFDAC",
+    "url": "https://www.nafdac.gov.ng/wp-content/uploads/Files/Resources/Guidelines/DR_And_R_Guidelines/Guidelines-for-Registration-of-Cosmetics-Made-in-Nigeria.pdf",
+    "retrievedOn": "2026-12-05",
+    "scope": "Describes the registration pathway for cosmetics made in Nigeria. It does not verify an individual product or shipment.",
+    "kind": "regulatory"
+  },
   "CR_MOH_COSMETIC_REGISTRATION": {
     "id": "CR_MOH_COSMETIC_REGISTRATION",
     "label": "Cosmetic product registration",
