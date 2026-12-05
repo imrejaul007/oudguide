@@ -81,7 +81,7 @@ export function BusinessCard({ business, locale, variant = 'full', sampleLabel }
             {business.contact_unlocked ? (
               <span className="badge badge-emerald" style={{ display: 'inline-flex' }}>
                 <Award size={11} />
-                {isAr ? 'عضو معتمد' : 'Verified Member'}
+                {isAr ? 'عضو مدرج' : 'Listed member'}
               </span>
             ) : business.verification_state === 'owner_verified' ? (
               <span className="badge badge-gold" style={{ display: 'inline-flex' }}>

@@ -51,7 +51,7 @@ export function FloatingRfqDock({ locale, isAr }: FloatingRfqDockProps) {
               {isAr ? '0% عمولة وساطة' : '0% Brokerage Markup'}
             </span>
             <span>·</span>
-            <span>{isAr ? 'موردون معتمدون فقط' : 'Verified Distillers Only'}</span>
+            <span>{isAr ? 'استفسارات الموردين' : 'Supplier enquiries'}</span>
             <span>·</span>
             <span>{isAr ? 'حماية بيانات المشتري' : 'Confidential Intake'}</span>
           </div>

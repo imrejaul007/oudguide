@@ -17,8 +17,8 @@ export async function generateMetadata({
     path: `/${locale}/b2b/suppliers`,
     title: isAr ? 'مورّدون بالجملة معتمدون' : 'Verified Wholesale Suppliers',
     description: isAr
-      ? 'موردون معتمدون للعود ومواد العطور. الأسعار تُشارك عبر طلب عرض السعر.'
-      : 'Verified suppliers of oud and fragrance materials. Pricing is shared through the quote request.',
+      ? 'موردون مدرجون للعود ومواد العطور. الأسعار تُشارك عبر طلب عرض السعر.'
+      : 'Listed suppliers of oud and fragrance materials. Pricing is shared through the quote request.',
     locale,
     alternateLocalePath: `/${locale === 'ar' ? 'en' : 'ar'}/b2b/suppliers`,
   });

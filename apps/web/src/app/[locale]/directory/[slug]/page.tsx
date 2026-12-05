@@ -112,7 +112,7 @@ export async function generateMetadata({
 
   return buildMetadata({
     path: `/${locale}/directory/${slug}`,
-    title,
+    title: isAr ? `ملف المورد · ${biz.name}` : title,
     description,
     locale,
     noindex: !businessSummaryBySlug[slug]?.publishable,
@@ -247,7 +247,7 @@ export default async function BusinessProfilePage({
               {biz.contact_unlocked ? (
                 <span className="badge badge-gold">
                   <Award size={12} />
-                  {isAr ? 'عضو معتمد' : 'Verified Member'}
+                  {isAr ? 'عضو مدرج' : 'Listed member'}
                 </span>
               ) : (
                 <span className="badge badge-glass">
@@ -331,6 +331,8 @@ export default async function BusinessProfilePage({
                 ? 'يملك بعض الموردين ملفاً موثقاً من المالك، وتُعرض الحقول التي لم تُتحقق بعد بوصفها معلومات يقدّمها المورد نفسه.'
                 : 'Some producers have an owner-verified record. Any field without a verification record is shown as supplier-declared, not as a checked fact.'}
             </p>
+            <p>{isAr?'العضوية تخص الحساب. اطلب مستند منشأ ورقم دفعة يطابق العينة، وتحقق من نطاق أي تقرير وتاريخه مع الجهة المصدرة.':'Membership concerns the account. Ask for origin evidence and a lot number matching the sample. Confirm the scope and date of any report with its issuer.'}</p>
+            <div className="cluster"><Link className="btn btn-outline" href={`/${locale}/compare?a=${biz.slug}`}>{isAr?'قارن هذا المورد':'Compare this supplier'}</Link><Link href={`/${locale}/verification`}>{isAr?'مستويات التحقق':'Evidence policy'}</Link></div>
             {biz.product_families && biz.product_families.length > 0 && (
               <div style={{ marginTop: 16 }}>
                 <span className="eyebrow" style={{ display: 'block', marginBottom: 12 }}>
@@ -559,7 +561,7 @@ export default async function BusinessProfilePage({
               <div>
                 <span className="eyebrow" style={{ display: 'block', marginBottom: 8 }}>{isAr ? 'موردون آخرون' : 'Other Producers'}</span>
                 <h2 className="h2">
-                  {isAr ? 'موردون ومصانع أخرى ذات صلة' : 'Related Verified Distillers in Registry'}
+                  {isAr ? 'موردون ومصانع أخرى ذات صلة' : 'Related suppliers'}
                 </h2>
               </div>
               <Link href={`/${locale}/directory`} className="btn btn-outline btn-sm">
@@ -579,7 +581,7 @@ export default async function BusinessProfilePage({
                       <Link href={`/${locale}/directory/${s.slug}`}>{s.name}</Link>
                     </h4>
                     {s.contact_unlocked ? (
-                      <span className="badge badge-emerald" style={{ fontSize: '0.68rem' }}>{isAr ? 'معتمد' : 'Verified'}</span>
+                      <span className="badge badge-emerald" style={{ fontSize: '0.68rem' }}>{isAr ? 'عضو مدرج' : 'Listed member'}</span>
                     ) : null}
                   </div>
                   <div className="biz-location" style={{ marginBottom: 8 }}>

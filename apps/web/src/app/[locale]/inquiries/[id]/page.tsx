@@ -225,7 +225,7 @@ export default async function InquiryStatusPage({
                   <div style={{ flex: '1 1 340px' }}>
                     <div className="cluster" style={{ gap: 8, marginBottom: 6 }}>
                       <span className="badge badge-locked"><MapPin size={10} /> {biz.country_name}</span>
-                      {biz.contact_unlocked && <span className="badge badge-emerald">Verified Member</span>}
+                      {biz.contact_unlocked && <span className="badge badge-emerald">Listed member</span>}
                       {isApproved && (
                         <span className="badge badge-gold">
                           <CheckCircle2 size={11} />

@@ -41,7 +41,9 @@ export async function generateMetadata({
 
   return buildMetadata({
     path: `/${locale}/glossary/${slug}`,
-    title: articleTitle(article, locale),
+    title: locale === 'ar'
+      ? `${articleTitle(article, locale)}${['mori', 'muri'].includes(slug) ? ' (' + slug + ')' : ''} · معجم العود`
+      : `${articleTitle(article, locale)} · Oud glossary`,
     description: articleSummary(article, locale),
     locale,
     type: 'article',

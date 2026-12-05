@@ -31,6 +31,11 @@ export async function PATCH(request: Request) {
     const denied = await requireOperator();
     if (denied) return denied;
     const body = await readJsonBody(request) as {id?: string; state?: IntakeState};
+    if(body && 'publication' in body && typeof body.id==='string' && /^[0-9a-f-]{36}$/i.test(body.id)){
+      const {publishCommunity}=await import('@/lib/community');
+      const updated=await publishCommunity(body.id,body.publication);
+      return NextResponse.json({updated},{status:updated?200:400,headers:{'Cache-Control':'private, no-store'}});
+    }
     if (!body?.id || !/^[0-9a-f-]{36}$/i.test(body.id) ||
       !body.state || !['in_review','resolved','rejected'].includes(body.state)) {
       return NextResponse.json({error:'Valid id and review state required'},{status:400});

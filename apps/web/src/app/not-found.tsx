@@ -22,7 +22,7 @@ export default function RootNotFound() {
       href: '/en/directory',
       icon: Compass,
       label: 'Producer Directory',
-      hint: 'Browse verified distillers and estates',
+      hint: 'Browse listed distillers and estates',
     },
     {
       href: '/en/guides',

@@ -345,7 +345,7 @@ export function DirectoryBrowser({
   }, [businesses]);
 
   const recordTypeOf = (b: DirectoryBusiness) => {
-    if (b.contact_unlocked) return isAr ? 'عضو معتمد' : 'Verified member';
+    if (b.contact_unlocked) return isAr ? 'عضو مدرج' : 'Listed member';
     if (b.has_active_membership) return isAr ? 'عضوية نشطة' : 'Active membership';
     return isAr ? 'سجل أساسي' : 'Basic record';
   };
@@ -847,7 +847,7 @@ function GridCard({
             {b.contact_unlocked ? (
               <span className="badge badge-emerald" style={{ display: 'inline-flex' }}>
                 <Award size={11} />
-                {isAr ? 'عضو معتمد' : 'Verified Member'}
+                {isAr ? 'عضو مدرج' : 'Listed member'}
               </span>
             ) : b.verification_state === 'owner_verified' ? (
               <span className="badge badge-gold" style={{ display: 'inline-flex' }}>

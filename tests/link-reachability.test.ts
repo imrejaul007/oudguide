@@ -86,6 +86,7 @@ const ALIASES: Record<string, string> = {
  * assertion below has a complete inventory to check against.
  */
 const CHROME_NON_ARTICLE_PATHS: string[] = [
+  'tools',
   'about',
   'accessibility',
   'admin/inquiries',

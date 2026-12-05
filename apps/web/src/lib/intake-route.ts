@@ -7,6 +7,7 @@ import { allowSharedAttempt } from './shared-rate-limit';
 
 const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const schema: Record<Exclude<IntakeKind, 'rfq'>, { fields: string[]; required: string[]; email: string; successPath: string }> = {
+  community:{fields:['email','category','text','disclosure','consent'],required:['email','category','text','disclosure','consent'],email:'email',successPath:'community'},
   privacy: {fields:['subject_email','request_type','details'],required:['subject_email','request_type'],email:'subject_email',successPath:'privacy'},
   correction: {fields:['target_url','submitter_email','correction_details'],required:['target_url','submitter_email','correction_details'],email:'submitter_email',successPath:'corrections'},
   partner: {fields:['email','name','company_name','message'],required:['email','name','message'],email:'email',successPath:'for-businesses'},
@@ -39,6 +40,7 @@ export async function submitPrivateIntake(request: Request, kind: Exclude<Intake
     if (!emailPattern.test(fields[config.email]) || fields[config.email].length > 254) {
       return NextResponse.json({error:'A valid email address is required'}, {status:400});
     }
+    if(kind==='community' && (fields.consent!=='true'||!['review','question'].includes(fields.category)||fields.text.length<20||fields.text.length>4000||fields.disclosure.length>250)) return NextResponse.json({error:'Check contribution, disclosure and publication consent.'},{status:400});
     if (kind === 'privacy' && !['erasure','access','suppression','consent_revocation'].includes(fields.request_type)) {
       return NextResponse.json({error:'Invalid privacy request type'}, {status:400});
     }

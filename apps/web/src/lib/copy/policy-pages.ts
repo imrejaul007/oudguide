@@ -125,8 +125,8 @@ const about: PolicyPage = {
           ar: 'يدير الموقع جهة هي دليل العود. الكيان التشغيلي القانوني والمكتب المسجّل وإفصاح الملكية مسجَّلة كبنود مطلوبة قبل أن يجمع الموقع أي بيانات، ولم يُنجز ذلك العمل بعد. وإلى ذلك الحين لا يسمّي هذا الموقع جهةَ تحكم، ولا يدّعي اختصاصاً قضائياً، ولا يطلب البيانات الشخصية التي كانت جهةُ تحكم معرَّفة ستلزم بمعالجتها.',
         },
         {
-          en: 'The relationship between this site and the businesses it lists is stated on its own page, and the one commercial link the site holds is disclosed in the advertising disclosures.',
-          ar: 'العلاقة بين هذا الموقع والأعمال التي يدرجها مبيّنة في صفحة مستقلة لها، والعلاقة التجارية الوحيدة التي يحملها الموقع مُفصَحة في إفصاحات الإعلانات.',
+          en: 'See ownership and advertising disclosures for commercial relationships and catalog referrals.',
+          ar: 'راجع صفحات الملكية والإعلانات لمعرفة العلاقات التجارية وإحالات الكتالوج.',
         },
       ],
     },
@@ -200,8 +200,8 @@ const ownership: PolicyPage = {
       },
       body: [
         {
-          en: 'One business in the register, Al Mutalib Perfumes of Dubai, is related to this site. The relationship is disclosed rather than left for the reader to infer, and it is the only commercial link the site holds.',
-          ar: 'أحد الأعمال في السجل، «المتالب للعطور» في دبي، مرتبط بهذا الموقع. تُفصَح هذه العلاقة بدل تركها للتخمين، وهي العلاقة التجارية الوحيدة التي يحملها الموقع.',
+          en: 'OudGuide is related to Al Mutalib Perfumes of Dubai. Our brand directory includes our own brands and links to the Aroma Souq commercial catalog. That selection reflects catalog coverage. Inclusion does not establish an independent recommendation or authenticate any lot.',
+          ar: 'يرتبط دليل العود بشركة المتالب للعطور في دبي. يشمل دليل العلامات علاماتنا وروابط إلى كتالوج أروما سوق التجاري. يعكس الاختيار نطاق الكتالوج ولا يثبت توصية مستقلة أو أصالة أي دفعة.',
         },
         {
           en: 'The disclosure is a limitation on this site, not an advantage for that business. A paid membership does not buy a position in the results, does not buy a ranking in search, and does not buy a verification. The commercial terms for a supplier introduction are separate from the membership terms and have not been approved yet.',
@@ -299,8 +299,8 @@ const editorialPolicy: PolicyPage = {
           ar: 'كل دليل مراجَع يذكر مراجعه والمنهج المتبع وتاريخ المراجعة. وأي دليل لم يُراجَع يُنشر كمذكرة بحث: يذكر السؤال والنطاق المقصود والأدلة التي لا تزال قيد الجمع، ويوسم بأنه مذكرة، ولا يُقدَّم لمحركات البحث على أنه إجابة.',
         },
         {
-          en: 'The Arabic tree is published and readable but not indexable. A human editorial review of the Arabic has not been carried out, so every Arabic page carries a directive asking crawlers not to index it. That rule is enforced in the one place every page builds its metadata, so a renderer cannot lose it by forgetting.',
-          ar: 'الشجرة العربية منشورة ومقروءة لكنها غير قابلة للفهرسة. فالمراجعة التحريرية البشرية للعربية لم تُجرَ، ولذلك تحمل كل صفحة عربية توجيهاً للمحركات ألا تفهرسها. وهذه القاعدة مُطبَّقة في المكان الوحيد الذي تبني فيه كل صفحة بيانات وصفها، فلا يستطيع مُصيِّرٌ أن يفقدها بالنسيان.',
+          en: 'Arabic and English pages can be indexed when eligible. Research briefs and restricted workflows remain excluded. Corrections can be submitted in either language.',
+          ar: 'يمكن فهرسة الصفحات العربية والإنجليزية المؤهلة. تبقى المذكرات البحثية والإجراءات الخاصة مستبعدة. نستقبل التصحيحات باللغتين.',
         },
       ],
     },
@@ -501,8 +501,8 @@ const rankingPolicy: PolicyPage = {
       },
       body: [
         {
-          en: 'The site holds one commercial relationship with a business in its register. It is disclosed on the ownership page and here. A referral to that business’s retail site is labelled as a commercial referral wherever it appears, is not used in the wholesale intake path, and does not affect the order of the results.',
-          ar: 'يحمل الموقع علاقة تجارية واحدة مع عمل في سجله. وهي مُفصَحة في صفحة الملكية وفي هذه الصفحة. والإحالة إلى متجر ذلك العمل تُوسم بأنها إحالة تجارية أينما ظهرت، ولا تُستخدم في مسار استقبال طلبات الجملة، ولا تؤثر في ترتيب النتائج.',
+          en: 'Al Mutalib is related to OudGuide. The separate brand directory also links to the Aroma Souq commercial catalog. Catalog inclusion is separate from supplier search ordering.',
+          ar: 'ترتبط المتالب بدليل العود. ويضم دليل العلامات روابط إلى كتالوج أروما سوق التجاري. إدراج العلامة منفصل عن ترتيب نتائج الموردين.',
         },
         {
           en: 'Links to a supplier’s own website on its profile are ordinary links to that supplier’s site. They carry no ranking credit and they are not a purchase of a better position.',
@@ -746,19 +746,19 @@ const advertising: PolicyPage = {
     ar: 'كل علاقة تجارية يحملها هذا الموقع، وكيف تُوسم.',
   },
   description: {
-    en: 'The commercial disclosures of OudGuide: the one business relationship it holds, how a referral is labelled, and what the site does not sell.',
-    ar: 'الإفصاحات التجارية في دليل العود: علاقة الأعمال الوحيدة التي يحملها، وكيف تُوسم الإحالة، وما لا يبيعه الموقع.',
+    en: 'Commercial relationships, catalog referrals and directory ordering.',
+    ar: 'العلاقات التجارية وإحالات الكتالوج وترتيب الدليل.',
   },
   sections: [
     {
       heading: {
-        en: 'The one relationship this site holds',
-        ar: 'العلاقة الوحيدة التي يحملها هذا الموقع',
+        en: 'Commercial relationships',
+        ar: 'العلاقات التجارية',
       },
       body: [
         {
-          en: 'OudGuide is related to Al Mutalib Perfumes of Dubai, which is the one published record in the directory. The relationship is stated on the ownership page as well as here. A reader can therefore tell, before clicking anything, that the site and one of the businesses it lists are not independent of each other.',
-          ar: 'دليل العود مرتبط بـ«المتالب للعطور» في دبي، وهو السجل المنشور الوحيد في الدليل. وهذه العلاقة مذكورة في صفحة الملكية وكذلك هنا. فيستطيع القارئ أن يعرف قبل الضغط على أي رابط أن الموقع وأحد الأعمال التي يدرجها ليسا مستقلَّين.',
+          en: 'OudGuide is related to Al Mutalib Perfumes of Dubai. Our brand directory covers our brands and houses presented through Aroma Souq. Treat those catalog links as commercial referrals.',
+          ar: 'يرتبط دليل العود بالمتالب للعطور في دبي. يشمل دليل العلامات علاماتنا والعلامات المعروضة عبر أروما سوق. روابط الكتالوج إحالات تجارية.',
         },
       ],
     },

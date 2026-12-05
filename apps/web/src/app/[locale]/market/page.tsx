@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import {MarketFilter} from '@/components/tools/market-filter';
 import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import {
@@ -220,6 +221,9 @@ export default async function MarketPage({
             </div>
           </div>
         </section>
+        <Link className="btn btn-primary" href={`/${locale}/tools`}>{isAr?'مقارنة عروض الأسعار':'Compare your quotes'}</Link>
+        <Link className="btn btn-outline" href={`/${locale}/market/uae`}>{isAr?'أسعار خشب العود في الإمارات بالغرام':'UAE retail report · prices per gram'}</Link>
+        <MarketFilter ar={isAr}/>
 
         {/* THE PRICE-BAND LANES */}
         <section style={{ marginTop: 44 }}>

@@ -1,0 +1,31 @@
+import { BuyerShell, buyerMeta } from '@/components/tools/buyer-shell';
+import {
+  Quotes,
+  OudUnitConverter,
+} from '@/components/tools/oud-unit-converter';
+export const generateMetadata = buyerMeta('tools');
+export default async function Tools({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params,
+    ar = locale === 'ar';
+  return (
+    <BuyerShell locale={locale} section="tools">
+      <p>
+        {ar
+          ? 'أدخل تكاليف الدفعة كاملة وسعر الصرف اليدوي. لا تُجلب الأسعار والرسوم تلقائياً. تأكد من تطابق الجودة وشروط التسليم.'
+          : 'Enter costs for the whole lot. Rates and import costs are manual estimates. Compare lots of similar quality on the same delivery terms.'}
+      </p>
+      <Quotes ar={ar} />
+      <h2>{ar ? 'كيف نحسب السعر؟' : 'How is the price calculated?'}</h2>
+      <p>
+        {ar
+          ? 'نجمع السعر والمصاريف ونضرب في سعر الصرف ثم نقسم على الوزن الصافي بالغرام. مثلاً، ١٢٠٠ درهم مع ٥٠ درهماً للشحن مقابل ١٠٠ غرام تعادل ١٢٫٥٠ درهماً للغرام.'
+          : 'Add price and expenses, multiply by the exchange rate and divide by net grams. For example, AED 1,200 plus AED 50 shipping for 100 g works out to AED 12.50/g. A sample may cost more per gram than the bulk lot.'}
+      </p>
+      <OudUnitConverter locale={locale} />
+    </BuyerShell>
+  );
+}

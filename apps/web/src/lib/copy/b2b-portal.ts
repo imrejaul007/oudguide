@@ -93,8 +93,8 @@ export const portalCopy = {
     ar: 'بوابة التوريد بين المؤسسات',
   },
   landingSubtitle: {
-    en: 'Wholesale sourcing for oud, attar, bakhoor and fragrance materials: request quotes from verified suppliers, browse supplier storefronts, and track your requirements.',
-    ar: 'توريد بالجملة للعود والعطورات والبخور ومواد العطور: اطلب عروض الأسعار من موردين معتمدين، وتصفح متاجر الموردين، وتابع متطلباتك.',
+    en: 'Wholesale sourcing for oud, attar, bakhoor and fragrance materials: request quotes from listed suppliers, browse supplier storefronts, and track your requirements.',
+    ar: 'توريد بالجملة للعود والعطورات والبخور ومواد العطور: اطلب عروض الأسعار من موردين مدرجين، وتصفح متاجر الموردين، وتابع متطلباتك.',
   },
   quoteRequestCta: {
     en: 'Request a Quote',
@@ -117,8 +117,8 @@ export const portalCopy = {
     ar: 'مورّدون بالجملة',
   },
   supplierIndexSubtitle: {
-    en: 'Verified suppliers of oud, attar and fragrance materials. Wholesale pricing is shared through the quote request — the public portal lists what a supplier offers and in what minimum quantity.',
-    ar: 'موردون معتمدون للعود والعطورات ومواد العطور. تُشارك الأسعار بالجملة عبر طلب عرض السعر؛ يعرض البوابة العامة ما يقدمه المورد وبأقل كمية.',
+    en: 'Listed suppliers of oud, attar and fragrance materials. Wholesale pricing is shared through the quote request — the public portal lists what a supplier offers and in what minimum quantity.',
+    ar: 'موردون مدرجون للعود والعطورات ومواد العطور. تُشارك الأسعار بالجملة عبر طلب عرض السعر؛ يعرض البوابة العامة ما يقدمه المورد وبأقل كمية.',
   },
   supplierStorefrontTitle: {
     en: 'Supplier Storefront',

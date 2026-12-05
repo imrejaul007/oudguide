@@ -1,7 +1,7 @@
 import { encryptPrivateJson, decryptPrivateJson } from '../../../../packages/db/src/contact-crypto.ts';
 import { privatePool } from './private-db';
 
-export type IntakeKind = 'privacy' | 'correction' | 'partner' | 'rfq' | 'claim';
+export type IntakeKind = 'privacy' | 'correction' | 'partner' | 'rfq' | 'claim' | 'community';
 export type IntakeState = 'received' | 'in_review' | 'resolved' | 'rejected';
 
 export interface IntakeSummary {
@@ -58,9 +58,10 @@ export async function updateIntakeState(id: string, state: IntakeState): Promise
   try {
     await client.query('BEGIN');
     const result = await client.query(
-      'UPDATE og_private.intake_requests SET state=$2,updated_at=now() WHERE id=$1::uuid RETURNING id',
+      'UPDATE og_private.intake_requests SET state=$2,updated_at=now() WHERE id=$1::uuid RETURNING id,kind',
       [id, state],
     );
+    if (result.rows[0]?.kind === 'community' && state !== 'resolved') await client.query('DELETE FROM og_private.community_publications WHERE request_id=$1',[id]);
     if (result.rowCount) {
       await client.query(
         "INSERT INTO og_private.intake_access_audit(request_id,action,actor_role) VALUES ($1,'status_change','operator')",

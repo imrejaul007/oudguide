@@ -1,0 +1,64 @@
+"""Run with Python Playwright against a local production build on port 3492."""
+import os
+from playwright.sync_api import sync_playwright
+
+BASE = "http://127.0.0.1:3492/"
+PATHS = ["", "/tools", "/compare", "/collection", "/community", "/market", "/market/uae", "/directory"]
+
+
+def visit(page, path):
+    response = page.goto(BASE + path, wait_until="networkidle", timeout=45000)
+    assert response.status == 200 and page.url == BASE + path, path
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
+
+
+def journeys(page):
+    visit(page, "en/tools")
+    page.get_by_label("Full lot price").first.fill("1200")
+    page.get_by_label("Shipping, duty").first.fill("50")
+    page.get_by_label("Net quantity").first.fill("100")
+    page.locator(".og-panel select").first.select_option("g")
+    assert "12.5 / g" in page.locator(".og-result").first.inner_text()
+    visit(page, "en/collection")
+    page.get_by_label("Sample name").fill("Test batch")
+    page.get_by_text("Save sample", exact=True).click()
+    page.reload(wait_until="networkidle")
+    assert "Test batch" in page.locator(".og-work").inner_text()
+    with page.expect_download() as download:
+        page.get_by_text("Export CSV").click()
+    assert "Test batch" in download.value.path().read_text()
+    page.on("dialog", lambda dialog: dialog.accept())
+    page.get_by_text("Delete", exact=True).click()
+    assert "Test batch" not in page.locator(".og-work").inner_text()
+    visit(page, "en/market")
+    page.get_by_label("Material, market or date").fill("zzzz")
+    assert "0 matching" in page.locator(".og-work").inner_text()
+    visit(page, "en/compare")
+    selected = page.locator(".og-panel select").first.select_option(index=2)[0]
+    page.get_by_text("Update supplier comparison").click()
+    page.wait_for_url("**/compare?*")
+    assert selected in page.url
+    assert selected in page.locator(".og-panel h3 a").first.get_attribute("href")
+
+
+with sync_playwright() as p:
+    errors = []
+    for width in [360, 1366]:
+        for locale in ["en", "ar"]:
+            browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"), args=["--disable-gpu"])
+            def fresh_page():
+                tab = browser.new_page(viewport={"width": width, "height": 860})
+                tab.on("pageerror", lambda err: errors.append(str(err)))
+                return tab
+
+            for suffix in PATHS:
+                page = fresh_page()
+                visit(page, locale + suffix)
+                assert page.locator("html").get_attribute("dir") == ("rtl" if locale == "ar" else "ltr")
+                print(width, locale + suffix, flush=True)
+                page.context.close()
+            if locale == "en":
+                journeys(fresh_page())
+            browser.close()
+    assert not errors, errors
+    print("Buyer browser checks passed")

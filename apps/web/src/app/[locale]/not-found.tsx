@@ -30,7 +30,7 @@ export default async function NotFound({
       href: `/${locale}/directory`,
       icon: Compass,
       label: isAr ? 'دليل المنتجين' : 'Producer Directory',
-      hint: isAr ? 'تصفح المقطرين والمزارع المعتمدة' : 'Browse verified distillers and estates',
+      hint: isAr ? 'تصفح المقطرين والمزارع المدرجة' : 'Browse listed distillers and estates',
     },
     {
       href: `/${locale}/guides`,

@@ -36,10 +36,10 @@ export function DataHubSection({ locale, isAr }: DataHubSectionProps) {
   const features = [
     {
       icon: MapIcon,
-      title: isAr ? '249 أقاليم موثّقة' : '249 documented territories',
+      title: isAr ? '٢٤٩ مدخلاً جغرافياً' : '249 geographic entries',
       desc: isAr
-        ? 'حالة التوثيق والجاهزية لكل إقليم، وما هو معلوم عن العود هنا.'
-        : 'Documentation and readiness status per territory — what is known about oud here.',
+        ? 'يشمل الفهرس أماكن لا يوجد فيها مورد مدرج أو إنتاج موثق.'
+        : 'The geographic index includes places with no listed supplier or documented production.',
     },
     {
       icon: Database,

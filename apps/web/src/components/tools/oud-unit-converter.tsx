@@ -1,212 +1,224 @@
 'use client';
+import { useState } from 'react';
+import { gramsPerUnit, weight, quote, type Unit } from '@/lib/buyer-math';
 
-import { useState, useMemo } from 'react';
-import { Calculator, ArrowRightLeft, Scale, Droplet } from 'lucide-react';
-
-interface OudUnitConverterProps {
-  locale: string;
-}
-
-const TOLA_GRAMS = 11.6638;
-const WAQIYA_GRAMS = 30.0;
-const OUNCE_GRAMS = 28.3495;
-const OIL_DENSITY = 0.955; // average g/ml for pure Dehn Al Oud
-
-export function OudUnitConverter({ locale }: OudUnitConverterProps) {
-  const isAr = locale === 'ar';
-  const [amount, setAmount] = useState<number>(1);
-  const [unit, setUnit] = useState<string>('tola');
-  const [mode, setMode] = useState<'wood' | 'oil'>('wood');
-
-  // Convert input amount to grams
-  const grams = useMemo(() => {
-    const val = Number(amount) || 0;
-    switch (unit) {
-      case 'tola':
-        return val * TOLA_GRAMS;
-      case 'gram':
-        return val;
-      case 'kg':
-        return val * 1000;
-      case 'waqiya':
-        return val * WAQIYA_GRAMS;
-      case 'ounce':
-        return val * OUNCE_GRAMS;
-      case 'ml':
-        return mode === 'oil' ? val * OIL_DENSITY : val;
-      default:
-        return val;
-    }
-  }, [amount, unit, mode]);
-
-  // Derive all equivalent units from grams
-  const conversions = useMemo(() => {
-    return {
-      tolas: (grams / TOLA_GRAMS).toFixed(3),
-      grams: grams.toFixed(2),
-      kg: (grams / 1000).toFixed(4),
-      waqiya: (grams / WAQIYA_GRAMS).toFixed(2),
-      ounces: (grams / OUNCE_GRAMS).toFixed(3),
-      milliliters: mode === 'oil' ? (grams / OIL_DENSITY).toFixed(2) : grams.toFixed(2),
-      robTolas: ((grams / TOLA_GRAMS) * 4).toFixed(1),
-    };
-  }, [grams, mode]);
-
+const blank = {
+  amount: '1',
+  unit: 'tola' as Unit,
+  density: '',
+  price: '',
+  extras: '0',
+  rate: '1',
+  currency: 'AED',
+};
+const fmt = (v: number) =>
+  v.toLocaleString('en', { maximumSignificantDigits: 8 });
+function Offer({
+  ar,
+  pricing,
+  label,
+  target,
+}: {
+  ar: boolean;
+  pricing: boolean;
+  label: string;
+  target: string;
+}) {
+  const [v, set] = useState({ ...blank, rateTarget: target });
+  const t = (en: string, arabic: string) => (ar ? arabic : en);
+  const field = (
+    key: Exclude<keyof typeof v, 'unit' | 'currency'>,
+    name: string,
+  ) => (
+    <label>
+      {name}
+      <input
+        type="number"
+        step="any"
+        min="0"
+        inputMode="decimal"
+        value={key === 'rate' && v.rateTarget !== target ? '' : v[key]}
+        onChange={(e) =>
+          set({
+            ...v,
+            [key]: e.target.value,
+            rateTarget: key === 'rate' ? target : v.rateTarget,
+          })
+        }
+      />
+    </label>
+  );
+  const g = weight(+v.amount, v.unit, +v.density);
+  const result = quote(
+    +v.amount,
+    v.unit,
+    +v.density,
+    +v.price,
+    v.extras.trim() ? +v.extras : NaN,
+    v.currency === target ? 1 : v.rateTarget === target ? +v.rate : NaN,
+  );
   return (
-    <div
-      className="card-frame"
-      style={{
-        padding: 24,
-        margin: '28px 0',
-        borderRadius: 8,
-        border: '1px solid var(--border)',
-        background: 'var(--surface)',
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 18 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Calculator size={20} style={{ color: 'var(--green-700)' }} />
-          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 600 }}>
-            {isAr ? 'حاسبة تحويل مقاييس وأوزان العود' : 'Oud & Attar Unit Converter'}
-          </h3>
-        </div>
-
-        {/* Mode selector: Wood vs Oil */}
-        <div style={{ display: 'flex', gap: 6, background: 'var(--surface-sunken)', padding: 4, borderRadius: 6, border: '1px solid var(--border)' }}>
-          <button
-            type="button"
-            onClick={() => setMode('wood')}
-            style={{
-              padding: '4px 10px',
-              borderRadius: 4,
-              border: 'none',
-              fontSize: 12,
-              fontWeight: 500,
-              cursor: 'pointer',
-              background: mode === 'wood' ? 'var(--green-700)' : 'transparent',
-              color: mode === 'wood' ? '#fff' : 'var(--text-muted)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 4,
-            }}
-          >
-            <Scale size={13} />
-            <span>{isAr ? 'خشب العود (كتلة)' : 'Raw Wood (Mass)'}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode('oil')}
-            style={{
-              padding: '4px 10px',
-              borderRadius: 4,
-              border: 'none',
-              fontSize: 12,
-              fontWeight: 500,
-              cursor: 'pointer',
-              background: mode === 'oil' ? 'var(--green-700)' : 'transparent',
-              color: mode === 'oil' ? '#fff' : 'var(--text-muted)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 4,
-            }}
-          >
-            <Droplet size={13} />
-            <span>{isAr ? 'دهن العود (كثافة وحجم)' : 'Oud Oil (Volume/Density)'}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Input controls */}
-      <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', marginBottom: 20 }}>
-        <div>
-          <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: 'var(--text-muted)', marginBottom: 6 }}>
-            {isAr ? 'الكمية المراد تحويلها' : 'Amount to Convert'}
-          </label>
-          <input
-            type="number"
-            min="0"
-            step="any"
-            value={amount}
-            onChange={(e) => setAmount(Math.max(0, parseFloat(e.target.value) || 0))}
-            style={{
-              width: '100%',
-              padding: '8px 12px',
-              borderRadius: 6,
-              border: '1px solid var(--border)',
-              background: 'var(--surface-sunken)',
-              color: 'var(--text)',
-              fontSize: 15,
-            }}
-          />
-        </div>
-
-        <div>
-          <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: 'var(--text-muted)', marginBottom: 6 }}>
-            {isAr ? 'الوحدة المدخلة' : 'Input Unit'}
-          </label>
+    <section className="og-panel">
+      <h3>{label}</h3>
+      <div className="og-grid">
+        {field('amount', t('Net quantity', 'الكمية الصافية'))}
+        <label>
+          {t('Unit', 'الوحدة')}
           <select
-            value={unit}
-            onChange={(e) => setUnit(e.target.value)}
-            style={{
-              width: '100%',
-              padding: '8px 12px',
-              borderRadius: 6,
-              border: '1px solid var(--border)',
-              background: 'var(--surface-sunken)',
-              color: 'var(--text)',
-              fontSize: 14,
-            }}
+            value={v.unit}
+            onChange={(e) => set({ ...v, unit: e.target.value as Unit })}
           >
-            <option value="tola">{isAr ? 'تولة (11.6638 جم)' : 'Tola (11.6638g)'}</option>
-            <option value="gram">{isAr ? 'جرام' : 'Gram (g)'}</option>
-            <option value="kg">{isAr ? 'كيلوغرام' : 'Kilogram (kg)'}</option>
-            <option value="waqiya">{isAr ? 'واقية / أوقية (~30 جم)' : 'Khaleeji Waqiya (~30g)'}</option>
-            <option value="ounce">{isAr ? 'أونصة دولية (28.35 جم)' : 'Imperial Ounce (28.35g)'}</option>
-            {mode === 'oil' && <option value="ml">{isAr ? 'مليلتر (قارورة 12 مل = تولة)' : 'Milliliter (12ml = 1 Tola)'}</option>}
+            {[...Object.keys(gramsPerUnit), 'ml'].map((u) => (
+              <option key={u} value={u}>
+                {u === 'tola' ? t('Tola', 'تولة') : u}
+              </option>
+            ))}
           </select>
-        </div>
-      </div>
-
-      {/* Real-time conversion results grid */}
-      <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))' }}>
-        <div style={{ padding: 12, borderRadius: 6, background: 'var(--surface-sunken)', border: '1px solid var(--border)' }}>
-          <div style={{ fontSize: 11, color: 'var(--text-faint)' }}>{isAr ? 'بالتولة' : 'In Tolas'}</div>
-          <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--green-700)', marginTop: 2 }}>{conversions.tolas}</div>
-          <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>{isAr ? 'تولة كاملة' : 'Full tolas'}</div>
-        </div>
-
-        <div style={{ padding: 12, borderRadius: 6, background: 'var(--surface-sunken)', border: '1px solid var(--border)' }}>
-          <div style={{ fontSize: 11, color: 'var(--text-faint)' }}>{isAr ? 'بربع التولة' : 'Quarter-Tolas'}</div>
-          <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--text)', marginTop: 2 }}>{conversions.robTolas}</div>
-          <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>{isAr ? 'قارورة ربع تولة' : '3ml bottles'}</div>
-        </div>
-
-        <div style={{ padding: 12, borderRadius: 6, background: 'var(--surface-sunken)', border: '1px solid var(--border)' }}>
-          <div style={{ fontSize: 11, color: 'var(--text-faint)' }}>{isAr ? 'بالجرام' : 'In Grams'}</div>
-          <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--text)', marginTop: 2 }}>{conversions.grams}</div>
-          <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>{isAr ? 'جم' : 'g'}</div>
-        </div>
-
-        <div style={{ padding: 12, borderRadius: 6, background: 'var(--surface-sunken)', border: '1px solid var(--border)' }}>
-          <div style={{ fontSize: 11, color: 'var(--text-faint)' }}>{isAr ? 'بالواقية' : 'In Waqiyas'}</div>
-          <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--text)', marginTop: 2 }}>{conversions.waqiya}</div>
-          <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>{isAr ? 'أوقية خليجية' : '30g portions'}</div>
-        </div>
-
-        <div style={{ padding: 12, borderRadius: 6, background: 'var(--surface-sunken)', border: '1px solid var(--border)' }}>
-          <div style={{ fontSize: 11, color: 'var(--text-faint)' }}>{isAr ? 'بالكيلوغرام' : 'In Kilograms'}</div>
-          <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--text)', marginTop: 2 }}>{conversions.kg}</div>
-          <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>{isAr ? 'كغم' : 'kg'}</div>
-        </div>
-
-        {mode === 'oil' && (
-          <div style={{ padding: 12, borderRadius: 6, background: 'var(--surface-sunken)', border: '1px solid var(--border)' }}>
-            <div style={{ fontSize: 11, color: 'var(--text-faint)' }}>{isAr ? 'بالحجم (مل)' : 'Volume (ml)'}</div>
-            <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--green-700)', marginTop: 2 }}>{conversions.milliliters}</div>
-            <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>{isAr ? 'مل (كثافة 0.955)' : 'ml (@0.955 g/ml)'}</div>
-          </div>
+        </label>
+        {field(
+          'density',
+          t(
+            'Oil density in g/ml · required for ml',
+            'كثافة الزيت بالغرام لكل مل · مطلوبة للتحويل الحجمي',
+          ),
+        )}
+        {pricing && (
+          <>
+            <label>
+              {t('Quote currency', 'عملة العرض')}
+              <input
+                value={v.currency}
+                maxLength={3}
+                onChange={(e) =>
+                  set({
+                    ...v,
+                    currency: e.target.value.toUpperCase(),
+                    rate: '',
+                  })
+                }
+              />
+            </label>
+            {field('price', t('Full lot price', 'سعر الدفعة كاملة'))}
+            {field(
+              'extras',
+              t(
+                'Shipping, duty and fees in quote currency',
+                'الشحن والرسوم بعملة العرض',
+              ),
+            )}
+            {v.currency !== target &&
+              field(
+                'rate',
+                t('Exchange rate', 'سعر الصرف') +
+                  ' · ' +
+                  target +
+                  ' / ' +
+                  v.currency,
+              )}
+          </>
         )}
       </div>
+      <div aria-live="polite" className="og-result">
+        {g ? (
+          <>
+            <bdi>
+              {fmt(g)} g · {fmt(g / 1000)} kg · {fmt(g / gramsPerUnit.tola)}{' '}
+              {t('tola', 'تولة')} · {fmt(g / gramsPerUnit.oz)} oz ·{' '}
+              {fmt(g / 30)} × 30 g
+            </bdi>
+            {+v.density > 0 && Number.isFinite(g / +v.density) && (
+              <p>{fmt(g / +v.density)} ml</p>
+            )}
+          </>
+        ) : (
+          t(
+            'Enter a positive quantity and density for volume conversions.',
+            'أدخل كمية موجبة والكثافة عند التحويل من الحجم.',
+          )
+        )}
+        {pricing &&
+          (result &&
+          /^[A-Z]{3}$/.test(v.currency) &&
+          /^[A-Z]{3}$/.test(target) ? (
+            <>
+              <h3>
+                <bdi>
+                  {target} {fmt(result.perGram)} / g
+                </bdi>
+              </h3>
+              <p>
+                {t(
+                  'Total including entered costs',
+                  'الإجمالي شامل التكاليف المدخلة',
+                )}{' '}
+                <bdi>
+                  {target} {fmt(result.total)}
+                </bdi>
+              </p>
+              <bdi>
+                {target} {fmt(result.perGram * 1000)} / kg ·{' '}
+                {fmt(result.perGram * gramsPerUnit.tola)} / {t('tola', 'تولة')}
+              </bdi>
+            </>
+          ) : (
+            <p>
+              {t(
+                'Enter the price, costs, three-letter currencies and any required exchange rate.',
+                'أدخل السعر والتكاليف ورموز العملات من ثلاثة أحرف وسعر الصرف عند الحاجة.',
+              )}
+            </p>
+          ))}
+      </div>
+      <button
+        type="button"
+        onClick={() => set({ ...blank, rateTarget: target })}
+      >
+        {t('Reset', 'إعادة ضبط')}
+      </button>
+    </section>
+  );
+}
+export function OudUnitConverter({ locale }: { locale: string }) {
+  const ar = locale === 'ar';
+  return (
+    <div className="og-work">
+      <Offer
+        ar={ar}
+        pricing={false}
+        label={ar ? 'تحويل وزن العود وحجمه' : 'Oud weight and volume'}
+        target="AED"
+      />
+      <p>
+        {ar
+          ? 'نعتمد ١١٫٦٦٣٨ غراماً للتولة. تأكد من الوزن الفعلي لدى البائع.'
+          : 'One tola here weighs 11.6638 g. Check the seller’s actual fill weight. Use the lot’s measured density for millilitres.'}
+      </p>
     </div>
+  );
+}
+export function Quotes({ ar }: { ar: boolean }) {
+  const [target, set] = useState('AED');
+  return (
+    <>
+      <label>
+        {ar ? 'عملة المقارنة' : 'Comparison currency'}
+        <input
+          maxLength={3}
+          value={target}
+          onChange={(e) => set(e.target.value.toUpperCase())}
+        />
+      </label>
+      <div className="og-grid">
+        {['A', 'B'].map((id) => (
+          <Offer
+            key={id}
+            ar={ar}
+            pricing
+            label={(ar ? 'العرض ' : 'Offer ') + id}
+            target={target}
+          />
+        ))}
+      </div>
+    </>
   );
 }

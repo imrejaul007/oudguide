@@ -218,11 +218,6 @@ const ALIASES = [
     to: "/privacy",
     reason: "Privacy requests redirect to data rights portal.",
   },
-  {
-    from: "/compare",
-    to: "/shortlist",
-    reason: "Supplier comparison utility redirects to shortlist.",
-  },
 ];
 
 const aliasRedirects = [];

@@ -41,7 +41,7 @@ export function CoverageCounts({ locale, isAr }: CoverageCountsProps) {
     .sort((a, b) => b.count - a.count)
     .slice(0, 6);
 
-  const totalCovered = rows.length;
+  const totalCovered = byCountry.size;
 
   // Graceful degradation: with only a handful of documented countries the
   // "where the register reaches" list under-sells rather than signals
@@ -56,10 +56,10 @@ export function CoverageCounts({ locale, isAr }: CoverageCountsProps) {
         <div className="row-between" style={{ marginBottom: 28 }}>
           <div>
             <span className="eyebrow">
-              {isAr ? 'تغطية المناسبات' : 'Where the register reaches'}
+              {isAr ? 'التغطية الجغرافية' : 'Where the register reaches'}
             </span>
             <h2 className="h2" style={{ margin: 0 }}>
-              {isAr ? 'أبرز المناطق المنتجة والتجارية' : 'Top producing & trading regions'}
+              {isAr ? 'بلدان مقار الموردين' : 'Countries with listed suppliers'}
             </h2>
           </div>
           <Link href={`/${locale}/world`} className="btn btn-outline btn-sm">
@@ -95,7 +95,7 @@ export function CoverageCounts({ locale, isAr }: CoverageCountsProps) {
 
         <p className="coverage-footnote">
           {isAr
-            ? `تُحتسب الأرقام من السجلات المنشورة فقط، عبر ${totalCovered} مناسبات موثّقة في الدليل.`
+            ? `تُحتسب الأرقام من السجلات المنشورة فقط، عبر ${totalCovered} دول في الدليل.`
             : `Figures count published directory records only, across ${totalCovered} documented ${totalCovered === 1 ? 'country' : 'countries'}.`}
         </p>
       </div>

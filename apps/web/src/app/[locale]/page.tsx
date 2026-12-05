@@ -62,8 +62,8 @@ export async function generateMetadata({
       ? 'دليل العود — المرجع المستقل للعود الطبيعي وتوريد العطور بالجملة'
       : 'OudGuide — The natural oud & wholesale fragrance reference',
     description: isAr
-      ? 'المرجع المستقل للعود الطبيعي ودهن العود والعطور الشرقية، مع دليل منتجين موثّقين، موسوعة معارف، وخريطة أقاليم — وخدمة ربط تجارية محايدة.'
-      : 'The independent reference for natural agarwood and heritage attars: a verified producer directory, an encyclopedia, and a neutral matching service.',
+      ? 'المرجع المستقل للعود الطبيعي ودهن العود والعطور الشرقية، مع دليل موردين، موسوعة معارف، وخريطة أقاليم — وخدمة ربط تجارية محايدة.'
+      : 'The independent reference for natural agarwood and heritage attars: a supplier directory, an encyclopedia, and a neutral matching service.',
     locale,
     alternateLocalePath: `/${locale === 'ar' ? 'en' : 'ar'}`,
   });
@@ -120,7 +120,7 @@ export default async function HomePage({
       desc: isAr
         ? 'أدلة معاد مراجعتها عن العود: الأقسام، التقطير، التقييم، الأصالة، والتجارة.'
         : 'Reviewed guides to oud: botany, distillation, grading, authenticity and trade.',
-      count: `${reviewed} ${isAr ? 'مقالاً راجعاً' : 'reviewed article' + (reviewed === 1 ? '' : 's')}`,
+      count: `${reviewed} ${isAr ? 'مقالة مراجعة' : 'reviewed article' + (reviewed === 1 ? '' : 's')}`,
       href: `/${locale}/guides`,
     },
     {
@@ -184,21 +184,21 @@ export default async function HomePage({
                 <Compass size={12} />
                 <span>
                   {isAr
-                    ? 'السجل العالمي الموثق للعود الطبيعي والتوريد التجاري'
-                    : 'The Verified Global Repository for Natural Oud & Wholesale Trade'}
+                    ? 'دليل العود · الأنواع والأسعار والموردون'
+                    : 'Oud Guide · Materials, prices and suppliers'}
                 </span>
               </div>
 
               <h1 className="hero-title" style={{ fontSize: 'clamp(1.85rem, 4vw, 3.2rem)', lineHeight: 1.15, marginBottom: 18 }}>
                 {isAr
-                  ? 'السجل المستقل لمصادقة العود الطبيعي والتقطير التراثي.'
-                  : 'The independent authority for authentic agarwood & artisan distillates.'}
+                  ? 'اكتشف أنواع العود وقارن الأسعار وتعرّف على الموردين'
+                  : 'Explore oud, compare prices and find suppliers'}
               </h1>
 
               <p className="hero-lead" style={{ maxWidth: '54ch' }}>
                 {isAr
-                  ? 'دليل منتجين محكَّم، موسوعة معارف راجعة، سجل أقاليم، وبروتوكول مطابقة محايد لحماية بيانات المشترين.'
-                  : 'Documented distillers, reviewed botanical references, territory registers, and a neutral matching protocol engineered for wholesale procurement.'}
+                  ? 'تعرّف على خشب العود ودهنه ومناشئه، واعرف ما تطلبه من المورد قبل اختيار العينة.'
+                  : 'Start with a wood or oil, explore where it comes from and check what evidence to ask for before ordering a sample.'}
               </p>
 
               <div className="home-directory-search">
@@ -206,6 +206,10 @@ export default async function HomePage({
               </div>
 
               <nav className="home-quick-links" aria-label={isAr ? 'أقسام دليل العود' : 'Explore OudGuide'}>
+                <Link href={`/${locale}/tools`}>{isAr ? 'حاسبة الأسعار' : 'Price calculator'}</Link>
+                <Link href={`/${locale}/compare`}>{isAr ? 'المقارنة' : 'Compare'}</Link>
+                <Link href={`/${locale}/community`}>{isAr ? 'أسئلة وتقييمات' : 'Questions and reviews'}</Link>
+                <Link href={`/${locale}/collection`}>{isAr ? 'مجموعتي' : 'My collection'}</Link>
                 <Link href={`/${locale}/directory`}><List size={18} />{isAr ? 'الموردون' : 'Suppliers'}</Link>
                 <Link href={`/${locale}/guides`}><BookOpen size={18} />{isAr ? 'الأدلة' : 'Guides'}</Link>
                 <Link href={`/${locale}/market`}><BarChart3 size={18} />{isAr ? 'أسعار السوق' : 'Market prices'}</Link>
@@ -236,7 +240,7 @@ export default async function HomePage({
                 </Link>
                 <Link href={`/${locale}/directory`} className="qogita-category-pill">
                   <Building2 size={14} style={{ color: "var(--green-700)" }} />
-                  <span>{isAr ? 'المصانع المعتمدة' : 'Verified Distillers'}</span>
+                  <span>{isAr ? 'الموردون المدرجون' : 'Listed suppliers'}</span>
                 </Link>
               </div>
               {/* Fast 1-Minute RFQ Dock (Tradeling Pattern) */}
@@ -260,19 +264,19 @@ export default async function HomePage({
                 </Link>
               </div>
 
-              {/* 3 Core Trust Markers */}
+              <p>{isAr ? 'الإدراج لا يضمن أصالة الدفعة. للموقع علاقة تجارية مع المطالب.' : 'A listing does not certify a batch. Oud Guide has a commercial relationship with Al Mutalib.'} <Link style={{textDecoration:'underline'}} href={`/${locale}/about/ownership`}>{isAr?'الإفصاح':'Read the disclosure'}</Link></p>
               <div className="cluster" style={{ gap: 18, color: 'var(--ink-muted)', fontSize: '0.84rem' }}>
                 <span className="cluster" style={{ gap: 6 }}>
                   <CheckCircle2 size={15} style={{ color: 'var(--green-700)' }} />
-                  <span>{isAr ? 'أقاليم منشأ موثقة' : 'Verified Provenance'}</span>
+                  <span>{isAr ? 'أدلة المنشأ' : 'Origin guides'}</span>
                 </span>
                 <span className="cluster" style={{ gap: 6 }}>
                   <CheckCircle2 size={15} style={{ color: 'var(--green-700)' }} />
-                  <span>{isAr ? 'فحص النقاء الكروماتوغرافي' : 'GC-MS Purity Profiles'}</span>
+                  <span>{isAr ? 'فهم تقارير المختبر' : 'Reading lab reports'}</span>
                 </span>
                 <span className="cluster" style={{ gap: 6 }}>
                   <CheckCircle2 size={15} style={{ color: 'var(--green-700)' }} />
-                  <span>{isAr ? 'حجب الاتصال حتى الموافقة' : 'Encrypted Contact Redaction'}</span>
+                  <span>{isAr ? 'حجب الاتصال حتى الموافقة' : 'Private quote requests'}</span>
                 </span>
               </div>
             </div>
@@ -295,7 +299,7 @@ export default async function HomePage({
         <div className="metrics trust-strip">
           <div className="metric">
             <div className="metric-value">{reviewed}</div>
-<div className="metric-label">{isAr ? 'مقالاً راجعاً' : 'Reviewed articles'}</div>
+<div className="metric-label">{isAr ? 'مقالة مراجعة' : 'Reviewed articles'}</div>
           </div>
           <div className="metric">
             <div className="metric-value">249</div>
@@ -644,7 +648,7 @@ export default async function HomePage({
               </h2>
               <p className="lede">
                 {isAr
-                  ? `يعمل المساعد مباشرة على سجل OudGuide الموثق: 249 أقالماً، ${reviewed} مقالاً راجعاً، و67 مواصفة توريد شرطية. يطابق متطلباتك مع المنتجين المسجلين ويشرح الأقاليم والتقديرة وسياسات سايتس — على الإسقاط العلني الذي حُذفت منه حقول الاتصال على الخادم.`
+                  ? `يعمل المساعد مباشرة على سجل OudGuide الموثق: 249 أقالماً، ${reviewed} مقالة مراجعة، و67 مواصفة توريد شرطية. يطابق متطلباتك مع المنتجين المسجلين ويشرح الأقاليم والتقديرة وسياسات سايتس — على الإسقاط العلني الذي حُذفت منه حقول الاتصال على الخادم.`
                   : `The assistant reads OudGuide's documented register directly: 249 territories, ${reviewed} reviewed articles and 67 conditional RFQ specifications. It matches your requirements against listed producers and explains terroirs, grading and CITES policy — on the public projection with contact fields already removed on the server.`}
               </p>
               <div className="cluster" style={{ marginTop: 28 }}>

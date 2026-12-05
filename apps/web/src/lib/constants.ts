@@ -143,8 +143,8 @@ export function getNavGroups(locale: string): NavGroup[] {
           label: pick('Producer Directory', 'دليل المنتجين'),
           labelAr: 'دليل المنتجين',
           href: `/${locale}/directory`,
-          description: pick('Verified distillers & plantations', 'مقطرون ومزارع معتمدة'),
-          descriptionAr: 'مقطرون ومزارع معتمدة',
+          description: pick('Distillers & plantations', 'مقطرون ومزارع'),
+          descriptionAr: 'مقطرون ومزارع',
         },
         {
           label: pick('Origins Map', 'خريطة الأقاليم'),
@@ -152,6 +152,9 @@ export function getNavGroups(locale: string): NavGroup[] {
           href: `/${locale}/world`,
           description: pick('249 documented territories', '249 دولة وإقليم موثق'),
           descriptionAr: '249 دولة وإقليم موثق',
+        },
+        {
+          label: pick('Buyer tools', 'أدوات المشتري'), labelAr:'أدوات المشتري', href:`/${locale}/tools`, description:pick('Compare quotes and weights','مقارنة الأسعار والأوزان'),descriptionAr:'مقارنة الأسعار والأوزان',
         },
         {
           label: pick('Oud Market', 'سوق العود'),

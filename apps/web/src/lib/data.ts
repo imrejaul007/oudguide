@@ -492,7 +492,8 @@ export const businessSummaryBySlug: Record<string, PublicBusinessSummary> =
  */
 export const directoryCounts = {
   published: publishableBusinesses.filter((b) => b.isDirectoryRecord).length,
-  inResearchReview: publishableBusinesses.filter((b) => !b.isDirectoryRecord).length,
+  // Demo fixtures are never a research queue.
+  inResearchReview: publishableBusinesses.filter((b) => b.publishable && !b.isDirectoryRecord).length,
 };
 
 export { isFieldVisible } from '../../../../packages/contracts/src/rfq-fields.ts';

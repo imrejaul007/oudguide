@@ -226,8 +226,8 @@ export default async function DirectoryPage({
     {
       question: isAr ? 'كيف تُفصَح عن العلاقة التجارية؟' : 'How is a commercial relationship disclosed?',
       answer: isAr
-        ? 'يحمل الموقع علاقة تجارية واحدة مع عمل في سجله، وهي مُفصَحة في صفحة الملكية وفي سياسة الترتيب. أي إحالة إلى متجر ذلك العمل تُوَّسم بأنها إحالة تجارية أينما ظهرت، ولا تُستعمل في مسار استقبال الجملة، ولا تؤثر في ترتيب النتائج.'
-        : 'The site holds one commercial relationship with a business in its register, disclosed on the ownership page and in the ranking policy. A referral to that business\'s retail site is labelled a commercial referral wherever it appears, is not used in the wholesale intake path, and does not affect the order of results.',
+        ? 'توضح صفحة الملكية علاقة الموقع بالمتالب وإحالات كتالوج أروما سوق. ولا يحدد إدراج العلامة ترتيب نتائج الموردين.'
+        : 'Our ownership page describes the Al Mutalib relationship and Aroma Souq catalog referrals. Brand catalog inclusion does not determine supplier search order.',
       href: `/${locale}/directory/ranking-policy`,
     },
     {
@@ -320,6 +320,7 @@ export default async function DirectoryPage({
                 <Sparkles size={14} />
                 {isAr ? 'مساعد التوريد' : 'Sourcing assistant'}
               </Link>
+              <Link className="btn btn-outline btn-sm" href={`/${locale}/compare`}>{isAr?'مقارنة الموردين':'Compare suppliers'}</Link>
               <Link href={`/${locale}/shortlist`} className="btn btn-outline btn-sm">
                 <Bookmark size={14} />
                 {isAr ? 'قائمة الحفظ' : 'Shortlist'}

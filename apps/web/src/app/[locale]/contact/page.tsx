@@ -36,7 +36,7 @@ export default async function ContactPage({
       icon: FileText,
       titleEn: 'Wholesale Sourcing & RFQ',
       titleAr: 'طلب توريد بالجملة وعروض أسعار',
-      descEn: 'Submit your material specifications for neutral matching with verified distillers and plantations.',
+      descEn: 'Submit your material specifications for neutral matching with listed distillers and plantations.',
       descAr: 'حدد متطلبات الصنف والكمية للحصول على عروض أسعار مباشرة من مقطرين ومزارع معتمدة دون عمولات.',
       href: `/${locale}/rfq`,
       btnTextEn: 'Start Wholesale RFQ',
