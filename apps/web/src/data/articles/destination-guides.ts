@@ -1,3 +1,4 @@
+import { destinationAnswers } from './destination-answers.ts';
 import { destinationFragranceSections } from './destination-fragrance-sections.ts';
 import { destinationGuide } from './geography-kit.ts';
 import type { Article } from './types.ts';
@@ -880,12 +881,13 @@ export const destinationGuideArticles: Article[] = [
   if (!fragrance) return article;
 
   const [format, trade, supply, samples, quantities, market, directory] = article.sections;
-  const country = article.title.replace('Buying oud and fragrance in ', '');
+  const directAnswer = destinationAnswers[article.slug];
+  if (!directAnswer) throw new Error(`Missing destination answer for ${article.slug}`);
 
   return {
     ...article,
-    summary: `Compare agarwood and fragrance oils for ${country}, with advice on samples, shipping records and finished perfume documentation.`,
-    directAnswer: `Start by identifying the product and its intended use. A shipment of agarwood chips, a fragrance concentrate for your workshop and a boxed personal perfume call for different checks. For ${country}, confirm the shipping route and which party will handle import or finished-product records before accepting the quote.`,
+    summary: directAnswer.split('. ')[0] + '.',
+    directAnswer,
     sections: [
       format,
       fragrance.section,

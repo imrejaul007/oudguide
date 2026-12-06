@@ -196,7 +196,7 @@ function articleSchema(
     '@id': siteUrl + options.path + '#article',
     url: siteUrl + options.path,
     abstract: articleDirectAnswer(article, language),
-    ...(answerUpdated(article.slug) ? { dateModified: answerUpdated(article.slug) } : {}),
+    ...(answerUpdated(article.slug, language) ? { dateModified: answerUpdated(article.slug, language) } : {}),
     author,
     publisher: {
       '@type': 'Organization',
@@ -430,8 +430,8 @@ function datasetSchema(
       logo: `${siteUrl}/icon.png`,
     },
     inLanguage: language === 'ar' ? 'ar' : 'en',
-    datePublished: ds.datePublished ?? (options.article?.reviewedOn ?? '2026-10-26'),
-    dateModified: ds.dateModified ?? (options.article?.reviewedOn ?? '2026-10-26'),
+    ...(ds.datePublished ? { datePublished: ds.datePublished } : {}),
+    ...(ds.dateModified ? { dateModified: ds.dateModified } : {}),
   };
 }
 

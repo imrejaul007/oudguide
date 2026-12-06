@@ -1,3 +1,4 @@
+import { destinationAnswers } from '../data/articles/destination-answers.ts';
 // Search excerpts and opening answers share the wording used in the visible guide.
 export const searchCopy: Record<
   string,
@@ -102,6 +103,8 @@ export const searchCopy: Record<
 };
 
 // This records an edit to the opening answer, separate from source review.
-export function answerUpdated(slug: string) {
+export function answerUpdated(slug: string, locale = 'en') {
+  // Existing locale-specific overrides (including Thailand) take precedence.
+  if (locale === 'en' && !searchCopy[slug]?.en && destinationAnswers[slug]) return '2026-12-06';
   return Object.hasOwn(searchCopy, slug) ? '2026-12-05' : undefined;
 }

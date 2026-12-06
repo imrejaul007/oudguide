@@ -9,7 +9,7 @@ export function AnswerContext({
   slug: string;
   locale: string;
 }) {
-  const date = answerUpdated(slug);
+  const date = answerUpdated(slug, locale);
   if (!date) return null;
   const ar = locale === 'ar';
   const fmt = new Intl.NumberFormat(locale, { maximumFractionDigits: 4 });
@@ -19,7 +19,15 @@ export function AnswerContext({
         {ar ? 'تحديث الإجابة' : 'Answer updated'}{' '}
         <time dateTime={date}>{date}</time>
       </small>
-      {slug === 'glossary/tola' ? (
+      {slug.startsWith('buying/in/') ? (
+        <nav aria-label={ar ? 'أدوات الشراء' : 'Buying resources'}>
+          <a href={`/${locale}/tools`}>{ar ? 'قارن تكلفة العروض' : 'Compare delivered prices'}</a>
+          {' · '}
+          <a href={`/${locale}/guides/trade/agarwood-documentation`}>{ar ? 'وثائق تجارة العود' : 'Check shipment records'}</a>
+          {' · '}
+          <a href={`/${locale}/b2b/quote`}>{ar ? 'اطلب عرض سعر خاصاً' : 'Request a private quote'}</a>
+        </nav>
+      ) : slug === 'glossary/tola' ? (
         <>
           <h2>{ar ? 'أوزان دهن العود الشائعة' : 'Common oud oil weights'}</h2>
           <table

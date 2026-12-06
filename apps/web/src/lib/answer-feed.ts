@@ -25,7 +25,7 @@ export function answerFeed(locale: 'en' | 'ar') {
       limitations: articleLimitations(a, locale),
       reviewer: articleReviewer(a, locale),
       reviewedOn: a.reviewedOn,
-      answerUpdated: answerUpdated(a.slug),
+      answerUpdated: answerUpdated(a.slug, locale),
       references: resolveSources(a.sourceIds).map((s) => ({
         title: (locale === 'ar' && s.labelAr) || s.label,
         scope: (locale === 'ar' && s.scopeAr) || s.scope,

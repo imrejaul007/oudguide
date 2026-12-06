@@ -146,7 +146,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const businesses = publishableBusinesses.filter((business) => business.publishable && business.isDirectoryRecord);
   for (const locale of locales) {
     for (const article of articles) {
-      if (isIndexableInLocale(article, locale)) push(articlePath(locale, article.slug), answerUpdated(article.slug) ?? article.reviewedOn);
+      if (isIndexableInLocale(article, locale)) push(articlePath(locale, article.slug), answerUpdated(article.slug, locale) ?? article.reviewedOn);
     }
     for (const business of businesses) {
       push(`/${locale}/directory/${business.slug}`);
