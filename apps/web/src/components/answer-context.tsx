@@ -21,6 +21,9 @@ export function AnswerContext({
       </small>
       {slug.startsWith('buying/in/') ? (
         <nav aria-label={ar ? 'أدوات الشراء' : 'Buying resources'}>
+          {slug === 'buying/in/saudi-arabia' && <>
+            <a href={`/${locale}/market/saudi-arabia`}>{ar ? 'أسعار العود بالريال' : 'Saudi prices by pack weight'}</a>{' · '}
+          </>}
           <a href={`/${locale}/tools`}>{ar ? 'قارن تكلفة العروض' : 'Compare delivered prices'}</a>
           {' · '}
           <a href={`/${locale}/guides/trade/agarwood-documentation`}>{ar ? 'وثائق تجارة العود' : 'Check shipment records'}</a>

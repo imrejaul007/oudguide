@@ -155,6 +155,8 @@ export function GET() {
   // at the currency-segregated chart as well.
   lines.push(`## Market data (visual reference)`);
   lines.push(
+    `- [Saudi pack prices](${SITE_URL}/en/market/saudi-arabia) — 20 historical asking prices from one retailer. Stock is unconfirmed.`,
+    `- [UAE retail prices](${SITE_URL}/en/market/uae) — dated prices per gram and availability at review.`,
     `- [Oud market — price bands](${SITE_URL}/en/market) — the Gulf ` +
       `price-observation baseline drawn as currency-segregated price bands, ` +
       `the visual face of the quality/gulf-price-baseline dataset (whose ` +

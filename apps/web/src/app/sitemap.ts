@@ -51,7 +51,7 @@ const STATIC_PAGES: string[] = [
   // The public market-data surface: the visual face of the price-observation
   // baseline. It is a real, static page (not a dynamic route), so it is
   // indexable and belongs in the sitemap alongside the other shells.
-  '/en/market', '/en/market/uae', '/en/community', '/en/tools', '/en/compare', '/en/collection',
+  '/en/market', '/en/market/uae', '/en/market/saudi-arabia', '/en/community', '/en/tools', '/en/compare', '/en/collection',
   // The B2B wholesale portal's public pages: the landing, the quick
   // requirement form, and the supplier storefront index. The per-buyer
   // receipts (/b2b/quote/<id>) and the supplier console (/b2b/supplier)
@@ -102,7 +102,7 @@ const ARABIC_STATIC_PAGES: string[] = [
   '/ar/for-businesses/perfume-manufacturing',
   '/ar/contact',
   // The Arabic market-data surface, mirroring the English shell.
-  '/ar/market', '/ar/market/uae', '/ar/community', '/ar/tools', '/ar/compare', '/ar/collection',
+  '/ar/market', '/ar/market/uae', '/ar/market/saudi-arabia', '/ar/community', '/ar/tools', '/ar/compare', '/ar/collection',
   // The B2B wholesale portal's public pages, mirroring the English tree.
   '/ar/b2b',
   '/ar/b2b/quote',

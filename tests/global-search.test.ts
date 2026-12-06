@@ -84,3 +84,16 @@ test('destination navigation uses only eligible URLs, labels language switches a
   }
   assert.equal(destinationLinks('buying/in/united-states','en').length, 4);
 });
+
+import { saudiRows } from '../apps/web/src/data/saudi-wood.ts';
+
+test('Saudi edition preserves pack evidence, unconfirmed availability and separate product identities', () => {
+  assert.equal(saudiRows.length,20);
+  assert.equal(new Set(saudiRows.map(r => r.source + ':' + r.grams)).size,20);
+  assert.deepEqual(saudiRows.filter(r => r.grams === 12).map(r=>r.price),[125,125,244,269]);
+  for (const r of saudiRows) {
+    assert.equal(new URL(r.source).hostname,'al7adi15.com');
+    assert.equal(r.availability,'Unknown');
+    assert.equal(r.perGram,Number((r.price/r.grams).toFixed(4)));
+  }
+});

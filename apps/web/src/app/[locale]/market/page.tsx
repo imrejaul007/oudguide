@@ -221,6 +221,7 @@ export default async function MarketPage({
           </div>
         </section>
         <Link className="btn btn-primary" href={`/${locale}/tools`}>{isAr?'مقارنة عروض الأسعار':'Compare your quotes'}</Link>
+        <Link className="btn btn-outline" href={`/${locale}/market/saudi-arabia`}>{isAr?'أسعار العود في السعودية بالتولة والغرام':'Saudi retail report · tola and gram prices'}</Link>
         <Link className="btn btn-outline" href={`/${locale}/market/uae`}>{isAr?'أسعار خشب العود في الإمارات بالغرام':'UAE retail report · prices per gram'}</Link>
         <MarketFilter ar={isAr}/>
 
