@@ -617,6 +617,12 @@ function ReviewedArticle({
               <strong>{articleReviewer(article, locale)}</strong> · {article.reviewedOn}
               <br />
               {articleReviewMethod(article, locale)}
+              <br />
+              <Link href={`/${locale}/editorial-policy`}>{isAr ? 'سياسة التحرير' : 'Editorial policy'}</Link>
+              {' · '}
+              <Link href={`/${locale}/corrections`}>{isAr ? 'طلب تصحيح' : 'Request a correction'}</Link>
+              {' · '}
+              <Link href={`/${locale}/about/ownership`}>{isAr ? 'الملكية والعلاقات التجارية' : 'Ownership and commercial relationships'}</Link>
             </p>
           </div>
         </div>

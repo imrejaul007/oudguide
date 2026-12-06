@@ -43,9 +43,9 @@ describe('Article JSON-LD', () => {
     assert.equal(schema.datePublished, undefined);
     assert.equal(schema.dateModified, undefined);
     // Author is the confirmed named reviewer registered in REVIEWER_REGISTER
-    assert.equal((schema.author as any)['@type'], 'Person');
-    assert.equal((schema.author as any).name, 'Rejaul Karim');
-    assert.equal((schema.author as any).jobTitle, 'Lead Perfumery & Agarwood Sourcing Researcher');
+    assert.equal((schema.author as any)['@type'], 'Organization');
+    assert.equal((schema.author as any).name, 'OudGuide');
+    assert.equal((schema.author as any).jobTitle, undefined);
     assert.equal((schema.publisher as any).name, 'OudGuide');
     assert.equal((schema.publisher as any).url, `${SITE}/en/about`);
     assert.equal((schema.publisher as any).logo, `${SITE}/icon.png`);

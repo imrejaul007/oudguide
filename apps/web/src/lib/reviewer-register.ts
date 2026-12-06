@@ -2,8 +2,7 @@
  * The editorial register for the two people the E-E-A-T surface is waiting
  * on: the named reviewer and the named legal operator.
  *
- *   - The `Article` schema emits a `Person` author carrying the reviewer's
- *     name and role.
+ *   - The public editorial register identifies the team lead independently of individual article credits.
  *   - The About and ownership pages render the verified editorial register
  *     and operating entity.
  *
@@ -55,16 +54,7 @@ export const REVIEWER_REGISTER: {
   },
 };
 
-/**
- * The `author` node the Article schema may honestly emit.
- *
- * A Person only when the register carries a named reviewer, and the
- * Person carries only what the record carries: its own name and role,
- * never a photo, URL or affiliation the record does not hold. The
- * organization stays the author of every article until that record
- * exists, because an organization is an entity and a descriptor string
- * is not.
- */
+/** Pass an explicitly credited author only. Default to the publisher for team work. */
 export function articleSchemaAuthor(
   reg: { named: NamedReviewer | null },
   siteUrl: string

@@ -3,7 +3,6 @@ import type { Article } from '../data/articles/types.ts';
 import { resolveSources } from '../data/articles/sources.ts';
 import { articleDirectAnswer, articleBreadcrumbs, articleSummary, articleTitle } from './articles.ts';
 import {
-  REVIEWER_REGISTER,
   articleSchemaAuthor,
 } from './reviewer-register.ts';
 
@@ -174,18 +173,8 @@ function articleSchema(
       ? `${title.slice(0, 107).replace(/\s+\S*$/, '').trimEnd()}…`
       : title;
 
-  /**
-   * Author is the named reviewer when the register carries one, and the
-   * OudGuide organization otherwise.
-   *
-   * `articleSchemaAuthor` is the register this module's opening rule asks
-   * for: it is the single place a real name may be introduced, and the
-   * Person form carries only what the record carries — its own name and
-   * role, no photo, URL or affiliation the record does not hold. While
-   * the register is empty the organization remains the only accountable
-   * entity the schema may honestly name.
-   */
-  const author = articleSchemaAuthor(REVIEWER_REGISTER, siteUrl);
+  // Current article records credit the editorial team. A reviewer is not an author credit.
+  const author = articleSchemaAuthor({ named: null }, siteUrl);
 
   return {
     '@context': 'https://schema.org',
