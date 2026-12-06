@@ -9,8 +9,8 @@ export type Unit = keyof typeof gramsPerUnit | 'ml';
 function positive(x: number) {
   return Number.isFinite(x) && x > 0;
 }
-export function weight(amount: number, unit: Unit, density?: number) {
-  const factor = unit === 'ml' ? density : gramsPerUnit[unit];
+export function weight(amount: number, unit: Unit, density?: number, tolaGrams = gramsPerUnit.tola) {
+  const factor = unit === 'ml' ? density : unit === 'tola' ? tolaGrams : gramsPerUnit[unit];
   const grams = amount * factor;
   return positive(amount) && positive(factor) && positive(grams) ? grams : null;
 }
@@ -21,8 +21,9 @@ export function quote(
   price: number,
   extras: number,
   rate: number,
+  tolaGrams = gramsPerUnit.tola,
 ) {
-  const grams = weight(amount, unit, density);
+  const grams = weight(amount, unit, density, tolaGrams);
   const total = (price + extras) * rate;
   if (
     !grams ||

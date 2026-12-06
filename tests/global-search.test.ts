@@ -40,3 +40,27 @@ test('destination answers and snippets remain distinct and English edits preserv
   assert.equal(openings.size, articles.length);
   assert.equal(snippets.size, articles.length);
 });
+
+import { weight, quote } from '../apps/web/src/lib/buyer-math.ts';
+import { retailObservations, latestRetailSnapshot } from '../apps/web/src/data/retail-observations.ts';
+
+test('seller fill affects input mass only and volume requires measured density', () => {
+  assert.equal(weight(2, 'tola', undefined, 12), 24);
+  assert.equal(weight(2, 'tola', undefined, 0), null);
+  assert.equal(weight(2, 'ml', undefined, 12), null);
+  assert.equal(weight(2, 'ml', 0.9, 12), 1.8);
+  assert.equal(quote(2, 'tola', 0, 220, 20, 1, 12)?.perGram, 10);
+});
+
+test('latest retail summary excludes other dates and unavailable stock before computing the median', () => {
+  const row = retailObservations[0];
+  const available = { ...row, reviewed: '2026-11-30', availability: 'InStock', grams: 2 };
+  const unavailable = { ...available, availability: 'OutOfStock' };
+  const data = [2, 10, 6, 22].map(price => ({ ...available, price }));
+  assert.deepEqual(latestRetailSnapshot([...data, unavailable, {...available, reviewed:'2026-10-01'}]), {
+    reviewed: available.reviewed, included: 4, excluded: 1, sellers: 1,
+    range: { low: 1, median: 4, high: 11 },
+  });
+  assert.equal(latestRetailSnapshot([unavailable])?.range, null);
+  assert.equal(latestRetailSnapshot([]), null);
+});

@@ -3,7 +3,7 @@ import MarketArchive from '@/components/tools/market-archive';
 import RetailExplorer from '@/components/tools/retail-explorer';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { retailObservations as rows } from '@/data/retail-observations';
+import { latestRetailSnapshot, retailObservations as rows } from '@/data/retail-observations';
 import { csv } from '@/lib/buyer-math';
 import { buildMetadata, SITE_URL } from '@/lib/metadata';
 import { serializeJsonLd } from '@/lib/jsonld';
@@ -29,6 +29,8 @@ export default async function Report({ params }: { params: Promise<{ locale: str
     ar = locale === 'ar',
     t = (e: string, a: string) => (ar ? a : e);
   const title = t('UAE oud wood prices per gram', 'أسعار خشب العود في الإمارات بالغرام');
+  const snapshot = latestRetailSnapshot(rows);
+  const money = new Intl.NumberFormat(ar ? 'ar-AE' : 'en', { maximumFractionDigits: 2 });
   const note = t(
     'These cached UAE retail listings include unavailable packs. The date records when we reviewed the source. The seller may have changed the price since the captured listing. The sample cannot establish current stock, wholesale rates, origin or a national average.',
     'تشمل هذه الأسعار الإماراتية المحفوظة عبوات غير متوفرة. يشير التاريخ إلى يوم مراجعة المصدر وقد يكون البائع غيّر السعر. لا تثبت العينة توفر المخزون أو سعر الجملة أو المنشأ أو متوسط السوق.',
@@ -75,6 +77,28 @@ export default async function Report({ params }: { params: Promise<{ locale: str
         <Link href={'/' + locale + '/market'}>{t('Market records', 'سجلات السوق')}</Link>
         <h1>{title}</h1>
         <p>{note}</p>
+        {snapshot && (
+          <section className="og-panel">
+            <h2>{t('Retail asking prices at review', 'أسعار التجزئة المعروضة عند المراجعة')}</h2>
+            <time dateTime={snapshot.reviewed}>{snapshot.reviewed}</time>
+            <p>{t(
+              `${snapshot.included} listings marked in stock across ${snapshot.sellers} sellers. We excluded ${snapshot.excluded} unavailable or unconfirmed listings from this summary. Each pack counts once, regardless of size or grade. Full records remain below.`,
+              `شمل الملخص ${snapshot.included} عبوات متوفرة عند المراجعة لدى ${snapshot.sellers} من البائعين. استبعدنا ${snapshot.excluded} من العروض غير المتوفرة أو غير المؤكدة. تُحسب كل عبوة مرة واحدة مهما اختلف وزنها أو درجتها. جميع السجلات متاحة أدناه.`,
+            )}</p>
+            {snapshot.range && (
+              <table style={{ width: '100%', textAlign: 'start' }}>
+                <caption>{t('AED per gram, excluding delivery', 'درهم لكل غرام دون التوصيل')}</caption>
+                <thead><tr>{[t('Lowest','الأدنى'),t('Median','الوسيط'),t('Highest','الأعلى')].map(label =>
+                  <th key={label} scope="col" style={{textAlign:'start'}}>{label}</th>
+                )}</tr></thead>
+                <tbody><tr>{[snapshot.range.low, snapshot.range.median, snapshot.range.high].map((value,i) =>
+                  <td key={i}>{money.format(value)}</td>
+                )}</tr></tbody>
+              </table>
+            )}
+            <Link href={`/${locale}/tools`}>{t('Compare a delivered quote', 'قارن السعر بعد التوصيل')}</Link>
+          </section>
+        )}
         <PackPlanner ar={ar} />
         <RetailExplorer ar={ar} />
         <MarketArchive ar={ar} />

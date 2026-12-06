@@ -6,6 +6,7 @@ const blank = {
   amount: '1',
   unit: 'tola' as Unit,
   density: '',
+  tolaGrams: String(gramsPerUnit.tola),
   price: '',
   extras: '0',
   rate: '1',
@@ -48,7 +49,7 @@ function Offer({
       />
     </label>
   );
-  const g = weight(+v.amount, v.unit, +v.density);
+  const g = weight(+v.amount, v.unit, +v.density, +v.tolaGrams);
   const result = quote(
     +v.amount,
     v.unit,
@@ -56,6 +57,7 @@ function Offer({
     +v.price,
     v.extras.trim() ? +v.extras : NaN,
     v.currency === target ? 1 : v.rateTarget === target ? +v.rate : NaN,
+    +v.tolaGrams,
   );
   return (
     <section className="og-panel">
@@ -75,6 +77,7 @@ function Offer({
             ))}
           </select>
         </label>
+        {v.unit === 'tola' && field('tolaGrams', t('Seller net grams per tola', 'الوزن الصافي للتولة بالغرام لدى البائع'))}
         {field(
           'density',
           t(
@@ -123,7 +126,7 @@ function Offer({
           <>
             <bdi>
               {fmt(g)} g · {fmt(g / 1000)} kg · {fmt(g / gramsPerUnit.tola)}{' '}
-              {t('tola', 'تولة')} · {fmt(g / gramsPerUnit.oz)} oz ·{' '}
+              {t('standard tola', 'تولة قياسية')} · {fmt(g / gramsPerUnit.oz)} oz ·{' '}
               {fmt(g / 30)} × 30 g
             </bdi>
             {+v.density > 0 && Number.isFinite(g / +v.density) && (
@@ -157,7 +160,7 @@ function Offer({
               </p>
               <bdi>
                 {target} {fmt(result.perGram * 1000)} / kg ·{' '}
-                {fmt(result.perGram * gramsPerUnit.tola)} / {t('tola', 'تولة')}
+                {fmt(result.perGram * gramsPerUnit.tola)} / {t('standard tola', 'تولة قياسية')}
               </bdi>
             </>
           ) : (
@@ -190,8 +193,8 @@ export function OudUnitConverter({ locale }: { locale: string }) {
       />
       <p>
         {ar
-          ? 'نعتمد ١١٫٦٦٣٨ غراماً للتولة. تأكد من الوزن الفعلي لدى البائع.'
-          : 'One tola here weighs 11.6638 g. Check the seller’s actual fill weight. Use the lot’s measured density for millilitres.'}
+          ? 'نعرض النتائج بالتولة القياسية البالغة ١١٫٦٦٣٨ غراماً. إذا كانت تولة البائع ١٢ غراماً فأدخل ١٢، ويكون وزن التولتين ٢٤ غراماً.'
+          : 'Results use a standard tola of 11.6638 g. For example, enter 12 if the seller fills 12 g per tola. Two such units weigh 24 g. Use the lot’s measured density for millilitres.'}
       </p>
     </div>
   );

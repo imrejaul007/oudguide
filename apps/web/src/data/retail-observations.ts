@@ -90,3 +90,24 @@ export function histories(rows: RetailRow[]) {
 }
 
 export const retailObservations = prepareRetail(records);
+
+// Summarise the latest review only. Each listing has equal weight.
+export function latestRetailSnapshot(input: RetailRow[]) {
+  const reviewed = input.map(r => r.reviewed).sort().at(-1);
+  if (!reviewed) return null;
+  const edition = input.filter(r => r.reviewed === reviewed);
+  const available = edition.filter(r => r.availability === 'InStock');
+  const prices = available.map(r => r.price / r.grams).sort((a,b) => a-b);
+  const n = prices.length;
+  return {
+    reviewed,
+    included: n,
+    excluded: edition.length - n,
+    sellers: new Set(available.map(r => r.seller)).size,
+    range: n ? {
+      low: prices[0],
+      median: (prices[Math.floor((n-1)/2)] + prices[Math.floor(n/2)]) / 2,
+      high: prices[n-1],
+    } : null,
+  };
+}
