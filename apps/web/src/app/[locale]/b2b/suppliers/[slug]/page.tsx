@@ -89,6 +89,12 @@ export default async function B2bSupplierStorefrontPage({
               {isAr ? 'حالة الملف لا تثبت جودة دفعة بعينها أو منشأها. اطلب مستندات الدفعة والعينة.'
                 : 'Profile status covers the business record. Ask for separate evidence of origin and quality for the lot you are sampling.'}
             </p>
+            <nav className="cluster" aria-label={isAr ? 'بيانات المورد' : 'Supplier evidence'}>
+              <Link href={`/${locale}/directory/${slug}`}>{isAr ? 'ملف المورد' : 'Read the directory profile'}</Link>
+              {raw.verification && raw.verification.state !== 'unverified' && (
+                <Link href={`/${locale}/directory/${slug}/verification`}>{isAr ? 'نطاق التحقق' : 'See what has been checked'}</Link>
+              )}
+            </nav>
             <p className="hero-lead">
               {raw.description ||
                 (isAr

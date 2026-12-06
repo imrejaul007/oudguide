@@ -332,7 +332,7 @@ export default async function BusinessProfilePage({
                 : 'Treat each claim as a declaration unless the verification record lists current evidence for that specific field.'}
             </p>
             <p>{isAr?'العضوية تخص الحساب. اطلب مستند منشأ ورقم دفعة يطابق العينة، وتحقق من نطاق أي تقرير وتاريخه مع الجهة المصدرة.':'Membership concerns the account. Ask for origin evidence and a lot number matching the sample. Confirm the scope and date of any report with its issuer.'}</p>
-            <div className="cluster"><Link className="btn btn-outline" href={`/${locale}/compare?a=${biz.slug}#suppliers`}>{isAr?'قارن هذا المورد':'Compare this supplier'}</Link><Link href={`/${locale}/verification`}>{isAr?'مستويات التحقق':'Evidence policy'}</Link></div>
+            <div className="cluster"><Link className="btn btn-outline" href={`/${locale}/compare?a=${biz.slug}#suppliers`}>{isAr?'قارن هذا المورد':'Compare this supplier'}</Link><Link href={`/${locale}/b2b/suppliers/${slug}`}>{isAr ? 'العينات وطلب عرض سعر خاص' : 'Samples and private wholesale quotes'}</Link><Link href={`/${locale}/verification`}>{isAr?'مستويات التحقق':'Evidence policy'}</Link></div>
             {biz.product_families && biz.product_families.length > 0 && (
               <div style={{ marginTop: 16 }}>
                 <span className="eyebrow" style={{ display: 'block', marginBottom: 12 }}>

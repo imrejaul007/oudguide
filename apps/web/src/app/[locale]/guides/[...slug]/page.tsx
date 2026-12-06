@@ -1,3 +1,4 @@
+import { MaterialComparison } from '@/components/material-comparison';
 import { AnswerContext } from '@/components/answer-context';
 import { internationalFragranceSourcingArticles } from '@/data/articles/international-fragrance-sourcing';
 import { gccFragranceSourcingArticles } from '@/data/articles/gcc-fragrance-sourcing';
@@ -305,7 +306,9 @@ function ReviewedArticle({
         </div>
 
         <h1 style={{ marginBottom: 14, color: 'var(--ink)' }}>{articleH1(article, locale)}</h1>
-        <p className="lede" style={{ margin: 0 }}>{articleSummary(article, locale)}</p>
+        {!articleDirectAnswer(article, locale).startsWith(articleSummary(article, locale)) && (
+          <p className="lede" style={{ margin: 0 }}>{articleSummary(article, locale)}</p>
+        )}
       </div>
 
       {/* THE DIRECT ANSWER — clear authoritative summary */}
@@ -319,6 +322,7 @@ function ReviewedArticle({
 
       {sources.length > 0 && <a href="#references">{isAr ? "عرض المصادر" : "See sources and what they cover"}</a>}
       <AnswerContext slug={article.slug} locale={locale}/>
+      {article.slug === 'comparisons/attar-oud-oil-fragrance-oil' && <MaterialComparison locale={locale} />}
       <ComparisonGuide locale={locale} slug={article.slug}/>
 
       {/* HUB CONTENTS — a hub lists the articles beneath it */}
