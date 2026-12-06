@@ -19,13 +19,42 @@ At 4c0ffb6 the audit found 931 sitemap entries, 555 reviewed English records and
 
 Run the repository tests and web type checks for code releases. Inspect representative rendered pages in both languages. Record any unavailable checks and evidence dependencies here. Never invent a supplier, field visit, price, review or translation approval.
 
+## Implementation register · 6 December
+
+The plan was committed first in f69be9b. The following changes are on main. A phase stays open until its remaining checks and evidence are available.
+
+| Phase | Delivered | Still open |
+|---|---|---|
+| 1 · 7dc8268 | Bilingual supplier status and snippets. Unknown queue totals suppressed. Dataset date fallback removed in phase 2. | Confirm per-article credits and review dates. Obtain Search Console, Bing and verified crawler logs. |
+| 2 · bf3e9ba | Replaced all 70 repeated source answers. Thailand keeps its separate published wording, so 69 visible English answers change. English edits have separate update dates. | Recheck search engine selected canonicals and compare country performance. |
+| 3 · 9b230c7 | Latest UAE edition separates available listings, reports median and range, seller count and exclusions. Tools accept the actual seller fill weight. | Obtain fresh independent quotes and Saudi observations. Existing listing prices are historical asking prices. |
+| 4 · fe50bb8 | Linked directory profiles, evidence records and private quote pages. Added a bilingual comparison of wood, oil, attar and bakhoor. | Collect field records, independent lot photographs, branch checks and consented reviews. |
+| 5 · c7a55bc | Updated Arabic buying answers for Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. Added links between country and service pages. English fallbacks are labelled in Arabic. | Native editorial review and release of pending translations. No new locale or unverified listing was published. |
+| 6 · measurement | Added the [70-query panel](global-search/queries.csv), [249-market inventory](global-search/markets.csv) and reproducible reporting commands below. | Collect independent answer captures, referral outcomes and repeat observations. No citation uplift has been measured. |
+
+## Measurement and release commands
+
+Run from the repository root with Node 22.6+ and Python 3. Keep answer screenshots and private analytics outside the public repository.
+
+```sh
+node --experimental-strip-types scripts/global-market-coverage.mjs > docs/global-search/markets.csv
+node --experimental-strip-types scripts/arabic-coverage.mjs > /tmp/oud-arabic-review.csv
+python3 scripts/search-citations.py > /tmp/oud-answer-runs.csv
+python3 scripts/search-citations.py /tmp/oud-answer-runs.csv
+python3 tests/test_search_citations.py
+npm test
+(cd apps/web && OUDGUIDE_LOW_MEMORY_BUILD=1 npm run build)
+```
+
+The market inventory checks exact article paths and language eligibility. An absent hub does not imply absent regional or origin content. The query panel preserves retrieval URLs from one search exercise. Suggested variants are untested. For each valid fresh answer record the date, actual market, language, model and search mode, a yes/no brand mention, space-separated citation URLs and a private evidence reference. Set valid to yes or no. Blank runs are ignored. Score separate periods separately. Mentions and linked answers have independent numerators. An answer citing multiple Oud Guide pages counts once. A related store citation does not count as an Oud Guide citation.
+
 ## Work packages
 
 ### 1. Correct supplier verification claims
 
 P0 · Week 1 · Directory editor + engineering
 
-Both titles imply verification. Four live records are seller-declared and one owner-verified. The publication flag only excludes demos. The research count compares two identical flags.
+Both titles imply verification. All five effective public profiles are seller-declared. The earlier audit counted a raw owner flag before the application applied its current evidence rules. The publication flag only excludes demos. The research count compares two identical flags.
 
 Use Listed wholesale suppliers and مورّدو الجملة المدرجون. Separate identity, ownership and lot evidence. Require source, scope and expiry for each badge. Read queue counts from actual review state or omit them.
 
