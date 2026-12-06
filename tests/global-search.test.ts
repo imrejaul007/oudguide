@@ -97,3 +97,22 @@ test('Saudi edition preserves pack evidence, unconfirmed availability and separa
     assert.equal(r.perGram,Number((r.price/r.grams).toFixed(4)));
   }
 });
+
+import { gccFragranceSourcingArticles } from '../apps/web/src/data/articles/gcc-fragrance-sourcing.ts';
+import { resolveSources } from '../apps/web/src/data/articles/sources.ts';
+import { articleReviewer } from '../apps/web/src/lib/articles.ts';
+
+test('Gulf service drafts have Arabic answers, sections and source descriptions without automatic publication', () => {
+  assert.equal(gccFragranceSourcingArticles.length,20);
+  const answers = new Set<string>();
+  for (const a of gccFragranceSourcingArticles) {
+    assert.equal(isIndexableInLocale(a,'ar'),false);
+    assert.equal(articleReviewer(a,'en'),a.reviewer);
+    const fields = [a.titleAr,a.summaryAr,a.directAnswerAr,a.limitationsAr,a.reviewMethodAr,
+      ...a.nextStepsAr!, ...a.sections.flatMap(s=>[s.headingAr,...s.bodyAr!]),
+      ...resolveSources(a.sourceIds).flatMap(s=>[s.labelAr,s.publisherAr,s.scopeAr])];
+    for (const field of fields) assert.match(field ?? '', /[ء-ي]/, a.slug);
+    answers.add(a.directAnswerAr!);
+  }
+  assert.equal(answers.size,20);
+});

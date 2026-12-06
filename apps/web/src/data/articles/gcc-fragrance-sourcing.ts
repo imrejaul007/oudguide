@@ -1,3 +1,4 @@
+import { gulfDrafts } from './gcc-arabic-drafts.ts';
 import type { Article, ArticleSource } from './types.ts';
 
 const checkedOn = '2026-12-02';
@@ -7,8 +8,23 @@ const omPermit = 'OMAN_CUSTOMS_COSMETIC_PERMIT';
 const omBayan = 'OMAN_CUSTOMS_BAYAN_DECLARATION';
 const saRaw = 'SFDA_COSMETICS_RAW_MATERIAL_CLEARANCE';
 
+const arabicSources: Record<string, [string,string,string]> = {
+  SFDA_COSMETIC_GHAD_NOTIFICATION: ['إدراج منتجات التجميل','الهيئة العامة للغذاء والدواء السعودية','توضح متطلبات الإدراج. تحقّق من حالة كل منتج على حدة.'],
+  ZATCA_COMMERCIAL_IMPORT_INSTRUCTIONS: ['تعليمات الاستيراد التجاري','هيئة الزكاة والضريبة والجمارك','تشرح خطوات الاستيراد وكيفية التحقق من متطلبات السلعة. تختلف الرسوم بحسب الشحنة.'],
+  SFDA_COSMETICS_RAW_MATERIAL_CLEARANCE: ['فسح منتجات التجميل وموادها الخام','الهيئة العامة للغذاء والدواء السعودية','تشرح إجراءات الفسح للمواد المشمولة. يحتاج كل مركّز إلى تحديد تصنيفه.'],
+  OMAN_CUSTOMS_COSMETIC_PERMIT: ['تصريح استيراد المنتجات الكيميائية ومستحضرات التجميل','الإدارة العامة للجمارك في عُمان','تعرض إجراءات التصريح والمطابقة للمنتجات المشمولة دون ضمان قبول شحنة محددة.'],
+  OMAN_CUSTOMS_BAYAN_DECLARATION: ['تقديم بيان جمركي في نظام بيان','الإدارة العامة للجمارك في عُمان','تشرح الخدمة والمرفقات. يعتمد التصنيف والتكلفة على تفاصيل الطلب.'],
+  QATAR_CUSTOMS_COMMERCIAL_IMPORT: ['إجراءات الاستيراد التجاري','الهيئة العامة للجمارك في قطر','تشرح إجراءات الاستيراد والوثائق العامة. راجع متطلبات المادة الفعلية.'],
+  QATAR_CUSTOMS_HS_GUIDE: ['دليل التصنيف الجمركي','الهيئة العامة للجمارك في قطر','يشرح تنظيم التعرفة. يحتاج تحديد البند والرسم إلى وصف الشحنة.'],
+  KUWAIT_PAI_IMPORTED_CONFORMITY: ['خدمة المطابقة للسلع المستوردة','الهيئة العامة للصناعة في الكويت','تعرض إجراءات المطابقة والمستندات. تحقّق من شمول الصنف المطلوب.'],
+  KUWAIT_CUSTOMS_COMMERCIAL_ENTRY: ['الدليل الموحد للإجراءات الجمركية في منافذ الدخول الأولى','الإدارة العامة للجمارك في الكويت','يشرح إجراءات الدخول التجاري والبيان دون تحديد تكلفة شحنة بعينها.'],
+  BAHRAIN_MOH_COSMETICS_IMPORT: ['تراخيص مستحضرات التجميل واستيرادها','وزارة الصحة البحرينية','تعرض معلومات الترخيص وتصاريح الاستيراد. تحقّق من تصريح المنتج المحدد.'],
+  BAHRAIN_OFOQ_COSMETICS_CLEARANCE: ['متطلبات التخليص لمستحضرات التجميل','شؤون الجمارك ووزارة الصحة في البحرين','تشرح وثائق التخليص للمنتجات المشمولة. راجع تصنيف المواد الخام وحالة الشحنة بشكل مستقل.'],
+};
+
 function source(id: string, label: string, publisher: string, url: string, scope: string): ArticleSource {
-  return { id, label, publisher, url, scope, retrievedOn: checkedOn, kind: 'regulatory' };
+  const [labelAr, publisherAr, scopeAr] = arabicSources[id];
+  return { id, label, publisher, url, scope, labelAr, publisherAr, scopeAr, retrievedOn: checkedOn, kind: 'regulatory' };
 }
 
 export const gccFragranceSources = [
@@ -352,26 +368,37 @@ const bahrain: Entry[] = [
 
 export function makeArticles(country: string, entries: Entry[]): Article[] {
   const parent = `buying/in/${country}`;
-  return entries.map(({ service, sections, ...entry }) => ({
+  return entries.map(({ service, sections, ...entry }) => {
+    const draft = gulfDrafts[`${parent}/${service}`];
+    if (draft && draft.sections.length !== sections.length) throw Error('Review Arabic sections for ' + parent + '/' + service);
+    return {
+    ...draft,
+    ...(draft ? {
+      reviewerAr: 'فريق تحرير دليل العود',
+      reviewMethodAr: 'تستند النسخة الإنجليزية إلى المراجع المذكورة. الصياغة العربية قيد المراجعة التحريرية.',
+      limitationsAr: 'تختلف متطلبات المنتج والنقل بحسب المادة والعبوة والمسار. راجع الجهات المختصة والناقل قبل تأكيد الطلب.',
+    } : {}),
     ...entry,
     slug: `${parent}/${service}`,
     h1: entry.title,
     kind: 'destination',
     state: 'reviewed',
-    sections: sections.map(([heading, ...body]) => ({ heading, body })),
+    sections: sections.map(([heading, ...body], i) => ({ heading, body, ...draft?.sections[i] })),
     parent,
     reviewer: 'OudGuide editorial review',
     reviewedOn: checkedOn,
     reviewMethod: 'Checked the sourcing workflow against the cited notification, conformity or customs guidance.',
     limitations: 'Confirm the classification, local filing requirements and carrier acceptance for the exact goods and route.',
     related: [
-      { slug: parent, label: 'Destination oud buying guide' },
+      { slug: parent, label: 'Destination oud buying guide', labelAr: 'دليل شراء العود في البلد' },
       ...entries.filter((candidate) => candidate.service !== service).map((candidate) => ({
         slug: `${parent}/${candidate.service}`,
         label: candidate.title,
+        labelAr: gulfDrafts[`${parent}/${candidate.service}`]?.titleAr,
       })),
     ],
-  }));
+    };
+  });
 }
 
 export const gccFragranceSourcingArticles = [

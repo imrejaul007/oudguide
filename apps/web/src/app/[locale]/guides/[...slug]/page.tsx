@@ -241,7 +241,6 @@ function ReviewedArticle({
   const related = resolvedRelated(article, locale);
   const sourcingGuide = fragranceSourcingArticles.find((guide) => guide.slug === article.slug);
   const sourcingService = sourcingGuide && sourcingServicePrefills.get(sourcingGuide.slug.split('/').at(-1) ?? '');
-  const sourcingLinks = fragranceSourcingArticles.filter((guide) => guide.parent === article.slug);
   const children = hubChildren(article, locale);
   const isHub = article.kind === 'hub';
   /* Origin pages list the region pages the register documents for the
@@ -669,21 +668,6 @@ function ReviewedArticle({
         </p>
       )}
 
-      {sourcingLinks.length > 0 && (
-        <section>
-          <h2>{isAr
-            ? 'أدلة توريد العطور لهذا السوق'
-            : `Fragrance sourcing in ${fragranceSourcingDestinations[article.slug]}`}</h2>
-          <ul>
-            {sourcingLinks.map((guide) => (
-              <li key={guide.slug}><Link href={articlePath('en', guide.slug)} lang="en" hrefLang="en">{guide.title}</Link>
-                {isAr && guide.directAnswerAr && <> · <Link href={articlePath('ar',guide.slug)}>{guide.titleAr} (مسودة قيد المراجعة)</Link></>}</li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {/* RELATED — resolved against the content layer, so no broken targets */}
       {related.length > 0 && (
         <section style={{ marginTop: 48 }}>
           <div className="rule" style={{ marginBottom: 24 }} />

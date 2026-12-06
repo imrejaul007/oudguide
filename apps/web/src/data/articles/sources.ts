@@ -698,15 +698,6 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     "scope": "Explains commercial import declarations and supporting documents. It does not determine the classification of a specific perfume.",
     "kind": "regulatory"
   },
-  "KUWAIT_PAI_IMPORTED_CONFORMITY": {
-    "id": "KUWAIT_PAI_IMPORTED_CONFORMITY",
-    "label": "Imported conformity service",
-    "publisher": "Kuwait Public Authority for Industry",
-    "url": "https://ksm.pai.gov.kw/sites/cm/en/Pages/ImportedConformity.aspx",
-    "retrievedOn": "2026-11-30",
-    "scope": "Explains the imported conformity clearance service. It does not identify whether a particular fragrance must use the service.",
-    "kind": "regulatory"
-  },
   "BAHRAIN_MOH_COSMETIC_IMPORT": {
     "id": "BAHRAIN_MOH_COSMETIC_IMPORT",
     "label": "Cosmetic import and licensing questions",
