@@ -4,12 +4,12 @@ import { notFound } from 'next/navigation';
 import {
   Building2,
   ArrowRight,
-  ShieldCheck,
   PackageOpen,
   Quote,
   MapPin,
   FileText,
 } from 'lucide-react';
+import { supplierDescription, supplierStatus } from '@/lib/supplier-search';
 import { buildMetadata } from '@/lib/metadata';
 import { domain, businessSummaryBySlug } from '@/lib/data';
 import { countryNamesFor } from '@/lib/country-registry';
@@ -32,9 +32,7 @@ export async function generateMetadata({
       : isAr
         ? 'متجر جملة'
         : 'Wholesale Storefront',
-    description: isAr
-      ? 'متجر جملة لمورد مدرج في دليل العود.'
-      : 'Wholesale storefront for a listed supplier in the OudGuide directory.',
+    description: supplierDescription(summary, isAr),
     locale,
     alternateLocalePath: `/${locale === 'ar' ? 'en' : 'ar'}/b2b/suppliers/${slug}`,
     noindex: !summary?.publishable,
@@ -85,13 +83,12 @@ export default async function B2bSupplierStorefrontPage({
             </div>
             <h1>
               {summary.displayTitle}
-              {summary.verificationState === 'owner_verified' ? (
-                <span className="badge badge-emerald" style={{ marginLeft: 12, verticalAlign: 'middle' }}>
-                  <ShieldCheck size={12} />
-                  {isAr ? 'مورّد موثّق من المالك' : 'owner-verified supplier'}
-                </span>
-              ) : null}
             </h1>
+            <p className="badge">{supplierStatus(summary.verificationState, isAr)}</p>
+            <p>
+              {isAr ? 'حالة الملف لا تثبت جودة دفعة بعينها أو منشأها. اطلب مستندات الدفعة والعينة.'
+                : 'Profile status covers the business record. Ask for separate evidence of origin and quality for the lot you are sampling.'}
+            </p>
             <p className="hero-lead">
               {raw.description ||
                 (isAr

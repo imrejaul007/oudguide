@@ -118,7 +118,6 @@ export default async function MarketPage({
   // shows three records when one is publishable would be overstating; the
   // split is stated, not smoothed.
   const suppliersLive = directoryCounts.published;
-  const suppliersInReview = directoryCounts.inResearchReview;
 
   // The live k-anonymized price bands captured through the RFQ channel (k >= 5)
   const liveBands = domain.getMarketPriceAggregate(5);
@@ -448,25 +447,6 @@ export default async function MarketPage({
                 {isAr
                   ? 'سجلا منشورا في الدليل العام'
                   : 'published record in the public directory'}
-              </div>
-            </div>
-            <div className="card-frame" style={{ padding: 18 }}>
-              <div
-                style={{
-                  fontSize: '1.7rem',
-                  fontWeight: 600,
-                  color: 'var(--ink)',
-                  fontVariantNumeric: 'tabular-nums',
-                }}
-              >
-                {suppliersInReview}
-              </div>
-              <div
-                style={{ color: 'var(--ink-soft)', fontSize: '0.86rem', marginTop: 4 }}
-              >
-                {isAr
-                  ? 'سجلا قيد المراجعة البحثية'
-                  : 'record in research review'}
               </div>
             </div>
             <div className="card-frame" style={{ padding: 18 }}>

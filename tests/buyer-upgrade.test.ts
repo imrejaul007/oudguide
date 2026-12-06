@@ -49,8 +49,8 @@ test('public moderation projection drops private keys and rejects ordinary conta
   ])
     assert.equal(publicCopy({ ...copy, body }), null);
 });
-test('demo fixtures are excluded from the research queue', () =>
-  assert.equal(directoryCounts.inResearchReview, 0));
+test('unknown private review counts stay unknown', () =>
+  assert.equal(directoryCounts.inResearchReview, null));
 test('UAE observations keep the original source, date, SKU and unit basis', () => {
   const seen = new Set();
   for (const row of retailObservations) {

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Building2, ArrowRight, ShieldCheck, PackageOpen } from 'lucide-react';
+import { Building2, ArrowRight, PackageOpen } from 'lucide-react';
 import { buildMetadata } from '@/lib/metadata';
-import { domain } from '@/lib/data';
+import { supplierStatus } from '@/lib/supplier-search';
+import { domain, businessSummaryBySlug } from '@/lib/data';
 import { portalCopy, pick } from '@/lib/copy/b2b-portal';
 import { FloatingRfqDock } from '@/components/b2b/floating-rfq-dock';
 
@@ -15,7 +16,7 @@ export async function generateMetadata({
   const isAr = locale === 'ar';
   return buildMetadata({
     path: `/${locale}/b2b/suppliers`,
-    title: isAr ? 'مورّدون بالجملة معتمدون' : 'Verified Wholesale Suppliers',
+    title: isAr ? 'مورّدو الجملة المدرجون' : 'Listed Wholesale Suppliers',
     description: isAr
       ? 'موردون مدرجون للعود ومواد العطور. الأسعار تُشارك عبر طلب عرض السعر.'
       : 'Listed suppliers of oud and fragrance materials. Pricing is shared through the quote request.',
@@ -73,12 +74,9 @@ export default async function B2bSuppliersPage({
                   <Building2 size={18} style={{ color: 'var(--green-700)' }} />
                   <strong style={{ fontSize: '1.05rem' }}>{supplier.name}</strong>
                 </div>
-                {supplier.contact_unlocked ? (
-                  <span className="badge badge-emerald">
-                    <ShieldCheck size={11} />
-                    {isAr ? 'اتصال متاح' : 'contact open'}
-                  </span>
-                ) : null}
+                <span className="badge">
+                  {supplierStatus(businessSummaryBySlug[supplier.slug]?.verificationState ?? 'unverified', isAr)}
+                </span>
               </div>
 
               <p className="discipline-body" style={{ margin: '10px 0' }}>

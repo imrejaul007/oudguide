@@ -299,8 +299,8 @@ export default async function DirectoryPage({
               {isAr ? 'دليل موردي العود' : 'The directory of oud suppliers'}
               <span className="accent">
                 {isAr
-                  ? `${directoryCounts.published} سجلاً منشوراً · ${directoryCounts.inResearchReview} قيد المراجعة`
-                  : `${directoryCounts.published} published record${directoryCounts.published === 1 ? '' : 's'} · ${directoryCounts.inResearchReview} in research review`}
+                  ? `${directoryCounts.published} سجلاً منشوراً`
+                  : `${directoryCounts.published} published record${directoryCounts.published === 1 ? '' : 's'}`}
               </span>
             </h1>
             <p className="hero-lead">

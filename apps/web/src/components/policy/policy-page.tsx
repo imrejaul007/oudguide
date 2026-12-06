@@ -71,12 +71,6 @@ export function PolicyPageView({
                     : 'Published directory records'}
               </div>
             </div>
-            <div className="metric">
-              <div className="metric-value">{directoryCounts.inResearchReview}</div>
-              <div className="metric-label">
-                {isAr ? 'قيد المراجعة' : 'In research review'}
-              </div>
-            </div>
           </div>
         )}
 

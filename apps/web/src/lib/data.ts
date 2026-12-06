@@ -496,8 +496,8 @@ export const businessSummaryBySlug: Record<string, PublicBusinessSummary> =
  */
 export const directoryCounts = {
   published: publishableBusinesses.filter((b) => b.isDirectoryRecord).length,
-  // Demo fixtures are never a research queue.
-  inResearchReview: publishableBusinesses.filter((b) => b.publishable && !b.isDirectoryRecord).length,
+  // Public records cannot establish the size of the private review queue.
+  inResearchReview: null,
 };
 
 export { isFieldVisible } from '../../../../packages/contracts/src/rfq-fields.ts';
