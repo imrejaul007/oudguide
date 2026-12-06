@@ -35,7 +35,9 @@ test('destination answers and snippets remain distinct and English edits preserv
     assert.doesNotMatch(answer, /Start by identifying the product/);
     openings.add(answer.slice(0, 80));
     snippets.add(articleSummary(a, 'en'));
-    assert.notEqual(answerUpdated(a.slug, 'ar'), '2026-12-06');
+    const revisedArabic = ['saudi-arabia','qatar','kuwait','bahrain','oman'].includes(a.slug.split('/').at(-1)!);
+    assert.equal(answerUpdated(a.slug, 'ar') === '2026-12-06', revisedArabic);
+    if (revisedArabic) assert.match(articleDirectAnswer(a, 'ar'), /[ء-ي]/);
   }
   assert.equal(openings.size, articles.length);
   assert.equal(snippets.size, articles.length);
@@ -63,4 +65,22 @@ test('latest retail summary excludes other dates and unavailable stock before co
   });
   assert.equal(latestRetailSnapshot([unavailable])?.range, null);
   assert.equal(latestRetailSnapshot([]), null);
+});
+
+import { destinationLinks } from '../apps/web/src/lib/destination-links.ts';
+import { articlePath, isIndexableInLocale } from '../apps/web/src/lib/articles.ts';
+
+test('destination navigation uses only eligible URLs, labels language switches and skips self links', () => {
+  const records = listReviewedArticles();
+  const allowed = new Set(['en','ar'].flatMap(lang => records.filter(a => isIndexableInLocale(a,lang)).map(a => articlePath(lang,a.slug))));
+  for (const a of records) for (const lang of ['en','ar']) {
+    const links = destinationLinks(a.slug, lang);
+    assert.equal(new Set(links.map(l => l.href)).size, links.length);
+    for (const link of links) {
+      assert.ok(allowed.has(link.href), link.href);
+      assert.notEqual(link.href, articlePath(lang,a.slug));
+      if (lang !== link.lang) assert.match(link.label, /بالإنجليزية/);
+    }
+  }
+  assert.equal(destinationLinks('buying/in/united-states','en').length, 4);
 });

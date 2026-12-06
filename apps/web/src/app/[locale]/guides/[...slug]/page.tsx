@@ -1,3 +1,4 @@
+import { destinationLinks } from '@/lib/destination-links';
 import { MaterialComparison } from '@/components/material-comparison';
 import { AnswerContext } from '@/components/answer-context';
 import { internationalFragranceSourcingArticles } from '@/data/articles/international-fragrance-sourcing';
@@ -232,6 +233,7 @@ function ReviewedArticle({
   locale: string;
   isAr: boolean;
 }) {
+  const routes = destinationLinks(article.slug, locale);
   const pendingArabic = isAr && !isIndexableInLocale(article, locale);
   const relatedBrands = oudBrands.filter((brand) => brand.guide === article.slug);
   const sources = resolveSources(article.sourceIds);
@@ -324,6 +326,15 @@ function ReviewedArticle({
       <AnswerContext slug={article.slug} locale={locale}/>
       {article.slug === 'comparisons/attar-oud-oil-fragrance-oil' && <MaterialComparison locale={locale} />}
       <ComparisonGuide locale={locale} slug={article.slug}/>
+
+      {routes.length > 0 && (
+        <nav className="og-panel" aria-label={isAr ? 'أدلة التوريد' : 'Destination sourcing guides'}>
+          <h2>{isAr ? 'اختر نوع طلبك' : 'Choose the order you are planning'}</h2>
+          <ul>{routes.map(route => (
+            <li key={route.href}><Link href={route.href} hrefLang={route.lang}>{route.label}</Link></li>
+          ))}</ul>
+        </nav>
+      )}
 
       {/* HUB CONTENTS — a hub lists the articles beneath it */}
       {isHub && children.length > 0 && (
