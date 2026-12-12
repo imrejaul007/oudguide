@@ -38,7 +38,7 @@ The following distribution is an illustrative starting design, not sales data or
 
 These positions sum to thirty. Within each group choose candidates that customers can distinguish. Five fresh scents that share an almost identical opening and finish might be less useful than three clearly contrasting ones. If two oils compete for the same role, decide which is a staple and which is a trial rather than forcing both into the permanent range.
 
-The [fragrance oil family navigation](https://aromasouq.shop/fragrance-oils/family) is one starting point for discovering directions. The <a href="https://aromasouq.shop/brands/al-mutalib-oils" rel="sponsored">Al Mutalib Oils catalog</a> may be shortlisted for suitable Arabian and oriental profiles. Other houses can be considered where they offer a distinct candidate. Treat each family label as a scent classification, not an ingredient declaration or application approval.
+The <a href="https://aromasouq.shop/fragrance-oils/family" rel="sponsored">fragrance oil family navigation</a> is one starting point for discovering directions. The <a href="https://aromasouq.shop/brands/al-mutalib-oils" rel="sponsored">Al Mutalib Oils catalog</a> may be shortlisted for suitable Arabian and oriental profiles. Other houses can be considered where they offer a distinct candidate. Treat each family label as a scent classification, not an ingredient declaration or application approval.
 
 ## 3. Use roles that drive the purchasing budget
 
