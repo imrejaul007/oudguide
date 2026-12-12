@@ -2817,10 +2817,10 @@ export const alMutalibExpansionGuides: Article[] = [
     "slug": "fragrance/al-mutalib-natural-oud-distillate-vs-oud-fragrance-oil",
     "kind": "guide",
     "state": "reviewed",
-    "title": "Natural Oud Oil vs Oud Fragrance Oil | Al Mutalib Guide",
-    "h1": "Natural oud distillate versus oud fragrance oil: choose the correct material format",
-    "summary": "Compare natural agarwood distillates, oud accords and blended fragrance formats by composition, traceability, intended use and commercial suitability.",
-    "directAnswer": "A buyer can encounter dozens of fragrance oil products containing the word oud, yet the name does not tell them whether they are purchasing an agarwood distillate or a perfume designed to evoke oud. Al Mutalib's catalog includes independent fragrance references and descriptions of traditional aromatic materials. Its dedicated Dahn Al Oud filter currently displays unrelated listings, so the natural material requires a direct lot inquiry. Understanding the difference between these formats is important for realistic pricing, correct product descriptions and the appropriate documentary checks.",
+    "title": "White oud, black oud and natural oud oil: how to distinguish the material",
+    "h1": "White oud, black oud and natural oud oil: how to distinguish the material",
+    "summary": "Distinguish white and black oud scent names from botanical agarwood distillates using an identified product example.",
+    "directAnswer": "White oud and black oud are commercial fragrance descriptions, not proof of a botanical source, resin grade or formula. Natural oud oil is a different material class and requires lot-level evidence. The Al Mutalib white oud reference ALM-2026-4950 is currently described as a UAE-origin original fragrance concentrate, not an authenticated agarwood distillate.",
     "sections": [
       {
         "heading": "Key takeaways",
@@ -2881,16 +2881,27 @@ export const alMutalibExpansionGuides: Article[] = [
           "A fictional perfume maker needs two products: a small collection of natural oud lots for specialist customers, and a more accessible oud-inspired spray for everyday retail. It asks Al Mutalib for a traceable natural lot sample for the first project and an exact compounded fragrance sample for the second. Each is evaluated against a separate brief and documentary requirement. The maker does not combine their cost or performance comparisons into a single quality ranking, because the two products serve different purposes.",
           "In the purchase file, the product class is mandatory before approving a sample. Natural lots receive origin and trade checks; compounds receive formulation-code, intended-use and compatibility checks; blended formats receive additional clarification. The public product descriptions are then written from verified facts. If the supplier changes the product class or formula, the existing approval cannot simply be carried forward."
         ]
+      },
+      {
+        "heading": "White and black oud: read the actual product identity",
+        "body": [
+          "White oud may suggest a softer, brighter or cleaner composition, while black oud can evoke a darker or more resinous direction. These are possible creative briefs, not standardized commercial grades or botanical identities. Neither term establishes the colour, species or ingredients of the material in a vial. Ask the seller to explain the actual product and use sensory language rather than a purported natural grade when the evidence supports only a scent impression.",
+          "On 12 December 2026 the Al Mutalib product page called Al haramain white oud identified SKU ALM-2026-4950 as a UAE-origin original fragrance concentrate and displayed AED 89 for 100 ml. The note fields were not populated and application compatibility was not confirmed. Do not reproduce an older cached note pyramid or promise direct skin use. The page establishes a named commercial reference, not third-party authorization or a natural distillate.",
+          "No individual black oud SKU was verified in this review. A buyer could request a light woody composition, a darker oud-style composition and a documented natural distillate as three distinct options. Keep the material class and origin claim separate from the evaluation record. A retailer can choose the most suitable scent without representing a composition as natural agarwood or assigning a scientific meaning to colour terminology."
+        ]
       }
     ],
     "sourceIds": [
       "AFFILIATED_AL_MUTALIB_EXPANSION_0DB3A075DCF5",
       "AL_MUTALIB_EXPANSION_0714165EF804",
-      "AL_MUTALIB_EXPANSION_23583D795714"
+      "AL_MUTALIB_EXPANSION_23583D795714",
+      "AFFILIATED_PH2_ALM_WHITE_OUD",
+      "AFFILIATED_PH2_ALM_CAMBODIAN_COMPOUND",
+      "AFFILIATED_PH2_ALM_DEHN_FILTER"
     ],
     "limitations": "Desk research only. No physical samples, lot records, independent manufacturing documents or stock were verified. Supplier statements are attributed. Check exact item identity, applicable requirements and documents before ordering.",
     "reviewer": "AI-assisted editorial desk review",
-    "reviewMethod": "Public seller pages and referenced guidance; no independent laboratory or human expert review claimed.",
+    "reviewMethod": "Editorial review of dated public seller pages and technical references. No physical product testing or independent origin verification.",
     "reviewedOn": "2026-12-12",
     "nextSteps": [
       "Confirm the exact material and intended use before purchasing.",
@@ -2932,6 +2943,10 @@ export const alMutalibExpansionGuides: Article[] = [
       {
         "question": "How should I ask Al Mutalib for natural oil?",
         "answer": "Specify the intended natural material, lot and origin evidence needed, and request an actual sample and written quotation."
+      },
+      {
+        "question": "Are white oud and black oud natural agarwood grades?",
+        "answer": "Not inherently. These names may describe scent directions, so confirm the material class and supporting documentation."
       }
     ]
   },
@@ -2939,9 +2954,9 @@ export const alMutalibExpansionGuides: Article[] = [
     "slug": "fragrance/al-mutalib-attar-alcohol-free-fragrance-format-selection",
     "kind": "guide",
     "state": "reviewed",
-    "title": "Al Mutalib Attars: Alcohol-Free Format Buyer Guide",
-    "h1": "Al Mutalib attars: choosing an alcohol-free fragrance format without confusing it with raw concentrate",
-    "summary": "Explore Al Mutalib's listed attar references and learn how to distinguish finished attars, compounds, botanical distillates and suitable packaging.",
+    "title": "Al Mutalib attars: designing a traditional Arabian attar collection",
+    "h1": "Al Mutalib attars: designing a traditional Arabian attar collection",
+    "summary": "Plan a traditional-style attar assortment with verified catalogue references and appropriate material formats.",
     "directAnswer": "Attars are central to many South Asian and Arabian fragrance traditions, but the modern commercial word covers several different material formats. A buyer may encounter a traditional distillate, a fragrance compounded in a carrier or a concentrated perfume material that is not yet ready to wear. Al Mutalib has an active artisanal attar collection, making it a useful starting point for a supplier inquiry. The audited collection also includes two unrelated single-note products, so its category label should not be relied on as proof of individual product identity. This guide focuses on selecting and documenting the exact format.",
     "sections": [
       {
@@ -3003,16 +3018,26 @@ export const alMutalibExpansionGuides: Article[] = [
           "A fictional retailer plans four alcohol-free personal fragrances: a soft floral, a resin-like direction, a woody option and a richer mixed fragrance. It requests several Al Mutalib attar samples, discovers which are finished formats and which need further formulation, and obtains appropriate documents. Two materials fit the fragrance brief but not the initial roll-on packaging, so the retailer adjusts the packaging selection and has the finished products assessed. The first commercial order uses confirmed product codes rather than generic attar names.",
           "The retailer retains the accepted trial and tracks each lot through filling, labeling and sale. The public descriptions state the verified format and observed sensory character without unsupported natural-content or wear-duration claims. Reorder decisions are based on actual customer feedback, inventory movement and the supplier's confirmation of the material identity."
         ]
+      },
+      {
+        "heading": "Build six distinct assortment roles",
+        "body": [
+          "A small traditional-style Arabian range can be organized around a soft musk, a rose impression, an incense direction, a warm saffron-like fragrance, a smooth wood and a richly blended signature. These are illustrative scent roles rather than ingredient claims or confirmed stock. The Al Mutalib attar collection displayed Zafran Attar Zafran, Oriental Rose Attar, Arabic Loban Attar and Musk kashmir on the review date. The names can guide a sample request, but the item-level specification must establish the supplied format.",
+          "The Musk kashmir product page identifies ALM-2026-4794 as an original fragrance concentrate despite its attar category placement. Do not mistake that category for an assurance of finished personal use. A glass dip rod and a roller applicator also require appropriate physical compatibility with the actual finished product. Retain the evaluated product and closure specifications together.",
+          "For gift assortments, distinguish a maker's evaluation kit from finished personal fragrances. Ingredients supplied for further formulation should not be presented as ready to wear. A finished consumer collection needs accurate labels and appropriate directions. This lets the retailer preserve traditional scent vocabulary while maintaining a practical modern record of product identity and approved use."
+        ]
       }
     ],
     "sourceIds": [
       "AFFILIATED_AL_MUTALIB_EXPANSION_B2514C8C22AD",
       "AFFILIATED_AL_MUTALIB_EXPANSION_0DB3A075DCF5",
-      "AL_MUTALIB_EXPANSION_23583D795714"
+      "AL_MUTALIB_EXPANSION_23583D795714",
+      "AFFILIATED_PH2_ALM_ATTARS",
+      "AFFILIATED_PH2_ALM_MUSK_KASHMIR"
     ],
     "limitations": "Desk research only. No physical samples, lot records, independent manufacturing documents or stock were verified. Supplier statements are attributed. Check exact item identity, applicable requirements and documents before ordering.",
     "reviewer": "AI-assisted editorial desk review",
-    "reviewMethod": "Public seller pages and referenced guidance; no independent laboratory or human expert review claimed.",
+    "reviewMethod": "Editorial review of dated public seller pages and technical references. No physical product testing or independent origin verification.",
     "reviewedOn": "2026-12-12",
     "nextSteps": [
       "Confirm the exact material and intended use before purchasing.",
@@ -3050,6 +3075,10 @@ export const alMutalibExpansionGuides: Article[] = [
       {
         "question": "Can I use the listed attar names on my own finished brand?",
         "answer": "Use independently developed branding and obtain appropriate legal advice for any comparative or third-party brand references."
+      },
+      {
+        "question": "What scent roles can a small traditional Arabian attar range cover?",
+        "answer": "Consider contrasting musk, floral, incense, spicy, woody and blended directions, then verify each actual product."
       }
     ]
   },
@@ -3127,15 +3156,25 @@ export const alMutalibExpansionGuides: Article[] = [
         "body": [
           "Retain the exact product specification alongside the customer-facing description. When a later shipment changes, quarantine it from approved production until the responsible team evaluates the change. Record whether the change affects the ingredient declaration, the sensory brief, packaging compatibility or the finished-product safety assessment."
         ]
+      },
+      {
+        "heading": "Design three contrasting mukhallat briefs from the available catalogue",
+        "body": [
+          "The dedicated Al Mutalib mukhallat collection displayed zero active products on 12 December 2026. The broader attar collection showed a reference called Mukhallat Attar Motia Super at a displayed price of AED 195. Ask for its exact item reference, material format and relevant documentation rather than describe it as verified stock or an authenticated natural blend. Use the active attar category and trade enquiry for purchasing while the dedicated filter remains empty.",
+          "A hypothetical boutique could develop three distinct sensory briefs: a rose-led composition with restrained woods, a dry resinous fragrance with a floral accent, and a rounded amber-musk direction. Evaluate the existing supplier blends against the briefs before commissioning bespoke work. These are fragrance concepts, not formula instructions or evidence of actual ingredients.",
+          "If a candidate becomes too sweet, request a drier version rather than apply a universal blending ratio. Record the accepted sample identity and assessed finished product specification. For a claim of genuine natural oud or a particular rose distillate, request supporting material records; otherwise describe the scent character. The collection should remain distinguishable even when the supplier revises its range."
+        ]
       }
     ],
     "sourceIds": [
       "AFFILIATED_AL_MUTALIB_EXPANSION_0DB3A075DCF5",
-      "AL_MUTALIB_EXPANSION_23583D795714"
+      "AL_MUTALIB_EXPANSION_23583D795714",
+      "AFFILIATED_PH2_ALM_ATTARS",
+      "AFFILIATED_PH2_ALM_MUKHALLAT_FILTER"
     ],
     "limitations": "Desk research only. No physical samples, lot records, independent manufacturing documents or stock were verified. Supplier statements are attributed. Check exact item identity, applicable requirements and documents before ordering.",
     "reviewer": "AI-assisted editorial desk review",
-    "reviewMethod": "Public seller pages and referenced guidance; no independent laboratory or human expert review claimed.",
+    "reviewMethod": "Editorial review of dated public seller pages and technical references. No physical product testing or independent origin verification.",
     "reviewedOn": "2026-12-12",
     "nextSteps": [
       "Confirm the exact material and intended use before purchasing.",
@@ -3169,6 +3208,10 @@ export const alMutalibExpansionGuides: Article[] = [
       {
         "question": "Is a custom mukhallat automatically exclusive?",
         "answer": "No. Ownership, exclusivity and reproducibility must be established in the commercial agreement."
+      },
+      {
+        "question": "Is the dedicated Al Mutalib mukhallat collection populated?",
+        "answer": "It displayed zero active products at the audit date. Confirm exact references through the wider attar collection or trade desk."
       }
     ]
   }

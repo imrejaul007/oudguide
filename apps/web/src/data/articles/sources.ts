@@ -1,3 +1,6 @@
+import { phaseTwoRegionalSources } from './al-mutalib-phase-two-regional.ts';
+import { phaseTwoIslandSources } from './al-mutalib-phase-two-island.ts';
+import { phaseTwoAttarSources } from './al-mutalib-phase-two-attar.ts';
 import { alMutalibPhaseFourSources } from './al-mutalib-phase-four.ts';
 import { alMutalibPhaseThreeSources } from './al-mutalib-phase-three.ts';
 import { alMutalibExpansionSources } from './al-mutalib-expansion.ts';
@@ -26,6 +29,11 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  ...phaseTwoRegionalSources,
+  ...phaseTwoIslandSources,
+  ...phaseTwoAttarSources,
+  AFFILIATED_PH2_ALM_WHITE_OUD: {"id":"AFFILIATED_PH2_ALM_WHITE_OUD","label":"Al Mutalib white oud reference ALM-2026-4950 (affiliated supplier)","url":"https://oils.almutalib.com/product/al-haramain-white-oud","publisher":"Al Mutalib Oils","retrievedOn":"2026-12-12","scope":"Dated product identity, format, recorded UAE origin and pack price; no ingredient or application verification.","kind":"trade"},
+  AFFILIATED_PH2_ALM_MUKHALLAT_FILTER: {"id":"AFFILIATED_PH2_ALM_MUKHALLAT_FILTER","label":"Al Mutalib mukhallat category audit (affiliated supplier)","url":"https://oils.almutalib.com/collections/mukhallat-oils","publisher":"Al Mutalib Oils","retrievedOn":"2026-12-12","scope":"Public category description and zero active products at retrieval; not verified stock or composition.","kind":"trade"},
   ...alMutalibExpansionSources,
   ...alMutalibPhaseThreeSources,
   ...alMutalibPhaseFourSources,
