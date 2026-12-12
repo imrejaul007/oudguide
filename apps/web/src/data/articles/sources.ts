@@ -1,3 +1,4 @@
+import { alMutalibPhaseFourSources } from './al-mutalib-phase-four.ts';
 import { alMutalibPhaseThreeSources } from './al-mutalib-phase-three.ts';
 import { alMutalibExpansionSources } from './al-mutalib-expansion.ts';
 import { alMutalibPhaseOneAssortmentSources } from './al-mutalib-phase-one-assortments.ts';
@@ -27,6 +28,7 @@ import type { ArticleSource } from './types.ts';
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
   ...alMutalibExpansionSources,
   ...alMutalibPhaseThreeSources,
+  ...alMutalibPhaseFourSources,
   ...alMutalibPhaseOneAssortmentSources,
   ...alMutalibPhaseOneSources,
   AFFILIATED_AL_MUTALIB_STOREFRONT: {"id":"AFFILIATED_AL_MUTALIB_STOREFRONT","label":"Al Mutalib Oils — official catalogue and Dubai trade desk (affiliated supplier)","url":"https://oils.almutalib.com/","publisher":"Al Mutalib Oils","retrievedOn":"2026-12-12","scope":"Seller's catalogue categories, declared Dubai dispatch and trade services; not independent manufacturing or stock verification.","kind":"trade"},
