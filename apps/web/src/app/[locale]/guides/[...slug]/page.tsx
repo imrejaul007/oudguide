@@ -581,7 +581,7 @@ function ReviewedArticle({
             {sources.map((source) => (
               <div key={source.id} className="citation-card">
                 <div>
-                  <a href={source.url} target="_blank" rel="noopener noreferrer">
+                  <a href={source.url} target="_blank" rel={source.id.startsWith('AFFILIATED_') ? 'noopener noreferrer sponsored nofollow' : 'noopener noreferrer'}>
                     <span>{isAr && source.labelAr ? source.labelAr : source.label}</span>
                     <ExternalLink size={12} style={{ flexShrink: 0 }} />
                   </a>

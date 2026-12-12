@@ -3,13 +3,24 @@ import type { Article } from './types.ts';
 export const fragranceHouseGuides: Article[] = [
   {
     "slug": "fragrance/al-mutalib-oils-catalog-guide",
-    "title": "Al Mutalib Oils: how to buy from Aroma Souq’s primary fragrance oil house",
-    "h1": "Al Mutalib Oils: how to buy from Aroma Souq’s primary fragrance oil house",
+    "title": "Al Mutalib Oils: catalogue, product formats and Dubai sourcing guide",
+    "h1": "Al Mutalib Oils: catalogue, product formats and Dubai sourcing guide",
     "kind": "guide",
     "state": "reviewed",
-    "directAnswer": "Start with Al Mutalib Oils when you want a baseline for comparing Aroma Souq’s fragrance oil houses. Its listings give you scent directions to shortlist, while the exact product description, sample and quote tell you what you can buy. Use the house name with the product code when asking for a trial, especially when the same scent reference appears in another house’s catalog.",
-    "summary": "Start with Al Mutalib Oils when you want a baseline for comparing Aroma Souq’s fragrance oil houses.",
+    "directAnswer": "Al Mutalib Oils presents fragrance compounds, attars, natural aromatics, formulation supplies and discovery packs through its Dubai storefront and marketplace listings. Choose the intended application first, identify the exact product reference, and request the documentation and quote for that item before ordering. Dispatch from Dubai does not independently establish where every ingredient was produced.",
+    "summary": "Navigate Al Mutalib's fragrance oils, natural aromatics, samples and trade services without confusing product formats or manufacturing claims.",
     "sections": [
+      {
+        "heading": "Key takeaways",
+        "body": [
+          "This is an affiliated supplier guide, not an independent endorsement or a laboratory assessment. Oud Guide and the supplier participate in a related commercial network. The official storefront is useful for locating product families and requesting information; compare any offer against your own purchasing criteria and alternative suppliers."
+        ],
+        "list": [
+          "Separate personal perfume oils, fragrance concentrates, natural distillates and home fragrance materials.",
+          "Use the supplier's official catalogue and application guide to identify a product, then obtain the precise specification.",
+          "Record the production origin, dispatch location and product identity separately."
+        ]
+      },
       {
         "heading": "Use the oriental range as a starting brief",
         "body": [
@@ -52,6 +63,15 @@ export const fragranceHouseGuides: Article[] = [
           "For an assortment that mixes essential oils and fragrance oils, check where the storefront puts each item and ensure the comparison sheet still reflects the seller’s actual description. A well-organized category is useful for discovery. At the point of purchase, an individual item page, a written quote and the instructions that come with the sample give you more precise evidence. Keeping those references saves the buyer from relying on a screenshot of a broad category when it is time to reorder.",
           "For each trial, retain the name of the person who approved the item and the version they saw. If the seller updates the title, that record gives you a way to ask whether only the description changed or whether a new sample is needed."
         ]
+      },
+      {
+        "heading": "Navigate the direct storefront by purchasing task",
+        "body": [
+          "The direct Al Mutalib storefront presents a broader shopping structure than a single marketplace fragrance collection. A small perfume retailer may start with personal oil products and a discovery assortment, while a contract manufacturer needs a material specification and volume quote. A maker looking for a rose impression might browse a fragrance composition; a maker who requires rose absolute should instead request an identified botanical extract. These paths may share an aromatic vocabulary, but the purchase criteria differ. The official fragrance oil application guide, listed in the references, is a useful starting map.",
+          "Do not move an item from a home fragrance shortlist to a wearable perfume formula just because its title resembles a personal scent. Record the intended use as a distinct column in your purchasing sheet. If the supplier lists several types under one search term, ask which exact version is offered. A signed-off sample, matching item code and documented application are more useful for repeat purchasing than an attractive family name.",
+          "Treat the showroom or Dubai dispatch address as a logistics fact rather than an origin statement. An order may combine a composed fragrance, a botanical material and packaging, each with a different upstream source. For a brand making a country-of-origin claim, require evidence for the precise product and applicable labeling rules. A supplier's statement should be retained with its scope, date and product identifier. If the evidence is missing, omit the claim from the finished product description.",
+          "An organized first inquiry should include the product form, amount, destination, required documents and target date. For ongoing production, add the requested pack material, closure and acceptable batch changes. This lets the trade desk respond to a concrete requirement rather than infer it from a list of perfume names. For a trial, note whether the supplier will send the same grade as the subsequent bulk offer. If the sample and quote use different codes, resolve the difference before payment."
+        ]
       }
     ],
     "sourceIds": [
@@ -59,12 +79,16 @@ export const fragranceHouseGuides: Article[] = [
       "AL_MUTALIB_HOUSE_BRANDS",
       "FDA_FRAGRANCE_COSMETICS",
       "AROMA_SOUQ_HOUSE_AL_MUTALIB_OILS",
-      "IFRA_CERT"
+      "IFRA_CERT",
+      "AFFILIATED_AL_MUTALIB_STOREFRONT",
+      "AFFILIATED_AL_MUTALIB_APPLICATIONS",
+      "AFFILIATED_AL_MUTALIB_SAMPLES",
+      "AFFILIATED_AL_MUTALIB_PURE_OILS"
     ],
-    "limitations": "House and product descriptions are attributed to their sellers. Purchase examples are hypothetical. The guide does not verify an individual formulation, place of manufacture, price, availability or product equivalence.",
+    "limitations": "House and product descriptions are attributed to their sellers. Purchase examples are hypothetical. The guide does not verify an individual formulation, place of manufacture, price, availability or product equivalence. The direct storefront was checked on 2026-12-12; no physical visit or independent manufacturing verification was performed.",
     "reviewer": "OudGuide editorial research",
-    "reviewedOn": "2026-11-30",
-    "reviewMethod": "Compared the marketplace catalog and group brand overview with product labeling and purchasing references.",
+    "reviewedOn": "2026-12-12",
+    "reviewMethod": "Editorial source review of the public Al Mutalib storefront, catalogue application guide and discovery builder; supplier statements are attributed and no lot was independently tested.",
     "nextSteps": [
       "Save the exact house and item reference before requesting a sample."
     ],
@@ -80,6 +104,14 @@ export const fragranceHouseGuides: Article[] = [
       {
         "slug": "fragrance/wholesale-fragrance-oil-across-aroma-souq-houses",
         "label": "Wholesale fragrance oils from Aroma Souq: quoting across seven houses"
+      },
+      {
+        "slug": "fragrance/al-mutalib-discovery-set-selection",
+        "label": "How to design a 10, 15 or 20 fragrance oil discovery set"
+      },
+      {
+        "slug": "fragrance/standard-premium-fragrance-oil-grade-comparison",
+        "label": "Standard vs premium fragrance oils: how to evaluate grades and value"
       }
     ]
   },
@@ -850,5 +882,221 @@ export const fragranceHouseGuides: Article[] = [
         "label": "Al Mutalib Oils: how to buy from Aroma Souq’s primary fragrance oil house"
       }
     ]
+  },
+  {
+    "slug": "fragrance/al-mutalib-discovery-set-selection",
+    "title": "How to design a 10, 15 or 20 fragrance oil discovery set",
+    "h1": "How to design a 10, 15 or 20 fragrance oil discovery set",
+    "kind": "guide",
+    "state": "reviewed",
+    "summary": "Compare Al Mutalib sample formats and design an evaluation assortment that supports an actual purchase decision.",
+    "directAnswer": "A discovery set is most valuable when each sample has a defined role in a buying decision. Start with the intended product and the families you need, allocate slots to contrasts and controls, and record which tested references qualify for a bulk quotation. Al Mutalib publishes several sample pack configurations; Luzern has a separate evaluation offer.",
+    "sections": [
+      {
+        "heading": "Key takeaways and affiliated supplier disclosure",
+        "body": [
+          "Choose more scent references when the uncertainty concerns which direction to pursue, and more material per reference when the uncertainty concerns repeat testing. The two decisions are different. Oud Guide has a commercial relationship with the brands referenced here; their pages establish advertised offers, not independently measured performance or a recommendation to buy."
+        ]
+      },
+      {
+        "heading": "What the advertised packs actually contain",
+        "body": [
+          "On 12 December 2026 the Al Mutalib discovery builder listed ten 12 ml flacons for AED 370, fifteen 12 ml flacons for AED 549 and twenty 12 ml flacons for AED 699. These correspond to nominal totals of 120, 180 and 240 ml respectively. A separate six by 30 ml maker evaluation format was displayed for AED 295. The item selection and actual quote need confirmation, including any delivery fee or trade credit.",
+          "Dividing the displayed price by the number of choices gives approximately AED 37, AED 36.60 and AED 34.95 per reference for the ten, fifteen and twenty packs. This is not a wholesale price comparison: the assortment, packaging and evaluation service contribute to the price. Compare the total amount of material and number of different options separately. If you need only three references, ask whether individual samples are possible instead of filling the unused slots with material unlikely to be used."
+        ]
+      },
+      {
+        "heading": "Build ten slots around a real assortment",
+        "body": [
+          "Imagine a new retail perfume oil business that wants a small assortment rather than an encyclopedic range. Allocate two slots to fresh or citrus profiles, two to woods and amber, two to floral or musk profiles, two to sweeter scents and the remaining two to a customer-specific direction. These are suggested roles, not predictions of sales. A business catering to oud enthusiasts might reassign several of the fresh and gourmand slots to woody, smoky or resinous profiles.",
+          "Within a pair, change one obvious aspect of the brief. A transparent woody scent beside a dense amber wood tells the buyer more than two near-identical sweet woods. Keep the pair together in the evaluation notes but avoid telling evaluators which one is expected to win. If your supplier offers multiple grades of one reference, the two samples may instead represent a matched comparison. Preserve the actual grade and identity in the private code key.",
+          "Before filling the slots, write a rejection rule. For a restrained office fragrance, a strong opening that remains intrusive later may be unacceptable even if the oil smells attractive. For a gift assortment, the rule could instead be that each scent must be readily distinguishable from the other choices. An explicit rule prevents every pleasant sample from becoming an expensive purchase."
+        ]
+      },
+      {
+        "heading": "When fifteen samples are more useful than ten",
+        "body": [
+          "Five additional choices make sense when the original ten are well balanced but the business has unresolved variation within an important category. For example, a floral line might need a green floral, a powdery direction and a fruit-accented alternative. Use three of the extra places to explore that question and reserve two for the same scent in different declared formats or grades where available. Record the precise format before comparison so a ready-to-wear oil is not mistaken for an ingredient.",
+          "Another approach is to separate the fifteen into a ten-item commercial shortlist and a five-item research group. Evaluate the commercial group against immediate assortment criteria. Give the research group a later decision date, a separate budget and a reason to exist. A business that has not yet settled its sales proposition can otherwise spend most of its time discussing experimental aromas that do not support the launch."
+        ]
+      },
+      {
+        "heading": "Design a twenty-reference evaluation library",
+        "body": [
+          "With twenty choices, a structured schedule matters more than a longer smelling session. A practical allocation for a general perfumery buyer is four groups of five references, each with a coherent scent direction or product objective. Evaluate one group at a time using comparable amounts, substrates and reading intervals. Leave adequate recovery between sessions rather than testing the whole box continuously. Record whether an observation came from blotters or from a properly assessed finished formulation.",
+          "For each group, nominate one plausible benchmark after the first screening. In the second session, compare only the benchmark and its two closest alternatives. A candidate that fails the intended-use or documentation check should not proceed merely because the aroma is compelling. If the buyer needs a natural distillate for a label claim, for instance, a synthetic oud-style fragrance cannot substitute for the required material identity."
+        ]
+      },
+      {
+        "heading": "How to compare the separate Luzern pack",
+        "body": [
+          "The Luzern order page observed on the same date offered ten 25 ml evaluation bottles, 250 ml in total, for AED 555 before delivery. That provides more nominal material per reference than the Al Mutalib ten-choice format, while both offer ten selections. A direct pack-price ranking would overlook the different total volumes. The choice should reflect whether the trial needs repeated preparation or simply a wider sample library.",
+          "The Luzern storefront declares Swiss manufacturing and Dubai distribution. For a commercial origin claim, obtain the relevant evidence for the specific supplied item. The pack page does not independently verify the manufacturing records. Nor does a higher price per bottle prove better fragrance quality. Compare matching applications, grade and documented material identities rather than using the country label or amount as a proxy for performance."
+        ]
+      },
+      {
+        "heading": "Prepare the evaluation record before delivery",
+        "body": [
+          "Give every requested reference a short identifier, such as A01 through A10. Store the supplier's SKU, grade, stated application, quantity, date and batch separately from the evaluator's sensory sheet. Record opening, heart and late impression at consistent intervals selected for your project. Add observations on clarity or physical compatibility where appropriate to the finished base, and use the supplier's instructions and product-specific safety documentation before formulation. Do not apply an unidentified concentrate directly to skin.",
+          "Keep a small retained portion in the original properly labeled container where feasible. Use that retained portion for a comparison when the commercial batch arrives. Record storage conditions and avoid unnecessary exposure while evaluating. A promising oil that cannot be matched to a subsequent bulk quotation should remain an interesting sample, not an automatically approved production ingredient."
+        ]
+      },
+      {
+        "heading": "Turn the discovery set into an order decision",
+        "body": [
+          "When the first evaluation is finished, categorize the candidates as approve for further pilot testing, revise the brief, or reject. Separate the scent score from the procurement score. The former measures whether the scent fits the intended product; the latter considers documented specifications, pack size, freight, lead time and the availability of a repeat supply. Ask for a written quote linked to the sample identities that actually passed.",
+          "For a hypothetical ten-sample launch, four references might be ready for pilot evaluation, three may be useful after revising the scent brief, and three may fail the assortment test. Buying larger quantities of only the four finalists is more disciplined than ordering all ten merely because they were selected for the discovery box. Update the sample library with the decision and reason so a future employee can understand it. The aim is to reduce uncertainty per sample, not to collect the maximum number of bottles."
+        ]
+      }
+    ],
+    "sourceIds": [
+      "AFFILIATED_AL_MUTALIB_SAMPLES",
+      "AFFILIATED_LUZERN_SAMPLES",
+      "IFRA_CERT"
+    ],
+    "limitations": "The commercial references are affiliated supplier pages, not independent endorsements. No oils were physically tested, no manufacturing-origin records were inspected, and prices or availability may change. Worked figures are illustrative except explicitly dated catalogue observations. Follow product-specific directions and applicable regulations.",
+    "reviewer": "OudGuide editorial research",
+    "reviewedOn": "2026-12-12",
+    "reviewMethod": "Desk review of the cited live seller pages and relevant IFRA guidance; original purchasing method and illustrative examples, with no claimed laboratory or external expert review.",
+    "nextSteps": [
+      "Open the affiliated discovery builder in the sources and assign a purpose to each requested sample.",
+      "Ask for a written quote for the exact approved references."
+    ],
+    "related": [
+      {
+        "slug": "fragrance/al-mutalib-oils-catalog-guide",
+        "label": "Al Mutalib catalogue and Dubai sourcing"
+      },
+      {
+        "slug": "fragrance/luzern-aromatics-catalog-guide",
+        "label": "Luzern Aromatics catalogue guide"
+      },
+      {
+        "slug": "fragrance/compare-aroma-souq-fragrance-oil-samples",
+        "label": "Comparing samples across houses"
+      }
+    ],
+    "faq": [
+      {
+        "question": "How many millilitres are in the Al Mutalib ten-sample set?",
+        "answer": "The observed 10 × 12 ml configuration totals 120 ml nominally. Confirm the selected offer when ordering."
+      },
+      {
+        "question": "Should a beginner choose fifteen or twenty fragrances?",
+        "answer": "Choose the larger assortment only when the additional references answer specific buying questions; otherwise start with fewer."
+      },
+      {
+        "question": "Can I compare Al Mutalib and Luzern pack prices directly?",
+        "answer": "Compare number of choices, nominal material quantity, intended application, freight and documents rather than price alone."
+      }
+    ],
+    "parent": "fragrance",
+    "parentLabel": "Fragrance"
+  },
+  {
+    "slug": "fragrance/standard-premium-fragrance-oil-grade-comparison",
+    "title": "Standard vs premium fragrance oils: how to evaluate grades and value",
+    "h1": "Standard vs premium fragrance oils: how to evaluate grades and value",
+    "kind": "guide",
+    "state": "reviewed",
+    "summary": "A practical method for evaluating fragrance oil grade labels, sample performance and cost per approved finished unit.",
+    "directAnswer": "Standard and premium fragrance oils should be compared using exact product versions, equal test conditions, relevant application documentation and the cost of an acceptable finished product. A grade label is a commercial description, not a universal concentration, purity or performance standard. Ask the supplier to explain what differs between the offers.",
+    "sections": [
+      {
+        "heading": "Key takeaways and scope",
+        "body": [
+          "Do not choose a fragrance oil grade solely by price, advertised strength or a familiar perfume reference. The important difference is the behavior of the identified material within the target product and the evidence supporting that use. Oud Guide is commercially affiliated with Al Mutalib Oils; its official catalogue is a starting point for enquiries, not an independent certification of grades."
+        ]
+      },
+      {
+        "heading": "Find out what the seller means by a grade",
+        "body": [
+          "A seller might use standard and premium to describe distinct compositions, a difference in ingredient selection, a commercial assortment or a pricing tier. There is no basis for assuming that premium always contains more fragrance material than standard, or that it uses more natural ingredients. Obtain a written explanation for the two specific references, including whether they are different formulations or the same item offered under different commercial conditions.",
+          "The direct Al Mutalib fragrance oil hub separates products according to application, and its personal perfume oil collection identifies a different purchasing context from home fragrance or formulation ingredients. Neither a family label nor a broad category alone establishes the details of a particular grade. If the storefront or a distributor cannot identify two comparable versions, there is no valid two-grade test. Ask for specific item codes, declared format, intended use, sample quantity and the corresponding written offers.",
+          "Consider a perfume maker who asks for a premium amber oil. If the supplier sends a wearable oil while the maker expected a concentrate for further blending, the mistake is one of format rather than grade. The sample may smell pleasant yet still be inappropriate for the intended job. Resolve this before judging any difference in price or scent."
+        ]
+      },
+      {
+        "heading": "Compare candidates on a controlled basis",
+        "body": [
+          "Start with matching references that are genuinely comparable: for example, two fragrance concentrates intended for the same assessed fine-fragrance application, both evaluated in the same approved base. Assign neutral identifiers and have the person administering the test maintain the identity key. If one sample has a different carrier or concentration, document that difference and decide whether the comparison is about the commercial products as supplied or their performance under a defined finished-product specification.",
+          "Use identical evaluation intervals, compatible test containers and consistent amounts under stable conditions. Blotter evaluation can help identify the scent profile but does not establish its behavior in a commercial formula. Test a properly evaluated pilot formulation if the intended application calls for it. Avoid direct skin testing of an unspecified concentrate and verify product-specific documentation before any consumer exposure.",
+          "Ask the evaluator to describe the opening, middle and later impression in plain language. Score the match to the brief separately from perceived intensity. For example, a clean woody perfume can fail if it becomes sweet and dense, even if it seems stronger than a competing version. A premium label should not cause the evaluator to interpret a stronger opening as automatically preferable."
+        ]
+      },
+      {
+        "heading": "Evaluate performance in the intended context",
+        "body": [
+          "The fragrance must serve the function of the finished product. A perfume maker may consider development over time and the character of the residual scent. A candle maker needs a compatible wax fragrance and a suitable finished product evaluation, while a diffuser maker needs the appropriate base and system. Results from one application cannot be transferred mechanically to another. Select the two products according to the intended use rather than collecting universal performance scores.",
+          "Write down the acceptance thresholds before seeing the prices. A hypothetical fragrance studio developing a restrained cedar composition might require the fragrance to remain recognizable at the project's later evaluation interval and reject candidates that become excessively sweet. These are sensory requirements for that example, not universal industry thresholds. A different studio seeking a rich gourmand may assign very different criteria.",
+          "Repeat promising tests when practical and note whether the observations agree. A single enthusiastic assessment may be a poor foundation for a recurring purchase. If a blind repeat reverses the ranking, treat the difference as unresolved rather than inventing a winner. Include the evaluator's description of why a candidate suits or fails the brief; a numerical score alone is difficult to interpret months later."
+        ]
+      },
+      {
+        "heading": "Calculate cost per approved finished unit",
+        "body": [
+          "Compare the fragrance contribution to the finished formula using prices on the same basis, such as currency per kilogram of the supplied material. Suppose a hypothetical standard concentrate costs AED 300 per kg and a premium alternative costs AED 450 per kg. If independently assessed, technically appropriate formulas use 15 percent and 10 percent by mass respectively, their fragrance contribution is AED 45 per kg of finished mixture in either case. These assumed loads are arithmetic examples, not usage recommendations or claims about either seller.",
+          "The arithmetic illustrates why ingredient price alone is incomplete. A higher priced concentrate can be economically similar in a validated formula at a lower loading; a cheaper concentrate can also be the better value if it meets the same requirements at an equivalent loading. No one should increase a dose to chase the cost calculation when a product-specific limit, safety assessment or physical compatibility prevents it.",
+          "Add freight, packaging, rejected trials, inventory losses and the cost of delayed supply. If one option requires more rework or has uncertain repeat availability, the cheapest nominal quote may not be cheapest to operate. Conversely, an expensive grade with no measurable benefit against the brief should not receive a premium simply because the supplier calls it luxury."
+        ]
+      },
+      {
+        "heading": "Compare documentation rather than marketing adjectives",
+        "body": [
+          "Request the documentation applicable to the exact item, including the supplier's identified version and relevant safety information. IFRA explains that conformity documentation for a fragrance mixture comes from its supplier rather than from IFRA itself. A certificate for another formulation does not establish conformity for the purchased material. The end product still needs its own assessment and compliance with the requirements applicable to its market.",
+          "A purchase specification should distinguish grade, carrier where declared, batch reference and any agreed limits on variation. When the origin of a product or material matters, obtain evidence for the claimed stage. A fragrance inspired by a perfume from a particular country is not evidence that the compound was manufactured there. Keep origin and performance as separate fields in the evaluation record."
+        ]
+      },
+      {
+        "heading": "Make the decision reproducible",
+        "body": [
+          "Imagine two candidates meet the initial odor brief. One has a better documentary record and a repeatable offer, while the other wins a blind sensory comparison by a small margin. A buyer should decide whether that sensory difference justifies the sourcing risk, or whether the second supplier can resolve the missing information. If the documentation is essential for the intended use, do not treat the gap as a minor scoring deduction.",
+          "Record the result in a short approval note with the exact sample identifiers, formula version, date, test method, accepted limitations and commercial quote. Identify the person responsible for approving future substitutions. When ordering from the Al Mutalib official catalogue or any other supplier, reference the approved item rather than the generic phrase premium oil. This is how a grade comparison becomes a stable procurement decision instead of a one-off smelling preference."
+        ]
+      }
+    ],
+    "sourceIds": [
+      "AFFILIATED_AL_MUTALIB_APPLICATIONS",
+      "AFFILIATED_AL_MUTALIB_PURE_OILS",
+      "IFRA_CERT"
+    ],
+    "limitations": "The commercial references are affiliated supplier pages, not independent endorsements. No oils were physically tested, no manufacturing-origin records were inspected, and prices or availability may change. Worked figures are illustrative except explicitly dated catalogue observations. Follow product-specific directions and applicable regulations.",
+    "reviewer": "OudGuide editorial research",
+    "reviewedOn": "2026-12-12",
+    "reviewMethod": "Desk review of the cited live seller pages and relevant IFRA guidance; original purchasing method and illustrative examples, with no claimed laboratory or external expert review.",
+    "nextSteps": [
+      "Ask the supplier to identify the two actual grade references and their intended use.",
+      "Compare the fragrance contribution and sourcing requirements of an approved finished formula."
+    ],
+    "related": [
+      {
+        "slug": "fragrance/al-mutalib-oils-catalog-guide",
+        "label": "Al Mutalib catalogue guide"
+      },
+      {
+        "slug": "fragrance/al-mutalib-discovery-set-selection",
+        "label": "Build a discovery set for evaluation"
+      },
+      {
+        "slug": "fragrance/compare-aroma-souq-fragrance-oil-samples",
+        "label": "Compare samples across fragrance houses"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Is premium fragrance oil always stronger?",
+        "answer": "No. The label has no universal concentration or performance meaning. Compare identified products under defined test conditions."
+      },
+      {
+        "question": "Does a premium grade prove natural ingredients?",
+        "answer": "No. Request composition or origin evidence for the particular claim."
+      },
+      {
+        "question": "Can the cheaper grade be a better value?",
+        "answer": "Yes, if it meets the documented application and sensory requirements at a lower acceptable finished-product cost."
+      }
+    ],
+    "parent": "fragrance",
+    "parentLabel": "Fragrance"
   }
 ];
