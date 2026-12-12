@@ -1,3 +1,4 @@
+import { alMutalibPhaseThreeGuides } from './al-mutalib-phase-three.ts';
 import { alMutalibExpansionGuides } from './al-mutalib-expansion.ts';
 import { alMutalibPhaseOneAssortmentGuides } from './al-mutalib-phase-one-assortments.ts';
 import { alMutalibPhaseOneGuides } from './al-mutalib-phase-one-guides.ts';
@@ -144,6 +145,7 @@ function withRequiredSections(article: Article): Article {
 
 const articlesPendingArabicReview: Article[] = [
   ...alMutalibExpansionGuides,
+  ...alMutalibPhaseThreeGuides,
   ...alMutalibPhaseOneAssortmentGuides,
   ...alMutalibPhaseOneGuides,
   ...commercialCutsArticles,
@@ -249,7 +251,7 @@ export const articles: Article[] = [
   ...fragranceSourcingArticles,
 ].map(withRequiredSections).map((article) => {
   if (article.slug === 'fragrance/al-mutalib-oils-catalog-guide') {
-    const additions = [...alMutalibPhaseOneGuides, ...alMutalibPhaseOneAssortmentGuides, ...alMutalibExpansionGuides];
+    const additions = [...alMutalibPhaseOneGuides, ...alMutalibPhaseOneAssortmentGuides, ...alMutalibExpansionGuides, ...alMutalibPhaseThreeGuides];
     return { ...article, related: [...article.related, ...additions.filter((entry) => !article.related.some((related) => related.slug === entry.slug)).map((entry) => ({ slug: entry.slug, label: entry.title }))] };
   }
   return article;
