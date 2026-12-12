@@ -1,3 +1,4 @@
+import { alMutalibPhaseOneAssortmentGuides } from './al-mutalib-phase-one-assortments.ts';
 import { alMutalibPhaseOneGuides } from './al-mutalib-phase-one-guides.ts';
 import { internationalFragranceSourcingArticles } from './international-fragrance-sourcing.ts';
 import { gccFragranceSourcingArticles } from './gcc-fragrance-sourcing.ts';
@@ -141,6 +142,7 @@ function withRequiredSections(article: Article): Article {
 }
 
 const articlesPendingArabicReview: Article[] = [
+  ...alMutalibPhaseOneAssortmentGuides,
   ...alMutalibPhaseOneGuides,
   ...commercialCutsArticles,
   ...microTerroirArticles,
@@ -244,6 +246,12 @@ export const articles: Article[] = [
   ...usingFragranceArticles,
   ...fragranceSourcingArticles,
 ].map(withRequiredSections).map((article) => {
+  if (article.slug === 'fragrance/al-mutalib-oils-catalog-guide') {
+    const additions = [...alMutalibPhaseOneGuides, ...alMutalibPhaseOneAssortmentGuides];
+    return { ...article, related: [...article.related, ...additions.filter((entry) => !article.related.some((related) => related.slug === entry.slug)).map((entry) => ({ slug: entry.slug, label: entry.title }))] };
+  }
+  return article;
+}).map((article) => {
   const edition = englishArticleEditions[article.slug];
   if (edition) {
     return { ...article, sourceIds: [...new Set([...edition.sourceIds, ...article.sourceIds])] };
