@@ -1,3 +1,5 @@
+import { phaseThreeMaterialSources } from './al-mutalib-phase-three-material-library.ts';
+import { phaseThreeBotanicalPackagingSources } from './al-mutalib-phase-three-extracts-packaging.ts';
 import { phaseTwoRegionalSources } from './al-mutalib-phase-two-regional.ts';
 import { phaseTwoIslandSources } from './al-mutalib-phase-two-island.ts';
 import { phaseTwoAttarSources } from './al-mutalib-phase-two-attar.ts';
@@ -29,6 +31,11 @@ import type { ArticleSource } from './types.ts';
  *     result.
  */
 export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
+  ...phaseThreeMaterialSources,
+  ...phaseThreeBotanicalPackagingSources,
+  AFFILIATED_P3_FIXATIVES: {"id":"AFFILIATED_P3_FIXATIVES","label":"Al Mutalib fixatives and enhancers collection (affiliated supplier)","url":"https://oils.almutalib.com/collections/perfume-fixatives-and-enhancers","publisher":"Al Mutalib Oils","retrievedOn":"2026-12-12","scope":"Seller's descriptions of fixative materials and zero listings; no performance evidence or stock established.","kind":"trade"},
+  AFFILIATED_P3_ESSENTIAL: {"id":"AFFILIATED_P3_ESSENTIAL","label":"Al Mutalib botanical essential oil collection audit (affiliated supplier)","url":"https://oils.almutalib.com/collections/essential-oils","publisher":"Al Mutalib Oils","retrievedOn":"2026-12-12","scope":"Current category descriptions and zero active listings; no individual batch analysis or skin suitability verified.","kind":"trade"},
+  AFFILIATED_P3_JUICE: {"id":"AFFILIATED_P3_JUICE","label":"Al Mutalib ready perfume juice collection (affiliated supplier)","url":"https://oils.almutalib.com/collections/ready-perfume-juice","publisher":"Al Mutalib Oils","retrievedOn":"2026-12-12","scope":"Seller's prepared-liquid category and zero listings; no exact liquid, transport classification or stock established.","kind":"trade"},
   ...phaseTwoRegionalSources,
   ...phaseTwoIslandSources,
   ...phaseTwoAttarSources,

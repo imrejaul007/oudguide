@@ -89,17 +89,25 @@ export const alMutalibPhaseFourGuides: Article[] = [
           "Before commercializing a perfume, the learner needs an assessed finished formulation, product-specific documentation, packaging compatibility and relevant legal and labeling checks. Record the confirmed formula version and the actual supplier reference. Ask about repeat supply, minimum pack sizes and material changes through the seller's trade desk. A kit is useful if it produces a reproducible learning record and a better purchasing brief. It is not a substitute for a professional laboratory, nor does buying a kit establish that any mixture made with it is ready for sale.",
           "For a final project review, identify the materials used, the reason for choosing the winning direction, outstanding uncertainties and the cost of the next development stage. If the evidence does not support a launch, keep the result as an educational experiment. That decision protects both the learner's budget and any future customers."
         ]
+      },
+      {
+        "heading": "Reconcile the advertised kit price, contents and usable bottles",
+        "body": [
+          "The Al Mutalib kit page displayed AED 149 on 12 December 2026, with 100 ml total of five fragrance concentrates, a 200 ml base and five empty 10 ml flacons among the advertised contents. It also describes a theoretical output of 25 to 30 ten-millilitre flacons. The two quantities should not be confused: five included flacons represent 50 ml of nominal packaged capacity, not 25 to 30 supplied containers. Actual yield depends on the verified compatible formula, actual available materials and handling losses. The headline is not a promise of a safe recipe or a specific number of filled bottles.",
+          "Before purchasing, ask which base option and five accords are included and whether additional compatible empty bottles are available. The spray-base and alcohol-free options need their own instructions and assessment. The seller page uses safety and longevity claims that were not independently substantiated in this audit; do not treat a marketing badge as an IFRA-issued certificate or universal safety approval. If the goal is a beginner's experiment, organize the available containers around a small learning objective instead of treating the advertised maximum volume as a retail production target."
+        ]
       }
     ],
     "sourceIds": [
       "AFFILIATED_AL_MUTALIB_P4_KIT",
       "AFFILIATED_AL_MUTALIB_PHASE3_FAQ",
       "AFFILIATED_AL_MUTALIB_PHASE3_TRADE",
-      "AL_MUTALIB_EXPANSION_23583D795714"
+      "AL_MUTALIB_EXPANSION_23583D795714",
+      "P3_IFRA"
     ],
     "limitations": "AI-assisted desk research based on indexed supplier resources and published guidance. No hands-on experiment, independent laboratory analysis, product safety assessment, exact stock or pack verification is claimed. All numerical examples are illustrative unless stated otherwise.",
     "reviewer": "AI-assisted editorial desk review",
-    "reviewMethod": "Desk comparison of supplier catalogue descriptions and application-specific guidance; original development and purchasing frameworks.",
+    "reviewMethod": "Current public catalogue and technical reference desk review; no physical testing or independent technical sign-off.",
     "reviewedOn": "2026-12-12",
     "nextSteps": [
       "Confirm the exact material, documentation and intended application with the supplier.",
@@ -117,6 +125,18 @@ export const alMutalibPhaseFourGuides: Article[] = [
       {
         "slug": "fragrance/al-mutalib-ifra-sds-coa-document-guide",
         "label": "Requesting technical records"
+      },
+      {
+        "slug": "fragrance/al-mutalib-perfumery-raw-material-library",
+        "label": "Build a professional material library"
+      },
+      {
+        "slug": "fragrance/al-mutalib-carrier-oils-alcohol-free-roll-on-perfume",
+        "label": "Carrier oil selection"
+      },
+      {
+        "slug": "fragrance/al-mutalib-perfume-bottles-sprayers-rollerballs-packaging",
+        "label": "Select additional perfume bottles"
       }
     ],
     "parent": "fragrance",
@@ -137,6 +157,10 @@ export const alMutalibPhaseFourGuides: Article[] = [
       {
         "question": "Where can I check the kit options?",
         "answer": "See Al Mutalib's kit listing in the sources; confirm the actual variant and current terms."
+      },
+      {
+        "question": "Does the kit include enough empty bottles for 25 to 30 perfumes?",
+        "answer": "The reviewed offer described five 10 ml flacons despite a larger theoretical yield. Confirm contents, additional packaging and actual assessed formulation before ordering."
       }
     ]
   },
@@ -307,6 +331,13 @@ export const alMutalibPhaseFourGuides: Article[] = [
           "The project brief sent to the trade desk can specify the intended finished format, target market, quantity, packaging requirements, requested documentation, desired sensory direction and expected repeat-order schedule. Ask the seller to identify precisely which manufacturing tasks and technical documents are included, who performs the filling, and what changes are permitted after the supplied material arrives. Confirm current availability rather than relying on an empty or uncertain category listing.",
           "The commercial decision is complete when the buyer knows which material or service is being purchased, which party performs each stage, what evidence is available and how the final cost is calculated. A clear specification reduces the risk of buying a concentrate while expecting a ready product, or purchasing a prepared liquid that still needs substantial work before it can be sold."
         ]
+      },
+      {
+        "heading": "Verify what ready-to-bottle means in the quoted order",
+        "body": [
+          "Al Mutalib's dedicated ready perfume juice page describes prepared perfume liquids for filling, but displayed zero active items on 12 December 2026. The trade desk therefore needs to identify the actual available liquid and specify which operations have been completed. Ask whether the offered mixture is supplied at the intended finished concentration and whether further processing, filtration or other steps are required. Confirm which party is responsible for finished-product assessment, label information, filling, packaging and the release decision.",
+          "The shipping decision also differs from a simple comparison of concentrate and juice price per litre. An ethanol-containing liquid can require specific transport arrangements, and its classification must be established from the actual offer and safety information. A neat oil format does not automatically establish exemption from transport rules. Confirm carrier acceptance and destination requirements for the exact liquid and package. The purchasing comparison should include the tasks, freight and approved finished output rather than assume either supply format is inherently cheaper."
+        ]
       }
     ],
     "sourceIds": [
@@ -314,11 +345,14 @@ export const alMutalibPhaseFourGuides: Article[] = [
       "AFFILIATED_AL_MUTALIB_PHASE3_FAQ",
       "AL_MUTALIB_EXPANSION_23583D795714",
       "AFFILIATED_AL_MUTALIB_EXPANSION_BC91AC292FDE",
-      "AFFILIATED_AL_MUTALIB_EXPANSION_FDD6327FA7D8"
+      "AFFILIATED_AL_MUTALIB_EXPANSION_FDD6327FA7D8",
+      "AFFILIATED_P3_JUICE",
+      "AFFILIATED_P3_WHOLESALE",
+      "P3_IFRA"
     ],
     "limitations": "AI-assisted desk research based on indexed supplier resources and published guidance. No hands-on experiment, independent laboratory analysis, product safety assessment, exact stock or pack verification is claimed. All numerical examples are illustrative unless stated otherwise.",
     "reviewer": "AI-assisted editorial desk review",
-    "reviewMethod": "Desk comparison of supplier catalogue descriptions and application-specific guidance; original development and purchasing frameworks.",
+    "reviewMethod": "Current public catalogue and technical reference desk review; no physical testing or independent technical sign-off.",
     "reviewedOn": "2026-12-12",
     "nextSteps": [
       "Confirm the exact material, documentation and intended application with the supplier.",
@@ -336,6 +370,14 @@ export const alMutalibPhaseFourGuides: Article[] = [
       {
         "slug": "fragrance/al-mutalib-fragrance-concentrate-yield-100-bottle-calculation",
         "label": "Production quantity calculation"
+      },
+      {
+        "slug": "fragrance/al-mutalib-dpg-ipm-perfumers-alcohol-solvent-selection",
+        "label": "Select the appropriate solvent"
+      },
+      {
+        "slug": "fragrance/al-mutalib-perfume-bottles-sprayers-rollerballs-packaging",
+        "label": "Specify matched perfume packaging"
       }
     ],
     "parent": "fragrance",
@@ -356,6 +398,10 @@ export const alMutalibPhaseFourGuides: Article[] = [
       {
         "question": "Where can I request a prepared perfume quotation?",
         "answer": "Use Al Mutalib's wholesale or private-label resources and specify the exact deliverable."
+      },
+      {
+        "question": "Does the ready perfume juice collection show actual available products?",
+        "answer": "It showed no active items on the audit date. Request a specific bulk-liquid quotation and confirm the remaining manufacturing responsibilities."
       }
     ]
   },
@@ -366,7 +412,7 @@ export const alMutalibPhaseFourGuides: Article[] = [
     "title": "Al Mutalib Essential Oils for Perfumery: Botanical Material Verification",
     "h1": "Al Mutalib Essential Oils for Perfumery: Botanical Material Verification",
     "summary": "Evaluate botanical aromatic materials by species, extraction, batch specification, intended use and sensory role.",
-    "directAnswer": "An essential oil should be selected by its documented botanical identity and extraction method as well as its scent. Al Mutalib's indexed essential-oil collection names bergamot, tea tree, clary sage, star anise and a mint-related listing. These catalogue names are starting points, not proof of composition or purity. Confirm the precise botanical material and its suitability for the intended perfume before purchasing.",
+    "directAnswer": "Select essential oils by their documented botanical source, plant part, extraction type and lot, not simply by their scent names. Al Mutalib's botanical collection describes lavender, tea tree, frankincense and peppermint directions, but it displayed zero active product listings on 12 December 2026. Request a specific offer and review material data and intended-use requirements before purchasing.",
     "sections": [
       {
         "heading": "Key takeaways",
@@ -417,17 +463,28 @@ export const alMutalibPhaseFourGuides: Article[] = [
           "After screening, the studio decides that the botanical candidate better meets its concept, subject to successful formulation and safety review. It retains the evidence supporting the specific ingredient statement and approves a particular lot for the development project. If the documents do not establish a particular geographic origin, the marketing team does not add that claim. If the compounded alternative is later chosen, the product description is revised accordingly. This is a hypothetical example, not a reported analysis of Al Mutalib bergamot.",
           "The same procedure can be applied to the other indexed botanical names, including the mint-related listing, for which the exact botanical identification should be clarified. A credible essential-oil purchasing program is built on material identity, analytical scope, application assessment and actual sensory fit. It does not depend on a blanket guarantee of purity or a universal percentage copied from a category description."
         ]
+      },
+      {
+        "heading": "Reconcile the live collection with a botanical specification",
+        "body": [
+          "The current collection advertises botanical distillates and general analytical and skin-use claims, but no individual active listing was visible during the 12 December check. Older indexed product names should be treated as historical discovery vocabulary, not current inventory. The Plants review on extraction methods explains that the starting plant material and extraction process influence the recovered aromatic profile. This makes a botanical specification more informative than a generic claim of purity. Expressed citrus oil, distilled oil and another type of aromatic extract should not be assumed equivalent.",
+          "IFRA's current public guidance distinguishes conformity documentation for a fragrance mixture from relevant information about raw materials. A natural complex substance may contribute restricted constituents to the finished fragrance. Obtain the appropriate material data for the actual lot, and assess the entire intended formulation rather than rely on the collection's broad skin-application wording or its reference to a particular amendment. The essential oil's identity is one approval question; its suitability in a specific finished product is another."
+        ]
       }
     ],
     "sourceIds": [
       "AFFILIATED_AL_MUTALIB_P4_BOTANICAL",
       "AFFILIATED_AL_MUTALIB_EXPANSION_BC91AC292FDE",
       "AL_MUTALIB_EXPANSION_23583D795714",
-      "AFFILIATED_AL_MUTALIB_PHASE3_TRADE"
+      "AFFILIATED_AL_MUTALIB_PHASE3_TRADE",
+      "P3_BOTANICAL_REVIEW",
+      "P3_IFRA",
+      "AFFILIATED_P3_ESSENTIAL",
+      "AFFILIATED_P3_WHOLESALE"
     ],
     "limitations": "AI-assisted desk research based on indexed supplier resources and published guidance. No hands-on experiment, independent laboratory analysis, product safety assessment, exact stock or pack verification is claimed. All numerical examples are illustrative unless stated otherwise.",
     "reviewer": "AI-assisted editorial desk review",
-    "reviewMethod": "Desk comparison of supplier catalogue descriptions and application-specific guidance; original development and purchasing frameworks.",
+    "reviewMethod": "Current public catalogue and technical reference desk review; no physical testing or independent technical sign-off.",
     "reviewedOn": "2026-12-12",
     "nextSteps": [
       "Confirm the exact material, documentation and intended application with the supplier.",
@@ -445,6 +502,18 @@ export const alMutalibPhaseFourGuides: Article[] = [
       {
         "slug": "fragrance/al-mutalib-fragrance-oil-batch-traceability-repeat-order",
         "label": "Lot traceability"
+      },
+      {
+        "slug": "fragrance/al-mutalib-perfumery-raw-material-library",
+        "label": "Raw material library"
+      },
+      {
+        "slug": "fragrance/al-mutalib-rose-jasmine-floral-absolutes",
+        "label": "Choose rose and jasmine absolutes"
+      },
+      {
+        "slug": "fragrance/al-mutalib-hydrosols-floral-waters-fragrance-development",
+        "label": "Choose botanical hydrosols"
       }
     ],
     "parent": "fragrance",
@@ -465,6 +534,10 @@ export const alMutalibPhaseFourGuides: Article[] = [
       {
         "question": "Where can I investigate the listed botanical products?",
         "answer": "Use the Al Mutalib essential-oil collection and request item-specific documentation."
+      },
+      {
+        "question": "Can I confirm Al Mutalib essential oil stock through this collection?",
+        "answer": "No active listings appeared on the audit date. Ask for the exact product, batch documentation and current offer."
       }
     ]
   },
@@ -526,17 +599,28 @@ export const alMutalibPhaseFourGuides: Article[] = [
           "One variant emphasizes woods too strongly and obscures the floral character. Another better balances the intended structure but needs further assessment before commercial approval. The studio retains the comparison records and does not advertise an arbitrary performance duration. If a different base rather than a new aroma chemical is needed, that decision is recorded separately. This example illustrates a development workflow, not a tested formula or a measured performance claim for an Al Mutalib product.",
           "A final purchasing brief should name the actual material, intended function, desired sensory effect, supplied grade or concentration, required quantity, documentation and approved formula version. If a material is substituted in a future shipment, use the change-control procedure rather than assuming the same trade description means identical performance. Thoughtful use of perfumery ingredients is more useful than a blanket promise that a fixative will make every fragrance stronger or longer lasting."
         ]
+      },
+      {
+        "heading": "Compare the actual fixative offer, not the category name",
+        "body": [
+          "The dedicated Al Mutalib fixatives collection and the broader raw-material page both displayed zero active listings on 12 December 2026. A trade enquiry is necessary to establish which named materials can be supplied. A buyer should distinguish a defined aroma chemical from a proprietary fixative blend, a prepared solution or a carrier. Ask whether a crystalline material or a liquid is being offered, and request the exact concentration and solvent for a supplied solution. A trade name alone does not establish the manufacturer's identity or a particular purity.",
+          "A hypothetical development team can compare an unchanged reference formula against an appropriately assessed variant containing an identified woody amber material. Set the desired scent effect before evaluation, and distinguish the perception of the late fragrance from a claim about total wear time. Compare the actual formula under controlled conditions. Do not interpret an improvement in one aspect as evidence that the additive will improve every fragrance. Preserve the approved material code and any agreed limits on changes to the production reference."
+        ]
       }
     ],
     "sourceIds": [
       "AFFILIATED_AL_MUTALIB_P4_COLLECTIONS",
       "AFFILIATED_AL_MUTALIB_PHASE3_TRADE",
       "AFFILIATED_AL_MUTALIB_EXPANSION_BC91AC292FDE",
-      "AL_MUTALIB_EXPANSION_23583D795714"
+      "AL_MUTALIB_EXPANSION_23583D795714",
+      "AFFILIATED_P3_RAW",
+      "AFFILIATED_P3_FIXATIVES",
+      "AFFILIATED_P3_WHOLESALE",
+      "P3_IFRA"
     ],
     "limitations": "AI-assisted desk research based on indexed supplier resources and published guidance. No hands-on experiment, independent laboratory analysis, product safety assessment, exact stock or pack verification is claimed. All numerical examples are illustrative unless stated otherwise.",
     "reviewer": "AI-assisted editorial desk review",
-    "reviewMethod": "Desk comparison of supplier catalogue descriptions and application-specific guidance; original development and purchasing frameworks.",
+    "reviewMethod": "Current public catalogue and technical reference desk review; no physical testing or independent technical sign-off.",
     "reviewedOn": "2026-12-12",
     "nextSteps": [
       "Confirm the exact material, documentation and intended application with the supplier.",
@@ -554,6 +638,14 @@ export const alMutalibPhaseFourGuides: Article[] = [
       {
         "slug": "fragrance/al-mutalib-ifra-sds-coa-document-guide",
         "label": "Material documentation"
+      },
+      {
+        "slug": "fragrance/al-mutalib-perfumery-raw-material-library",
+        "label": "Build an ingredient library"
+      },
+      {
+        "slug": "fragrance/al-mutalib-dpg-ipm-perfumers-alcohol-solvent-selection",
+        "label": "Select DPG, IPM or an alcohol-based solvent"
       }
     ],
     "parent": "fragrance",
@@ -574,6 +666,10 @@ export const alMutalibPhaseFourGuides: Article[] = [
       {
         "question": "Where can I ask about raw materials?",
         "answer": "Consult Al Mutalib's formulation collection directory and wholesale desk."
+      },
+      {
+        "question": "Are the Al Mutalib fixative products currently listed?",
+        "answer": "The dedicated filter displayed zero active products on the audit date. Confirm the material identity and availability with the trade desk."
       }
     ]
   }

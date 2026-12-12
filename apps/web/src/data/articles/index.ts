@@ -1,3 +1,5 @@
+import { phaseThreeMaterialGuides } from './al-mutalib-phase-three-material-library.ts';
+import { phaseThreeBotanicalPackagingGuides } from './al-mutalib-phase-three-extracts-packaging.ts';
 import { phaseTwoRegionalGuides } from './al-mutalib-phase-two-regional.ts';
 import { phaseTwoIslandGuides } from './al-mutalib-phase-two-island.ts';
 import { phaseTwoAttarGuides } from './al-mutalib-phase-two-attar.ts';
@@ -148,6 +150,8 @@ function withRequiredSections(article: Article): Article {
 }
 
 const articlesPendingArabicReview: Article[] = [
+  ...phaseThreeMaterialGuides,
+  ...phaseThreeBotanicalPackagingGuides,
   ...phaseTwoRegionalGuides,
   ...phaseTwoIslandGuides,
   ...phaseTwoAttarGuides,
@@ -259,7 +263,7 @@ export const articles: Article[] = [
   ...fragranceSourcingArticles,
 ].map(withRequiredSections).map((article) => {
   if (article.slug === 'fragrance/al-mutalib-oils-catalog-guide') {
-    const additions = [...alMutalibPhaseOneGuides, ...alMutalibPhaseOneAssortmentGuides, ...alMutalibExpansionGuides, ...alMutalibPhaseThreeGuides, ...alMutalibPhaseFourGuides, ...phaseTwoRegionalGuides, ...phaseTwoIslandGuides, ...phaseTwoAttarGuides];
+    const additions = [...alMutalibPhaseOneGuides, ...alMutalibPhaseOneAssortmentGuides, ...alMutalibExpansionGuides, ...alMutalibPhaseThreeGuides, ...alMutalibPhaseFourGuides, ...phaseTwoRegionalGuides, ...phaseTwoIslandGuides, ...phaseTwoAttarGuides, ...phaseThreeMaterialGuides, ...phaseThreeBotanicalPackagingGuides];
     return { ...article, related: [...article.related, ...additions.filter((entry) => !article.related.some((related) => related.slug === entry.slug)).map((entry) => ({ slug: entry.slug, label: entry.title }))] };
   }
   return article;
