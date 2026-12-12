@@ -1,3 +1,4 @@
+import { alMutalibPhaseOneGuides } from './al-mutalib-phase-one-guides.ts';
 import { internationalFragranceSourcingArticles } from './international-fragrance-sourcing.ts';
 import { gccFragranceSourcingArticles } from './gcc-fragrance-sourcing.ts';
 import { englishAdditions } from './english-additions.ts';
@@ -140,6 +141,7 @@ function withRequiredSections(article: Article): Article {
 }
 
 const articlesPendingArabicReview: Article[] = [
+  ...alMutalibPhaseOneGuides,
   ...commercialCutsArticles,
   ...microTerroirArticles,
   ...gccLocalMarketsArticles,
