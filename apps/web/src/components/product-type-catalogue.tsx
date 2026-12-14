@@ -1,6 +1,7 @@
 import { ProductTypeFilter } from './product-type-filter';
 import { productTypeGroups, productTypeCount } from '@/data/product-type-taxonomy';
-import { getArticle, isIndexableInLocale } from '@/lib/articles';
+import { productTypeGuideLinks } from '@/data/product-type-guide-links';
+import { articlePath, getArticle, isIndexableInLocale } from '@/lib/articles';
 
 export function ProductTypeCatalogue({ locale }: { locale: string }) {
   const ar = locale === 'ar';
@@ -11,6 +12,9 @@ export function ProductTypeCatalogue({ locale }: { locale: string }) {
     <ProductTypeFilter locale={locale} links={Object.fromEntries(productTypeGroups.flatMap(group => {
       const article = getArticle('products/' + group.parent);
       return article && isIndexableInLocale(article, locale) ? [[group.id, '/' + locale + '/products/' + group.parent]] : [];
+    }))} typeLinks={Object.fromEntries(Object.entries(productTypeGuideLinks).flatMap(([id, slug]) => {
+      const article = getArticle(slug);
+      return article && isIndexableInLocale(article, locale) ? [[id, articlePath(locale, slug)]] : [];
     }))} />
     <p><a href="/api/product-types">{ar ? 'بيانات التصنيف بصيغة JSON' : 'Machine-readable classification (JSON)'}</a></p>
   </section>;

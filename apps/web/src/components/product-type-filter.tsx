@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { findProductTypes } from '@/lib/product-type-search';
 import { productTypeGroups } from '@/data/product-type-taxonomy';
 
-export function ProductTypeFilter({ locale, links }: { locale: string; links: Record<string, string> }) {
+export function ProductTypeFilter({ locale, links, typeLinks }: { locale: string; links: Record<string, string>; typeLinks: Record<string, string> }) {
   const [query, setQuery] = useState('');
   const [groupId, setGroupId] = useState('');
   const ar = locale === 'ar';
@@ -31,7 +31,7 @@ export function ProductTypeFilter({ locale, links }: { locale: string; links: Re
     {groups.map(group => <section key={group.id} id={'type-group-' + group.id} style={{ marginTop: 32, scrollMarginTop: 100 }}>
       <h3>{ar ? group.ar : group.en}</h3>
       <ul className="grid-3" style={{ paddingInlineStart: 20, gap: 8 }}>
-        {group.types.map(type => <li key={type.id} id={'type-' + type.id}>{ar ? type.ar : type.en}</li>)}
+        {group.types.map(type => <li key={type.id} id={'type-' + type.id}>{typeLinks[type.id] ? <Link href={typeLinks[type.id]}>{ar ? type.ar : type.en}</Link> : (ar ? type.ar : type.en)}</li>)}
       </ul>
       {links[group.id] && <Link href={links[group.id]}>{ar ? 'اقرأ دليل الفئة ذي الصلة' : 'Read the related family guide'}</Link>}
     </section>)}

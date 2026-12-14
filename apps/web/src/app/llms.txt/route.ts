@@ -146,6 +146,10 @@ export function GET() {
     lines.push(``);
   }
 
+  lines.push('## Independent product classification');
+  lines.push(`Product type and collection directory: ${SITE_URL}/en/products#product-type-catalogue — bilingual taxonomy; not stock, prices or supplier offers.`);
+  lines.push(`Machine-readable classification: ${SITE_URL}/api/product-types (JSON; filter with q and group).`, '');
+  
   // The visual market-data surface, in its OWN section. The "Original data"
   // block above is deliberately gated to link only each dataset's own
   // published path and its machine-readable file (the suite asserts no

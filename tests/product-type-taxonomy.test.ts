@@ -27,3 +27,13 @@ test('taxonomy search supports Arabic, English, group filtering and an empty res
   assert.equal(productTaxonomyResponse('', 'equipment').count, 26);
   assert.equal(productTaxonomyResponse('', 'invalid').count, 0);
 });
+
+import { productTypeGuideLinks } from '../apps/web/src/data/product-type-guide-links.ts';
+import { getArticle } from '../apps/web/src/lib/articles.ts';
+test('mapped type links refer to existing reviewed guides', () => {
+  const ids = new Set(productTypeGroups.flatMap(group => group.types.map(type => type.id)));
+  for (const [id, slug] of Object.entries(productTypeGuideLinks)) {
+    assert.ok(ids.has(id), id);
+    assert.equal(getArticle(slug)?.state, 'reviewed', slug);
+  }
+});
