@@ -85,6 +85,6 @@ export function buildMetadata({
     },
     ...(!indexable
       ? { robots: { index: false, follow: false } }
-      : {}),
+      : { robots: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } }),
   };
 }
