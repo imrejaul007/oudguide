@@ -1,4 +1,4 @@
-import { articlePath, articleTitle, articleSummary, articleDirectAnswer, articleLimitations, articleReviewer, articleReviewMethod, isIndexableInLocale, listReviewedArticles, resolvedRelated } from '@/lib/articles';
+import { articleSections, articlePath, articleTitle, articleSummary, articleDirectAnswer, articleLimitations, articleReviewer, articleReviewMethod, isIndexableInLocale, listReviewedArticles, resolvedRelated } from '@/lib/articles';
 import { isPublishedPath } from '@/lib/route-resolver';
 import { SITE_URL } from '@/lib/metadata';
 
@@ -25,6 +25,12 @@ export function GET(request: Request) {
     reviewer: articleReviewer(a, locale),
     reviewMethod: articleReviewMethod(a, locale),
     reviewedOn: a.reviewedOn,
+    sections: articleSections(a, locale).map(s => ({
+      heading: locale === 'ar' ? s.headingAr : s.heading,
+      body: locale === 'ar' ? s.bodyAr : s.body,
+      list: locale === 'ar' ? s.listAr : s.list,
+    })),
+    faq: locale === 'ar' ? a.faqAr : a.faq,
     sourceIds: a.sourceIds,
     related: resolvedRelated(a, locale).filter(r => isPublishedPath(r.href)).map(r => ({ id: r.slug, url: SITE_URL + r.href })),
   })).filter(r => tokens.every(t => (r.title + ' ' + r.summary + ' ' + r.answer).toLowerCase().includes(t)));
