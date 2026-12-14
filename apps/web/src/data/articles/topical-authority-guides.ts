@@ -5,128 +5,28 @@ export const topicalAuthorityArticles: Article[] = [
   simpleGuide({
     slug: 'production/copper-vs-stainless-steel-distillation',
     parent: 'production',
-    title: 'Copper Degs vs Stainless Steel Distillation: Chemical Impact on Oud Oil and Longevity',
-    titleAr: 'قدور النحاس في مقابل الستانلس ستيل: أثر معدن التقطير على كيمياء دهن العود وثباته',
-    summary:
-      'The comprehensive technical guide comparing copper and stainless steel distillation stills for Dehn Al Oud: catalytic sulfur stripping, heavy sesquiterpene extraction, top-note ester preservation, and commercial aging kinetics.',
-    summaryAr:
-      'الدليل التقني الشامل للمقارنة بين قدور النحاس والستانلس ستيل في تقطير دهن العود: التفاعل التحفيزي لتنقية الكبريت، واستخلاص مركبات السيسكويتربين الثقيلة، وحفظ الإسترات العطرية، وحركية التعتيق التجاري.',
-    directAnswer:
-      'The choice of still metallurgy—traditional hammered copper (degs) versus modern pharmaceutical-grade stainless steel (316L)—exerts a profound, measurable chemical influence upon the volatile profile, olfactory progression, and long-term shelf stability of hydro-distilled Dehn Al Oud. Copper functions as an active chemical catalyst during extraction: its reactive inner walls bind to and precipitate foul-smelling, volatile organic sulfur compounds (such as hydrogen sulfide and mercaptans) that are naturally generated during the anaerobic water fermentation of agarwood mash. This catalytic stripping yields an oil characterized by a rounder, warmer, and sweeter profile with an opulent balsamic drydown, explaining why traditional Assamese distillers in Hojai remain fiercely loyal to copper metallurgy. Conversely, inert stainless steel neither strips nor reacts with volatile compounds. Stainless distillation preserves delicate, heat-sensitive monoterpenes and floral aldehydes with crystalline clarity, producing oils that are exceptionally clean, transparent, and vibrant in their top notes—the preferred commercial standard in modern Thai and Cambodian boutique distilleries. While copper-distilled oils require several months of maturation to shed residual heavier notes and achieve harmony, stainless-distilled oils are market-ready much faster but often lack the deep, animalic, and leathery anchoring weight demanded by classical Gulf connoisseurs.',
-    directAnswerAr:
-      'يؤثر المعدن المستخدم في صناعة قدور التقطير—سواء كان النحاس التراثي المطروق أو الفولاذ المقاوم للصدأ (الستانلس ستيل الطبي من درجة 316 الطبية)—تأثيراً كيميائياً وحسياً بالغ العمق على تركيبة دهن العود وتدرجه وثباته عبر السنين. ويعمل النحاس كعامل حفاز كيميائي نشط أثناء الغليان: إذ ترتبط جدرانه الداخلية بمركبات الكبريت العضوية الطيارة المتكونة أثناء نقع الخشب في الماء وترسبها خارج الزيت. وتؤدي هذه التنقية التحفيزية إلى إنتاج دهن أكثر دفئاً واستدارة وحلاوة مع قاعدة بلسمية عميقة، وهو ما يفسر تمسك مقطري أسام التراثيين في هوجاي بالنحاس منذ قرون. وعلى النقيض من ذلك، يتميز الستانلس ستيل بخموله الكيميائي التام، فلا يتفاعل مع الأبخرة الصاعدة ولا يسلب منها شيئاً. ويحافظ التقطير بالستانلس ستيل على النوتات الزهرية الحساسة للحرارة والألدهيدات الخفيفة بصفاء بلوري مذهل، منتجاً زيوتاً نقية ومشرقة في افتتاحيتها، وهو النمط السائد في المقطرات الحديثة بتايلاند وكمبوديا. ومع أن الزيوت النحاسية تحتاج لعدة أشهر من التعتيق للتخلص من آثار المعادن والوصول للانسجام الكامل، إلا أنها تمنح ثباتاً وثقلاً جلدياً لا تبلغه قدور الستانلس ستيل.',
+    title: 'Copper vs Stainless Steel Oud Distillation: Equipment, Evidence and Quality',
+    titleAr: 'تقطير العود بالنحاس والفولاذ المقاوم للصدأ',
+    summary: 'Compare still materials without confusing equipment choice with demonstrated oil quality.',
+    summaryAr: 'مقارنة مواد أجهزة التقطير دون اعتبارها دليلاً على جودة الزيت.',
+    directAnswer: 'Copper and stainless steel are different engineering materials, but still material alone does not establish oud oil purity, aroma, longevity or quality. A meaningful comparison requires matched feedstock, documented operating conditions and analysis of the resulting oils.',
+    directAnswerAr: 'لا تكفي مادة جهاز التقطير وحدها لإثبات نقاء دهن العود أو جودته أو ثباته. تتطلب المقارنة عينات متكافئة وظروف تشغيل موثقة وتحليل الزيوت الناتجة.',
     sections: [
-      {
-        heading: 'Catalytic chemistry: copper sulfur stripping during hydro-distillation',
-        headingAr: 'الكيمياء التحفيزية: تنقية النحاس لمركبات الكبريت أثناء التقطير',
-        body: [
-          'In traditional Indian hydro-distillation, wood mash undergoes prolonged anaerobic soaking in water for seven to twenty-one days. This microbial maceration process generates significant concentrations of volatile thiol and mercaptan compounds, which possess pungent, eggy, and cabbage-like aromas.',
-          'When boiling vapors contact the interior surface of a copper deg, copper ions react directly with these volatile sulfur molecules, forming solid copper sulfide precipitates that cling to the still wall rather than condensing into the receiver flask. This chemical scrubbing cleanses the oil of harsh organic stench.',
-          'Stainless steel, by contrast, is completely non-reactive. When fermented wood is distilled in stainless equipment without catalytic copper packing, volatile thiols travel straight through the condenser and dissolve into the oil, requiring intense aerated sun-basking (tashmees) for months to drive off the foul top notes.',
-        ],
-        bodyAr: [
-          'في التقطير المائي التقليدي في الهند، يخضع فتات الخشب لعملية نقع وتخمير مائي لاهوائي تمتد من سبعة أيام إلى واحد وعشرين يوماً. وتنتج هذه العملية تركيزات واضحة من مركبات الثيول والكبريت العضوية ذات الروائح النفاذة المنفرة.',
-          'وعندما تلامس أبخرة الغليان جدران قدر النحاس الداخلية، تتفاعل أيونات النحاس مباشرة مع جزيئات الكبريت الطيارة، مكونة كبريتيد النحاس الصلب الذي يلتصق بالجدار ولا يمر مع قطرات الزيت المتكثفة. وتعمل هذه العملية كتنقية كيميائية طبيعية تخلص الدهن من الروائح الحادة.',
-          'أما الستانلس ستيل فيتميز بخموله الكيميائي الكامل. فعند تقطير الخشب المخمر في قدور الستانلس دون وجود ألواح نحاسية، تعبر مركبات الكبريت مباشرة إلى المكثف وتذوب في الزيت، مما يتطلب تعريض الدهن للشمس والهواء لعدة أشهر للتخلص من تلك الروائح.',
-        ],
-      },
-      {
-        heading: 'Thermal conductivity and scorching risks across both metals',
-        headingAr: 'الموصلية الحرارية ومخاطر الاحتراق الموضعي بين المعدنين',
-        body: [
-          'Beyond surface chemistry, the physical thermodynamic properties of copper and stainless steel create markedly different boiling environments inside the extraction chamber.',
-          'Copper possesses extraordinary thermal conductivity (approximately 385 W/m·K), distributing heat with rapid, uniform efficiency across the entire bottom and curved flanks of the still. This uniform heat envelope prevents localized hot spots, allowing distillers to simmer wood mash gently for two weeks without burning the sludge at the base.',
-          'Stainless steel features vastly lower thermal conductivity (approximately 15 to 16 W/m·K). When heated with direct wood fire or high-output gas burners, intense thermal hot spots form at the base. Unless the still utilizes a jacketed pressurized steam boiler or continuous mechanical agitation, wood fibers resting against the base will scorch, contaminating the batch with a bitter, acrid burnt odor.',
-        ],
-        bodyAr: [
-          'إلى جانب التفاعلات السطحية، تفرض الخصائص الفيزيائية والحرارية للنحاس والستانلس ستيل بيئة غليان متباينة تماماً داخل حجرة التقطير.',
-          'فالنحاس يتمتع بموصلية حرارية فائقة تفوق المعادن الأخرى، مما يوزع الحرارة بسرعة وانتظام متكامل عبر قاع القدر وجوانبه المنحنية. ويمنع هذا الغلاف الحراري المتوازن حدوث نقاط حرارية شديدة السخونة، مما يتيح غليان الخشب بهدوء لأسبوعين دون احتراق الرواسب في القاع.',
-          'وعلى النقيض من ذلك، يمتلك الستانلس ستيل موصلية حرارية منخفضة جداً. وعند تسخينه بنار الحطب المباشرة، تتشكل بؤر حرارية حارقة في القاع تؤدي إلى تفحم ألياف الخشب الملامسة للقاع وتلويث الشحنة برائحة الشياط والحريق، ما لم يُستخدم قدر مزدوج الجدران يعمل بالبخار أو التقليب المستمر.',
-        ],
-      },
-      {
-        heading: 'Sensory profiles: comparing classical Hindi and modern boutique oils',
-        headingAr: 'المقارنة الحسية: الدهن الهندي الكلاسيكي مقابل الزيوت العصرية',
-        body: [
-          'The sensory divergence between copper and stainless distillation explains the deep division between traditional Khaleeji collectors and contemporary niche perfume houses:',
-          'Copper Stills (Classical Profile): Delivers a profound, layered, and multi-dimensional aroma. The opening is dense, warm, and balsamic with leathery undertones. The heart is dominated by heavy oxygenated sesquiterpenoids, creating an earthy, grounding aura that melds seamlessly with skin warmth and endures for over twenty-four hours.',
-          'Stainless Steel Stills (Boutique Profile): Delivers extraordinary transparency and top-note brilliance. The opening is bright, floral, tea-like, and sweet, perfectly capturing the delicate botanical personality of fresh Aquilaria crassna or Gyrinops trees with zero animalic barnyard interference, making it the preferred choice for European fine fragrance formulations.',
-        ],
-        bodyAr: [
-          'يوضح الفارق الحسي بين تقطير النحاس والستانلس ستيل سبب انقسام أذواق محبي العود بين الهواة التقليديين في الخليج وبين دور العطور العالمية الحديثة:',
-          'قدور النحاس (النمط الكلاسيكي الأصيل): تمنح عبقاً عميقاً متعدد الطبقات. وتفتتح الرائحة بنفحات بلسمية دافئة ونغمات جلدية فاخرة، مع سيطرة واضحة لمركبات السيسكويتربين الثقيلة التي تمنح الدهن ثباتاً استثنائياً يدوم لأكثر من أربع وعشرين ساعة على الجلد بتناغم مذهل.',
-          'قدور الستانلس ستيل (النمط العصري المشرق): تمنح نقاءً بلورياً وإشراقاً باهراً في النغمات العليا. وتفتتح الرائحة بنفحات زهرية سكرية عذبة تشبه أوراق الشاي الفاخر والفاكهة الناضجة دون أي أثر للروائح الحيوانية أو الترابية، مما يجعلها الخيار المفضل لبيوت العطور الباريسية الفاخرة.',
-        ],
-      },
-      {
-        heading: 'Commercial economics: hybrid still engineering in modern distilleries',
-        headingAr: 'الحلول الهندسية الحديثة: القدور الهجينة في المصانع المعاصرة',
-        body: [
-          'Recognizing the unique advantages and drawbacks of both metals, forward-thinking commercial distilleries across Thailand, Cambodia, and Assam now utilize engineered hybrid still configurations.',
-          'These modern hybrid plants construct the main boiler vessel out of food-grade 316L stainless steel for hygienic cleanliness, structural durability, and corrosion resistance, while outfitting the swan neck (gooseneck), distillation column, and condenser coils with pure electrolytic copper.',
-          'This engineering synthesis achieves the best of both worlds: the inert stainless chamber preserves delicate floral top notes without metallic contamination or heavy oxidation, while the copper condensing path scrubs out unwanted sulfur volatiles, yielding crystal-pure oils of unmatched clarity and commercial elegance.',
-        ],
-        bodyAr: [
-          'إدراكاً للمزايا الفريدة والعيوب الخاصة بكل معدن، تعتمد المقطرات الحديثة المتطورة في تايلاند وكمبوديا وأسام اليوم على تصميم أنظمة تقطير هجينة تجمع بين المعدنين.',
-          'وتُصنع حجرة الغليان الرئيسية في هذه المصانع من الستانلس ستيل الصحي المقاوم للتآكل وسهل التنظيف، بينما يُصنع عنق القدر وأنابيب التكثيف وملفات التبريد من النحاس الإلكتروليتي عالي النقاوة.',
-          'ويحقق هذا التصميم الذكي المعادلة الكاملة: فحجرة الستانلس ستيل تحفظ النوتات الزهرية الرقيقة دون أي شوائب أو أكسدة معدنية، بينما يتولى مسار التبريد النحاسي تنقية الأبخرة من مركبات الكبريت غير المرغوبة، لينتج دهناً ناصع النقاء يجمع بين إشراق الافتتاحية وثبات القاعدة.',
-        ],
-      },
-    ],
-    faq: [
-      {
-        question: 'Why do traditional Indian distillers prefer copper stills over stainless steel?',
-        answer:
-          'Copper acts as an active chemical catalyst that binds to and removes foul-smelling organic sulfur compounds generated during water fermentation, creating a sweeter and rounder oil profile.',
-      },
-      {
-        question: 'Does stainless steel distillation make lower quality oud oil?',
-        answer:
-          'No. Stainless steel preserves delicate, heat-sensitive floral and fruity top notes with crystalline clarity, producing exceptionally clean and elegant oils preferred in modern perfumery.',
-      },
-      {
-        question: 'What is a hybrid distillation still?',
-        answer:
-          'A hybrid still combines a stainless steel boiling chamber for hygiene and durability with copper distillation columns and condensers to scrub out sulfur volatiles.',
-      },
-    ],
-    faqAr: [
-      {
-        question: 'لماذا يفضل المقطرون التقليديون في الهند قدور النحاس على الستانلس ستيل؟',
-        answer:
-          'لأن النحاس يعمل كعامل حفاز طبيعي يمتص ويرسب مركبات الكبريت الكريهة الناتجة عن نقع وتخمير الخشب، مما يمنح الدهن رائحة سكرية بلسمية مستديرة.',
-      },
-      {
-        question: 'هل ينتج التقطير بالستانلس ستيل دهن عود أقل جودة؟',
-        answer:
-          'كلا على الإطلاق. بل يحفظ الستانلس ستيل النوتات الزهرية والفاكهية الحساسة بصفاء بلوري نقي، وينتج زيوتاً عصرية راقية تحظى بطلب واسع في صناعة العطور العالمية.',
-      },
-      {
-        question: 'ما هو قدر التقطير الهجين؟',
-        answer:
-          'هو نظام يجمع بين خزان غليان مصنوع من الستانلس ستيل لنظافته وسهولة صيانته، مع أنابيب ومكثفات نحاسية لتنقية الأبخرة الصاعدة من مركبات الكبريت.',
-      },
+      { heading: 'Separate equipment from extraction method', body: ['Hydrodistillation describes a process in which the botanical material contacts boiling water. Steam distillation describes a different arrangement for bringing steam into contact with the material. Neither term identifies the metal used in the boiler or condenser. A quotation describing a copper oil therefore leaves important production details unanswered.', 'Ask which surfaces contact the liquid and vapor, whether the vessel is lined, how the condenser is constructed and how heating is controlled. A copper boiler with a different condenser is not equivalent to an entirely copper vapor path. Record these details before comparing samples.'] },
+      { heading: 'What metallurgy can and cannot predict', body: ['Copper generally conducts heat more readily than stainless steel. Actual temperature distribution, however, depends on vessel geometry, wall thickness, heating arrangement, mixing and operating conditions. A material property is not a measurement of the temperature experienced by wood inside a particular still.', 'Surface interactions may influence some compounds, but the cited general agarwood literature does not establish a controlled copper-versus-steel comparison that proves universal sulfur removal, floral preservation or a predictable maturation period. Those propositions should be treated as research questions, not purchasing guarantees.'] },
+      { heading: 'Design a useful comparison', body: ['Divide a documented, reasonably homogeneous feedstock into comparable portions. Record species identification where available, moisture, particle size, storage, pretreatment, water ratio, heating conditions and collection intervals. Use replicated runs where feasible. Measure oil yield against a clearly specified feedstock mass and record losses and deviations.', 'Compare chemical profiles using a suitable analytical method and report the laboratory method, sample identifiers and limitations. A chromatogram alone does not establish botanical origin or absolute purity. If the research question concerns metal contamination, commission an appropriate elemental analysis rather than assuming a volatile-compound analysis answers it.'] },
+      { heading: 'Evaluate sensory differences independently', body: ['Use coded samples in comparable containers, with consistent evaluation amounts and observation intervals. Ask assessors to record descriptive observations before revealing the equipment used. Distinguish aroma intensity from preference and persistence. Record disagreements rather than averaging them into a claim of universal superiority.', 'A buyer may prefer one sample without knowing whether the difference came from the still, the wood, the soaking process or storage. A matched experiment is needed to isolate the equipment effect. Skin evaluation should only be considered when the material and intended use have been assessed for suitability.'] },
+      { heading: 'Procurement and maintenance questions', body: ['Request batch identification, production dates, extraction method, equipment description and storage history. Ask how the producer cleans the still, checks corrosion and prevents carryover between batches. Obtain a representative sample before approving a bulk order and agree how the delivered lot will be compared with it.', 'Do not pay a premium solely because a listing says traditional copper, pharmaceutical steel or hybrid equipment. These labels describe claimed equipment characteristics, not independent certification of the finished oil. Evaluate the actual batch and the reliability of its supporting records.'] },
+      { heading: 'How to interpret a hybrid still', body: ['A hybrid installation uses more than one material in its construction. The term does not specify which surfaces contact the product, how long vapor remains in contact with them or whether any particular chemical change occurs. Ask for the configuration and operating records rather than inferring a sensory outcome from the label.', 'For researchers, publishing negative or inconclusive findings is valuable: it prevents a plausible mechanism from becoming an unsupported commercial rule. For buyers, a reproducible sample comparison is more useful than a universal ranking of still materials.'] },
     ],
     sourceIds: ['AGARWOOD_REVIEW_2014', 'ITTO_AGARWOOD_REVIEW', 'TRAFFIC_AGARWOOD_TRADE_2000'],
-    limitations:
-      'This technical guide details metallurgical properties, catalysis principles, and sensory outcomes in agarwood hydro-distillation. Yields and chemical compositions depend upon tree resin density and wood soaking duration.',
-    limitationsAr:
-      'يوضح هذا الدليل الخصائص المعدنية ومبادئ التحفيز الكيميائي والنتائج الحسية في تقطير خشب العود. وتتفاوت معدلات الاستخلاص ونسب المركبات باختلاف نضج الراتنج وفترة النقع.',
-    nextSteps: [
-      'Choose copper-distilled oils for traditional leathery, animalic, and long-lasting majlis applications.',
-      'Select stainless-distilled oils for clean, floral, and modern niche perfume compounding.',
-      'Allow freshly distilled copper oils to rest in dark glass bottles for three to six months to achieve full aromatic maturation.',
-    ],
-    nextStepsAr: [
-      'اختر الزيوت النحاسية للاستخدامات التراثية والمجالس التي تتطلب ثباتاً جلدياً وبلسمياً عميقاً.',
-      'اختر زيوت الستانلس ستيل للتركيبات العطرية العصرية النقية التي تبرز فيها النوتات الزهرية والفاكهية.',
-      'اترك دهن العود المقطر حديثاً بالنحاس ليعتق في قوارير زجاجية معتمة لثلاثة أشهر للوصول إلى ذروة نقائه.',
-    ],
+    limitations: 'The references provide general agarwood and trade context, not a controlled comparison of still metallurgy. No original experiment, laboratory result, regional preference survey or guaranteed longevity is reported here.',
+    limitationsAr: 'لا يعرض هذا الدليل تجربة مخبرية مقارنة أو ضماناً لثبات الزيت.',
+    nextSteps: ['Request batch and equipment records.', 'Compare coded samples under consistent conditions.', 'Commission matched analytical testing if equipment effects matter.'],
+    nextStepsAr: ['اطلب سجلات الدفعة والجهاز.', 'قارن العينات في ظروف متكافئة.'],
     related: [
-      { slug: 'origins/hojai-assam-distillation-hub', label: 'Hojai distillation hub and copper still clusters' },
-      { slug: 'fragrance/the-art-of-the-mukhallat', label: 'The art of the royal mukhallat formulation' },
-      { slug: 'buying/evaluating-agarwood-samples', label: 'Evaluating agarwood oil samples before purchase' },
-      { slug: 'production/oud-extraction-methods', label: 'Traditional hydro-distillation extraction methods' },
+      { slug: 'production/oud-extraction-methods', label: 'Oud extraction methods' },
+      { slug: 'buying/evaluating-agarwood-samples', label: 'Evaluating agarwood samples' },
     ],
   }),
 
