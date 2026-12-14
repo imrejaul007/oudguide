@@ -127,8 +127,72 @@ export const searchCopy: Record<
   },
 };
 
+
+// Country intent editorial copy: preserves existing Arabic review state and source-review dates.
+const countryIntentUpdates20261214: Record<string, [string, string, string]> = {
+  "buying/in/united-states": [
+    "Buying pure oud oil and agarwood chips in the USA",
+    "Compare natural oud oil samples, incense wood and wholesale offers in USD, including delivery and import questions.",
+    "Start by deciding whether you want distilled agarwood oil, a wearable oud perfume oil or wood chips for incense. Request a small lot-coded sample and compare US-held stock with a quote from an overseas supplier in USD delivered to your ZIP code. For raw wood, confirm species, origin, entry requirements and who handles import before dispatch."
+  ],
+  "buying/in/united-kingdom": [
+    "Where to buy pure oud oil and agarwood in the UK",
+    "Compare UK oud samples, bakhoor and wholesale agarwood offers in pounds, with dispatch and import checks.",
+    "For an oud oil sample or agarwood chips in the UK, ask whether stock is already in Britain or dispatched overseas. Compare the delivered price in GBP for the same net quantity, check whether an oil is undiluted or a finished attar, and ask where returns go. For a business order, distinguish Great Britain and Northern Ireland when checking applicable requirements."
+  ],
+  "buying/in/canada": [
+    "Buying natural oud oil and agarwood in Canada",
+    "Compare Canadian oud oil samples and incense wood by lot, CAD price, postal code and dispatch origin.",
+    "Ask for a CAD quote delivered to your Canadian postal code, with freight and any excluded charges listed. An alcohol-free oud perfume is not necessarily pure distilled agarwood oil. Request the sample's lot code and check separately how raw chips would be described and cleared on the proposed route."
+  ],
+  "buying/in/australia": [
+    "Buying oud oil and agarwood chips in Australia",
+    "Check Australian oud samples, prices in AUD and the proposed import pathway for wood before ordering.",
+    "For agarwood chips shipped to Australia, identify the botanical species, treatment, packaging and exact form before checking the applicable biosecurity and wildlife-trade requirements. Do not assume that a finished fragrance follows the same pathway as loose wood. Ask for an AUD delivered quote and a traceable sample before accepting a wholesale offer."
+  ],
+  "buying/in/germany": [
+    "Buying oud oil and Adlerholz incense in Germany",
+    "Compare Oudöl, Adlerholz and incense samples, wholesale quantities and delivered euro prices.",
+    "When a German listing says Oudöl or Adlerholzöl, check whether it describes a distillate, a blended perfume oil or a fragrance for burning. Adlerholz and Räucherwerk can refer to different physical products. Ask for the net amount, origin, lot reference and gross or net EUR price; compare only equivalent products and confirm shipping charges."
+  ],
+  "buying/in/france": [
+    "Buying pure oud oil and bois d’agar in France",
+    "Compare huile de oud pure, agarwood samples and perfume accords in euros before a wholesale order.",
+    "A listing for huile de oud pure is a different purchase from an accord oud, parfum or scented incense. Ask whether the material is a distillate, what origin and lot the seller declares, and what a small sample costs delivered in France. A Grasse reference or French dispatch address alone does not establish where the agarwood grew or was distilled."
+  ],
+  "buying/in/india": [
+    "Buying Assam agarwood, oud oil and attar in India",
+    "Compare agarwood chips, Hindi oud and attar samples in INR, with harvest and distillation evidence.",
+    "For an Assam agarwood or agar oil order, request separate INR quotations for chips, distilled oil and compounded attar. Identify harvest district, processor and lot, rather than treating an Assam or Hojai address as proof of origin. Compare net grams or declared volume and retain a labeled sample before a bulk purchase."
+  ],
+  "buying/in/malaysia": [
+    "Buying minyak gaharu and agarwood chips in Malaysia",
+    "Understand Malaysian gaharu oil and kayu gaharu offers, sample grades, MYR prices and supplier evidence.",
+    "When asking for minyak gaharu asli or kayu gaharu, identify whether the product is distilled oil, resinous wood or a blended fragrance. Request the harvest state, sorting or distillation location, lot code and net amount. Compare sample and repeat-order prices in MYR; verify export requirements separately if the shipment will leave Malaysia."
+  ],
+  "buying/in/indonesia": [
+    "Buying minyak gaharu and agarwood from Indonesia",
+    "Compare Indonesian oud oil, kayu gaharu, island origins and sample-to-bulk traceability.",
+    "When enquiring about minyak gaharu asli or kayu gaharu, ask which island and district the seller's origin claim refers to, and where sorting or distillation occurred. If the seller combines lots from Kalimantan and other islands, request a separately coded sample and IDR quote for each. Verify the proposed export route before payment."
+  ],
+  "buying/in/japan": [
+    "Buying jinkō, kyara and agarwood incense in Japan",
+    "Understand 沈香, 伽羅 and 香木, compare sample weights and distinguish incense wood from oud perfume.",
+    "If looking for Japanese incense wood (香木), distinguish jinkō (沈香) from a seller's kyara (伽羅) classification and from finished incense sticks. Ask how the particular piece was classified, its weight, origin evidence and price in yen. For imported wood, confirm the proposed entry requirements; for perfume, check the separate product and labeling requirements."
+  ],
+  "buying/in/saudi-arabia": [
+    "Buying natural dehn al oud wholesale in Saudi Arabia",
+    "Compare Hindi oud, pure oil, oud wood and wholesale prices per tola in SAR for Riyadh or Jeddah delivery.",
+    "For دهن عود طبيعي or دهن عود جملة, specify whether you want undiluted oil, scented attar or burning wood. Ask how many net grams the seller calls a tola and request separate SAR quotations for a sample and the bulk tier. Compare the same grade and lot, including delivery and any excluded charges, before selecting a supplier."
+  ]
+};
+for (const [slug, copy] of Object.entries(countryIntentUpdates20261214)) {
+  searchCopy[slug] = { ...searchCopy[slug], en: copy };
+}
+
 // This records an edit to the opening answer, separate from source review.
 export function answerUpdated(slug: string, locale = 'en') {
+  if (locale === 'en' && Object.hasOwn(countryIntentUpdates20261214, slug)) return '2026-12-14';
   // Existing locale-specific overrides (including Thailand) take precedence.
   if (destinationAnswers[slug] && !searchCopy[slug]?.en && (locale === 'en' || searchCopy[slug]?.ar)) return '2026-12-06';
   return Object.hasOwn(searchCopy, slug) ? '2026-12-05' : undefined;
