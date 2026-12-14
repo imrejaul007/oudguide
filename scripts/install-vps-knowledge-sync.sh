@@ -1,26 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 test "$(id -u)" = 0
-test -f /opt/oudguide-db/.env
-test -d /opt/oudguide-source/.git
-install -d -m 700 /opt/oudguide-db/sync
-cat > /opt/oudguide-db/sync/run.sh <<'EOF'
-#!/usr/bin/env bash
-set -euo pipefail
 cd /opt/oudguide-source
-git pull --ff-only origin main
-docker run --rm --network host \
-  --env-file /opt/oudguide-db/.env \
-  -v /opt/oudguide-source/scripts:/source:ro \
-  -v oudguide_sync_node:/work \
-  -w /work node:22-bookworm-slim sh -ec '
-    if [ ! -d node_modules/pg ]; then npm install --no-audit --no-fund --no-save pg@8; fi
-    cp /source/sync-knowledge-snapshot.mjs /work/sync.mjs
-    export DATABASE_URL="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@127.0.0.1:5432/${POSTGRES_DB}"
-    node /work/sync.mjs
-  '
-EOF
-chmod 700 /opt/oudguide-db/sync/run.sh
+test -d .git
+test -f /opt/oudguide-db/.env
+docker run --rm -v oudguide_sync_node:/work -w /work node:24-bookworm-slim sh -ec '
+  mkdir -p src
+  npm install --ignore-scripts --no-audit --no-fund --no-save pg@8.23.1
+'
+install -d -m 700 /opt/oudguide-db/sync
+install -m 700 scripts/vps-knowledge-sync.sh /opt/oudguide-db/sync/run.sh
+install -m 600 scripts/vps-knowledge-import.sql /opt/oudguide-db/sync/import.sql
 cat > /etc/systemd/system/oudguide-knowledge-sync.service <<'EOF'
 [Unit]
 Description=Oud Guide published knowledge synchronization
@@ -41,6 +31,6 @@ OnUnitInactiveSec=5min
 WantedBy=timers.target
 EOF
 systemctl daemon-reload
-systemctl enable --now oudguide-knowledge-sync.timer
 systemctl start oudguide-knowledge-sync.service
-systemctl list-timers oudguide-knowledge-sync.timer
+systemctl enable --now oudguide-knowledge-sync.timer
+systemctl --no-pager list-timers oudguide-knowledge-sync.timer
