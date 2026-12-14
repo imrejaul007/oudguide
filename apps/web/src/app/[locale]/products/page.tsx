@@ -1,3 +1,4 @@
+import { ProductTypeCatalogue } from '@/components/product-type-catalogue';
 import Link from 'next/link';
 import { Package, ArrowRight } from 'lucide-react';
 import { notFound } from 'next/navigation';
@@ -189,6 +190,8 @@ export default async function ProductsIndexPage({
             </div>
           </section>
         )}
+
+        <ProductTypeCatalogue locale={locale} />
 
         {/* LIMITATIONS */}
         <section
