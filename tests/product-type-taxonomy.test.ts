@@ -17,3 +17,13 @@ test('independent taxonomy has unique stable IDs and bilingual labels', () => {
   }
   assert.ok(!/aromasouq|aroma souq/i.test(JSON.stringify(productTypeGroups)));
 });
+
+import { findProductTypes, productTaxonomyResponse } from '../apps/web/src/lib/product-type-search.ts';
+test('taxonomy search supports Arabic, English, group filtering and an empty result', () => {
+  assert.equal(productTaxonomyResponse().count, productTypeCount);
+  assert.ok(findProductTypes('Boya').flatMap(g => g.types).some(t => t.id === 'boya-oil-fat-oud'));
+  assert.ok(findProductTypes('البويا').length > 0);
+  assert.deepEqual(findProductTypes('no-such-material-987654'), []);
+  assert.equal(productTaxonomyResponse('', 'equipment').count, 26);
+  assert.equal(productTaxonomyResponse('', 'invalid').count, 0);
+});

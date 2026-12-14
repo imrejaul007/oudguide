@@ -218,6 +218,15 @@ export const pendingArabicReviewSlugs = new Set([
   'buying/in/tunisia',
 ]);
 
+const independentUseNotes: Record<string, string> = {
+  "fragrance/al-mutalib-oils-dubai-brand-profile": "Before treating a fragrance concentrate in a supplier catalogue as a finished personal fragrance, establish its intended application. IFRA explains that conformity documentation for a fragrance mixture concerns a specified use and does not replace finished-product safety assessment.",
+  "fragrance/al-mutalib-deira-perfume-souq-buying-guide": "At a souq visit, separate sensory evaluation from the decision to use a concentrate in a consumer product. Request the mixture supplier’s use-specific conformity documentation where relevant; IFRA does not issue this certificate itself.",
+  "fragrance/al-mutalib-direct-storefront-product-catalog": "When filtering a catalogue by application, treat category labels as navigation, not conformity evidence. For a fragrance mixture, request documentation for the actual intended end use; IFRA explains why this does not replace the finished-product safety review.",
+  "fragrance/al-mutalib-fragrance-oil-discovery-set": "Selecting a discovery set is a sensory screening step. Before using a selected concentrate in a consumer formulation, check the intended use against supplier conformity documentation and independently assess the finished product.",
+  "fragrance/al-mutalib-fragrance-oil-pack-price-guide": "A pack-size comparison cannot determine the permitted amount in a finished formulation. IFRA explains that relevant quantitative restrictions apply to the finished consumer product; compare like-for-like materials only after reviewing their intended-use documentation.",
+  "fragrance/al-mutalib-wholesale-fragrance-oil-procurement": "A procurement specification should distinguish fragrance mixtures from raw materials. IFRA explains that the mixture supplier prepares conformity documentation for the stated use; raw-material suppliers generally communicate applicable standards information in another form."
+};
+
 export const articles: Article[] = [
   ...sectionIndexArticles,
   ...gradeLadderArticles,
@@ -262,6 +271,19 @@ export const articles: Article[] = [
   ...usingFragranceArticles,
   ...fragranceSourcingArticles,
 ].map(withRequiredSections).map((article) => {
+  const note = independentUseNotes[article.slug];
+  if (note) article = {
+    ...article,
+    sourceIds: [...new Set([...article.sourceIds, 'IFRA_APPLYING'])],
+    sections: [...article.sections, { heading: 'Application evidence before purchase', body: [note], englishOnly: true }],
+  };
+  // Untranslated sections remain available in English; never present them as Arabic.
+  if (article.titleAr && article.sections.some(section => !section.englishOnly && (!section.headingAr?.trim() || !section.bodyAr?.length))) {
+    pendingArabicReviewSlugs.add(article.slug);
+    article = { ...article, sections: article.sections.map(section => !section.headingAr?.trim() || !section.bodyAr?.length ? { ...section, englishOnly: true } : section) };
+  } 
+  return article;
+}).map((article) => {
   if (article.slug === 'fragrance/al-mutalib-oils-catalog-guide') {
     const additions = [...alMutalibPhaseOneGuides, ...alMutalibPhaseOneAssortmentGuides, ...alMutalibExpansionGuides, ...alMutalibPhaseThreeGuides, ...alMutalibPhaseFourGuides, ...phaseTwoRegionalGuides, ...phaseTwoIslandGuides, ...phaseTwoAttarGuides, ...phaseThreeMaterialGuides, ...phaseThreeBotanicalPackagingGuides];
     return { ...article, related: [...article.related, ...additions.filter((entry) => !article.related.some((related) => related.slug === entry.slug)).map((entry) => ({ slug: entry.slug, label: entry.title }))] };

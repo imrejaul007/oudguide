@@ -177,8 +177,8 @@ const countryIntentUpdates20261214: Record<string, [string, string, string]> = {
   ],
   "buying/in/japan": [
     "Buying jinkō, kyara and agarwood incense in Japan",
-    "Understand 沈香, 伽羅 and 香木, compare sample weights and distinguish incense wood from oud perfume.",
-    "If looking for Japanese incense wood (香木), distinguish jinkō (沈香) from a seller's kyara (伽羅) classification and from finished incense sticks. Ask how the particular piece was classified, its weight, origin evidence and price in yen. For imported wood, confirm the proposed entry requirements; for perfume, check the separate product and labeling requirements."
+    "Understand jinkō, kyara and kōboku, compare sample weights and distinguish incense wood from oud perfume.",
+    "If looking for Japanese incense wood (kōboku), distinguish jinkō from a seller's kyara classification and from finished incense sticks. Ask how the particular piece was classified, its weight, origin evidence and price in yen. For imported wood, confirm the proposed entry requirements; for perfume, check the separate product and labeling requirements."
   ],
   "buying/in/saudi-arabia": [
     "Buying natural dehn al oud wholesale in Saudi Arabia",
@@ -194,6 +194,6 @@ for (const [slug, copy] of Object.entries(countryIntentUpdates20261214)) {
 export function answerUpdated(slug: string, locale = 'en') {
   if (locale === 'en' && Object.hasOwn(countryIntentUpdates20261214, slug)) return '2026-12-14';
   // Existing locale-specific overrides (including Thailand) take precedence.
-  if (destinationAnswers[slug] && !searchCopy[slug]?.en && (locale === 'en' || searchCopy[slug]?.ar)) return '2026-12-06';
-  return Object.hasOwn(searchCopy, slug) ? '2026-12-05' : undefined;
+  if (destinationAnswers[slug] && (locale === 'en' || (searchCopy[slug]?.ar && slug !== 'buying/in/thailand'))) return '2026-12-06';
+  return searchCopy[slug]?.[locale] ? '2026-12-05' : undefined;
 }

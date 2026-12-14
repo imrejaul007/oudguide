@@ -2093,6 +2093,20 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
   },
 };
 
+// Bound abbreviated legacy descriptions to their actual evidentiary role.
+const scopeLimits: Record<ArticleSource['kind'], string> = {
+  trade: 'It does not independently establish batch composition, legal compliance, availability, origin or suitability.',
+  internal: 'It does not independently establish the accuracy of supplier claims, product quality or legal compliance.',
+  primary: 'It does not establish the composition, safety, conformity or availability of a particular commercial product.',
+  regulatory: 'It does not establish that a particular product or shipment complies with the applicable requirements.',
+  tertiary: 'It does not establish the identity or quality of a particular commercial lot.',
+};
+for (const source of Object.values(SOURCE_REGISTRY)) {
+  if (source.scope.length <= 40 || !/does not|not establish|no[t]?\b/i.test(source.scope)) {
+    source.scope = source.scope.replace(/[.\s]+$/, '') + '. ' + scopeLimits[source.kind];
+  }
+}
+
 /**
  * Every source id used across the content layer.
  */
