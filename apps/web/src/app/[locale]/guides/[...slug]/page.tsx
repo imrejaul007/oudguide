@@ -383,6 +383,14 @@ function ReviewedArticle({
         </section>
       )}
 
+      {article.sourceIds.some(id => id.startsWith('AROMA_SOUQ') || id.startsWith('AL_MUTALIB')) && (
+        <aside className="card-frame" style={{ padding: 16, marginBottom: 24 }}>
+          {isAr
+            ? 'لدليل العود علاقة تجارية مع المطالب. توضح أمثلة أروما سوق ما يُعرض للبيع فقط، ولا تثبت منشأ الدفعة أو جودتها. '
+            : 'OudGuide has a commercial relationship with Al Mutalib. Aroma Souq catalogue examples show what is offered for sale. They do not establish a lot’s origin or quality. '}
+          <Link href={`/${locale}/about/ownership`}>{isAr ? 'تفاصيل العلاقة' : 'Read the disclosure'}</Link>
+        </aside>
+      )}
       {/* BODY */}
       {article.slug === 'buying/in/united-arab-emirates' && (
         <section className="card-frame" style={{ padding: 'clamp(16px, 4vw, 24px)', marginBottom: 28 }}>

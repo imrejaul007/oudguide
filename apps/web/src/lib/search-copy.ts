@@ -1,3 +1,4 @@
+import { regionalChecks } from '../data/articles/regional-buying-checks.ts';
 import { destinationAnswers } from '../data/articles/destination-answers.ts';
 // Search excerpts and opening answers share the wording used in the visible guide.
 export const searchCopy: Record<
@@ -192,6 +193,7 @@ for (const [slug, copy] of Object.entries(countryIntentUpdates20261214)) {
 
 // This records an edit to the opening answer, separate from source review.
 export function answerUpdated(slug: string, locale = 'en') {
+  if (/^origins\/[^/]+\/[^/]+$/.test(slug) && Object.hasOwn(regionalChecks, slug.split('/')[2])) return '2026-12-15';
   if (locale === 'en' && Object.hasOwn(countryIntentUpdates20261214, slug)) return '2026-12-14';
   // Existing locale-specific overrides (including Thailand) take precedence.
   if (destinationAnswers[slug] && (locale === 'en' || (searchCopy[slug]?.ar && slug !== 'buying/in/thailand'))) return '2026-12-06';

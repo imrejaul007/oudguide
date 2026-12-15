@@ -342,6 +342,9 @@ export function resolvedRelated(article: Article, locale: string): Array<{
   const links = new Map(originalLinks.map((link) => [link.slug, link]));
   for (const link of editionLinks) links.set(link.slug, link);
   for (const rel of links.values()) {
+    // Country guides link to relevant services and the disclosed catalogue, without a rotating house promotion.
+    if (article.slug.startsWith('buying/in/') && rel.slug.startsWith('fragrance/') &&
+        (rel.slug.endsWith('-catalog-guide') || rel.slug.endsWith('seven-fragrance-oil-houses'))) continue;
     const target = getArticle(rel.slug);
     if (!target) continue;
     if (!isIndexableInLocale(target, locale)) continue;

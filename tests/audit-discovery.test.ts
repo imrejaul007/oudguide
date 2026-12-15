@@ -9,3 +9,12 @@ test('Published Arabic articles never suggest a pending translation', () => {
     }
   }
 });
+
+import { originRegionArticles } from '../apps/web/src/data/articles/origin-regions.ts';
+test('Regional buying examples stay distinct in both languages', () => {
+  for (const key of ['directAnswer', 'directAnswerAr'] as const) {
+    const answers = originRegionArticles.map(a=>a[key]);
+    assert.equal(new Set(answers).size,40);
+    assert.ok(answers.every(answer=>answer && answer.length > 80 && !answer.includes('undefined')));
+  }
+});

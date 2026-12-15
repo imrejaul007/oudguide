@@ -1,3 +1,4 @@
+import { regionalChecks } from './regional-buying-checks.ts';
 import type { Article } from './types.ts';
 
 /**
@@ -235,6 +236,8 @@ export interface OriginRegionSpec {
 }
 
 export function originRegion(spec: OriginRegionSpec): Article {
+  const [check, checkAr] = regionalChecks[spec.slug.split('/').pop()!];
+  // Range records are not traceability documents. Keep geography and lot evidence separate.
   return {
     slug: spec.slug,
     kind: 'origin',
@@ -243,56 +246,30 @@ export function originRegion(spec: OriginRegionSpec): Article {
     titleAr: `${spec.nameAr}: مادة العود وسياق التجارة`,
     h1: `${spec.name}: oud material and trade context`,
     h1Ar: `${spec.nameAr}: مادة العود وسياق التجارة`,
-    summary: `The documented oud position of ${spec.name}, in ${spec.country}: the place itself, the species recorded there, the trade and control position, and what a buyer should ask.`,
-    summaryAr: `الموضع الموثَّق للعود في ${spec.nameAr}، في ${spec.countryAr}: المكان نفسه، والأنواع المسجَّلة فيه، وموقع التجارة والضوابط، وما ينبغي أن يسأله المشتري.`,
-    directAnswer: `${spec.name} is a ${spec.placeKind} in ${spec.country}. ${spec.role} ${spec.evidence} The claim that a material is from ${spec.name} is therefore a claim about origin and treatment that has to be supported by the growing area, the species, and the record attached to the batch — not by the name on the listing.`,
-    directAnswerAr: `${spec.nameAr} ${spec.placeKindAr} في ${spec.countryAr}. ${spec.roleAr} ${spec.evidenceAr} فادعاء أن مادة من ${spec.nameAr} ادعاءٌ بالمنشأ والمعالجة لا بد من أن تسنده المنطقة النامية والنوع والسجل المرفق بالدفعة، لا أن يَسنده اسم في الإعلان.`,
+    summary: `Oud from ${spec.name}, ${spec.country}. ${check.split(/(?<=[.?]) /)[0]}`,
+    summaryAr: `عود ${spec.nameAr} في ${spec.countryAr}. ${checkAr.split(/(?<=[.؟]) /)[0]}`,
+    directAnswer: `${spec.name} is a ${spec.placeKind} in ${spec.country}. ${check}`,
+    directAnswerAr: `${spec.nameAr} ${spec.placeKindAr} في ${spec.countryAr}. ${checkAr}`,
     sections: [
       {
-        heading: 'The place and its place in the country',
-        headingAr: 'المكان وموضعه في البلد',
-        body: [
-          `${spec.name} is a ${spec.placeKind} in ${spec.country}. That is the whole of the administrative identity, and it matters more than it sounds: a place name on a listing may be a province, a district, a trading centre, a growing area, or a historic name for a region that does not correspond to any present-day administrative unit. Where a historic or natural region overlaps an administrative place, the two are used here as the sources use them, and the page does not assert a boundary that the sources do not give.`,
-        ],
-        bodyAr: [
-          `${spec.nameAr} ${spec.placeKindAr} في ${spec.countryAr}. وهذه هي الهوية الإدارية كلها، وهي أهم مما يبدو: فاسم المكان في الإعلان قد يكون ولاية أو مقاطعة أو مركزاً تجارياً أو منطقة نامية أو اسماً تاريخياً لإقليم لا يطابق أي وحدة إدارية حالية. وح حيث يتداخل الإقليم التاريخي أو الطبيعي مع مكان إداري، تُستعمل هنا كما تستعملها المصادر، ولا تفرض الصفحة حداً لا تعطيه المصادر.`,
-        ],
-      },
-      {
-        heading: 'The documented oud role',
-        headingAr: 'الدور الموثَّق للعود',
-        body: [spec.role],
-        bodyAr: [spec.roleAr],
+        heading: `What the record covers in ${spec.name}`,
+        headingAr: `نطاق الأدلة في ${spec.nameAr}`,
+        body: [`The ITTO review gives context for ${spec.country}. Country totals cannot show how much wood was harvested in ${spec.name}. The places beside the species below indicate the scope of the botanical records.`],
+        bodyAr: [`تتناول مراجعة المنظمة الدولية للأخشاب المدارية بيانات ${spec.countryAr}. لا تحدّد الأرقام الوطنية كمية الخشب المحصود في ${spec.nameAr}. تبيّن الأماكن بجوار أسماء الأنواع نطاق السجلات النباتية.`],
         list: spec.species,
         listAr: spec.speciesAr,
       },
       {
-        heading: 'What the evidence actually says',
-        headingAr: 'ما تقوله الأدلة فعلاً',
-        body: [spec.evidence],
-        bodyAr: [spec.evidenceAr],
-      },
-      {
-        heading: 'The vocabulary used for material from here',
-        headingAr: 'المفردات المستعملة لمادة من هنا',
+        heading: `Interpreting a ${spec.name} offer`,
+        headingAr: `قراءة عرض من ${spec.nameAr}`,
         body: [spec.terminology],
         bodyAr: [spec.terminologyAr],
       },
       {
-        heading: 'Businesses recorded in and around this region',
-        headingAr: 'الشركات المسجَّلة في هذا الإقليم وحوله',
-        body: [spec.businesses],
-        bodyAr: [spec.businessesAr],
-      },
-      {
-        heading: 'Questions specific to this region',
-        headingAr: 'أسئلة خاصة بهذا الإقليم',
-        body: [
-          'These are the questions that are particular to this place, because this place has a particular record. Each one is answerable from documentation, and the answers are what separate a lot with a provenance from a lot with a label.',
-        ],
-        bodyAr: [
-          'هذه الأسئلة خاصة بهذا المكان، لأن لهذا المكان سجلاً خاصاً به. وكل واحد منها قابل للإجابة من الوثائق، وهي الإجابات التي تفصل اللوط ذا المنشأ عن اللوط ذا التسمية.',
-        ],
+        heading: `Questions for a seller in ${spec.country}`,
+        headingAr: `أسئلة للبائع في ${spec.countryAr}`,
+        body: [`Use the answers to compare the sample with the order described as coming from ${spec.name}. A supplier address on its own establishes only where the seller is based.`],
+        bodyAr: [`قارن العينة بالطلب المنسوب إلى ${spec.nameAr} بناءً على الإجابات. يدل عنوان البائع وحده على مقر عمله فقط.`],
         list: spec.questions,
         listAr: spec.questionsAr,
       },
