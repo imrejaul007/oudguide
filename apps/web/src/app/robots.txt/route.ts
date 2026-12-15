@@ -13,6 +13,10 @@ export function GET() {
     'Disallow: /*/b2b/supplier$',
     'Disallow: /*/b2b/supplier/',
     'Content-Signal: search=yes, ai-train=no',
+    '',
+    'User-agent: GPTBot',
+    'Disallow: /',
+    '',
     `Sitemap: ${SITE_URL}/sitemap.xml`,
     '',
   ].join('\n');

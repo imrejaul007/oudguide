@@ -61,7 +61,7 @@ export function Footer({ locale }: { locale: string }) {
           <div className="footer-brand-block">
             <div className="footer-brand-row">
               <div className="brand-mark">
-                <img src="/logo.png" alt="OudGuide" />
+                <img width={128} height={128} src="/logo.png" alt="OudGuide" />
               </div>
               <div>
                 <span className="brand-name">OudGuide</span>

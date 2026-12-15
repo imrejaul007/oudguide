@@ -338,7 +338,7 @@ export default async function CountryDetailPage({
                 >
                   <div>
                     <div className="data-card-cover" style={{ height: 95 }}>
-                      <img src={producerCovers[b.slug] || '/images/hero-oud-chip.svg'} alt={b.name} />
+                      <img width={800} height={600} src={producerCovers[b.slug] || '/images/hero-oud-chip.svg'} alt={b.name} />
                       <div className="data-card-cover-overlay" />
                     </div>
                     <div className="row-between" style={{ marginBottom: 8, gap: 8 }}>

@@ -32,6 +32,7 @@ export function buyerMeta(key: Key) {
     const { locale } = await params;
     const i = locale === 'ar' ? 1 : 0;
     return buildMetadata({
+      noindex: key === 'collection',
       locale,
       path: '/' + locale + '/' + key,
       title: pages[key][i],

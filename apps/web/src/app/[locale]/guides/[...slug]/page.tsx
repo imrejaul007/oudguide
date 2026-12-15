@@ -1,3 +1,4 @@
+import { EditorialFigure } from '@/components/editorial-figure';
 import { destinationLinks } from '@/lib/destination-links';
 import { MaterialComparison } from '@/components/material-comparison';
 import { AnswerContext } from '@/components/answer-context';
@@ -392,6 +393,7 @@ function ReviewedArticle({
         </aside>
       )}
       {/* BODY */}
+      <EditorialFigure slug={article.slug} ar={isAr} />
       {article.slug === 'buying/in/united-arab-emirates' && (
         <section className="card-frame" style={{ padding: 'clamp(16px, 4vw, 24px)', marginBottom: 28 }}>
           <h2>{isAr ? 'طلب مركّز عطري بحجم 100 مل داخل الإمارات' : 'Ordering 100 ml of fragrance concentrate in the UAE'}</h2>
@@ -460,7 +462,7 @@ function ReviewedArticle({
             {section.image && (
               <figure style={{ margin: '28px 0', border: '1px solid var(--line)', borderRadius: 8, overflow: 'hidden', background: 'var(--bg)' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <img width={800} height={500} loading="lazy"
                   src={section.image.src}
                   alt={isAr && section.image.altAr ? section.image.altAr : section.image.alt}
                   style={{ width: '100%', height: 'auto', display: 'block' }}
@@ -1063,4 +1065,11 @@ function ArticleJsonLd({
       dangerouslySetInnerHTML={{ __html: script }}
     />
   );
+}
+
+
+// Public read-only articles. Render on first request and refresh hourly.
+export const revalidate = 3600;
+export function generateStaticParams() {
+  return [];
 }

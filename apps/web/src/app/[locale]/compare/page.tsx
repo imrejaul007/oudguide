@@ -29,12 +29,15 @@ export default async function Compare({
     );
   const term =
     typeof q.search === 'string' ? q.search.trim().slice(0, 100) : '';
-  const options = guides.filter((a) =>
+  const matches = guides.filter((a) =>
     [articleTitle(a, locale), a.slug, articleSummary(a, locale)]
       .join(' ')
       .toLowerCase()
       .includes(term.toLowerCase()),
   );
+  // Keep both selections on reload. Search still covers the whole catalogue.
+  const selected = matches.filter(a => a.slug === q.left || a.slug === q.right);
+  const options = [...new Set([...selected, ...matches.slice(0, 40)])];
   const keep = (keys: string[]) =>
     keys.map((k) =>
       typeof q[k] === 'string' ? (
@@ -157,7 +160,11 @@ export default async function Compare({
           <button>{t('Filter guides', 'تصفية الأدلة')}</button>
         </form>
         <p>
-          {options.length} {t('matching guides', 'دليل مطابق')}
+          {matches.length} {t('matching guides', 'دليل مطابق')}
+          {matches.length > options.length && t(
+            ` · Showing ${options.length}. Narrow the search to see other results.`,
+            ` · يظهر ${options.length} دليلاً. حدّد بحثك لعرض نتائج أخرى.`,
+          )}
         </p>
         {options.length > 0 && (
           <form action="#guides">

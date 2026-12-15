@@ -170,7 +170,9 @@ export async function middleware(request: NextRequest) {
 
   // Remember the visitor's locale so the admin login can bounce them back.
   const response = NextResponse.next();
-  if (request.cookies.get('og_locale')?.value !== segments[0]) {
+  // Article URLs already encode their language. Keep read-only article responses cookie-free.
+  const editorial = ['guides', 'glossary', 'products'].includes(segments[1]) && segments.length > 2;
+  if (!editorial && request.cookies.get('og_locale')?.value !== segments[0]) {
     response.cookies.set('og_locale', segments[0], {
       path: '/',
       maxAge: 60 * 60 * 24 * 365,

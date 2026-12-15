@@ -275,3 +275,10 @@ export default async function GlossaryTermPage({
     </article>
   );
 }
+
+
+// Public read-only articles. Render on first request and refresh hourly.
+export const revalidate = 3600;
+export function generateStaticParams() {
+  return [];
+}

@@ -1,3 +1,4 @@
+import { editorialImage } from './editorial-image.ts';
 import { answerUpdated } from './search-copy.ts';
 import type { Article } from '../data/articles/types.ts';
 import { resolveSources } from '../data/articles/sources.ts';
@@ -158,6 +159,7 @@ function articleSchema(
   const sources = resolveSources(article.sourceIds);
   const language = options.locale ?? localeOf(options.path);
   const title = articleTitle(article, language);
+  const illustration = editorialImage(article.slug, language === 'ar');
 
   /**
    * The headline is the title, trimmed at a word boundary.
@@ -185,6 +187,7 @@ function articleSchema(
     '@id': siteUrl + options.path + '#article',
     url: siteUrl + options.path,
     abstract: articleDirectAnswer(article, language),
+    ...(illustration ? { image: [siteUrl + illustration.src] } : {}),
     ...(answerUpdated(article.slug, language) ? { dateModified: answerUpdated(article.slug, language) } : {}),
     author,
     publisher: {

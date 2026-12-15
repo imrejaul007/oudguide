@@ -89,7 +89,7 @@ export function ShortlistPanel({
           <article key={p.id} className="data-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
               <div className="data-card-cover" style={{ height: 110 }}>
-                <img
+                <img width={800} height={600}
                   src={producerCovers[p.slug] || '/images/hero-oud-chip.svg'}
                   alt={p.name}
                 />

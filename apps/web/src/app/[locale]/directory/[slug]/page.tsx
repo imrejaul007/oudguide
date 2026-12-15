@@ -244,7 +244,7 @@ export default async function BusinessProfilePage({
         {/* MAJLIS HERO COVER */}
         <div className="card" style={{ padding: 0, overflow: 'hidden', marginBottom: 32 }}>
           <div className="profile-hero-cover" style={{ position: 'relative', background: 'var(--green-900)' }}>
-            <img src={coverImage} alt={biz.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85 }} />
+            <img width={800} height={600} src={coverImage} alt={biz.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85 }} />
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,61,49,0.20) 0%, rgba(10,61,49,0.88) 100%)' }} />
 
             <div className="cluster" style={{ position: 'relative', zIndex: 1, justifyContent: 'space-between', marginBottom: 20 }}>

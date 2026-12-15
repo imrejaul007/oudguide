@@ -138,7 +138,7 @@ export function MarketplaceExplorer({
           {marketplaceProducts.map((p) => (
             <div key={p.slug} className="b2b-catalog-card">
               <div className="b2b-catalog-cover">
-                <img src={p.cover} alt="" loading="lazy" />
+                <img width={800} height={600} src={p.cover} alt="" loading="lazy" />
                 <div className="b2b-catalog-cover-overlay" />
 
               </div>
@@ -180,7 +180,7 @@ export function MarketplaceExplorer({
           {producers.map((b) => (
             <div key={b.id} className="b2b-catalog-card">
               <div className="b2b-catalog-cover">
-                <img src="/images/hero-attar-still.svg" alt="" loading="lazy" />
+                <img width={800} height={600} src="/images/hero-attar-still.svg" alt="" loading="lazy" />
                 <div className="b2b-catalog-cover-overlay" />
                 <span className="badge badge-glass" style={{ position: 'absolute', top: 12, insetInlineEnd: 12 }}>
                   <MapPin size={11} />

@@ -1,3 +1,4 @@
+import { EditorialFigure } from '@/components/editorial-figure';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -132,6 +133,7 @@ export default async function ProductFamilyPage({
         <h1 style={{ marginBottom: 16, maxWidth: '100%' }}>{articleTitle(article, locale)}</h1>
         <p className="lede">{articleDirectAnswer(article, locale)}</p>
       </header>
+      <EditorialFigure slug={article.slug} ar={isAr} />
 
       {(slug === 'perfume-oils' || slug === 'sample-sets') && (
         <FragranceOilBuying locale={locale} samples={slug === 'sample-sets'} />
@@ -300,4 +302,11 @@ export default async function ProductFamilyPage({
       )}
     </article>
   );
+}
+
+
+// Public read-only articles. Render on first request and refresh hourly.
+export const revalidate = 3600;
+export function generateStaticParams() {
+  return [];
 }

@@ -143,7 +143,7 @@ export function Header({ locale, arabicGuides }: HeaderProps) {
         <div className="container site-header-row">
           <Link href={`/${locale}`} className="brand" aria-label="OudGuide home">
             <div className="brand-mark">
-              <img
+              <img width={128} height={128}
                 src="/logo.png"
                 alt="OudGuide"
                 onError={(e) => { e.currentTarget.style.display = 'none'; }}
@@ -239,7 +239,7 @@ export function Header({ locale, arabicGuides }: HeaderProps) {
                   <div className="mobile-drawer-head">
                     <div className="brand" style={{ gap: 10 }}>
                       <div className="brand-mark" style={{ width: 32, height: 32 }}>
-                        <img
+                        <img width={128} height={128}
                           src="/logo.png"
                           alt="OudGuide"
                           onError={(e) => { e.currentTarget.style.display = 'none'; }}

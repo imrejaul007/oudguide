@@ -164,7 +164,7 @@ export default async function ProductsIndexPage({
                 >
                   <div>
                     <div className="product-card-cover">
-                      <img src={getFamilyCover(family.slug)} alt={family.label} />
+                      <img width={800} height={600} src={getFamilyCover(family.slug)} alt={family.label} />
                       <div className="product-card-cover-overlay" />
                     </div>
                     <div className="cluster" style={{ gap: 8, marginBottom: 10 }}>

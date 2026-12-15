@@ -136,6 +136,46 @@ try {
   const paths = urls.map((url) => new URL(url).pathname);
   assert.ok(paths.length > 600, 'Expected the complete published bilingual article sitemap');
   assert.equal(paths.length, new Set(paths).size, 'Duplicate sitemap destinations');
+  // Public discovery regressions. No buyer details, database connection or submission needed.
+  for (const locale of ['en','ar']) {
+    const homepage = await (await get('/' + locale)).text();
+    for (const route of ['contact','for-businesses/perfume-manufacturing']) {
+      assert.ok(homepage.includes('href="/' + locale + '/' + route + '"'), 'Missing navigation to ' + route);
+    }
+    for (const route of ['collection', 'partners/opportunities']) {
+      assert.ok(!paths.includes('/' + locale + '/' + route));
+      const body = await (await get('/' + locale + '/' + route)).text();
+      assert.match(body, /name="robots"[^>]*noindex/);
+    }
+    assert.ok(paths.includes('/' + locale + '/directory/al-mutalib-perfumes/verification'));
+  }
+  const cleanText = s => s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  const directory = cleanText(await (await get('/en/directory')).text());
+  for (const slug of ['assam-artisan-distillers', 'siam-trat-agarwood-co']) {
+    assert.ok(!directory.includes('quote?supplier=' + slug));
+    const example = cleanText(await (await get('/en/directory/' + slug)).text());
+    assert.match(example, /Illustrative record/);
+    assert.ok(!example.includes('quote?supplier=' + slug));
+  }
+  for (const param of ['q','search']) {
+    const results = await (await get('/en/directory?' + param + '=Hojai')).text();
+    assert.match(results, /noindex, follow/);
+    assert.ok(cleanText(results).includes('Hojai Artisan Alembics'));
+    assert.ok(!cleanText(results).includes('/en/directory/najd-oud-heritage'));
+    assert.ok(!results.includes('"@type":"ItemList"'));
+  }
+  const pending = cleanText(await (await get('/en/guides/buying/in/croatia')).text());
+  if (!paths.includes('/ar/guides/buying/in/croatia')) {
+    assert.ok(!pending.includes('href="/ar/guides/buying/in/croatia"'));
+    assert.ok(pending.includes('href="/ar/guides"'));
+  }
+  for (const key of ['oud-chip','oud-wood','dehn-al-oud','private-label','attar-still']) {
+    const preview = await get('/previews/' + key + '.png');
+    assert.match(preview.headers.get('content-type') || '', /image\/png/);
+    const bytes = Buffer.from(await preview.arrayBuffer());
+    assert.equal(bytes.readUInt32BE(16),1200);
+    assert.equal(bytes.readUInt32BE(20),630);
+  }
   let crawled = 0;
   if (process.argv.includes('--crawl')) {
     // The server must keep running while the independent rendered checks execute.

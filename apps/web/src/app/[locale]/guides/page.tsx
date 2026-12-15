@@ -87,9 +87,6 @@ export default async function Guides(props: Props) {
   const list = groups.map((g) => ({
     label: g.label,
     href: g.hub?.href ?? path + '#topic-' + g.id,
-    children: g.items
-      .filter((r) => r !== g.hub)
-      .map((r) => ({ label: r.title, href: r.href })),
   }));
   return (
     <div className={'container ' + styles.library}>

@@ -1,3 +1,4 @@
+import { editorialImage } from './editorial-image.ts';
 import type { Metadata } from 'next';
 
 import { ARABIC_HUMAN_REVIEW_COMPLETE } from './articles.ts';
@@ -40,6 +41,8 @@ export function buildMetadata({
 }: PageMetaInput): Metadata {
   const localeNotIndexable = locale === 'ar' && !ARABIC_HUMAN_REVIEW_COMPLETE;
   const cleanPath = path.replace(/\/$/, '');
+  const art = editorialImage(cleanPath.replace(/^\/(en|ar)\/(guides\/)?/, ''), locale === 'ar');
+  const preview = SITE_URL + (art?.preview ?? '/og-image.png');
   const canonical = `${SITE_URL}${cleanPath}`;
   const indexable = !noindex && !localeNotIndexable;
 
@@ -70,10 +73,10 @@ export function buildMetadata({
       locale: locale === 'ar' ? 'ar_AE' : 'en_US',
       images: [
         {
-          url: `${SITE_URL}/og-image.png`,
+          url: preview,
           width: 1200,
           height: 630,
-          alt: 'OudGuide — Worldwide Oud & Fragrance Knowledge Portal',
+          alt: art?.alt ?? title,
         },
       ],
     },
@@ -81,7 +84,7 @@ export function buildMetadata({
       card: 'summary_large_image',
       title,
       description,
-      images: [`${SITE_URL}/og-image.png`],
+      images: [preview],
     },
     ...(!indexable
       ? { robots: { index: false, follow: false } }

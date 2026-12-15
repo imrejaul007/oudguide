@@ -27,6 +27,7 @@ export async function generateMetadata({
   const isAr = locale === 'ar';
 
   return buildMetadata({
+    noindex: true,
     path: `/${locale}/partners/opportunities`,
     title: isAr ? 'بوابة الشركاء — موجزات توريد مشفّرة' : 'Partner Workspace — Redacted Supply Briefs',
     description: isAr
