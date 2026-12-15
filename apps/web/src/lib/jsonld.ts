@@ -619,7 +619,7 @@ export function organizationSchema(siteUrl: string): Record<string, unknown> {
     name: 'OudGuide',
     url: siteUrl,
     logo: `${siteUrl}/icon.png`,
-    description: 'The independent reference for natural agarwood, Dehn Al Oud and heritage attars.',
+    description: 'A guide to natural agarwood, Dehn Al Oud and heritage attars with supplier records and a wholesale request service.',
     ...(SAME_AS.length > 0 ? { sameAs: SAME_AS } : {}),
   };
 }

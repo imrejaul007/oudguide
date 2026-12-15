@@ -4395,7 +4395,7 @@ a.btn-crimson {
   gap: 12px;
   margin-bottom: 8px;
 }
-.surveillance-card-head h4 {
+.surveillance-card-head :is(h3, h4) {
   margin: 0;
   font-size: 0.98rem;
   font-weight: 600;

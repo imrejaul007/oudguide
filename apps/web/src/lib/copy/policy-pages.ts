@@ -94,8 +94,8 @@ const about: PolicyPage = {
     ar: 'ما هذا الموقع، ومن يديره، وما لا يدّعيه.',
   },
   description: {
-    en: 'What OudGuide is: an independent reference on natural agarwood, a register of documented suppliers, and a neutral wholesale request service. What it does not claim.',
-    ar: 'ما هو دليل العود: مرجع مستقل في العود الطبيعي، وسجل للموردين الموثقين، وخدمة حيادية لطلبات التوريد بالجملة. وما لا يدّعيه.',
+    en: 'Learn how OudGuide publishes agarwood guides, presents supplier declarations and handles wholesale requests. Read about our commercial relationships.',
+    ar: 'تعرّف على طريقة نشر أدلة العود وعرض إفادات الموردين ومراجعة طلبات الجملة، واطّلع على علاقاتنا التجارية.',
   },
   sections: [
     {

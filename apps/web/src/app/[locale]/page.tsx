@@ -60,11 +60,11 @@ export async function generateMetadata({
   return buildMetadata({
     path: `/${locale}`,
     title: isAr
-      ? 'دليل العود — المرجع المستقل للعود الطبيعي وتوريد العطور بالجملة'
+      ? 'دليل العود — العود الطبيعي وتوريد العطور بالجملة'
       : 'OudGuide — The natural oud & wholesale fragrance reference',
     description: isAr
-      ? 'المرجع المستقل للعود الطبيعي ودهن العود والعطور الشرقية، مع دليل موردين، موسوعة معارف، وخريطة أقاليم — وخدمة ربط تجارية محايدة.'
-      : 'The independent reference for natural agarwood and heritage attars: a supplier directory, an encyclopedia, and a neutral matching service.',
+      ? 'تعرّف على مصادر العود الطبيعي ودهن العود والعطور الشرقية، وقارن بيانات الموردين واطلب عرض سعر للجملة.'
+      : 'Explore natural agarwood, oud oil and attars. Compare supplier records, check evidence of origin and request wholesale quotes.',
     locale,
     alternateLocalePath: `/${locale === 'ar' ? 'en' : 'ar'}`,
   });
@@ -564,71 +564,53 @@ export default async function HomePage({
               <div>
                 <span className="badge badge-terracotta" style={{ marginBottom: 12 }}>
                   <AlertTriangle size={11} />
-                  {isAr ? 'مرصد الرقابة وفحص الجودة' : 'Market Surveillance & Lab Standards'}
+                  {isAr ? 'مراجعة العروض' : 'Checking a supplier offer'}
                 </span>
                 <h2 className="h2" style={{ margin: '0 0 8px' }}>
-                  {isAr ? 'الكشف المخبري عن أشكال الغش الأربعة' : 'Laboratory Detection of Market Adulteration'}
+                  {isAr ? 'أربعة أسئلة قبل شراء العود بالجملة' : 'Four questions before buying oud in bulk'}
                 </h2>
                 <p className="lede" style={{ margin: 0, maxWidth: '64ch' }}>
                   {isAr
-                    ? 'التعطير الاصطناعي، الحقن الكيميائي، وتزوير درجات الغطاس تستدعي تدقيقاً مخبرياً صارماً قبل أي صفقة جملة.'
-                    : 'Synthetic reconstitution, chemical fortification and inflated sinking grades demand strict laboratory protocols before wholesale commitment.'}
+                    ? 'اربط كل ادعاء برقم الدفعة المعروضة، واطلب من المورد توضيح أي اختلاف بين العينة والوثائق.'
+                    : 'Check each claim against the offered lot number. Ask the supplier to explain differences between the sample and the paperwork.'}
                 </p>
               </div>
-              <Link href={`/${locale}/guides`} className="btn btn-outline btn-sm">
-                <span>{isAr ? 'دليل الأصالة الكامل' : 'Full Authenticity Guide'}</span>
+              <Link href={`/${locale}/guides/trade/agarwood-documentation`} className="btn btn-outline btn-sm">
+                <span>{isAr ? 'دليل وثائق العود' : 'Agarwood documentation guide'}</span>
                 <ArrowRight size={13} className="icon-dir-flip" />
               </Link>
             </div>
-
             <div className="surveillance-grid">
-              <div className="surveillance-card">
-                <div className="surveillance-card-head">
-                  <h4>{isAr ? 'خشب الغطاس المحقون' : 'Injected Sinking Timber'}</h4>
-                  <span className="surveillance-method-badge">X-Ray & Flotation</span>
+              {[
+                {
+                  label: isAr ? 'الخشب' : 'Wood',
+                  title: isAr ? 'كيف حُددت درجة الغطاس؟' : 'How was the sinking grade assigned?',
+                  text: isAr ? 'اطلب وصف طريقة الفحص وعدد القطع المختبرة وكيفية اختيارها من الدفعة.' : 'Ask how the seller tested the pieces, how many were checked and how they were selected from the lot.',
+                },
+                {
+                  label: isAr ? 'الدهن' : 'Oil',
+                  title: isAr ? 'ما مكونات العينة؟' : 'What is in the sample?',
+                  text: isAr ? 'اطلب بياناً بالمكونات المضافة. إذا قُدّم تحليل مخبري فطابق رقم العينة والتاريخ وراجع نطاق التحليل.' : 'Ask for a declaration of additives. If a lab report is supplied, match the sample code and date and check what the lab tested.',
+                },
+                {
+                  label: isAr ? 'المنشأ' : 'Origin',
+                  title: isAr ? 'أين نمت الأشجار؟' : 'Where did the trees grow?',
+                  text: isAr ? 'اطلب سجل المصدر وتاريخ الجمع، وافصل موقع نمو الأشجار عن عنوان التقطير أو التصدير.' : 'Request a source record and harvest date. Record the growing area separately from the distillery and export address.',
+                },
+                {
+                  label: isAr ? 'الشحن' : 'Shipment',
+                  title: isAr ? 'ماذا تغطي الوثيقة؟' : 'What does the document cover?',
+                  text: isAr ? 'طابق نوع المادة والكمية والوجهة مع عرض السعر. تحقّق من أي تصريح لدى الجهة المصدرة.' : 'Compare the material, quantity and destination with the quote. Check any permit with its issuing authority.',
+                },
+              ].map(({ label, title, text }) => (
+                <div key={label} className="surveillance-card">
+                  <div className="surveillance-card-head">
+                    <h3 className="h4">{title}</h3>
+                    <span className="surveillance-method-badge">{label}</span>
+                  </div>
+                  <p>{text}</p>
                 </div>
-                <p>
-                  {isAr
-                    ? 'حقن الرصاص المصهور أو الشمع لتقليد كثافة الغاطس. يُكشف بالأشعة السينية وفحص رماد الاحتراق.'
-                    : 'Low-grade wild timber injected with molten lead or dental wax to mimic sinker density. Detected via X-ray radiography and burn-ash analysis.'}
-                </p>
-              </div>
-
-              <div className="surveillance-card">
-                <div className="surveillance-card-head">
-                  <h4>{isAr ? 'التخفيف الكيميائي والمذيبات' : 'Solvent Dilution & Fortification'}</h4>
-                  <span className="surveillance-method-badge">GC-MS Chromatography</span>
-                </div>
-                <p>
-                  {isAr
-                    ? 'تخفيف الزيوت بالمذيبات عديمة الرائحة أو إضافة مركبات صناعية لزيادة الثبات. يُكشف بالكروماتوغرافيا الغازية.'
-                    : 'Oud oils diluted with odorless solvents or fortified with chemical aromachemicals to fake longevity. Detected via GC-MS chromatography.'}
-                </p>
-              </div>
-
-              <div className="surveillance-card">
-                <div className="surveillance-card-head">
-                  <h4>{isAr ? 'تزوير المنشأ والنوع النباتي' : 'Botanical & Terroir Substitution'}</h4>
-                  <span className="surveillance-method-badge">Botanical Tracing</span>
-                </div>
-                <p>
-                  {isAr
-                    ? 'بيع الخشب المستزرع كعود أسام بري عتيق بفارق سعر هائل. يُكشف بالفحص المجهري لسجلات المنشأ.'
-                    : 'Plantation-grown wood sold as vintage wild Assam at up to 10x the price. Detected via documented facility logs and anatomical inspection.'}
-                </p>
-              </div>
-
-              <div className="surveillance-card">
-                <div className="surveillance-card-head">
-                  <h4>{isAr ? 'تزوير تصاريح سايتس CITES' : 'Fabricated CITES Quotas'}</h4>
-                  <span className="surveillance-method-badge">National Registry</span>
-                </div>
-                <p>
-                  {isAr
-                    ? 'تصاريح تصدير وهمية تؤدي إلى مصادرة الشحنات في الجمارك. تُكشف بالمطابقة مع السجلات الرسمية.'
-                    : 'Uncertified parcels seized by customs for counterfeit permits or unrecorded quotas. Verified against national forestry authority databases.'}
-                </p>
-              </div>
+              ))}
             </div>
           </div>
         </div>
@@ -697,24 +679,24 @@ export default async function HomePage({
           <div className="section-head section-head-center">
             <span className="eyebrow eyebrow-no-rule">
               <ShieldCheck size={13} />
-              {isAr ? 'بروتوكول الربط المحايد' : 'The Neutral Matching Protocol'}
+              {isAr ? 'طلبات عروض الأسعار' : 'Wholesale requests'}
             </span>
             <h2 className="h2">
-              {isAr ? 'كيف تعمل خدمة الربط التجارية المحايدة' : 'How the neutral matching service works'}
+              {isAr ? 'كيف نوصلك بالموردين' : 'How we match you with suppliers'}
             </h2>
             <p className="lede">
               {isAr
-                ? 'صُممت لحماية خصوصية مشترٍ البيانات مع ضمان محاسبة مورد موثقة.'
-                : 'Engineered to protect buyer data privacy while holding suppliers to documented accountability.'}
+                ? 'نراجع متطلباتك قبل أن تختار الموردين الذين تسمح لهم باستلام بيانات التواصل.'
+                : 'We review your requirements. You choose which suppliers may receive your contact details.'}
             </p>
           </div>
 
           <div className="grid-4">
             {[
-              { n: '01', t: isAr ? 'الاستفسار الشرطية' : 'Conditional RFQ', d: isAr ? 'قدم متطلبات الصنف والكمية وجهة الوصول. لا تكشف هويتك حتى الخطوة الأخيرة.' : 'Submit your material, volume and destination requirements. Your identity stays hidden until the final step.' },
+              { n: '01', t: isAr ? 'متطلبات الطلب' : 'Your requirements', d: isAr ? 'اذكر نوع المادة والكمية ووجهة التسليم. ضع بيانات التواصل في الحقول المخصصة لها فقط.' : 'Describe the material, quantity and destination. Keep personal details in the contact fields only.' },
               { n: '02', t: isAr ? 'مراجعة الطلب' : 'Request review', d: isAr ? 'يراجع الفريق الطلب المفصّل يدوياً وقد يتواصل معك لتأكيد التفاصيل. لا يرسل هذا المسار رمز تحقق.' : 'Our team reviews detailed requests manually and may contact you to confirm details. This route sends no one-time code.' },
               { n: '03', t: isAr ? 'الموجز المحجوب' : 'Redacted brief', d: isAr ? 'يرى الموردون المؤهلون المواصفات التقنية فقط — بدون أي اسم أو بريد أو هاتف.' : 'Eligible suppliers see technical specs only — no name, email or phone.' },
-              { n: '04', t: isAr ? 'الموافقة بالاسم' : 'Named approval', d: isAr ? 'تراجع المرشحين واعتمد حتى ثلاثة موردين بالاسم قبل تسليم بياناتك لهم.' : 'Review candidates and approve up to three suppliers by name before your details are released.' },
+              { n: '04', t: isAr ? 'الموافقة بالاسم' : 'Named approval', d: isAr ? 'راجع المرشحين واعتمد حتى ثلاثة موردين بالاسم قبل تسليم بياناتك لهم.' : 'Review candidates and approve up to three suppliers by name before your details are released.' },
             ].map((s) => (
               <div className="step-tile" key={s.n}>
                 <div className="step-tile-num">

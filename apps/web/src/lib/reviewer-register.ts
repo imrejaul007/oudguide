@@ -49,7 +49,7 @@ export const REVIEWER_REGISTER: {
   },
   operator: {
     entityName: 'OudGuide',
-    note: 'Independent research platform and neutral wholesale matching register',
+    note: 'Agarwood research, supplier records and wholesale introductions',
     confirmedOn: '2026-10-29',
   },
 };

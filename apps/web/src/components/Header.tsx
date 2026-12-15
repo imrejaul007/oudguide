@@ -123,7 +123,7 @@ export function Header({ locale, arabicGuides }: HeaderProps) {
         <div className="container ribbon-inner">
           <span className="ribbon-item ribbon-item-primary">
             <Leaf size={11} style={{ color: 'var(--green-300)', flexShrink: 0 }} />
-            <span>{isAr ? 'وثائق سايتس — الملحق الثاني' : 'CITES Appendix II documented'}</span>
+            <span>{isAr ? 'دليل وثائق سايتس' : 'CITES documentation guide'}</span>
           </span>
           <span className="ribbon-sep hidden-mobile">•</span>
           <span className="ribbon-item ribbon-item-secondary hidden-mobile">

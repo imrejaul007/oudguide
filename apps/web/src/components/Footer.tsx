@@ -70,11 +70,11 @@ export function Footer({ locale }: { locale: string }) {
             </div>
             <p className="footer-lead">
               {isAr
-                ? 'المرجع العالمي المستقل لأبحاث العود الطبيعي، دهن العود، العطور الشرقية، وخدمة الربط التجاري المحايدة بين المنتجين والمشترين الدوليين.'
-                : 'The global independent reference for natural agarwood, artisanal Dehn Al Oud, heritage attars, and neutral wholesale B2B matching for commercial perfumers.'}
+                ? 'أدلة عن العود الطبيعي ودهن العود والعطور الشرقية، وسجل للموردين وخدمة لطلبات الجملة. يرتبط دليل العود بشركة المتالب للعطور في دبي.'
+                : 'Oud guides, supplier records and wholesale introductions. OudGuide is related to Al Mutalib Perfumes in Dubai.'}
             </p>
             <div className="footer-col-trust">
-              <span className="badge badge-glass"><Leaf size={11} /> CITES Appendix II documented</span>
+              <span className="badge badge-glass"><Leaf size={11} /> {isAr ? 'دليل وثائق سايتس' : 'CITES documentation guide'}</span>
               <span className="badge badge-glass"><Lock size={11} /> {isAr ? 'بيانات الاتصال محجوبة افتراضياً' : 'Contact fields withheld by default'}</span>
             </div>
           </div>
@@ -96,7 +96,7 @@ export function Footer({ locale }: { locale: string }) {
 
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} OudGuide · {isAr ? 'مرجع الأبحاث المستقل' : 'Independent Research Reference'}
+            © {new Date().getFullYear()} OudGuide · {isAr ? 'مرجع العود' : 'Agarwood reference'}
           </span>
           <div className="footer-meta">
             <Link href={`/${locale}/policies`}>{isAr ? 'الشروط والسياسات' : 'Policies'}</Link>
