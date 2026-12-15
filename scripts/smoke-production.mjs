@@ -164,6 +164,22 @@ try {
     assert.ok(!cleanText(results).includes('/en/directory/najd-oud-heritage'));
     assert.ok(!results.includes('"@type":"ItemList"'));
   }
+  for (const locale of ['en','ar']) {
+    const csv = '/inspection-' + locale + '.csv';
+    const log = await get(csv);
+    assert.match(log.headers.get('content-type') || '', /text\/csv/);
+    assert.equal((await log.text()).trim().split(',').length, 9);
+    for (const [slug, en, ar] of [
+      ['buying/in/thailand', 'Reading a Thai oud oil offer', 'قراءة عرض دهن عود تايلاندي'],
+      ['buying/in/united-arab-emirates', 'Comparing a Dubai wholesale offer', 'مقارنة عرض جملة في دبي'],
+      ['trade/agarwood-documentation', 'Before paying for a documented lot', 'قبل دفع ثمن دفعة موثّقة'],
+      ['using-oud/oud-shelf-life-and-longevity', csv, csv],
+    ]) {
+      const path = '/' + locale + '/guides/' + slug;
+      const body = cleanText(await (await get(path)).text());
+      assert.ok(body.includes(locale === 'ar' ? ar : en), 'Missing buyer checks ' + path);
+    }
+  }
   const pending = cleanText(await (await get('/en/guides/buying/in/croatia')).text());
   if (!paths.includes('/ar/guides/buying/in/croatia')) {
     assert.ok(!pending.includes('href="/ar/guides/buying/in/croatia"'));

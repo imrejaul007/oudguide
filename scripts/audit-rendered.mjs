@@ -19,6 +19,8 @@ const ids = new Map(),
   alternates = new Map(),
   redirects = [];
 const origin = new URL(urls[0]).origin;
+let images = 0, illustratedPages = 0, previewPages = 0, cacheablePages = 0;
+const draftLinks = new Map();
 function inspect(path, html) {
   ids.set(
     path,
@@ -36,6 +38,10 @@ function inspect(path, html) {
     const u = new URL(m[1].replaceAll('&amp;', '&'), origin + path);
     if (u.origin !== origin || u.pathname.startsWith('//')) continue;
     links.add(u.pathname);
+    if (u.pathname.startsWith('/ar/guides/') && !sitemapUrls.has(origin + u.pathname)
+        && sitemapUrls.has(origin + u.pathname.replace(/^\/ar\//, '/en/'))) {
+      draftLinks.set(u.pathname, path);
+    }
     if (u.hash && !u.search) anchors.set(u.pathname + u.hash, path);
   }
 }
@@ -82,6 +88,15 @@ async function worker() {
       if (/<meta name="robots" content="[^"]*noindex/i.test(html))
         errors.push('noindex');
       if ((html.match(/<h1[ >]/g) || []).length !== 1) errors.push('h1 count');
+      if ((html.match(/<main[ >]/g) || []).length !== 1) errors.push('main landmark count');
+      if (html.includes('src="/images/hero-')) illustratedPages++;
+      if (html.includes('property="og:image" content="' + origin + '/previews/')) previewPages++;
+      if (/s-maxage=[1-9]/.test(r.headers.get('cache-control') || '')) cacheablePages++;
+      for (const [tag] of html.matchAll(/<img\b[^>]*>/gi)) {
+        images++;
+        if (!/\swidth="[1-9]\d*"/.test(tag) || !/\sheight="[1-9]\d*"/.test(tag))
+          errors.push('missing intrinsic dimensions ' + tag.match(/src="([^"]*)"/)?.[1]);
+      }
       const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
       if (!title) errors.push('missing title');
       else if (titles.has(title))
@@ -100,6 +115,7 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: 4 }, worker));
+for (const [target, from] of draftLinks) issues.push({ from, unpublishedArabicGuide: target });
 const extra = [...links].filter((p) => !ids.has(p));
 async function checkLinks() {
   while (extra.length) {
@@ -150,6 +166,7 @@ console.log(
     {
       pages: urls.length,
       linkedPaths: links.size,
+      images, illustratedPages, previewPages, cacheablePages,
       fragments: anchors.size,
       redirects,
       issues,

@@ -1,3 +1,4 @@
+import { BuyerChecks } from '@/components/buyer-checks';
 import { EditorialFigure } from '@/components/editorial-figure';
 import { destinationLinks } from '@/lib/destination-links';
 import { MaterialComparison } from '@/components/material-comparison';
@@ -392,6 +393,7 @@ function ReviewedArticle({
           <Link href={`/${locale}/about/ownership`}>{isAr ? 'تفاصيل العلاقة' : 'Read the disclosure'}</Link>
         </aside>
       )}
+      <BuyerChecks slug={article.slug} ar={isAr} />
       {/* BODY */}
       <EditorialFigure slug={article.slug} ar={isAr} />
       {article.slug === 'buying/in/united-arab-emirates' && (
@@ -600,6 +602,11 @@ function ReviewedArticle({
                   </span>
                   <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--ink-muted)', lineHeight: 1.5 }}>
                     {isAr && source.scopeAr ? source.scopeAr : source.scope}
+                    {source.url.endsWith('/E-PC27-25.pdf') && (
+                      <a style={{display:'block'}} href="https://cites.org/eng/pc/27/agenda-documents" rel="noopener noreferrer" target="_blank">
+                        {isAr ? 'فهرس الاجتماع السابع والعشرين، الوثيقة ٢٥' : 'Meeting index · PC27 document 25'}
+                      </a>
+                    )}
                   </p>
                 </div>
               </div>
