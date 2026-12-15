@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 
 import { GET } from '../apps/web/src/app/llms.txt/route.ts';
 import {
+  isIndexableInLocale,
   listReviewedArticles,
   articlePath,
 } from '../apps/web/src/lib/articles.ts';
@@ -135,13 +136,15 @@ describe('Every link in the served document resolves', () => {
   });
 });
 
-describe('The invitation excludes the unindexable tree', () => {
-  test('no Arabic page is surfaced', async () => {
+describe('The invitation uses approved locales', () => {
+  test('Arabic links cover exactly the approved Arabic hubs', async () => {
     const text = await servedBody();
-    assert.ok(
-      !text.includes(`${SITE_URL}/ar/`),
-      'the Arabic tree carries noindex and is not in the sitemap; llms.txt must not surface it'
-    );
+    const expected = listReviewedArticles()
+      .filter(a => a.kind === 'hub' && isIndexableInLocale(a, 'ar'))
+      .map(a => SITE_URL + articlePath('ar', a.slug));
+    const actual = [...text.matchAll(/\]\((https?:\/\/[^)]+\/ar\/[^)]+)\)/g)].map(m => m[1]);
+    assert.ok(expected.length > 0);
+    assert.deepEqual(actual.sort(), expected.sort());
   });
 
   test('the hubs section links only published hubs', async () => {

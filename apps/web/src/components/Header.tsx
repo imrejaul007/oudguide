@@ -9,6 +9,7 @@ import { getNavGroups, getPrimaryNav, siteSettings } from '@/lib/constants';
 import { localizedPath } from '@/lib/navigation';
 
 interface HeaderProps {
+  arabicGuides: string[];
   locale: string;
 }
 
@@ -18,13 +19,15 @@ const groupIcons: Record<string, typeof Compass> = {
   crown: Crown,
 };
 
-export function Header({ locale }: HeaderProps) {
+export function Header({ locale, arabicGuides }: HeaderProps) {
   const router = useRouter();
   const pathname = usePathname();
   const isAr = locale === 'ar';
   const otherLocale = isAr ? 'en' : 'ar';
-  const otherLocaleLabel = isAr ? 'English' : 'العربية';
-  const otherLocalePath = localizedPath(pathname, otherLocale);
+  const counterpart = localizedPath(pathname, otherLocale);
+  const hubFallback = !isAr && counterpart.startsWith('/ar/guides/') && !arabicGuides.includes(counterpart);
+  const otherLocaleLabel = isAr ? 'English' : hubFallback ? 'الأدلة العربية' : 'العربية';
+  const otherLocalePath = hubFallback ? '/ar/guides' : counterpart;
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -41,7 +44,7 @@ export function Header({ locale }: HeaderProps) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     setIsMenuOpen(false);
-    router.push(`${otherLocalePath}${window.location.search}${window.location.hash}`);
+    router.push(hubFallback ? otherLocalePath : `${otherLocalePath}${window.location.search}${window.location.hash}`);
   };
 
   const navGroups = getNavGroups(locale);
@@ -218,7 +221,7 @@ export function Header({ locale }: HeaderProps) {
             </button>
 
             <Link href={otherLocalePath} onClick={switchLocale} className="lang-pill header-desktop-action" lang={otherLocale} hrefLang={otherLocale} aria-label={otherLocaleLabel}>
-              {otherLocale === 'ar' ? 'العربية' : 'EN'}
+              {otherLocale === 'ar' ? otherLocaleLabel : 'EN'}
             </Link>
 
             <Link href={`/${locale}/rfq`} className="btn btn-primary btn-sm header-desktop-action">

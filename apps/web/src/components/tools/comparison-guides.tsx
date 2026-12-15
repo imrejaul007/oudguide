@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { buyerComparisons } from '@/data/buyer-comparisons';
-import { articlePath, articleTitle, getArticle } from '@/lib/articles';
+import { articlePath, articleTitle, getArticle, isIndexableInLocale } from '@/lib/articles';
 import { detailedRfqHref } from '@/lib/rfq-context';
 
 export function ComparisonIndex({ locale }: { locale: string }) {
@@ -15,7 +15,7 @@ export function ComparisonIndex({ locale }: { locale: string }) {
         {ar ? 'اختيار العود وفهم الدرجات' : 'Find a material and check grades'}
       </Link>
       <div className="og-grid">
-        {buyerComparisons.map((c) => (
+        {buyerComparisons.filter(c => isIndexableInLocale(getArticle(c.slug), locale)).map((c) => (
           <Link
             className="og-panel"
             key={c.slug}
@@ -64,7 +64,7 @@ export function ComparisonGuide({
         {c.related.map((slug) => {
           const a = getArticle(slug);
           return (
-            a && (
+            a && isIndexableInLocale(a, locale) && (
               <li key={slug}>
                 <Link href={articlePath(locale, slug)}>
                   {articleTitle(a, locale)}

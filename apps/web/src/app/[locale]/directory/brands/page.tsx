@@ -33,7 +33,7 @@ export default async function OudBrandsPage({ params }: Props) {
   const { locale } = await params;
   const isAr = locale === 'ar';
   return (
-    <main className="section">
+    <div className="section">
       <div className="container">
         <Link href={`/${locale}/directory`}>{isAr ? 'دليل الموردين' : 'Supplier directory'}</Link>
         <h1 className="h2">{isAr ? 'دليل علامات العود والزيوت العطرية' : 'Oud and fragrance oil brands'}</h1>
@@ -92,6 +92,7 @@ export default async function OudBrandsPage({ params }: Props) {
               </li>
             ))}
           </ul>
+          {!isAr && <>
           <h3 className="h3">{isAr ? 'أدلة شراء الزيوت العطرية بالإنجليزية' : 'Fragrance oil buyer guides'}</h3>
           <ul>
             {fragranceHouseGuides.filter(({ slug }) => !fragranceOilBrands.some((brand) => brand.guide === slug)).map(({ slug, title }) => (
@@ -101,6 +102,7 @@ export default async function OudBrandsPage({ params }: Props) {
               <li key={slug}><Link href={`/en/guides/${slug}`} lang="en">{guide.title}</Link></li>
             ))}
           </ul>
+          </>}
           {!isAr && (
             <>
               <h3 className="h3">Fragrance oil buying by country</h3>
@@ -113,6 +115,6 @@ export default async function OudBrandsPage({ params }: Props) {
           )}
         </section>
       </div>
-    </main>
+    </div>
   );
 }

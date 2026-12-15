@@ -1,3 +1,4 @@
+import { supplierText, materialLabel } from '@/lib/supplier-localization';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { buildMetadata, SITE_URL } from '@/lib/metadata';
@@ -49,7 +50,7 @@ export async function generateMetadata({
   const locationLabel =
     businessSummaryBySlug[slug]?.locationLabel ??
     `${biz.city ? `${biz.city}, ` : ''}${biz.country_name || biz.country_id}`;
-  const role = biz.category || biz.business_type || 'Oud supplier';
+  const role = isAr ? 'مورد عود' : biz.category || biz.business_type || 'Oud supplier';
 
   const suffix = ' — OudGuide';
   const locationPart = `${role} in ${locationLabel}`;
@@ -203,14 +204,14 @@ export default async function BusinessProfilePage({
                   path: `/${locale}/directory/${slug}`,
                   locale,
                   title: biz.name,
-                  description: biz.description ?? '',
+                  description: supplierText(slug, biz.description, isAr) ?? '',
                   // The Organization's url is this profile page — the
                   // address a crawler resolving the entity should land
                   // on. No contact fields: the schema must not leak
                   // anything the contact projection strips from the page.
                   business: {
                     name: biz.name,
-                    description: biz.description,
+                    description: supplierText(slug, biz.description, isAr),
                     url: `${SITE_URL}/${locale}/directory/${slug}`,
                   },
                   faq: faqItems,
@@ -266,7 +267,7 @@ export default async function BusinessProfilePage({
 
             <div style={{ position: 'relative', zIndex: 1, marginTop: 'auto', color: 'var(--ink-on-green)' }}>
               <span className="badge badge-gold" style={{ marginBottom: 12 }}>
-                {biz.business_type || biz.category || 'Producer'}
+                {isAr ? (biz.business_type === 'wholesaler' ? 'تاجر جملة' : 'مقطّر عود') : biz.business_type || biz.category || 'Producer'}
               </span>
               <h1 style={{
                 fontFamily: 'var(--font-display)',
@@ -331,7 +332,7 @@ export default async function BusinessProfilePage({
               {isAr ? 'نبذة عن الشركة' : 'About the Producer'}
             </span>
             <h2 className="h3" style={{ marginBottom: 16 }}>
-              {biz.description || (isAr ? 'ملف قيد التوثيق من فريق OudGuide.' : 'Profile is currently being verified by OudGuide.')}
+              {supplierText(slug, biz.description, isAr) || (isAr ? 'ملف قيد التوثيق من فريق OudGuide.' : 'Profile is currently being verified by OudGuide.')}
             </h2>
             <p className="lede" style={{ marginBottom: 16 }}>
               {isAr
@@ -347,7 +348,7 @@ export default async function BusinessProfilePage({
                 </span>
                 <div className="cluster">
                   {biz.product_families.map((pf) => (
-                    <span key={pf} className="chip">{pf}</span>
+                    <span key={pf} className="chip">{materialLabel(pf, isAr)}</span>
                   ))}
                 </div>
               </div>
@@ -596,8 +597,8 @@ export default async function BusinessProfilePage({
                     {s.city ? `${s.city}, ` : ''}{s.country_name || s.country_id}
                   </div>
                   <p style={{ margin: '0 0 12px', fontSize: '0.84rem', lineHeight: 1.55, color: 'var(--ink-muted)' }}>
-                    {s.description?.slice(0, 110)}
-                    {s.description && s.description.length > 110 ? '…' : ''}
+                    {supplierText(s.slug, s.description, isAr)?.slice(0, 110)}
+                    {(supplierText(s.slug, s.description, isAr)?.length ?? 0) > 110 ? '…' : ''}
                   </p>
                   <div className="b2b-card-actions" style={{ paddingTop: 10, marginTop: 'auto' }}>
                     <Link

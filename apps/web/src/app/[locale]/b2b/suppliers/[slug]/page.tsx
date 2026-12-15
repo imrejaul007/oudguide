@@ -1,3 +1,4 @@
+import { supplierText, materialLabel } from '@/lib/supplier-localization';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -96,7 +97,7 @@ export default async function B2bSupplierStorefrontPage({
               )}
             </nav>
             <p className="hero-lead">
-              {raw.description ||
+              {supplierText(slug, raw.description, isAr) ||
                 (isAr
                   ? 'مورد في دليل العود.'
                   : 'A supplier in the OudGuide directory.')}
@@ -133,7 +134,7 @@ export default async function B2bSupplierStorefrontPage({
               <p className="discipline-note">{isAr ? 'المواد' : 'Families'}</p>
               {(raw.product_families ?? []).map((f) => (
                 <span key={f} className="filter-chip" style={{ cursor: 'default', display: 'inline-block', marginRight: 6 }}>
-                  {f}
+                  {materialLabel(f, isAr)}
                 </span>
               ))}
             </div>

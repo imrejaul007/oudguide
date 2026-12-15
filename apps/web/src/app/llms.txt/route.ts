@@ -4,6 +4,7 @@ import {
   articlePath,
   articleSummary,
   articleTitle,
+  isIndexableInLocale,
   listReviewedArticles,
   type Article,
 } from '../../lib/articles.ts';
@@ -187,6 +188,11 @@ export function GET() {
   );
   lines.push(``);
 
+  lines.push('## أدلة عربية مراجعة');
+  for (const article of hubs.filter(a => isIndexableInLocale(a, 'ar'))) {
+    lines.push(`- [${articleTitle(article, 'ar')}](${SITE_URL}${articlePath('ar', article.slug)})`);
+  }
+  lines.push('');
   lines.push(`## Sitemap`);
   lines.push(`- [Full sitemap](${SITE_URL}/sitemap.xml)`);
 

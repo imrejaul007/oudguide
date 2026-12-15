@@ -344,11 +344,11 @@ export function resolvedRelated(article: Article, locale: string): Array<{
   for (const rel of links.values()) {
     const target = getArticle(rel.slug);
     if (!target) continue;
-    if (target.state !== 'reviewed') continue;
+    if (!isIndexableInLocale(target, locale)) continue;
 
     out.push({
       slug: target.slug,
-      label: locale === 'ar' && rel.labelAr ? rel.labelAr : rel.label,
+      label: locale === 'ar' ? rel.labelAr || articleTitle(target, locale) : rel.label,
       href: articlePath(locale, target.slug),
       summary: articleSummary(target, locale),
     });
@@ -370,12 +370,12 @@ export function hubChildren(article: Article, locale: string): Array<{
 
   for (const child of article.children ?? []) {
     const target = getArticle(child.slug);
-    if (!target || target.state !== 'reviewed') continue;
+    if (!target || !isIndexableInLocale(target, locale)) continue;
 
     out.push({
       slug: target.slug,
-      label: locale === 'ar' && child.labelAr ? child.labelAr : child.label,
-      blurb: locale === 'ar' && child.blurbAr ? child.blurbAr : child.blurb,
+      label: locale === 'ar' ? child.labelAr || articleTitle(target, locale) : child.label,
+      blurb: locale === 'ar' ? child.blurbAr || articleSummary(target, locale) : child.blurb,
       href: articlePath(locale, target.slug),
     });
   }

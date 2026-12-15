@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ToasterProvider } from '@/components/ui/use-toast';
-import { isSupportedLocale } from '@/lib/articles';
+import { isSupportedLocale, listReviewedArticles, isIndexableInLocale, articlePath } from '@/lib/articles';
 
 /**
  * The locale layout.
@@ -40,7 +40,10 @@ export default async function LocaleLayout({
     <html lang={locale} dir={isAr ? 'rtl' : 'ltr'}>
       <body>
         <ToasterProvider>
-          <Header locale={locale} />
+          <Header locale={locale} arabicGuides={isAr ? [] : listReviewedArticles()
+            .filter(a => isIndexableInLocale(a, 'ar'))
+            .map(a => articlePath('ar', a.slug))
+            .filter(path => path.startsWith('/ar/guides/'))} />
           <main style={{ minHeight: '80vh' }}>{children}</main>
           <Footer locale={locale} />
         </ToasterProvider>
