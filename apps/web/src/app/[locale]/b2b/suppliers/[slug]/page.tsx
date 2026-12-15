@@ -178,8 +178,8 @@ export default async function B2bSupplierStorefrontPage({
             <div className="card-frame" style={{ padding: 24, textAlign: 'center' }}>
               <p className="discipline-body" style={{ margin: 0 }}>
                 {isAr
-                  ? 'لا إدراجات منشورة بعد. اطلب عرض سعر وسيورد المورد قائمة منتجاته وأسعارها.'
-                  : 'No published listings yet. Request a quote and the supplier will provide their catalogue and pricing.'}
+                  ? 'لا توجد منتجات منشورة حالياً. اسأل عن الدفعة وحجم العينة وسعر التسليم. يعتمد التوفر والرد على المورد.'
+                  : 'No listings have been published. Ask about the current batch, sample size and delivered price. Availability and response depend on the supplier.'}
               </p>
             </div>
           ) : (

@@ -66,8 +66,8 @@ export const quickLeadCopy = {
     ar: 'الهاتف / واتساب (اختياري)',
   },
   consent: {
-    en: 'I agree that OudGuide may share my requirement with matching verified suppliers and that suppliers may contact me about this request.',
-    ar: 'أوافق على أن يتشارك دليل العود متطلباتي مع موردين معتمدين مناسبين وأن يتواصل الموردون معي بخصوص هذا الطلب.',
+    en: 'I agree to OudGuide reviewing my request and sharing a brief without my contact details. I will approve each supplier by name before any contact details are shared.',
+    ar: 'أوافق على مراجعة دليل العود لطلبي ومشاركة ملخص دون بيانات التواصل. سأوافق على كل مورد بالاسم قبل مشاركة بيانات التواصل معه.',
   },
   submit: {
     en: 'Request Quotes',

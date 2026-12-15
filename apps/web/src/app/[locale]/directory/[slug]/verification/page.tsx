@@ -103,8 +103,8 @@ export default async function BusinessVerificationPage({
     },
     {
       key: 'serves_destinations',
-      label: 'Documented destinations',
-      labelAr: 'الوجهات الموثقة',
+      label: 'Reported destinations',
+      labelAr: 'الوجهات المصرح بها',
       value: (raw.serves_destinations ?? []).join(', ') || null,
     },
     {
@@ -240,7 +240,7 @@ export default async function BusinessVerificationPage({
               {(raw.handles_origins ?? []).join(', ') || (isAr ? 'غير مذكورة' : 'not stated')}
             </li>
             <li>
-              <strong>{isAr ? 'الوجهات الموثقة' : 'Documented destinations'}:</strong>{' '}
+              <strong>{isAr ? 'الوجهات المصرح بها' : 'Reported destinations'}:</strong>{' '}
               <Globe size={12} style={{ display: 'inline', verticalAlign: 'middle' }} />{' '}
               {(raw.serves_destinations ?? []).join(', ') || (isAr ? 'غير مذكورة' : 'not stated')}
             </li>

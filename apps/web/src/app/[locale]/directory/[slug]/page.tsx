@@ -133,6 +133,13 @@ export default async function BusinessProfilePage({
     notFound();
   }
 
+  if (!businessSummaryBySlug[slug]?.publishable) {
+    return <section className="container section">
+      <h1>{isAr ? 'مثال تعليمي' : 'Illustrative record'} · <bdi>{biz.name}</bdi></h1>
+      <p>{isAr ? 'هذا مثال توضيحي ولا يمكن طلب عرض سعر منه.' : 'This example shows how a supplier record is named. It is unavailable for quotes or orders.'}</p>
+      <Link href={`/${locale}/directory`}>{isAr ? 'تصفّح الموردين' : 'Browse listed suppliers'}</Link>
+    </section>;
+  }
   const coverImage = producerCovers[slug] || '/images/hero-oud-chip.svg';
   const listings = await domain.listPublishedListings({ business_id: biz.id });
   const allBusinesses = domain.listBusinesses({ excludeDemo: true });
@@ -392,7 +399,7 @@ export default async function BusinessProfilePage({
             {biz.serves_destinations && biz.serves_destinations.length > 0 && (
               <div className="card" style={{ padding: 24, marginTop: 20 }}>
                 <span className="eyebrow" style={{ display: 'block', marginBottom: 12 }}>
-                  {isAr ? 'وجهات الشحن الموثقة' : 'Documented Destinations'}
+                  {isAr ? 'وجهات الشحن حسب إفادة المورد' : 'Seller-declared destinations'}
                 </span>
                 <div className="cluster" style={{ gap: 8, alignItems: 'center', marginBottom: 12 }}>
                   <Truck size={14} style={{ color: 'var(--green-700)' }} />

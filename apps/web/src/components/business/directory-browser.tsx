@@ -402,7 +402,7 @@ export function DirectoryBrowser({
           <span className="directory-row-label">{isAr ? 'ينقل إلى' : 'Ships to'}</span>
           <span className="directory-row-value">
             {b.serves_destinations?.length
-              ? `${b.serves_destinations.length} ${isAr ? 'وجهات موثقة' : 'documented destination' + (b.serves_destinations.length === 1 ? '' : 's')}`
+              ? `${b.serves_destinations.length} ${isAr ? 'وجهات حسب إفادة المورد' : 'seller-declared destination' + (b.serves_destinations.length === 1 ? '' : 's')}`
               : '—'}
           </span>
           {b.sample_availability != null && (
@@ -743,10 +743,8 @@ export function DirectoryBrowser({
                   : 'These records show what a fully documented profile looks like. They are not live suppliers — they were created to illustrate the depth of fields a published record carries.'}
               </p>
               <div className="sample-panel-body">
-                {view === 'list'
-                  ? sampleMatches.map((b) => renderRow(b, <span className="badge badge-gold" style={{ display: 'inline-flex' }}>{isAr ? 'سجل تجريبي' : 'Sample record'}</span>))
-                  : sampleMatches.map((b) => (
-                      <GridCard key={b.id} b={b} locale={locale} isAr={isAr} sample />
+                {sampleMatches.map((b) => (
+                    <p key={b.id}><bdi>{b.name}</bdi> · {isAr ? 'مثال تعليمي غير متاح للتوريد' : 'Example only. Unavailable for sourcing.'}</p>
                     ))}
               </div>
             </div>

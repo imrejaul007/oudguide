@@ -482,6 +482,8 @@ export function publishedPaths(): string[] {
     '/en/shortlist',
     '/en/membership',
     '/en/for-businesses',
+    '/en/for-businesses/perfume-manufacturing',
+    '/en/contact',
     '/en/market', '/en/market/uae', '/en/market/saudi-arabia', '/en/community', '/en/tools', '/en/compare', '/en/collection',
     '/en/policies',
     '/en/privacy',

@@ -121,8 +121,8 @@ const about: PolicyPage = {
       },
       body: [
         {
-          en: 'The site is operated by OudGuide. The legal operating entity, the registered office and the ownership disclosure are recorded as required before the site collects any data, and that work is not finished. Until it is, this site does not name a controller, does not claim a jurisdiction, and does not ask for the personal information that an identified controller would be obliged to handle under one.',
-          ar: 'يدير الموقع جهة هي دليل العود. الكيان التشغيلي القانوني والمكتب المسجّل وإفصاح الملكية مسجَّلة كبنود مطلوبة قبل أن يجمع الموقع أي بيانات، ولم يُنجز ذلك العمل بعد. وإلى ذلك الحين لا يسمّي هذا الموقع جهةَ تحكم، ولا يدّعي اختصاصاً قضائياً، ولا يطلب البيانات الشخصية التي كانت جهةُ تحكم معرَّفة ستلزم بمعالجتها.',
+          en: 'OudGuide operates this website. Quote and privacy forms ask for contact information to review and respond to your request. The legal operator, registered address and retention periods are pending confirmation. Read the privacy notice and provide only the information needed for your request.',
+          ar: 'يدير دليل العود هذا الموقع. تطلب نماذج التسعير والخصوصية بيانات التواصل لمراجعة الطلب والرد عليه. لا يزال تحديد الكيان القانوني والعنوان المسجل ومدد الاحتفاظ بالبيانات قيد التأكيد. اقرأ إشعار الخصوصية واكتفِ بالمعلومات اللازمة لطلبك.',
         },
         {
           en: 'See ownership and advertising disclosures for commercial relationships and catalog referrals.',
@@ -220,8 +220,8 @@ const ownership: PolicyPage = {
       },
       body: [
         {
-          en: 'The legal operating entity, the registered office, the ownership structure and the invoicing entity are recorded as decisions that have to be taken and approved before this site collects data or takes payment. They are not stated here because they have not been decided, and a page that published an invented answer would be worse than a page that admits the question is open.',
-          ar: 'الكيان التشغيلي القانوني والمكتب المسجّل وهيكل الملكية وجهة التصفير مسجَّلة قرارات يجب اتخاذها واعتمادها قبل أن يجمع الموقع بيانات أو يقبض مبلغاً. وهي غير مذكورة هنا لأنها لم تُقرَّر، وصفحة تنشر إجابة مُختلَقة أسوأ من صفحة تعترف بأن السؤال مفتوح.',
+          en: 'The legal operating entity, registered office, ownership structure and invoicing entity have not been confirmed for publication. Request forms ask for contact details. The privacy notice explains how to request access, withdrawal or deletion. Confirm the contracting party before making any payment.',
+          ar: 'لم يتم تأكيد الكيان القانوني والمكتب المسجّل وهيكل الملكية وجهة إصدار الفواتير للنشر. تطلب النماذج بيانات التواصل. يوضح إشعار الخصوصية كيفية طلب الاطلاع أو سحب الموافقة أو الحذف. تأكّد من هوية الطرف المتعاقد قبل أي دفع.',
         },
       ],
     },

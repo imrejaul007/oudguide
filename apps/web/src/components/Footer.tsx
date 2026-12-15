@@ -31,6 +31,7 @@ export function Footer({ locale }: { locale: string }) {
       links: [
         { href: `/${locale}/sourcing`, label: isAr ? 'مساعد التوريد' : 'Sourcing Assistant' },
         { href: `/${locale}/rfq`, label: isAr ? 'طلب توريد محايد' : 'Submit a Wholesale RFQ' },
+        { href: `/${locale}/for-businesses/perfume-manufacturing`, label: isAr ? 'تصنيع العطور' : 'Perfume manufacturing' },
         { href: `/${locale}/for-businesses`, label: isAr ? 'انضم كعضو سنوي' : 'Annual Membership (AED 1,200)' },
         { href: `/${locale}/b2b`, label: isAr ? 'بوابة الجملة' : 'Wholesale Portal' },
         { href: `/${locale}/b2b/suppliers`, label: isAr ? 'معرضات الموردين' : 'Supplier Storefronts' },
@@ -42,6 +43,7 @@ export function Footer({ locale }: { locale: string }) {
     {
       title: isAr ? 'السياسات' : 'Policies',
       links: [
+        { href: `/${locale}/contact`, label: isAr ? 'تواصل معنا' : 'Contact' },
         { href: `/${locale}/about`, label: isAr ? 'عن دليل العود' : 'About OudGuide' },
         { href: `/${locale}/editorial-policy`, label: isAr ? 'سياسة التحرير' : 'Editorial Policy' },
         { href: `/${locale}/verification`, label: isAr ? 'معنى شارات الملفات' : 'Profile Labels' },

@@ -32,7 +32,7 @@ import { queryText } from '@/lib/rfq-context';
 type DirectoryFilters = Record<string, string | string[] | undefined>;
 
 function hasDirectoryFilters(filters: DirectoryFilters): boolean {
-  return ['country', 'role', 'search', 'family', 'origin', 'destination', 'city', 'area', 'samples']
+  return ['country', 'role', 'q', 'search', 'family', 'origin', 'destination', 'city', 'area', 'samples']
     .some((key) => Boolean(queryText(filters[key])));
 }
 
@@ -66,6 +66,7 @@ export default async function DirectoryPage({
     country?: string;
     role?: string;
     search?: string;
+    q?: string;
     family?: string;
     origin?: string;
     destination?: string;
@@ -78,7 +79,7 @@ export default async function DirectoryPage({
   const sp = await searchParams;
   const country = queryText(sp.country);
   const role = queryText(sp.role);
-  const search = queryText(sp.search);
+  const search = queryText(sp.search) || queryText(sp.q);
   const family = queryText(sp.family) || 'all';
   const origin = queryText(sp.origin);
   const destination = queryText(sp.destination);
@@ -267,7 +268,7 @@ export default async function DirectoryPage({
                 { label: isAr ? 'الرئيسية' : 'Home', href: `/${locale}` },
                 { label: isAr ? 'دليل المنتجين' : 'Directory', href: `/${locale}/directory` },
               ],
-              itemList: businesses.map((b) => ({
+              itemList: hasDirectoryFilters(sp) ? undefined : businesses.map((b) => ({
                 label: b.name,
                 href: `/${locale}/directory/${b.slug}`,
               })),

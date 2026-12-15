@@ -88,8 +88,8 @@ export function QuickLeadForm({
     if (!consent) {
       setError(
         isAr
-          ? 'يرجى الموافقة على مشاركة المتطلبات مع الموردين قبل الإرسال.'
-          : 'Please agree to share your requirement with matching suppliers before submitting.'
+          ? 'راجع الموافقة على معالجة طلبك ومشاركة ملخصه دون بيانات التواصل.'
+          : 'Confirm review of your request and sharing of a brief without your contact details.'
       );
       return;
     }

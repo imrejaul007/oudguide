@@ -256,7 +256,7 @@ export default async function HomePage({
                       {isAr ? 'هل تحتاج كميات تجارية أو عينات مخصصة؟' : 'Need wholesale volume or custom distillation?'}
                     </span>
                     <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
-                      {isAr ? 'قدّم متطلباتك واستلم عروض أسعار مباشرة دون عمولات وساطة' : 'Submit technical RFQ in 60s — zero commission bias'}
+                      {isAr ? 'أرسل مواصفات طلبك لمراجعتها مع فريق التوريد' : 'Share your specifications for a sourcing review'}
                     </span>
                   </div>
                 </div>
@@ -712,7 +712,7 @@ export default async function HomePage({
           <div className="grid-4">
             {[
               { n: '01', t: isAr ? 'الاستفسار الشرطية' : 'Conditional RFQ', d: isAr ? 'قدم متطلبات الصنف والكمية وجهة الوصول. لا تكشف هويتك حتى الخطوة الأخيرة.' : 'Submit your material, volume and destination requirements. Your identity stays hidden until the final step.' },
-              { n: '02', t: isAr ? 'التحقق' : 'OTP verification', d: isAr ? 'رمز تحقق لمرة واحدة يؤكد ملكية وسيلة الاتصال قبل أي تسليم.' : 'A one-time code confirms you own the contact channel before anything is released.' },
+              { n: '02', t: isAr ? 'مراجعة الطلب' : 'Request review', d: isAr ? 'يراجع الفريق الطلب المفصّل يدوياً وقد يتواصل معك لتأكيد التفاصيل. لا يرسل هذا المسار رمز تحقق.' : 'Our team reviews detailed requests manually and may contact you to confirm details. This route sends no one-time code.' },
               { n: '03', t: isAr ? 'الموجز المحجوب' : 'Redacted brief', d: isAr ? 'يرى الموردون المؤهلون المواصفات التقنية فقط — بدون أي اسم أو بريد أو هاتف.' : 'Eligible suppliers see technical specs only — no name, email or phone.' },
               { n: '04', t: isAr ? 'الموافقة بالاسم' : 'Named approval', d: isAr ? 'تراجع المرشحين واعتمد حتى ثلاثة موردين بالاسم قبل تسليم بياناتك لهم.' : 'Review candidates and approve up to three suppliers by name before your details are released.' },
             ].map((s) => (

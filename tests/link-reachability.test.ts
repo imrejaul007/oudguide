@@ -98,6 +98,8 @@ const CHROME_NON_ARTICLE_PATHS: string[] = [
   'directory/map',
   'editorial-policy',
   'for-businesses',
+  'for-businesses/perfume-manufacturing',
+  'contact',
   'glossary',
   'guides',
   'how-supplier-matching-works',
