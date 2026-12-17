@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import {buildMetadata} from '@/lib/metadata';
 import { KnowledgeCenter } from '@/components/knowledge/center';
 import { LibraryFilter, type Entry } from '@/components/knowledge/filter';
 import { center, guideLink } from '@/lib/knowledge';
@@ -6,7 +8,14 @@ import { resolveSources } from '@/data/articles/sources';
 import { uaeSummary as summary, sallaPacks, saudiEdition } from '@/lib/market-study';
 
 type Props={params:Promise<{locale:string}>};
-export async function generateMetadata({params}:Props){return center('research',(await params).locale).metadata}
+export async function generateMetadata({params}:{params:Promise<{locale:string}>}): Promise<Metadata> {
+  const {locale}=await params;
+  const {title,description}=center('research',locale);
+  return buildMetadata({
+    path: `/${locale}/research`, locale, title, description,
+    alternateLocalePath: `/${locale==="ar"?'en':'ar'}/research`,
+  });
+}
 export default async function Research({params}:Props) {
  const {locale}=await params, ar=locale==='ar', t=(en:string,arabic:string)=>ar?arabic:en;
  const prices=t('Market prices','أسعار السوق'), quality=t('Grades and testing','الدرجات والفحص'), trade=t('Origin and trade','المنشأ والتجارة');

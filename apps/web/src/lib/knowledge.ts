@@ -1,5 +1,5 @@
 import { articlePath, isIndexableInLocale, getArticle } from './articles.ts';
-import { buildMetadata, SITE_URL } from './metadata.ts';
+import { SITE_URL } from './metadata.ts';
 export const topics = [
   ['materials','Oud and attar','العود والعطر','comparisons/attar-oud-oil-fragrance-oil'],
   ['origin','Origins and species','المنشأ والأنواع','origins/india/assam'],
@@ -27,9 +27,8 @@ export function center(kind:'research'|'faq', locale:string) {
     ? ar ? 'ابحث عن إجابات حول المنشأ والأسعار والتخزين والموردين.' : 'Find answers about agarwood origin, grading, storage, documents and supplier checks, with links to the evidence.'
     : ar ? 'راجع أسعار العبوات ومصادر البيانات وطرق مقارنة درجات العود ومنشئه.' : 'Explore dated oud prices, grade terminology and origin records. Check how each observation was collected and what it can establish.';
   const path = '/'+locale+'/'+kind;
-  const metadata = buildMetadata({path,locale,title,description,alternateLocalePath:'/'+(ar?'en':'ar')+'/'+kind});
   const url = SITE_URL+path;
   const schema = {'@context':'https://schema.org','@type':'CollectionPage',name:title,description,url,inLanguage:locale,
     breadcrumb:{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:ar?'دليل العود':'Oud Guide',item:SITE_URL+'/'+locale},{'@type':'ListItem',position:2,name:title,item:url}]}};
-  return {metadata,schema,title,description,ar};
+  return {schema,title,description,ar};
 }
