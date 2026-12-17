@@ -1,3 +1,4 @@
+import {buyingGuides,compiledOn,localReferences,researchLimit} from './local-buying.ts';
 import {
   articleDirectAnswer,
   articleLimitations,
@@ -13,7 +14,7 @@ import { answerUpdated } from './search-copy.ts';
 
 export function answerFeed(locale: 'en' | 'ar') {
   const other = locale === 'en' ? 'ar' : 'en';
-  const answers = listReviewedArticles()
+  const articles = listReviewedArticles()
     .filter((a) => isIndexableInLocale(a, locale))
     .map((a) => ({
       url: SITE_URL + articlePath(locale, a.slug),
@@ -34,6 +35,12 @@ export function answerFeed(locale: 'en' | 'ar') {
         retrievedOn: s.retrievedOn,
       })),
     }));
+  const destinations = locale==='en' ? buyingGuides.map(g=>({
+    url:SITE_URL+g.href, title:g.title, question:g.question, answer:g.answer,
+    limitations:researchLimit, compiledOn, evidenceType:'desk-research',
+    references:localReferences(g), alternate:undefined,
+  })) : [];
+  const answers=[...articles,...destinations];
   return {
     language: locale,
     ownership: SITE_URL + '/' + locale + '/about/ownership',

@@ -35,6 +35,12 @@ export function LocalBuying({guide:g}:{guide:LocalGuideRecord}){
   const check=g.product==='hold'?null:checks[g.product];
   const url=SITE_URL+g.href;
   const schema={'@context':'https://schema.org','@type':'Article',headline:g.title,description:g.question,
+    abstract:g.answer,about:g.question,
+    isPartOf:{'@type':'WebPage',url,breadcrumb:{'@type':'BreadcrumbList',itemListElement:[
+      {'@type':'ListItem',position:1,name:'OudGuide',item:SITE_URL+'/en'},
+      {'@type':'ListItem',position:2,name:'Destinations',item:SITE_URL+'/en/world'},
+      {'@type':'ListItem',position:3,name:g.name,item:url},
+    ]}},
     inLanguage:'en',url,mainEntityOfPage:url,datePublished:compiledOn,
     author:{'@type':'Organization',name:'OudGuide',url:SITE_URL+'/en/about'},
     spatialCoverage:{'@type':'Place',name:g.name},citation:[...g.sources.map(s=>s[1]),...g.rows.map(r=>r.url)]};
@@ -55,6 +61,7 @@ export function LocalBuying({guide:g}:{guide:LocalGuideRecord}){
       {g.example&&<p>{g.example}</p>}<p>{check[1]}</p>
       <a href={'/en/guides/'+check[2]}>{check[3]}</a></section>}
     <Trade guide={g}/>
+    {check&&<p><a href={'/en/faq#destination-'+g.iso.toLowerCase()}>Find this question in the FAQ Center</a> · <a href={'/en/research#market-'+g.iso.toLowerCase()}>View the evidence for {g.name}</a></p>}
     {check&&<section className="og-panel" id="cost">
       <h2>Compare delivered cost in {g.name}</h2>
       <p>Use the seller’s invoice currency. Check whether handling or clearance is already included. Run once per offer with the same target quantity.</p>

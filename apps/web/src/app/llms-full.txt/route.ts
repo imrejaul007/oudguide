@@ -1,3 +1,4 @@
+import {buyingGuides,compiledOn,localReferences,researchLimit} from '../../lib/local-buying.ts';
 import { articleLimitations } from '../../lib/articles.ts';
 import { resolveSources } from '../../data/articles/sources.ts';
 import { NextResponse } from 'next/server.js';
@@ -117,6 +118,11 @@ export function GET() {
     }
   }
 
+  lines.push('## Destination buying guides · English desk research',researchLimit);
+  for(const g of buyingGuides){
+    lines.push('### '+g.title+' · '+g.question,g.answer,'','Source: '+SITE_URL+g.href,
+      'Compiled: '+compiledOn,'References: '+localReferences(g).map(s=>s.url).join(' '),'');
+  }
   return new NextResponse(lines.join('\n'), {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',

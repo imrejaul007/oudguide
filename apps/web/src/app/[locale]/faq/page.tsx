@@ -35,12 +35,12 @@ export default async function FAQ({params}:Props) {
     </div>
   </details>};
  });
- if(!ar) for(const note of localGuides.filter(g=>g.indexable)) {
+ for(const note of localGuides.filter(g=>g.indexable)) {
    const id='destination-'+note.iso.toLowerCase();
-   entries.push({id,group:'Destination buying',market:note.name,text:[note.iso,note.title,note.question,note.answer].join(' '),
+   entries.push({id,group:ar?'الشراء حسب الوجهة':'Destination buying',market:ar?note.nameAr:note.name,text:[note.iso,note.nameAr,note.questionAr,note.answerAr,note.title,note.question,note.answer].join(' '),
      content:<details id={id} name="buyer-question">
-       <summary>{note.question}</summary><p>{note.answer}</p>
-       <div className="cluster"><a href={note.href}>{note.title}</a><a href={'#'+id}>Link to question</a></div>
+       <summary>{ar?note.questionAr:note.question}</summary><p>{ar?note.answerAr:note.answer}</p>
+       <div className="cluster"><a href={note.href} hrefLang="en">{ar?'الدليل الكامل بالإنجليزية':note.title}</a><a href={'/'+locale+'/research#market-'+note.iso.toLowerCase()}>{ar?'البيانات والمصادر':'Evidence'}</a><a href={'#'+id}>{ar?'رابط السؤال':'Link to question'}</a></div>
      </details>});
  }
  return <KnowledgeCenter kind="faq" locale={locale}>

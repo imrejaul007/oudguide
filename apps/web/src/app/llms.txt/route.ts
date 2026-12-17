@@ -1,3 +1,4 @@
+import {buyingGuides,researchLimit} from '../../lib/local-buying.ts';
 import { NextResponse } from 'next/server.js';
 import { SITE_URL } from '../../lib/metadata.ts';
 import {
@@ -199,6 +200,10 @@ export function GET() {
   lines.push(`## Sitemap`);
   lines.push(`- [Full sitemap](${SITE_URL}/sitemap.xml)`);
 
+  lines.push('## Destination buying guides · English desk research',researchLimit);
+  for(const g of buyingGuides){
+    lines.push('- ['+g.title+']('+SITE_URL+g.href+')');
+  }
   return new NextResponse(lines.join('\n'), {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',

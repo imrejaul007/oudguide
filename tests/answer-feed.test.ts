@@ -1,3 +1,4 @@
+import {buyingGuides} from '../apps/web/src/lib/local-buying.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { answerResponse } from '../apps/web/src/lib/answer-feed.ts';
@@ -22,11 +23,19 @@ for (const locale of ['en', 'ar'] as const) {
       const eligible = listReviewedArticles().filter((a) =>
         isIndexableInLocale(a, locale),
       );
-      assert.equal(feed.count, eligible.length);
-      assert.equal(feed.answers.length, eligible.length);
+      const extra=locale==='en'?buyingGuides:[];
+      const expected=eligible.length+extra.length;
+      assert.equal(feed.count,expected);
+      assert.deepEqual(feed.answers.slice(eligible.length).map(r=>r.url),extra.map(g=>SITE_URL+g.href));
+      for(const [i,g] of extra.entries()){
+        const r=feed.answers[eligible.length+i];
+        assert.equal(r.answer,g.answer);
+        assert.ok(r.references.length && !r.reviewer && !r.alternate);
+      }
+      assert.equal(feed.answers.length, expected);
       assert.equal(
         new Set(feed.answers.map((a) => a.url)).size,
-        eligible.length,
+        expected,
       );
       for (const [i, a] of eligible.entries()) {
         const row = feed.answers[i],

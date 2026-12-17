@@ -1,3 +1,4 @@
+import guidance from '../data/destination-ar.json' with {type:'json'};
 import registry from '../data/country_registry.json' with {type:'json'};
 import notes from '../data/local-buying.json' with {type:'json'};
 import observations from '../data/local-trade.json' with {type:'json'};
@@ -58,15 +59,32 @@ export const localGuides = registry.flatMap(c=>{
   const slug='buying/in/'+c.proposed_slug;
   const href='/en/guides/'+slug;
   const name=c.english_seed;
+  const answerAr=guidance[iso as keyof typeof guidance];
+  const topicAr={oil:'دهن العود',chips:'رقائق العود',incense:'البخور',perfume:'عطر العود',hold:'الشحنة'}[note.product];
+  const questionAr='ماذا أتحقق منه قبل طلب '+topicAr+' في '+c.arabic_seed+'؟';
   const sources=[...(note.extra??[])];
   if(note.postal) sources.push(['Universal Postal Union · '+name+' address sheet',
     'https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/'+c.iso3.toLowerCase()+'En.pdf']);
   const rows=(trade[iso]??[]).map(row=>({...row,url:citation(row)}));
   const retail=note.product!=='hold';
   const indexable=retail && sources.length>0 && Boolean(rows.length||note.example);
-  return [{...note,iso,name,slug,href,sources,rows,retail,indexable,
+  return [{...note,iso,answerAr,questionAr,name,nameAr:c.arabic_seed,slug,href,sources,rows,retail,indexable,
     title:subjects[note.product]+(retail?' buying guide for ':' in ')+name}];
 });
 export type LocalGuideRecord = typeof localGuides[number];
 const bySlug=new Map(localGuides.map(row=>[row.slug,row]));
 export function localGuide(slug:string) {return bySlug.get(slug)}
+
+export const buyingGuides=localGuides.filter(g=>g.indexable);
+export const researchLimit='Desk research only. Carrier acceptance, local stock, permits and retail prices require separate confirmation.';
+export function localReferences(g:LocalGuideRecord){
+  return [
+    ...g.sources.map(([title,url])=>({title,url,scope:'Local context and addressing. Check service conditions with the operator.',publisher:new URL(url).hostname})),
+    ...g.rows.map(r=>({title:'WITS 2024 · HS '+r.hs+' · '+r.flow,url:r.url,scope:'Selected partners in thousands of USD. These categories do not isolate oud.',publisher:'World Bank WITS'})),
+  ];
+}
+export const tradeExport=buyingGuides.flatMap(g=>g.rows.flatMap(r=>r.partners.map(([partner,value])=>({
+  destination:g.name,iso:g.iso,year:2024,hs:r.hs,reported_flow:r.flow,
+  reporter:r.flow==='imports'?g.name:partner,partner:r.flow==='imports'?partner:g.name,
+  thousand_USD:value.toFixed(2),source:r.url,guide:g.href,
+}))));

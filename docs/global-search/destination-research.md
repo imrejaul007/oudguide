@@ -36,3 +36,9 @@ node scripts/smoke-production.mjs --crawl
 ```
 
 Recheck operator guidance when a service changes. Keep 2024 as a historical edition until any new year is audited. When a local-language edition is ready, review it before declaring a translation or including it in alternate links. Search engines independently choose whether to crawl and index the English guides.
+
+## Discovery and language follow-up
+
+The 169 eligible guides are now searchable in the English guide library by destination, ISO code, buying question and local words. Arabic searches can also find the English reference. The FAQ and Research centers carry Arabic buyer summaries. The nine advisories have Arabic notes on their territory pages. These summaries have no independent native-language sign-off. No new Arabic guide canonical is declared.
+
+The English answers feed distinguishes desk research by evidenceType and compiledOn. Its new entries omit reviewer, reviewedOn and alternate fields. The two text maps list the same eligible guides. Advisory entries stay outside all three exports. The English and Arabic research filter can find a market by name, partner or HS code. A CSV download at /data/destination-trade.csv exposes 521 selected observations with original reporting direction, values in thousands of USD, and underlying source links.

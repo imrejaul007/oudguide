@@ -53,3 +53,34 @@ test('historical table rows keep the product, destination and reporting directio
     }
   }
 });
+
+import {buyingGuides,tradeExport} from '../apps/web/src/lib/local-buying.ts';
+import {findGuides} from '../apps/web/src/lib/guide-search.ts';
+import {GET as map} from '../apps/web/src/app/llms.txt/route.ts';
+import {GET as full} from '../apps/web/src/app/llms-full.txt/route.ts';
+
+test('the two machine maps include every eligible destination and no access advisory',async()=>{
+  const maps=await Promise.all([map().text(),full().text()]);
+  for(const g of localGuides) for(const body of maps) assert.equal(body.includes(g.href),g.indexable,g.iso);
+});
+test('Arabic guidance is distinct and destination search works across scripts',()=>{
+  assert.equal(new Set(localGuides.map(g=>g.answerAr)).size,178);
+  for(const g of localGuides) assert.match(g.answerAr,/[ء-ي]/);
+  for(const q of ['Lusaka','لوساكا','Zambia','زامبيا','buy oud in Zambia']){
+    assert.equal(findGuides('en',q,'destinations','1').items[0]?.slug,'buying/in/zambia',q);
+  }
+  assert.equal(findGuides('en','Antarctica','destinations','1').total,0);
+});
+test('every exported observation preserves the direction and units of its source',()=>{
+  assert.equal(tradeExport.length,521);
+  for(const g of buyingGuides)for(const row of g.rows){
+    const values=tradeExport.filter(r=>r.iso===g.iso && r.hs===row.hs);
+    assert.equal(values.length,row.partners.length);
+    for(const [i,[name,value]] of row.partners.entries()){
+      assert.equal(values[i].reporter,row.flow==='imports'?g.name:name);
+      assert.equal(values[i].partner,row.flow==='imports'?name:g.name);
+      assert.equal(values[i].thousand_USD,value.toFixed(2));
+      assert.equal(values[i].source,row.url);
+    }
+  }
+});

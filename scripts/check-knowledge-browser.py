@@ -30,7 +30,7 @@ with sync_playwright() as pw:
         p.locator("main input[type=search]").fill("zzzzqqq")
         expect(p.locator("main details")).to_have_count(0)
         p.locator("main button").first.click()
-        expect(p.locator("main details")).to_have_count(209 if locale=="en" else 40)
+        expect(p.locator("main details")).to_have_count(209)
     for code,faq_id in cases.items():
         visit("/en/faq#"+faq_id)
         answer=p.locator("#"+faq_id)
@@ -62,6 +62,14 @@ with sync_playwright() as pw:
         expect(panel.locator("output")).to_contain_text("66")
     visit("/en/guides/buying/in/antarctica")
     assert not p.locator("#cost").count()
+    visit("/ar/faq#destination-zm")
+    expect(p.locator("#destination-zm")).to_contain_text("لوساكا")
+    for locale in ["en","ar"]:
+        visit("/"+locale+"/research#market-zm")
+        expect(p.locator("#market-zm")).to_have_attribute("open","")
+        expect(p.locator("#market-zm")).to_contain_text("1386.91")
+        visit("/"+locale+"/sourcing?to=AQ")
+        expect(p.locator("main a[href$='/buying/in/antarctica']")).to_have_count(1)
     assert not errors,errors
     print("Bilingual filters, destination questions and calculator checks passed. No quotes sent.")
     browser.close()

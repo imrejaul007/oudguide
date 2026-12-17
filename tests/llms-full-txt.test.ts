@@ -1,3 +1,4 @@
+import {buyingGuides} from '../apps/web/src/lib/local-buying.ts';
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -98,6 +99,10 @@ describe('The full corpus covers every reviewed EN article', () => {
     const known = new Set(
       reviewed.map((a) => `${SITE_URL}${articlePath('en', a.slug)}`)
     );
+    for(const g of buyingGuides){
+      known.add(SITE_URL+g.href);
+      assert.ok(sources.has(g.href) && text.includes(g.answer),g.iso);
+    }
     const invented = sourcePaths(text).filter(
       (p) => !known.has(`${SITE_URL}${p}`)
     );

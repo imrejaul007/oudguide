@@ -1,3 +1,4 @@
+import {localGuide} from '@/lib/local-buying';
 import countries from '@/data/country_registry.json';
 import { MarketBrief } from '@/components/sourcing/market-brief';
 import { Sparkles, ShieldCheck } from 'lucide-react';
@@ -45,9 +46,15 @@ export default async function SourcingPage({
 }) {
   const { locale } = await params;
   const query = await searchParams;
-  const to = countries.find((c) => c.iso2 === query.to);
+  const to = countries.find((c) => c.iso2 === String(query.to??'').trim().toUpperCase());
   const market = typeof query.market === 'string' ? query.market : '';
   const isAr = locale === 'ar';
+  const local=to && localGuide('buying/in/'+to.proposed_slug);
+  if(local && !local.indexable) return <section id="brief" className="container og-work">
+    <h1>{isAr?local.nameAr:local.name}</h1>
+    <p>{isAr?'لم يتم تأكيد مسار التسليم. راجع شروط الوصول أولا.':'Delivery is unconfirmed. Review access conditions before arranging a shipment.'}</p>
+    <a href={local.href} hrefLang="en">{isAr?'ملاحظات الوصول بالإنجليزية':local.question}</a>
+  </section>;
 
   return (
     <div className="section">

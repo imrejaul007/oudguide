@@ -1,3 +1,4 @@
+import {buyingGuides} from '@/lib/local-buying';
 import type { Metadata } from 'next';
 import {buildMetadata} from '@/lib/metadata';
 import { KnowledgeCenter } from '@/components/knowledge/center';
@@ -43,8 +44,30 @@ export default async function Research({params}:Props) {
    [t('UAE pack prices','أسعار العبوات الإماراتية'),t('United Arab Emirates','الإمارات'),'uae','uae-retail-prices',t('Inspect seller, weight and availability for each AED asking price.','راجع البائع والوزن والتوفر لكل سعر بالدرهم.')],
    [t('Saudi pack prices','أسعار العبوات السعودية'),t('Saudi Arabia','السعودية'),'saudi-arabia','saudi-wood-2026-12-06',t('Compare pack weights and SAR prices. Availability is unknown.','قارن الأوزان والأسعار بالريال. التوفر غير معلوم.')]
  ]) entries.push({id:path,group:prices,market:region,text:name+' '+note,content:<article className="og-panel" style={{marginBlock:14}}><small>{prices} · {path==='uae'?summary?.reviewed:saudiEdition[0].reviewed}</small><h3><a href={'/'+locale+'/market/'+path}>{name}</a></h3><p>{note}</p><a href={'/data/'+file}>JSON</a></article>});
+ const group=t('Destination evidence','بيانات الوجهات');
+ for(const g of buyingGuides){
+   const id='market-'+g.iso.toLowerCase(), market=ar?g.nameAr:g.name;
+   const text=[g.iso,g.name,g.nameAr,g.answerAr,g.question,g.title,...g.rows.flatMap(r=>[r.hs,...r.partners.map(p=>p[0])])].join(' ');
+   entries.push({id,group,market,text,content:<details id={id} name="market-evidence">
+     <summary>{market} · {g.iso}</summary>
+     {ar&&<p>{g.answerAr}</p>}
+     <p><a href={g.href} hrefLang="en">{ar?'دليل الشراء بالإنجليزية':g.question}</a></p>
+     {g.rows.length>0?<p>{t('Selected trade values in thousands of USD, 2024. These figures include other fragrances.','قيم تجارية مختارة بآلاف الدولارات الأمريكية لعام ٢٠٢٤. تشمل الأرقام منتجات عطرية أخرى.')}</p>:
+       <p>{t('We have no separate comparable trade table here. No value is inferred.','لا تتوفر لدينا بيانات تجارية مستقلة قابلة للمقارنة لهذه الوجهة ولا نفترض أي قيمة.')}</p>}
+     {g.rows.map(r=><div key={r.hs}>
+       <strong>{r.hs==='330300'?t('Perfumes','العطور'):t('Incense preparations','مستحضرات البخور')}</strong>
+       <p>{r.flow==='imports'?t('Imports reported by the destination from','واردات أبلغت عنها الوجهة من'):t('Exports to the destination reported by','صادرات إلى الوجهة أبلغت عنها الدول التالية')}</p>
+       <ul>{r.partners.map(([name,v])=><li key={name}><bdi>{name} · {v.toFixed(2)}</bdi></li>)}</ul>
+       <a href={r.url}>WITS · HS {r.hs}</a>
+     </div>)}
+     <h3>{t('Address and service references','مراجع العناوين والخدمات')}</h3>
+     <ul>{g.sources.map(([label,url])=><li key={url}><a href={url} lang="en">{label}</a></li>)}</ul>
+     <a href={'/'+locale+'/world/'+g.iso+'#cost'}>{t('Calculate a delivered quote','احسب تكلفة التسليم')}</a>
+   </details>});
+ }
  return <KnowledgeCenter kind="research" locale={locale}>
  <section id="destinations">
+   <a className="og-action" href="/data/destination-trade.csv">{t('Download 2024 trade records with sources (CSV)','تنزيل بيانات التجارة لعام ٢٠٢٤ مع المصادر')}</a>
    <h2>{t('How we research buying destinations','منهجية البحث حسب الوجهة')}</h2>
    <p>{t('The December 2026 edition adds 169 English buying guides and nine access advisories. Each starts with a local purchase or delivery question. Examples illustrate a decision and do not represent a shop visit or a live quotation.','تضيف نسخة ديسمبر ٢٠٢٦ ١٦٩ دليل شراء بالإنجليزية وتسع ملاحظات بشأن الوصول. الأمثلة توضيحية ولا تمثل زيارة متجر أو عرض سعر حالي.')}</p>
    <p>{t('For 145 destinations we selected named trading partners in the 2024 WITS tables for perfumes (330300) or incense preparations (330741). Destination imports take priority over reports by exporters. Missing or ambiguous entries are omitted. Neither category measures pure oud.','اخترنا شركاء تجاريين من جداول عام ٢٠٢٤ للعطور أو مستحضرات البخور في ١٤٥ وجهة. نعطي الأولوية لواردات الوجهة ونستبعد البيانات الملتبسة. لا تقيس هذه الفئات العود الخالص.')}</p>

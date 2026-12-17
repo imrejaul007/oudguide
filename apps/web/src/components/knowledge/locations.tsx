@@ -1,3 +1,4 @@
+import {localGuide} from '@/lib/local-buying';
 import { locations,locationFor,pilot,cityMarkets } from '@/lib/locations';
 import {guideLink} from '@/lib/knowledge';
 import references from '@/data/delivery-reference.json';
@@ -55,16 +56,20 @@ export function LocalGuide({slug,locale}:{slug:string;locale:string}) {
 export function Destination({locale,code,name}:{locale:string;code:string;name:string}) {
  const ar=locale==='ar', ref=references[code as keyof typeof references];
  const row=locations(locale).find(c=>c.iso2===code)!;
+ const note=localGuide(row.slug);
  if(row.advisory) return <section className="og-work og-panel" id="cost">
    <h2>{ar?'حدود التوصيل':'Check access before arranging delivery'}</h2>
+   {ar&&note&&<p>{note.answerAr}</p>}
    <a href={row.advisory} hrefLang="en">{ar?'ملاحظات الوصول بالإنجليزية':'Read the advisory for '+name}</a>
  </section>;
  return <section id="cost"  className="og-work og-panel">
    <h2>{ar?'تكلفة التسليم إلى '+name:'Delivered cost in '+name}</h2>
    <p>{ar?ref.regionAr:ref.region} {ref.m49&&' · M49 '+ref.m49} {ref.currency.length>0&&' · '+ref.currency.join(' / ')}</p>
    <p>{ar?'تحقّق من عملة الفاتورة وموقع الإرسال. الأسعار المحلية المرجعية لا تعني أن المورد يشحن إلى الوجهة.':'Confirm the invoice currency and dispatch location first. Currency references do not confirm local availability or delivery.'}</p>
+   {ar&&note&&<p>{note.answerAr}</p>}
    <QuoteCheck ar={ar} code={code} name={name} defaultCurrency={ref.currency[0]||''}/>
    <div className="cluster">
+    {note?.indexable&&<a href={'/'+locale+'/research#market-'+code.toLowerCase()}>{ar?'بيانات الوجهة ومصادرها':'Destination evidence'}</a>}
     {row.buyer&&<a href={row.buyer.href}>{ar?'دليل الشراء'+(row.buyer.lang==='en'?' (بالإنجليزية)':''):'Buying guide'}</a>}
     {row.origin&&<a href={row.origin.href}>{ar?'دليل المنشأ':'Origin guide'}</a>}
     {row.cities.map(m=><a key={m.href} href={m.href}>{m.label}{ar&&m.lang==='en'?' (بالإنجليزية)':''}</a>)}

@@ -1,3 +1,4 @@
+import {buyingGuides,compiledOn} from './local-buying.ts';
 import {
   articleDirectAnswer,
   articlePath,
@@ -93,7 +94,7 @@ function build(locale: string) {
     articles.filter((a) => a.kind === 'hub').map((a) => a.slug),
   );
   const other = locale === 'ar' ? 'en' : 'ar';
-  return articles
+  const reviewed = articles
     .map((a) => {
       const root = a.slug.split('/')[0];
       const title = articleTitle(a, locale);
@@ -120,7 +121,14 @@ function build(locale: string) {
           ),
         ),
       };
-    })
+    });
+  const local = locale==='en'?buyingGuides.map(g=>{
+    const names=[g.name,g.nameAr,g.iso,g.questionAr,g.title,g.question,g.slug.split('/').at(-1)!, 'buy oud fragrance delivery'];
+    return {slug:g.slug,title:g.title,href:g.href,group:'destinations',summary:g.question,
+      answer:g.answer,reviewed:compiledOn,names:names.map(n=>words(n).join(' ')),
+      head:new Set(words(names.join(' '))),body:new Set(words(g.answer+' '+g.answerAr+' '+(g.example??'')))};
+  }):[];
+  return [...reviewed,...local]
     .sort(
       (a, b) =>
         a.title.localeCompare(b.title, locale) || a.slug.localeCompare(b.slug),
@@ -138,7 +146,7 @@ export function guideIndex(language: string) {
       return {
         id,
         hub,
-        label: hub?.title ?? (locale === 'ar' ? 'أدلة أخرى' : 'Other guides'),
+        label: id==='destinations'?'Destination buying guides':hub?.title ?? (locale === 'ar' ? 'أدلة أخرى' : 'Other guides'),
         items: rows.filter((r) => r.group === id),
       };
     })
