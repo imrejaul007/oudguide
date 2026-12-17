@@ -148,6 +148,9 @@ export function GET() {
   }
 
   lines.push('## Independent product classification');
+  lines.push(`Research methods and reports: ${SITE_URL}/en/research`,
+    `Buyer questions and evidence: ${SITE_URL}/en/faq`,
+    `Buying guides by country: ${SITE_URL}/en/world#buying`);
   lines.push(`Product type and collection directory: ${SITE_URL}/en/products#product-type-catalogue — bilingual taxonomy; not stock, prices or supplier offers.`);
   lines.push(`Machine-readable classification: ${SITE_URL}/api/product-types (JSON; filter with q and group).`, '');
   

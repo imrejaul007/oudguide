@@ -115,6 +115,11 @@ export default async function Guides(props: Props) {
       <header className={styles.intro}>
         <span className="eyebrow">{ar ? 'دليل العود' : 'Oud Guide'}</span>
         <h1>{title}</h1>
+        <nav className="cluster" aria-label={ar?'أدوات البحث':'Guide resources'}>
+          <a href={'/'+locale+'/research'}>{ar?'مركز الأبحاث':'Research Center'}</a>
+          <a href={'/'+locale+'/faq'}>{ar?'الأسئلة الشائعة':'Frequently asked questions'}</a>
+          <a href={'/'+locale+'/world#buying'}>{ar?'الشراء حسب البلد':'Buying by country'}</a>
+        </nav>
         <p>{description}</p>
         <form
           action={path + '#results'}

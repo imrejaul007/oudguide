@@ -123,12 +123,14 @@ export function Header({ locale, arabicGuides }: HeaderProps) {
         <div className="container ribbon-inner">
           <span className="ribbon-item ribbon-item-primary">
             <Leaf size={11} style={{ color: 'var(--green-300)', flexShrink: 0 }} />
-            <span>{isAr ? 'دليل وثائق سايتس' : 'CITES documentation guide'}</span>
+            <Link href={`/${locale}/research`} style={{color:'inherit'}}>{isAr ? 'مركز الأبحاث' : 'Research Center'}</Link>
+            <span aria-hidden="true">·</span>
+            <Link href={`/${locale}/faq`} style={{color:'inherit'}}>{isAr ? 'الأسئلة الشائعة' : 'FAQs'}</Link>
           </span>
           <span className="ribbon-sep hidden-mobile">•</span>
           <span className="ribbon-item ribbon-item-secondary hidden-mobile">
             <Globe size={11} style={{ color: 'var(--green-300)', flexShrink: 0 }} />
-            <span>{isAr ? '249 دولة وإقليماً في السجل' : '249 territories in the register'}</span>
+            <Link href={`/${locale}/world`} style={{color:'inherit'}}>{isAr ? 'أدلة حسب البلد' : 'Guides by location'}</Link>
           </span>
           <span className="ribbon-sep hidden-tablet">•</span>
           <span className="ribbon-item ribbon-item-tertiary hidden-tablet">

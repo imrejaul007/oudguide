@@ -8,6 +8,8 @@ export function Footer({ locale }: { locale: string }) {
     {
       title: isAr ? 'الموسوعة المعرفية' : 'Encyclopedia',
       links: [
+        { href: `/${locale}/research`, label: isAr ? 'مركز الأبحاث' : 'Research Center' },
+        { href: `/${locale}/faq`, label: isAr ? 'الأسئلة الشائعة' : 'FAQ Center' },
         { href: `/${locale}/guides/oud-basics/what-is-agarwood`, label: isAr ? 'ما هو العود؟' : 'What is Agarwood' },
         { href: `/${locale}/guides/sourcing/wild-and-cultivated-oud`, label: isAr ? 'البرّي والمستزرع' : 'Wild vs Plantation' },
         { href: `/${locale}/guides/production/oud-extraction-methods`, label: isAr ? 'تقطير الدِّق النحاسي' : 'Copper-Deg Alembics' },
