@@ -1,3 +1,4 @@
+import { LocationIndex } from '@/components/knowledge/locations';
 import Link from 'next/link';
 import { seed } from '@/lib/data';
 import { Globe, TreePine, Factory, Palmtree, Landmark } from 'lucide-react';
@@ -108,6 +109,7 @@ export default async function WorldExplorerPage({
           </div>
         </section>
 
+        <LocationIndex locale={locale}/>
         {/* REGIONAL HUBS */}
         <div style={{ marginTop: 48 }}>
           {Object.entries(regionalHubs).map(([key, hub]) => {

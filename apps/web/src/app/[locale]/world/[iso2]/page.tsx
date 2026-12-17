@@ -1,3 +1,4 @@
+import { Destination } from '@/components/knowledge/locations';
 import { marketOptions } from '@/lib/market-questions';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -5,7 +6,7 @@ import type { Metadata } from 'next';
 import { seed, businessSummaryBySlug } from '@/lib/data';
 import { buildMetadata } from '@/lib/metadata';
 import { resolvePublishedPath, publishedLabel } from '@/lib/route-resolver';
-import { getArticle } from '@/lib/articles';
+import { getArticle, isIndexableInLocale } from '@/lib/articles';
 import { countrySlugForCode } from '@/lib/country-registry';
 import { GCC_COMMERCIAL_CITIES } from '@/data/gcc-commercial-cities';
 import { Building2, MapPin, Info, BookOpen, Award, Lock, FileText, ArrowRight, Globe } from 'lucide-react';
@@ -97,6 +98,7 @@ export default async function CountryDetailPage({
     .map((r: any) => {
       const target = resolvePublishedPath(r.path, locale);
       if (!target) return null;
+      if (target.startsWith('/ar/guides/') && !isIndexableInLocale(getArticle(target.slice('/ar/guides/'.length)), 'ar')) return null;
       return { href: target, label: publishedLabel(r.path, locale) };
     })
     .filter((r: any): r is { href: string; label: string } => Boolean(r && r.label));
@@ -133,7 +135,7 @@ export default async function CountryDetailPage({
 
   // 1. The country buying guide.
   const buyingArticle = getArticle(`buying/in/${countrySlug}`);
-  if (buyingArticle) {
+  if (isIndexableInLocale(buyingArticle,locale)) {
     const href = resolvePublishedPath(`/${locale}/guides/buying/in/${countrySlug}`, locale);
     if (href) {
       territoryLinks.push({
@@ -146,7 +148,7 @@ export default async function CountryDetailPage({
 
   // 2. The origin-country article, when this territory produces oud.
   const originArticle = getArticle(`origins/${countrySlug}`);
-  if (originArticle) {
+  if (isIndexableInLocale(originArticle,locale)) {
     const href = resolvePublishedPath(`/${locale}/guides/origins/${countrySlug}`, locale);
     if (href) {
       territoryLinks.push({
@@ -247,6 +249,7 @@ export default async function CountryDetailPage({
           </div>
         </section>
 
+        <Destination key={code} locale={locale} code={code} name={isAr?country.arabic_seed:country.english_seed}/>
         <section className="og-work">
           <h2>{isAr ? 'خطط لطلب العود' : 'Plan an oud request'}</h2>
           <div className="og-grid">

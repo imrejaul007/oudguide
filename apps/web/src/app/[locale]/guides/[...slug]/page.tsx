@@ -1,3 +1,4 @@
+import { LocalGuide } from '@/components/knowledge/locations';
 import { BuyerChecks } from '@/components/buyer-checks';
 import { EditorialFigure } from '@/components/editorial-figure';
 import { destinationLinks } from '@/lib/destination-links';
@@ -393,7 +394,8 @@ function ReviewedArticle({
           <Link href={`/${locale}/about/ownership`}>{isAr ? 'تفاصيل العلاقة' : 'Read the disclosure'}</Link>
         </aside>
       )}
-      <BuyerChecks slug={article.slug} ar={isAr} />
+      <LocalGuide locale={locale} slug={article.slug}/>
+        <BuyerChecks slug={article.slug} ar={isAr} />
       {/* BODY */}
       <EditorialFigure slug={article.slug} ar={isAr} />
       {article.slug === 'buying/in/united-arab-emirates' && (

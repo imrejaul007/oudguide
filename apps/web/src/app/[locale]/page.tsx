@@ -214,6 +214,7 @@ export default async function HomePage({
                 <Link href={`/${locale}/collection`}>{isAr ? 'مجموعتي' : 'My collection'}</Link>
                 <Link href={`/${locale}/directory`}><List size={18} />{isAr ? 'الموردون' : 'Suppliers'}</Link>
                 <Link href={`/${locale}/guides`}><BookOpen size={18} />{isAr ? 'البحث في الموسوعة' : 'Search guides'}</Link>
+                <Link href={`/${locale}/world#buying`}><BookOpen size={18} />{isAr ? 'الشراء حسب البلد' : 'Buying by country'}</Link>
                 <Link href={`/${locale}/market`}><BarChart3 size={18} />{isAr ? 'أسعار السوق' : 'Market prices'}</Link>
                 <Link href={`/${locale}/rfq`}><FileText size={18} />{isAr ? 'طلب توريد' : 'Request a quote'}</Link>
               </nav>
