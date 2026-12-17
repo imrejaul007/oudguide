@@ -179,9 +179,6 @@ export default async function Guides(props: Props) {
             <h2>
               {ar ? 'عدد النتائج' : 'Matching guides'} ({results.total})
             </h2>
-            {ar && q && findGuides('en',q,'destinations','1').items.slice(0,4).map(r=>(
-              <p key={r.slug}>دليل شراء بالإنجليزية · <a lang="en" hrefLang="en" href={r.href}>{r.title}</a></p>
-            ))}
             {!results.total && (
               <p>
                 {ar
@@ -196,7 +193,7 @@ export default async function Guides(props: Props) {
                 </h3>
                 <p>{r.answer}</p>
                 <small>
-                  {r.group==='destinations'?'Desk research':ar ? 'تاريخ المراجعة' : 'Reviewed'} {r.reviewed}
+                  {r.group==='destinations'?(ar?'بحث مكتبي':'Desk research'):ar ? 'تاريخ المراجعة' : 'Reviewed'} {r.reviewed}
                 </small>
               </article>
             ))}

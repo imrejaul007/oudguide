@@ -53,7 +53,7 @@ export default async function SourcingPage({
   if(local && !local.indexable) return <section id="brief" className="container og-work">
     <h1>{isAr?local.nameAr:local.name}</h1>
     <p>{isAr?'لم يتم تأكيد مسار التسليم. راجع شروط الوصول أولا.':'Delivery is unconfirmed. Review access conditions before arranging a shipment.'}</p>
-    <a href={local.href} hrefLang="en">{isAr?'ملاحظات الوصول بالإنجليزية':local.question}</a>
+    <a href={isAr?local.hrefAr:local.href} hrefLang={locale}>{isAr?local.questionAr:local.question}</a>
   </section>;
 
   return (

@@ -84,3 +84,29 @@ test('every exported observation preserves the direction and units of its source
     }
   }
 });
+
+import {labelAr} from '../apps/web/src/lib/local-buying.ts';
+test('Arabic editions preserve all local evidence, examples, numbers and route boundaries',()=>{
+  for(const key of ['titleAr','hrefAr','questionAr','answerAr'] as const)
+    assert.equal(new Set(localGuides.map(g=>g[key])).size,178,key);
+  assert.equal(localGuides.filter(g=>g.exampleAr).length,24);
+  for(const g of localGuides){
+    assert.equal(g.hrefAr,'/ar/guides/'+g.slug);
+    assert.match(g.questionAr,/[ء-ي].*؟$/);
+    assert.ok(g.answerAr.length>=100 && g.answerAr.endsWith('.'),g.iso);
+    assert.equal(Boolean(g.exampleAr),Boolean(g.example));
+    assert.deepEqual(g.sourcesAr.map(x=>x[1]),g.sources.map(x=>x[1]));
+    for(const [label] of g.sourcesAr) assert.match(label,/[ء-ي]/);
+    for(const r of g.rows)for(const [partner] of r.partners)assert.match(labelAr(partner),/[ء-ي]/);
+    const ar=[g.questionAr,g.answerAr,g.exampleAr].join(' ');
+    for(const n of [g.question,g.answer,g.example].join(' ').match(/\d+/g)??[])
+      assert.ok(ar.match(/\d+/g)?.includes(n),g.iso+' '+n);
+  }
+  assert.equal(findGuides('ar','لوساكا','destinations','1').items[0]?.href,'/ar/guides/buying/in/zambia');
+});
+
+import {deliveredCost} from '../apps/web/src/lib/quote-check.ts';
+test('Arabic decimal input uses the same invoice arithmetic',()=>{
+  assert.deepEqual(deliveredCost(['١٠','٥','١٢٫٥','۳','٠'],'AED'),{packs:2,net:10,total:28,currency:'AED'});
+  assert.equal(deliveredCost(['١٠','٥','١٢٫٥','۳',''],'AED'),null);
+});

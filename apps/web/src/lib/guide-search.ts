@@ -122,12 +122,13 @@ function build(locale: string) {
         ),
       };
     });
-  const local = locale==='en'?buyingGuides.map(g=>{
-    const names=[g.name,g.nameAr,g.iso,g.questionAr,g.title,g.question,g.slug.split('/').at(-1)!, 'buy oud fragrance delivery'];
-    return {slug:g.slug,title:g.title,href:g.href,group:'destinations',summary:g.question,
-      answer:g.answer,reviewed:compiledOn,names:names.map(n=>words(n).join(' ')),
-      head:new Set(words(names.join(' '))),body:new Set(words(g.answer+' '+g.answerAr+' '+(g.example??'')))};
-  }):[];
+  const ar=locale==='ar';
+  const local = buyingGuides.map(g=>{
+    const names=[g.name,g.nameAr,g.iso,g.titleAr,g.questionAr,g.title,g.question,g.slug.split('/').at(-1)!, 'buy oud fragrance delivery'];
+    return {slug:g.slug,title:ar?g.titleAr:g.title,href:ar?g.hrefAr:g.href,group:'destinations',summary:ar?g.questionAr:g.question,
+      answer:ar?g.answerAr:g.answer,reviewed:compiledOn,names:names.map(n=>words(n).join(' ')),
+      head:new Set(words(names.join(' '))),body:new Set(words(g.answer+' '+g.answerAr+' '+(g.example??'')+' '+(g.exampleAr??'')))};
+  });
   return [...reviewed,...local]
     .sort(
       (a, b) =>
@@ -146,7 +147,7 @@ export function guideIndex(language: string) {
       return {
         id,
         hub,
-        label: id==='destinations'?'Destination buying guides':hub?.title ?? (locale === 'ar' ? 'أدلة أخرى' : 'Other guides'),
+        label: id==='destinations'?(locale==='ar'?'أدلة الشراء حسب الوجهة':'Destination buying guides'):hub?.title ?? (locale === 'ar' ? 'أدلة أخرى' : 'Other guides'),
         items: rows.filter((r) => r.group === id),
       };
     })

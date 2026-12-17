@@ -10,15 +10,15 @@ export function LocationIndex({locale}:{locale:string}) {
   <h2>{ar?'أدلة الشراء حسب البلد':'Buying guides by country'}</h2>
   <p>{ar?'اختر البلد ثم الخدمة المطلوبة. الروابط المميزة بالإنجليزية تفتح الدليل الإنجليزي.':'Choose the destination first. Open its service list to compare samples, wholesale stock, white label and manufacturing.'}</p>
   <div style={{columns:'16rem',columnGap:'2rem'}}>
-    {data.filter(c=>c.buyer).map(c=><div key={c.iso2} style={{breakInside:'avoid',padding:'.55rem 0',borderBottom:'1px solid #d5e1dc'}}>
-      <a href={c.buyer!.href} hrefLang={c.buyer!.lang}>{ar?c.arabic_seed:c.english_seed}{ar&&c.buyer!.lang==='en'?' (بالإنجليزية)':''}</a>
+    {data.filter(c=>c.readerLink).map(c=><div key={c.iso2} style={{breakInside:'avoid',padding:'.55rem 0',borderBottom:'1px solid #d5e1dc'}}>
+      <a href={c.readerLink!.href} hrefLang={c.readerLink!.lang}>{ar?c.arabic_seed:c.english_seed}{ar&&c.readerLink!.lang==='en'?' (بالإنجليزية)':''}</a>
       {!!c.services.length&&<details><summary style={{cursor:'pointer'}}>{ar?'خدمات التوريد':'Sourcing services'}</summary>
       <ul>{c.services.map(s=><li key={s.href}><a href={s.href} hrefLang={s.lang}>{s.label}</a></li>)}</ul></details>}
     </div>)}
   </div>
-  <h2>{ar?'ملاحظات الوصول والتسليم بالإنجليزية':'Access and delivery advisories'}</h2>
+  <h2>{ar?'ملاحظات الوصول والتسليم':'Access and delivery advisories'}</h2>
   <p>{ar?'تحقق من القيود قبل ترتيب أي توصيل.':'These locations require further checks before a purchase or delivery can be considered.'}</p>
-  <ul>{data.filter(c=>c.advisory).map(c=><li key={c.iso2}><a href={c.advisory!} hrefLang="en">{ar?c.arabic_seed:c.english_seed}</a></li>)}</ul>
+  <ul>{data.filter(c=>c.advisory).map(c=><li key={c.iso2}><a href={c.advisory!} hrefLang={locale}>{ar?c.arabic_seed:c.english_seed}</a></li>)}</ul>
   <h2>{ar?'أسواق المدن الخليجية':'Gulf city markets'}</h2>
   <div className="cluster">{data.flatMap(c=>c.cities).map(m=><a key={m.href} href={m.href} hrefLang={m.lang}>{m.label}{ar&&m.lang==='en'?' (بالإنجليزية)':''}</a>)}</div>
   <details style={{marginTop:24}}><summary style={{cursor:'pointer'}}>{ar?'الفهرس الكامل حسب رمز البلد':'Full territory index by country code'}</summary>
@@ -60,7 +60,7 @@ export function Destination({locale,code,name}:{locale:string;code:string;name:s
  if(row.advisory) return <section className="og-work og-panel" id="cost">
    <h2>{ar?'حدود التوصيل':'Check access before arranging delivery'}</h2>
    {ar&&note&&<p>{note.answerAr}</p>}
-   <a href={row.advisory} hrefLang="en">{ar?'ملاحظات الوصول بالإنجليزية':'Read the advisory for '+name}</a>
+   <a href={row.advisory} hrefLang={locale}>{ar?'اقرأ ملاحظات الوصول':'Read the advisory for '+name}</a>
  </section>;
  return <section id="cost"  className="og-work og-panel">
    <h2>{ar?'تكلفة التسليم إلى '+name:'Delivered cost in '+name}</h2>
@@ -70,7 +70,7 @@ export function Destination({locale,code,name}:{locale:string;code:string;name:s
    <QuoteCheck ar={ar} code={code} name={name} defaultCurrency={ref.currency[0]||''}/>
    <div className="cluster">
     {note?.indexable&&<a href={'/'+locale+'/research#market-'+code.toLowerCase()}>{ar?'بيانات الوجهة ومصادرها':'Destination evidence'}</a>}
-    {row.buyer&&<a href={row.buyer.href}>{ar?'دليل الشراء'+(row.buyer.lang==='en'?' (بالإنجليزية)':''):'Buying guide'}</a>}
+    {row.readerLink&&<a href={row.readerLink.href}>{ar?'دليل الشراء'+(row.readerLink.lang==='en'?' (بالإنجليزية)':''):'Buying guide'}</a>}
     {row.origin&&<a href={row.origin.href}>{ar?'دليل المنشأ':'Origin guide'}</a>}
     {row.cities.map(m=><a key={m.href} href={m.href}>{m.label}{ar&&m.lang==='en'?' (بالإنجليزية)':''}</a>)}
    </div>

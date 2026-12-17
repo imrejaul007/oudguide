@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import {localGuides} from '@/lib/local-buying';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ToasterProvider } from '@/components/ui/use-toast';
@@ -43,7 +44,7 @@ export default async function LocaleLayout({
           <Header locale={locale} arabicGuides={isAr ? [] : listReviewedArticles()
             .filter(a => isIndexableInLocale(a, 'ar'))
             .map(a => articlePath('ar', a.slug))
-            .filter(path => path.startsWith('/ar/guides/'))} />
+            .filter(path => path.startsWith('/ar/guides/')).concat(localGuides.map(g=>g.hrefAr))} />
           <main style={{ minHeight: '80vh' }}>{children}</main>
           <Footer locale={locale} />
         </ToasterProvider>

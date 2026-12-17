@@ -1,3 +1,4 @@
+import labels from '../data/destination-labels-ar.json' with {type:'json'};
 import guidance from '../data/destination-ar.json' with {type:'json'};
 import registry from '../data/country_registry.json' with {type:'json'};
 import notes from '../data/local-buying.json' with {type:'json'};
@@ -52,23 +53,31 @@ function citation({hs,code,flow}:Observation){
   return 'https://wits.worldbank.org/trade/comtrade/en/country/'+path+'/product/'+hs;
 }
 
-// This evidence series is English-only. No mirrored translations or invented sign-offs.
+export function labelAr(name:string){
+  const label=labels[name as keyof typeof labels];
+  if(!label) throw new Error('Missing Arabic destination label '+name);
+  return label;
+}
 export const localGuides = registry.flatMap(c=>{
   const iso=c.iso2, note=records[iso];
   if(!note) return [];
   const slug='buying/in/'+c.proposed_slug;
   const href='/en/guides/'+slug;
   const name=c.english_seed;
-  const answerAr=guidance[iso as keyof typeof guidance];
-  const topicAr={oil:'دهن العود',chips:'رقائق العود',incense:'البخور',perfume:'عطر العود',hold:'الشحنة'}[note.product];
-  const questionAr='ماذا أتحقق منه قبل طلب '+topicAr+' في '+c.arabic_seed+'؟';
+  const ar=guidance[iso as keyof typeof guidance];
+  const answerAr=ar.answer, questionAr=ar.question, exampleAr='example' in ar?ar.example:undefined;
+  const hrefAr='/ar/guides/'+slug;
+  const topicAr={oil:'دهن العود والعطور الزيتية',chips:'رقائق العود',incense:'البخور',perfume:'عطر العود',hold:'قيود الوصول والتسليم'}[note.product];
+  const titleAr=(note.product==='hold'?'':'دليل شراء ')+topicAr+' في '+c.arabic_seed;
+  const sourcesAr=(note.extra??[]).map(([label,url])=>[labelAr(label),url]);
   const sources=[...(note.extra??[])];
   if(note.postal) sources.push(['Universal Postal Union · '+name+' address sheet',
     'https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/'+c.iso3.toLowerCase()+'En.pdf']);
+  if(note.postal) sourcesAr.push(['الاتحاد البريدي العالمي · كتابة العنوان في '+c.arabic_seed,sources[sources.length-1][1]]);
   const rows=(trade[iso]??[]).map(row=>({...row,url:citation(row)}));
   const retail=note.product!=='hold';
   const indexable=retail && sources.length>0 && Boolean(rows.length||note.example);
-  return [{...note,iso,answerAr,questionAr,name,nameAr:c.arabic_seed,slug,href,sources,rows,retail,indexable,
+  return [{...note,iso,answerAr,questionAr,exampleAr,titleAr,hrefAr,sourcesAr,name,nameAr:c.arabic_seed,slug,href,sources,rows,retail,indexable,
     title:subjects[note.product]+(retail?' buying guide for ':' in ')+name}];
 });
 export type LocalGuideRecord = typeof localGuides[number];

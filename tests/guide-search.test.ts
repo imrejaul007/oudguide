@@ -1,3 +1,4 @@
+import {buyingGuides} from '../apps/web/src/lib/local-buying.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -11,7 +12,7 @@ import { uaeFragranceSourcingArticles } from '../apps/web/src/data/articles/uae-
 
 for (const locale of ['en', 'ar'] as const) {
   test(
-    locale + ' topic lists cover each eligible canonical answer once',
+    locale + ' topic lists cover canonical answers and Arabic reader editions exactly once',
     () => {
       const { groups } = guideIndex(locale);
       const links = groups.flatMap((g) => g.items.map((r) => r.href)).sort();
@@ -19,6 +20,7 @@ for (const locale of ['en', 'ar'] as const) {
         links,
         answerFeed(locale)
           .answers.map((a) => new URL(a.url).pathname)
+          .concat(locale==='ar'?buyingGuides.map(g=>g.hrefAr):[])
           .sort(),
       );
     },

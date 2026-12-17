@@ -1,0 +1,70 @@
+import {compiledOn,labelAr,type LocalGuideRecord} from '@/lib/local-buying';
+import references from '@/data/delivery-reference.json';
+import {QuoteCheck} from './quote-check';
+
+const checks={
+  chips:['افحص عينة تمثّل الدفعة','اسأل عن نوع الشجرة ومكان الحصاد والمعالجة ورقم الدفعة. اتفق على اختيار الرقائق يدويًا أو سحبها عشوائيًا. إذا احتوت دفعة وزنها 12 غ على غرامين من الفتات الذي لن تستخدمه، فالوزن المفيد 10 غ. اقسم التكلفة شاملة التوصيل على هذا الوزن.','trade/agarwood-documentation','وثائق خشب العود'],
+  oil:['قارن كمية الدهن الفعلية','اسأل إن كانت القارورة تحتوي على دهن عود مقطّر أو خليط أو مركّز عطري. وحّد وحدة القياس ودوّن نسبة التخفيف. أربع قوارير في كل منها 2 مل تعطيك 8 مل حتى لو اتّسعت كل قارورة لثلاثة ملليلترات. احتفظ بعينة مرقّمة لمقارنتها بالطلب التالي.','comparisons/attar-oud-oil-fragrance-oil','مقارنة العطور الزيتية ودهن العود'],
+  perfume:['طابق إصدار العطر بدقة','قارن الاسم والتركيز والكمية وحالة كل عبوة. بخاخان سعة كل منهما 30 مل يعطيان 60 مل، وقد تُحسب رسوم المناولة مرتين. قبل الاعتماد على خيار الإرجاع، تأكد من قبول الناقل لتركيبة العطر عند الإرسال والإرجاع.','quality/fraud-identification','التحقق من المورّد'],
+  incense:['احسب سعر البخور من دون العبوة','اسأل إن كان البخور خشبًا خالصًا أو رقائق معطّرة أو خليطًا مضغوطًا. إذا بلغ وزن المرطبان 100 غ مع البخور و40 غ فارغًا، فالوزن الصافي 60 غ. قارن البخور السائب بالوزن الصافي، والأقراص بعدد القطع السليمة.','using-oud/how-to-burn-oud-and-bakhoor','طريقة تبخير العود والبخور'],
+} as const;
+
+function isolate(text:string){
+  return text.split(/([A-Z0-9]+(?:\+[0-9]+)?)/g).map((s,i)=>i%2?<bdi key={i} dir="ltr">{s}</bdi>:s);
+}
+
+function Trade({guide:g}:{guide:LocalGuideRecord}){
+  if(!g.rows.length)return null;
+  return <section id="trade">
+    <h2>ماذا تُظهر بيانات التجارة لعام 2024؟</h2>
+    <p>قيم التبادل التجاري بين {g.nameAr} وشركاء مختارين بآلاف الدولارات الأمريكية. يفتح كل رابط الجدول الأصلي في قاعدة بيانات البنك الدولي للتجارة العالمية.</p>
+    <div className="og-grid">{g.rows.map(row=><div className="og-panel" key={row.hs}>
+      <small>رمز النظام المنسق <bdi>{row.hs}</bdi> · 2024</small>
+      <h3>{row.hs==='330300'?'العطور ومياه التواليت':'البخور والمستحضرات الأخرى المعدّة للحرق'}</h3>
+      <p>{row.flow==='imports'?'الواردات التي أبلغت عنها '+g.nameAr+' من الشركاء الآتين':'الصادرات إلى '+g.nameAr+' بحسب بيانات الشركاء المصدّرين'}</p>
+      <ul>{row.partners.map(([name,v])=><li key={name}>{labelAr(name)} · <strong><bdi>{v.toLocaleString('ar',{minimumFractionDigits:2,maximumFractionDigits:2})}</bdi></strong></li>)}</ul>
+      <a href={row.url}>جدول {row.flow==='imports'?'الواردات':'الصادرات'} · <bdi>WITS · HS {row.hs}</bdi></a>
+    </div>)}</div>
+    <p>تشمل هذه الفئات منتجات كثيرة، فلا يمكن منها تحديد حصة العود وحده أو مكان نمو الشجرة أو سعر زجاجة بعينها. وقد يكون المصدّر وسيطًا يعيد البيع. راجع وثائق الدفعة لدى المورّد على حدة.</p>
+    <details><summary>كيف اخترنا الأرقام؟</summary>
+      <p>اعتمدنا واردات الوجهة لعام 2024 حيث توفرت، وإلا رجعنا إلى الصادرات التي أبلغ عنها الشركاء. اخترنا من كل جدول شريكين على الأكثر من أصحاب القيم المرتفعة، واستبعدنا إجمالي العالم والاتحاد الأوروبي. قد تختلف بيانات الواردات عن بيانات الصادرات المقابلة، لذلك لا نجمعهما ولا نعدّ غياب البيانات قيمة صفرية.</p>
+    </details>
+  </section>
+}
+
+export function LocalBuyingAr({guide:g}:{guide:LocalGuideRecord}){
+  const ref=references[g.iso as keyof typeof references];
+  const check=g.product==='hold'?null:checks[g.product];
+  const code=g.iso.toLowerCase();
+  return <article lang="ar" dir="rtl" data-destination={g.iso} className="container og-work" style={{maxWidth:860,paddingBlock:24}}>
+    <nav className="cluster" aria-label="مسار التصفّح"><a href="/ar">دليل العود</a>
+      <a href="/ar/world#buying">الوجهات</a><span>{g.nameAr}</span>
+      <a href={g.href} hrefLang="en" lang="en">English</a></nav>
+    <h1>{g.titleAr}</h1>
+    <p className="meta">دليل العود · بحث مكتبي · <time dateTime={compiledOn}>17 ديسمبر 2026</time> · <bdi>{g.iso}</bdi></p>
+    <p className="meta">الترجمة العربية بانتظار مراجعة محرّر ناطق بالعربية.</p>
+    <section id="answer" className="direct-answer-box">
+      <h2>{isolate(g.questionAr)}</h2><p>{isolate(g.answerAr)}</p>
+    </section>
+    <nav className="cluster" aria-label="محتويات الصفحة">
+      {check&&<a href="#compare">مقارنة العروض</a>}{g.rows.length>0&&<a href="#trade">بيانات التجارة</a>}
+      {check&&<a href="#cost">حساب التكلفة</a>}<a href="#sources">المصادر المحلية</a>
+    </nav>
+    {check&&<section id="compare"><h2>{check[0]}</h2>
+      {g.exampleAr&&<p>{isolate(g.exampleAr)}</p>}<p>{check[1]}</p>
+      <a href={'/en/guides/'+check[2]} hrefLang="en">{check[3]} (بالإنجليزية)</a></section>}
+    <Trade guide={g}/>
+    {check&&<p><a href={'/ar/faq#destination-'+code}>السؤال في مركز الأسئلة الشائعة</a> · <a href={'/ar/research#market-'+code}>بيانات {g.nameAr} ومصادرها</a></p>}
+    {check&&<section className="og-panel" id="cost">
+      <h2>قارن التكلفة شاملة التوصيل إلى {g.nameAr}</h2>
+      <p>استخدم عملة فاتورة البائع وتحقق مما إذا كان السعر يشمل المناولة أو التخليص. احسب كل عرض على حدة للكمية المطلوبة نفسها.</p>
+      <QuoteCheck ar code={g.iso} name={g.nameAr} defaultCurrency={ref.currency[0]||''} initialUnit={g.product==='oil'||g.product==='perfume'?'ml':'g'}/>
+    </section>}
+    <section id="sources"><h2>المصادر المحلية وحدود البحث</h2>
+      <ul>{g.sourcesAr.map(([label,link])=><li key={link}><a href={link}>{label}</a></li>)}</ul>
+      <p>تقتصر هذه المراجع على نماذج العناوين ومعلومات الوصول. تحقّق من قبول الشحنة حاليًا لدى الجهة المسؤولة. لم نتحقق لأي طلب بعينه من المتجر أو المخزون أو مسار النقل أو الرسوم أو التصاريح.</p>
+      <div className="cluster">{check&&<a href={'/ar/world/'+g.iso+'#cost'}>مصادر بيانات الجغرافيا والعملات</a>}
+        <a href="/ar/research#destinations">منهجية البحث</a><a href="/ar/faq">أسئلة المشترين</a><a href="/ar/corrections">اقتراح تصحيح</a></div>
+    </section>
+  </article>
+}

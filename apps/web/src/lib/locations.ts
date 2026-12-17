@@ -34,8 +34,9 @@ export function locations(locale:string){
    const slug='buying/in/'+c.proposed_slug;
    const note=localGuide(slug);
    const buyer=guideLink(slug,locale)??(note?.indexable?{href:note.href,lang:'en'}:null);
-   const advisory=note&&!note.indexable?note.href:null;
-   return {...c,slug,buyer,advisory,origin:guideLink('origins/'+c.proposed_slug,locale),
+   const readerLink=locale==='ar' && note?.indexable?{href:note.hrefAr,lang:'ar'}:buyer;
+   const advisory=note&&!note.indexable?(locale==='ar'?note.hrefAr:note.href):null;
+   return {...c,slug,buyer,readerLink,advisory,origin:guideLink('origins/'+c.proposed_slug,locale),
      services:buyer?destinationLinks(slug,locale):[],
      cities:cityMarkets.filter(m=>m[0]===c.iso2).map(([,city,en,ar])=>({
        ...guideLink('buying/in/'+city,locale),label:locale==='ar'?ar:en

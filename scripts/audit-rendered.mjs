@@ -1,3 +1,7 @@
+import registry from '../apps/web/src/data/country_registry.json' with {type:'json'};
+import editions from '../apps/web/src/data/destination-ar.json' with {type:'json'};
+const readerPages=new Map(registry.filter(c=>Object.hasOwn(editions,c.iso2))
+  .map(c=>['/ar/guides/buying/in/'+c.proposed_slug,c.iso2]));
 import { isDeepStrictEqual } from 'node:util';
 import {
   expectedLanguageLinks,
@@ -40,7 +44,7 @@ function inspect(path, html) {
     links.add(u.pathname);
     if (u.pathname.startsWith('/ar/guides/') && !sitemapUrls.has(origin + u.pathname)
         && sitemapUrls.has(origin + u.pathname.replace(/^\/ar\//, '/en/'))) {
-      draftLinks.set(u.pathname, path);
+      if (!readerPages.has(u.pathname)) draftLinks.set(u.pathname, path);
     }
     if (u.hash && !u.search) anchors.set(u.pathname + u.hash, path);
   }
@@ -116,6 +120,7 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: 4 }, worker));
 for (const [target, from] of draftLinks) issues.push({ from, unpublishedArabicGuide: target });
+for(const path of readerPages.keys()) links.add(path);
 const extra = [...links].filter((p) => !ids.has(p));
 async function checkLinks() {
   while (extra.length) {
@@ -125,6 +130,12 @@ async function checkLinks() {
         redirect: 'manual',
         signal: AbortSignal.timeout(30000),
       });
+      if (readerPages.has(path)) {
+        const html=await r.clone().text();
+        if (r.status!==200 || !html.includes('data-destination="'+readerPages.get(path)+'"')
+            || !/<meta[^>]*name="robots"[^>]*noindex/i.test(html))
+          issues.push({path,error:'Arabic preview missing or unexpectedly indexable'});
+      }
       if (r.status >= 300 && r.status < 400)
         redirects.push({ path, to: r.headers.get('location') });
       else if (r.status !== 200) issues.push({ path, status: r.status });

@@ -1,4 +1,4 @@
-import {buyingGuides} from '@/lib/local-buying';
+import {buyingGuides,labelAr} from '@/lib/local-buying';
 import type { Metadata } from 'next';
 import {buildMetadata} from '@/lib/metadata';
 import { KnowledgeCenter } from '@/components/knowledge/center';
@@ -47,21 +47,21 @@ export default async function Research({params}:Props) {
  const group=t('Destination evidence','بيانات الوجهات');
  for(const g of buyingGuides){
    const id='market-'+g.iso.toLowerCase(), market=ar?g.nameAr:g.name;
-   const text=[g.iso,g.name,g.nameAr,g.answerAr,g.question,g.title,...g.rows.flatMap(r=>[r.hs,...r.partners.map(p=>p[0])])].join(' ');
+   const text=[g.iso,g.name,g.nameAr,g.titleAr,g.questionAr,g.answerAr,g.question,g.title,...g.rows.flatMap(r=>[r.hs,...r.partners.flatMap(p=>[p[0],labelAr(p[0])])])].join(' ');
    entries.push({id,group,market,text,content:<details id={id} name="market-evidence">
      <summary>{market} · {g.iso}</summary>
      {ar&&<p>{g.answerAr}</p>}
-     <p><a href={g.href} hrefLang="en">{ar?'دليل الشراء بالإنجليزية':g.question}</a></p>
+     <p><a href={ar?g.hrefAr:g.href} hrefLang={locale}>{ar?g.titleAr:g.question}</a></p>
      {g.rows.length>0?<p>{t('Selected trade values in thousands of USD, 2024. These figures include other fragrances.','قيم تجارية مختارة بآلاف الدولارات الأمريكية لعام ٢٠٢٤. تشمل الأرقام منتجات عطرية أخرى.')}</p>:
        <p>{t('We have no separate comparable trade table here. No value is inferred.','لا تتوفر لدينا بيانات تجارية مستقلة قابلة للمقارنة لهذه الوجهة ولا نفترض أي قيمة.')}</p>}
      {g.rows.map(r=><div key={r.hs}>
        <strong>{r.hs==='330300'?t('Perfumes','العطور'):t('Incense preparations','مستحضرات البخور')}</strong>
        <p>{r.flow==='imports'?t('Imports reported by the destination from','واردات أبلغت عنها الوجهة من'):t('Exports to the destination reported by','صادرات إلى الوجهة أبلغت عنها الدول التالية')}</p>
-       <ul>{r.partners.map(([name,v])=><li key={name}><bdi>{name} · {v.toFixed(2)}</bdi></li>)}</ul>
+       <ul>{r.partners.map(([name,v])=><li key={name}><bdi>{ar?labelAr(name):name} · {v.toFixed(2)}</bdi></li>)}</ul>
        <a href={r.url}>WITS · HS {r.hs}</a>
      </div>)}
      <h3>{t('Address and service references','مراجع العناوين والخدمات')}</h3>
-     <ul>{g.sources.map(([label,url])=><li key={url}><a href={url} lang="en">{label}</a></li>)}</ul>
+     <ul>{(ar?g.sourcesAr:g.sources).map(([label,url])=><li key={url}><a href={url} lang={locale}>{label}</a></li>)}</ul>
      <a href={'/'+locale+'/world/'+g.iso+'#cost'}>{t('Calculate a delivered quote','احسب تكلفة التسليم')}</a>
    </details>});
  }
