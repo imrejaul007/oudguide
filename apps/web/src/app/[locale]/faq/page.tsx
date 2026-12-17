@@ -1,7 +1,8 @@
+import {localGuides} from '@/lib/local-buying';
 import type { Metadata } from 'next';
 import {buildMetadata} from '@/lib/metadata';
 import { KnowledgeCenter } from '@/components/knowledge/center';
-import { LibraryFilter } from '@/components/knowledge/filter';
+import { LibraryFilter, type Entry } from '@/components/knowledge/filter';
 import { center } from '@/lib/knowledge';
 import { buyerQuestions } from '@/lib/buyer-questions';
 import { articleTitle,getArticle } from '@/lib/articles';
@@ -16,7 +17,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
 }
 export default async function FAQ({params}:Props) {
  const {locale}=await params, ar=locale==='ar';
- const entries=buyerQuestions(locale).map(row=>{
+ const entries:Entry[]=buyerQuestions(locale).map(row=>{
   const {id,group,market,question,answer,link}=row;
   const title=articleTitle(getArticle(row.slug)!,link.lang);
   return {id,group,market,text:[question,answer,title,row.iso,id].join(' '),content:
@@ -34,6 +35,14 @@ export default async function FAQ({params}:Props) {
     </div>
   </details>};
  });
+ if(!ar) for(const note of localGuides.filter(g=>g.indexable)) {
+   const id='destination-'+note.iso.toLowerCase();
+   entries.push({id,group:'Destination buying',market:note.name,text:[note.iso,note.title,note.question,note.answer].join(' '),
+     content:<details id={id} name="buyer-question">
+       <summary>{note.question}</summary><p>{note.answer}</p>
+       <div className="cluster"><a href={note.href}>{note.title}</a><a href={'#'+id}>Link to question</a></div>
+     </details>});
+ }
  return <KnowledgeCenter kind="faq" locale={locale}>
    <LibraryFilter ar={ar} entries={entries}/>
  </KnowledgeCenter>

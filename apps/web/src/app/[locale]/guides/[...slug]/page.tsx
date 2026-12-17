@@ -1,3 +1,5 @@
+import {localGuide} from '@/lib/local-buying';
+import {LocalBuying} from '@/components/knowledge/local-buying';
 import { LocalGuide } from '@/components/knowledge/locations';
 import { BuyerChecks } from '@/components/buyer-checks';
 import { EditorialFigure } from '@/components/editorial-figure';
@@ -88,6 +90,9 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const fullSlug = slug.join('/');
 
+  const note = locale==='en' && localGuide(fullSlug);
+  if(note) return buildMetadata({path:note.href,locale,type:'article',title:note.title,
+    description:note.question,noindex:!note.indexable});
   const article = getArticle(fullSlug);
 
   if (article) {
@@ -133,6 +138,8 @@ export default async function GuideArticlePage({
   const { locale, slug } = await params;
   const isAr = locale === 'ar';
   const fullSlug = slug.join('/');
+  const note = locale==='en' && localGuide(fullSlug);
+  if(note) return <LocalBuying guide={note}/>;
 
   const article = getArticle(fullSlug);
 

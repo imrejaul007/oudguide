@@ -1,3 +1,4 @@
+import {localGuides,compiledOn} from '../lib/local-buying.ts';
 import { answerUpdated } from '../lib/search-copy.ts';
 import { SITE_URL } from '@/lib/metadata';
 import { MetadataRoute } from 'next';
@@ -140,6 +141,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   STATIC_PAGES.forEach((path) => push(path));
   if (ARABIC_HUMAN_REVIEW_COMPLETE) ARABIC_STATIC_PAGES.forEach((path) => push(path));
 
+  for (const note of localGuides) if(note.indexable) push(note.href,compiledOn);
   const articles = listReviewedArticles();
   const businesses = publishableBusinesses.filter((business) => business.publishable && business.isDirectoryRecord);
   for (const locale of locales) {

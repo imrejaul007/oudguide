@@ -44,7 +44,13 @@ export default async function Research({params}:Props) {
    [t('Saudi pack prices','أسعار العبوات السعودية'),t('Saudi Arabia','السعودية'),'saudi-arabia','saudi-wood-2026-12-06',t('Compare pack weights and SAR prices. Availability is unknown.','قارن الأوزان والأسعار بالريال. التوفر غير معلوم.')]
  ]) entries.push({id:path,group:prices,market:region,text:name+' '+note,content:<article className="og-panel" style={{marginBlock:14}}><small>{prices} · {path==='uae'?summary?.reviewed:saudiEdition[0].reviewed}</small><h3><a href={'/'+locale+'/market/'+path}>{name}</a></h3><p>{note}</p><a href={'/data/'+file}>JSON</a></article>});
  return <KnowledgeCenter kind="research" locale={locale}>
- <section id="packs" className="og-panel">
+ <section id="destinations">
+   <h2>{t('How we research buying destinations','منهجية البحث حسب الوجهة')}</h2>
+   <p>{t('The December 2026 edition adds 169 English buying guides and nine access advisories. Each starts with a local purchase or delivery question. Examples illustrate a decision and do not represent a shop visit or a live quotation.','تضيف نسخة ديسمبر ٢٠٢٦ ١٦٩ دليل شراء بالإنجليزية وتسع ملاحظات بشأن الوصول. الأمثلة توضيحية ولا تمثل زيارة متجر أو عرض سعر حالي.')}</p>
+   <p>{t('For 145 destinations we selected named trading partners in the 2024 WITS tables for perfumes (330300) or incense preparations (330741). Destination imports take priority over reports by exporters. Missing or ambiguous entries are omitted. Neither category measures pure oud.','اخترنا شركاء تجاريين من جداول عام ٢٠٢٤ للعطور أو مستحضرات البخور في ١٤٥ وجهة. نعطي الأولوية لواردات الوجهة ونستبعد البيانات الملتبسة. لا تقيس هذه الفئات العود الخالص.')}</p>
+   <a href={'/'+locale+'/world#buying'}>{t('Explore destinations and local sources','تصفح الوجهات والمصادر المحلية')}</a>
+ </section>
+ <section id="packs"  className="og-panel">
    <span className="eyebrow">{t('Retail study · December 2026','دراسة تجزئة · ديسمبر ٢٠٢٦')}</span>
    <h2>{t('Does the lowest price per gram give the lowest total?','هل يعني أقل سعر للغرام أقل تكلفة للطلب؟')}</h2>
    {small&&large&&small.seller===large.seller&&<>

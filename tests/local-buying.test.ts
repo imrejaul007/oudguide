@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {localGuides,localGuide} from '../apps/web/src/lib/local-buying.ts';
+import {locations} from '../apps/web/src/lib/locations.ts';
+import {getArticle} from '../apps/web/src/lib/articles.ts';
+import {isPublishedPath,resolvePublishedPath} from '../apps/web/src/lib/route-resolver.ts';
+import registry from '../apps/web/src/data/country_registry.json' with {type:'json'};
+
+test('all unfilled destination slugs have a unique researched record',()=>{
+  const gaps=registry.filter(c=>!getArticle('buying/in/'+c.proposed_slug));
+  assert.equal(gaps.length,178);
+  assert.deepEqual(localGuides.map(g=>g.iso),gaps.map(c=>c.iso2));
+  for(const key of ['slug','answer','title','question'] as const){
+    assert.equal(new Set(localGuides.map(g=>g[key])).size,178,key);
+  }
+  for(const g of localGuides){
+    assert.equal(localGuide(g.slug),g);
+    assert.ok(g.sources.length>0,g.iso);
+    assert.ok(g.answer.length>=140,g.iso);
+    assert.ok(g.sources.every(([label,url])=>label && new URL(url).protocol==='https:'));
+    assert.equal(isPublishedPath(g.href),g.indexable);
+    assert.equal(isPublishedPath(g.href.replace('/en/','/ar/')),false);
+    assert.equal(resolvePublishedPath(g.href,'ar'),g.indexable?g.href:null);
+    assert.equal(g.indexable,g.product!=='hold');
+    assert.ok(!g.indexable || g.rows.length>0 || (g.example?.length??0)>100);
+  }
+});
+test('country links separate buyer destinations from restricted or uncertain endpoints',()=>{
+  for(const locale of ['ar','en']){
+    const all=locations(locale);
+    assert.equal(all.filter(c=>c.buyer).length,240);
+    assert.deepEqual(all.filter(c=>c.advisory).map(c=>c.iso2).sort(),'AQ BV EH GS HM IO KP TF UM'.split(' '));
+    for(const c of all){
+      assert.notEqual(!!c.buyer,!!c.advisory);
+      assert.ok(c.buyer?isPublishedPath(c.buyer.href):!isPublishedPath(c.advisory!));
+    }
+  }
+});
+test('historical table rows keep the product, destination and reporting direction',()=>{
+  const rows=localGuides.flatMap(g=>g.rows);
+  assert.equal(localGuides.filter(g=>g.rows.length).length,145);
+  assert.equal(new Set(rows.map(r=>r.url)).size,274);
+  assert.equal(rows.filter(r=>r.flow==='imports').length,159);
+  for(const g of localGuides){
+    const legacy:Record<string,string>={CD:'ZAR',SD:'SUD',ME:'MNT'};
+    for(const r of g.rows){
+      assert.equal(r.code,legacy[g.iso]||registry.find(c=>c.iso2===g.iso)?.iso3);
+      assert.ok(r.url.endsWith('/product/'+r.hs));
+      assert.ok(r.url.includes(r.flow==='imports' ? '/'+r.code+'/year/2024/tradeflow/Imports/partner/ALL/' :
+        '/ALL/year/2024/tradeflow/Exports/partner/'+r.code+'/'));
+      assert.ok(r.partners.length>=1 && r.partners.length<=2);
+      assert.ok(r.partners.every(([name,v])=>v>0 && !['World','European Union','Unspecified'].includes(name)));
+    }
+  }
+});

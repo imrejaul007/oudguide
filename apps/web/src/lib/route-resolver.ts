@@ -1,3 +1,4 @@
+import {localGuide,localGuides} from './local-buying.ts';
 /**
  * The published-route resolver.
  *
@@ -238,6 +239,7 @@ export function isPublishedPath(path: string): boolean {
   if (rest.startsWith('guides/')) {
     const slug = normaliseSlug(rest.slice('guides/'.length));
     if (!slug) return false;
+    if (locale==='en' && localGuide(slug)?.indexable) return true;
     // A glossary term and a product family are served at their own
     // paths. The guides catch-all used to serve them too, which is how
     // one body came to have two URLs and two canonicals; the guides
@@ -416,6 +418,7 @@ export function resolvePublishedPath(path: string, locale = 'en'): string | null
 
   if (!isPublishedPath(clean)) return null;
 
+  if (clean.startsWith('/en/guides/') && localGuide(clean.slice('/en/guides/'.length))) return clean;
   return withLocale(clean, locale);
 }
 
@@ -430,6 +433,8 @@ export function publishedLabel(path: string, locale = 'en'): string | null {
   const rest = resolved.split('/').slice(2).join('/');
 
   if (rest.startsWith('guides/')) {
+    const note = localGuide(rest.slice('guides/'.length));
+    if (note?.indexable) return note.title;
     const article = getArticle(rest.slice('guides/'.length));
     if (article) {
       if (locale === 'ar' && article.titleAr) return article.titleAr;
@@ -462,7 +467,7 @@ export function findManifestRecord(path: string): any | null {
  * Every path the site publishes, as canonical locale-less paths.
  */
 export function publishedPaths(): string[] {
-  const out = new Set<string>();
+  const out = new Set(localGuides.filter(g=>g.indexable).map(g=>g.href));
 
   for (const article of listReviewedArticles()) {
     out.add(articlePath('en', article.slug));

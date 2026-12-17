@@ -15,6 +15,9 @@ export function LocationIndex({locale}:{locale:string}) {
       <ul>{c.services.map(s=><li key={s.href}><a href={s.href} hrefLang={s.lang}>{s.label}</a></li>)}</ul></details>}
     </div>)}
   </div>
+  <h2>{ar?'ملاحظات الوصول والتسليم بالإنجليزية':'Access and delivery advisories'}</h2>
+  <p>{ar?'تحقق من القيود قبل ترتيب أي توصيل.':'These locations require further checks before a purchase or delivery can be considered.'}</p>
+  <ul>{data.filter(c=>c.advisory).map(c=><li key={c.iso2}><a href={c.advisory!} hrefLang="en">{ar?c.arabic_seed:c.english_seed}</a></li>)}</ul>
   <h2>{ar?'أسواق المدن الخليجية':'Gulf city markets'}</h2>
   <div className="cluster">{data.flatMap(c=>c.cities).map(m=><a key={m.href} href={m.href} hrefLang={m.lang}>{m.label}{ar&&m.lang==='en'?' (بالإنجليزية)':''}</a>)}</div>
   <details style={{marginTop:24}}><summary style={{cursor:'pointer'}}>{ar?'الفهرس الكامل حسب رمز البلد':'Full territory index by country code'}</summary>
@@ -52,7 +55,11 @@ export function LocalGuide({slug,locale}:{slug:string;locale:string}) {
 export function Destination({locale,code,name}:{locale:string;code:string;name:string}) {
  const ar=locale==='ar', ref=references[code as keyof typeof references];
  const row=locations(locale).find(c=>c.iso2===code)!;
- return <section id="cost" className="og-work og-panel">
+ if(row.advisory) return <section className="og-work og-panel" id="cost">
+   <h2>{ar?'حدود التوصيل':'Check access before arranging delivery'}</h2>
+   <a href={row.advisory} hrefLang="en">{ar?'ملاحظات الوصول بالإنجليزية':'Read the advisory for '+name}</a>
+ </section>;
+ return <section id="cost"  className="og-work og-panel">
    <h2>{ar?'تكلفة التسليم إلى '+name:'Delivered cost in '+name}</h2>
    <p>{ar?ref.regionAr:ref.region} {ref.m49&&' · M49 '+ref.m49} {ref.currency.length>0&&' · '+ref.currency.join(' / ')}</p>
    <p>{ar?'تحقّق من عملة الفاتورة وموقع الإرسال. الأسعار المحلية المرجعية لا تعني أن المورد يشحن إلى الوجهة.':'Confirm the invoice currency and dispatch location first. Currency references do not confirm local availability or delivery.'}</p>

@@ -1,3 +1,4 @@
+import {localGuide} from '../apps/web/src/lib/local-buying.ts';
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -310,13 +311,13 @@ describe('Every published path is a real path', () => {
     }
   });
 
-  test('every published guide path has a reviewed article', () => {
+  test('every published guide path has a reviewed article or sourced destination record', () => {
     for (const path of publishedPaths()) {
       if (!path.startsWith('/en/guides/')) continue;
       const slug = path.replace('/en/guides/', '');
       assert.ok(
-        getArticle(slug),
-        `${path} is published but has no article in the content layer`
+        getArticle(slug)?.state==='reviewed' || localGuide(slug)?.indexable,
+        `${path} is published without an eligible content record`
       );
     }
   });

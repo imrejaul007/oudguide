@@ -1,3 +1,4 @@
+import notes from '../apps/web/src/data/local-buying.json' with {type:'json'};
 // Read-only coverage check against a local production build.
 import assert from 'node:assert/strict';
 import countries from '../apps/web/src/data/country_registry.json' with { type: 'json' };
@@ -18,6 +19,12 @@ async function run() {
     assert.equal(res.status, 200, path);
     const html = await res.text();
     assert.match(html, /<meta name="robots" content="noindex/);
+    if(notes[iso2]?.product==='hold'){
+      assert.ok(html.includes('href="/en/guides/buying/in/'+countries.find(c=>c.iso2===iso2).proposed_slug+'"'));
+      assert.ok(!html.includes('/sourcing?to='+iso2));
+      checked++;
+      continue;
+    }
     assert.ok(
       html.includes('href="/' + locale + '/sourcing?to=' + iso2 + '#brief"'),
       path,

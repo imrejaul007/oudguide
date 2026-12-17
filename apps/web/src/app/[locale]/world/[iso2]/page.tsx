@@ -1,3 +1,4 @@
+import {localGuide} from '@/lib/local-buying';
 import { Destination } from '@/components/knowledge/locations';
 import { marketOptions } from '@/lib/market-questions';
 import Link from 'next/link';
@@ -77,6 +78,14 @@ export default async function CountryDetailPage({
   if (!country) {
     notFound();
   }
+
+  const guide=localGuide('buying/in/'+country.proposed_slug);
+  if(guide && !guide.indexable) return <article className="container og-work">
+    <a href={'/'+locale+'/world#buying'}>{isAr?'البلدان':'Destinations'}</a>
+    <h1>{isAr?country.arabic_seed:country.english_seed}</h1>
+    <p>{isAr?'لا يتوفر مسار تسليم مؤكد. تحقق من شروط الوصول والجهة المسؤولة قبل أي طلب.':'No delivery route has been confirmed. Check access and the responsible authority before arranging an order.'}</p>
+    <Destination locale={locale} code={code} name={isAr?country.arabic_seed:country.english_seed}/>
+  </article>;
 
   const market = marketOptions(isAr).markets.find((m) => m[0] === code);
   // The businesses physically located in this country. Development

@@ -1,14 +1,14 @@
 'use client';
 import {useState} from 'react';
 import {deliveredCost} from '@/lib/quote-check';
-export function QuoteCheck({ar,code,defaultCurrency,name}:{ar:boolean;code:string;defaultCurrency:string;name:string}){
+export function QuoteCheck({ar,code,defaultCurrency,name,initialUnit='g'}:{ar:boolean;code:string;defaultCurrency:string;name:string;initialUnit?:string}){
  const [values,setValues]=useState(['','','','','']);
  const [currency,setCurrency]=useState(defaultCurrency);
- const [unit,setUnit]=useState('g');
+ const [unit,setUnit]=useState(initialUnit);
  const [show,setShow]=useState(false);
  const labels=ar?['الكمية المطلوبة','صافي العبوة','سعر العبوة','شحن الطلب','رسوم إضافية للطلب']:['Target quantity','Net per pack','Price per pack','Order freight','Other order charges'];
  const result=deliveredCost(values,currency);
- const reset=()=>{setShow(false);setValues(['','','','','']);setCurrency(defaultCurrency);setUnit('g')};
+ const reset=()=>{setShow(false);setValues(['','','','','']);setCurrency(defaultCurrency);setUnit(initialUnit)};
  return <div>
   <p>{ar?'استخدم وحدة وعملة واحدة. أدخل صفراً فقط عند التأكد من عدم وجود رسوم.':'Use one unit and invoice currency throughout. Enter zero only for costs confirmed to be zero. Leave unknown charges blank.'}</p>
   <div className="og-grid">

@@ -30,7 +30,7 @@ with sync_playwright() as pw:
         p.locator("main input[type=search]").fill("zzzzqqq")
         expect(p.locator("main details")).to_have_count(0)
         p.locator("main button").first.click()
-        expect(p.locator("main details")).to_have_count(40)
+        expect(p.locator("main details")).to_have_count(209 if locale=="en" else 40)
     for code,faq_id in cases.items():
         visit("/en/faq#"+faq_id)
         answer=p.locator("#"+faq_id)
@@ -49,6 +49,19 @@ with sync_playwright() as pw:
         panel.get_by_text("Cancel preview").click()
         panel.locator("input").last.fill("")
         assert not panel.locator("a[href*='/rfq?']").count()
+    visit("/en/faq#destination-zm")
+    expect(p.locator("#destination-zm")).to_have_attribute("open","")
+    p.locator("main input[type=search]").fill("Lusaka")
+    expect(p.locator("main details")).to_have_count(1)
+    for destination,unit in [("zambia","ml"),("hong-kong","g"),("aland-islands","ml")]:
+        visit("/en/guides/buying/in/"+destination)
+        panel=p.locator("#cost")
+        expect(panel.locator("select")).to_have_value(unit)
+        for i,amount in enumerate(["12","5","20","4","2"],start=1):
+            panel.locator("input").nth(i).fill(amount)
+        expect(panel.locator("output")).to_contain_text("66")
+    visit("/en/guides/buying/in/antarctica")
+    assert not p.locator("#cost").count()
     assert not errors,errors
-    print("Bilingual filters and 24 market checks passed. No quotes sent.")
+    print("Bilingual filters, destination questions and calculator checks passed. No quotes sent.")
     browser.close()

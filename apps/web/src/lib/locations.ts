@@ -1,3 +1,4 @@
+import {localGuide} from './local-buying.ts';
 import countries from '../data/country_registry.json' with {type:'json'};
 import {guideLink} from './knowledge.ts';
 import {destinationLinks} from './destination-links.ts';
@@ -31,8 +32,10 @@ export const pilot:Record<string,[string,string,string,string,string]> = {
 export function locations(locale:string){
  return countries.map(c=>{
    const slug='buying/in/'+c.proposed_slug;
-   const buyer=guideLink(slug,locale);
-   return {...c,slug,buyer,origin:guideLink('origins/'+c.proposed_slug,locale),
+   const note=localGuide(slug);
+   const buyer=guideLink(slug,locale)??(note?.indexable?{href:note.href,lang:'en'}:null);
+   const advisory=note&&!note.indexable?note.href:null;
+   return {...c,slug,buyer,advisory,origin:guideLink('origins/'+c.proposed_slug,locale),
      services:buyer?destinationLinks(slug,locale):[],
      cities:cityMarkets.filter(m=>m[0]===c.iso2).map(([,city,en,ar])=>({
        ...guideLink('buying/in/'+city,locale),label:locale==='ar'?ar:en
