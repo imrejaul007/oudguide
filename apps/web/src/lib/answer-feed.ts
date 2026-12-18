@@ -1,4 +1,4 @@
-import {buyingGuides,compiledOn,localReferences,researchLimit} from './local-buying.ts';
+import {buyingGuides,compiledOn,localReferencesAr,researchLimitAr,localReferences,researchLimit} from './local-buying.ts';
 import {
   articleDirectAnswer,
   articleLimitations,
@@ -35,11 +35,15 @@ export function answerFeed(locale: 'en' | 'ar') {
         retrievedOn: s.retrievedOn,
       })),
     }));
-  const destinations = locale==='en' ? buyingGuides.map(g=>({
+  const destinations = buyingGuides.filter(g=>locale==='en'||g.indexableAr).map(g=>locale==='ar'?{
+    url:SITE_URL+g.hrefAr,title:g.titleAr,question:g.questionAr,answer:g.answerAr,
+    limitations:researchLimitAr,compiledOn,evidenceType:'desk-research',
+    references:localReferencesAr(g),alternate:SITE_URL+g.href,
+  }:({
     url:SITE_URL+g.href, title:g.title, question:g.question, answer:g.answer,
     limitations:researchLimit, compiledOn, evidenceType:'desk-research',
-    references:localReferences(g), alternate:undefined,
-  })) : [];
+    references:localReferences(g), alternate:g.indexableAr?SITE_URL+g.hrefAr:undefined,
+  }));
   const answers=[...articles,...destinations];
   return {
     language: locale,

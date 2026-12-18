@@ -20,7 +20,7 @@ for (const locale of ['en', 'ar'] as const) {
         links,
         answerFeed(locale)
           .answers.map((a) => new URL(a.url).pathname)
-          .concat(locale==='ar'?buyingGuides.map(g=>g.hrefAr):[])
+          .concat(locale==='ar'?buyingGuides.filter(g=>!g.indexableAr).map(g=>g.hrefAr):[])
           .sort(),
       );
     },

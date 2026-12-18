@@ -239,7 +239,8 @@ export function isPublishedPath(path: string): boolean {
   if (rest.startsWith('guides/')) {
     const slug = normaliseSlug(rest.slice('guides/'.length));
     if (!slug) return false;
-    if (locale==='en' && localGuide(slug)?.indexable) return true;
+    const destination=localGuide(slug);
+    if(destination) return locale==='ar'?destination.indexableAr:destination.indexable;
     // A glossary term and a product family are served at their own
     // paths. The guides catch-all used to serve them too, which is how
     // one body came to have two URLs and two canonicals; the guides
@@ -418,7 +419,8 @@ export function resolvePublishedPath(path: string, locale = 'en'): string | null
 
   if (!isPublishedPath(clean)) return null;
 
-  if (clean.startsWith('/en/guides/') && localGuide(clean.slice('/en/guides/'.length))) return clean;
+  const destination=localGuide(clean.replace(/^\/(en|ar)\/guides\//,''));
+  if(destination) return locale==='ar' && destination.indexableAr?destination.hrefAr:destination.href;
   return withLocale(clean, locale);
 }
 
@@ -434,7 +436,7 @@ export function publishedLabel(path: string, locale = 'en'): string | null {
 
   if (rest.startsWith('guides/')) {
     const note = localGuide(rest.slice('guides/'.length));
-    if (note?.indexable) return note.title;
+    if (note?.indexable) return resolved===note.hrefAr?note.titleAr:note.title;
     const article = getArticle(rest.slice('guides/'.length));
     if (article) {
       if (locale === 'ar' && article.titleAr) return article.titleAr;

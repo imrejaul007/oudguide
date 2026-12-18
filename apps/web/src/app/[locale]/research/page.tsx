@@ -67,9 +67,9 @@ export default async function Research({params}:Props) {
  }
  return <KnowledgeCenter kind="research" locale={locale}>
  <section id="destinations">
-   <a className="og-action" href="/data/destination-trade.csv">{t('Download 2024 trade records with sources (CSV)','تنزيل بيانات التجارة لعام ٢٠٢٤ مع المصادر')}</a>
+   <a className="og-action" href={ar?'/data/destination-trade-ar.csv':'/data/destination-trade.csv'}>{t('Download 2024 trade records with sources (CSV)','تنزيل بيانات التجارة لعام ٢٠٢٤ مع المصادر')}</a>
    <h2>{t('How we research buying destinations','منهجية البحث حسب الوجهة')}</h2>
-   <p>{t('The December 2026 edition adds 169 English buying guides and nine access advisories. Each starts with a local purchase or delivery question. Examples illustrate a decision and do not represent a shop visit or a live quotation.','تضيف نسخة ديسمبر ٢٠٢٦ ١٦٩ دليل شراء بالإنجليزية وتسع ملاحظات بشأن الوصول. الأمثلة توضيحية ولا تمثل زيارة متجر أو عرض سعر حالي.')}</p>
+   <p>{t('The December 2026 edition adds 169 buying guides and nine access advisories in English and Arabic. Each starts with a local purchase or delivery question. Examples illustrate a decision and do not represent a shop visit or a live quotation.','تضيف نسخة ديسمبر ٢٠٢٦ ١٦٩ دليل شراء وتسع ملاحظات بشأن الوصول باللغتين العربية والإنجليزية. يبدأ كل منها بسؤال محلي عن الشراء أو التسليم. الأمثلة توضيحية ولا تمثل زيارة متجر أو عرض سعر حالي.')}</p>
    <p>{t('For 145 destinations we selected named trading partners in the 2024 WITS tables for perfumes (330300) or incense preparations (330741). Destination imports take priority over reports by exporters. Missing or ambiguous entries are omitted. Neither category measures pure oud.','اخترنا شركاء تجاريين من جداول عام ٢٠٢٤ للعطور أو مستحضرات البخور في ١٤٥ وجهة. نعطي الأولوية لواردات الوجهة ونستبعد البيانات الملتبسة. لا تقيس هذه الفئات العود الخالص.')}</p>
    <a href={'/'+locale+'/world#buying'}>{t('Explore destinations and local sources','تصفح الوجهات والمصادر المحلية')}</a>
  </section>

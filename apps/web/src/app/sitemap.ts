@@ -141,7 +141,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   STATIC_PAGES.forEach((path) => push(path));
   if (ARABIC_HUMAN_REVIEW_COMPLETE) ARABIC_STATIC_PAGES.forEach((path) => push(path));
 
-  for (const note of localGuides) if(note.indexable) push(note.href,compiledOn);
+  for (const note of localGuides) if(note.indexable) {
+    push(note.href,compiledOn);
+    if(ARABIC_HUMAN_REVIEW_COMPLETE && note.indexableAr) push(note.hrefAr,compiledOn);
+  }
   const articles = listReviewedArticles();
   const businesses = publishableBusinesses.filter((business) => business.publishable && business.isDirectoryRecord);
   for (const locale of locales) {

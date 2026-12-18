@@ -19,8 +19,8 @@ test('all unfilled destination slugs have a unique researched record',()=>{
     assert.ok(g.answer.length>=140,g.iso);
     assert.ok(g.sources.every(([label,url])=>label && new URL(url).protocol==='https:'));
     assert.equal(isPublishedPath(g.href),g.indexable);
-    assert.equal(isPublishedPath(g.href.replace('/en/','/ar/')),false);
-    assert.equal(resolvePublishedPath(g.href,'ar'),g.indexable?g.href:null);
+    assert.equal(isPublishedPath(g.hrefAr),g.indexableAr);
+    assert.equal(resolvePublishedPath(g.href,'ar'),g.indexableAr?g.hrefAr:g.indexable?g.href:null);
     assert.equal(g.indexable,g.product!=='hold');
     assert.ok(!g.indexable || g.rows.length>0 || (g.example?.length??0)>100);
   }
@@ -109,4 +109,28 @@ import {deliveredCost} from '../apps/web/src/lib/quote-check.ts';
 test('Arabic decimal input uses the same invoice arithmetic',()=>{
   assert.deepEqual(deliveredCost(['١٠','٥','١٢٫٥','۳','٠'],'AED'),{packs:2,net:10,total:28,currency:'AED'});
   assert.equal(deliveredCost(['١٠','٥','١٢٫٥','۳',''],'AED'),null);
+});
+
+import {reviewStatus} from '../apps/web/src/lib/destination-review.ts';
+import {tradeExportAr} from '../apps/web/src/lib/local-buying.ts';
+test('Arabic trade file matches all reported values, partner directions and sources',()=>{
+  assert.equal(tradeExportAr.length,521);
+  for(const [i,row] of tradeExportAr.entries()){
+    const source=tradeExport[i];
+    const g=localGuide(source.guide.slice('/en/guides/'.length))!;
+    assert.equal(row['الدليل'],g.hrefAr);
+    assert.equal(row['المصدر'],source.source);
+    assert.equal(row['القيمة بآلاف الدولارات الأمريكية'],source.thousand_USD);
+    assert.equal(row['الجهة المبلّغة'],source.reported_flow==='imports'?g.nameAr:labelAr(source.reporter));
+    assert.equal(row['الشريك التجاري'],source.reported_flow==='imports'?labelAr(source.partner):g.nameAr);
+  }
+});
+test('a decision only applies to the exact reviewed edition with dated evidence',()=>{
+  const {digest}=reviewStatus('XX','fixture');
+  const valid={digest,reviewer:'test',date:'2026-12-17',evidence:'fixture'};
+  assert.ok(reviewStatus('XX','fixture',valid).approved);
+  assert.ok(!reviewStatus('XX','change',valid).approved);
+  for(const patch of [{date:'2099-01-01'},{date:'bad'},{evidence:''},{reviewer:' '}])
+    assert.ok(!reviewStatus('XX','fixture',{...valid,...patch}).approved);
+  for(const g of localGuides)assert.equal(g.indexableAr,g.indexable && g.review.approved);
 });

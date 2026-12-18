@@ -1,3 +1,5 @@
+import {SITE_URL} from '@/lib/metadata';
+import {serializeJsonLd} from '@/lib/jsonld';
 import {compiledOn,labelAr,type LocalGuideRecord} from '@/lib/local-buying';
 import references from '@/data/delivery-reference.json';
 import {QuoteCheck} from './quote-check';
@@ -36,13 +38,19 @@ export function LocalBuyingAr({guide:g}:{guide:LocalGuideRecord}){
   const ref=references[g.iso as keyof typeof references];
   const check=g.product==='hold'?null:checks[g.product];
   const code=g.iso.toLowerCase();
+  const schema={'@context':'https://schema.org','@type':'Article',inLanguage:'ar',headline:g.titleAr,
+    description:g.questionAr,abstract:g.answerAr,url:SITE_URL+g.hrefAr,mainEntityOfPage:SITE_URL+g.hrefAr,
+    translationOfWork:{'@type':'Article',url:SITE_URL+g.href,inLanguage:'en'},
+    author:{'@type':'Organization',name:'دليل العود',url:SITE_URL+'/ar/about'},
+    spatialCoverage:{'@type':'Place',name:g.nameAr},citation:[...g.sourcesAr.map(s=>s[1]),...g.rows.map(r=>r.url)]};
   return <article lang="ar" dir="rtl" data-destination={g.iso} className="container og-work" style={{maxWidth:860,paddingBlock:24}}>
+    {g.indexableAr&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(schema)}}/>}
     <nav className="cluster" aria-label="مسار التصفّح"><a href="/ar">دليل العود</a>
       <a href="/ar/world#buying">الوجهات</a><span>{g.nameAr}</span>
       <a href={g.href} hrefLang="en" lang="en">English</a></nav>
     <h1>{g.titleAr}</h1>
     <p className="meta">دليل العود · بحث مكتبي · <time dateTime={compiledOn}>17 ديسمبر 2026</time> · <bdi>{g.iso}</bdi></p>
-    <p className="meta">الترجمة العربية بانتظار مراجعة محرّر ناطق بالعربية.</p>
+    {!g.review.approved&&<p className="meta">الترجمة العربية بانتظار مراجعة محرّر ناطق بالعربية.</p>}
     <section id="answer" className="direct-answer-box">
       <h2>{isolate(g.questionAr)}</h2><p>{isolate(g.answerAr)}</p>
     </section>
@@ -52,7 +60,7 @@ export function LocalBuyingAr({guide:g}:{guide:LocalGuideRecord}){
     </nav>
     {check&&<section id="compare"><h2>{check[0]}</h2>
       {g.exampleAr&&<p>{isolate(g.exampleAr)}</p>}<p>{check[1]}</p>
-      <a href={'/en/guides/'+check[2]} hrefLang="en">{check[3]} (بالإنجليزية)</a></section>}
+      <a href={'/ar/guides/'+check[2]} hrefLang="ar">{check[3]}</a></section>}
     <Trade guide={g}/>
     {check&&<p><a href={'/ar/faq#destination-'+code}>السؤال في مركز الأسئلة الشائعة</a> · <a href={'/ar/research#market-'+code}>بيانات {g.nameAr} ومصادرها</a></p>}
     {check&&<section className="og-panel" id="cost">

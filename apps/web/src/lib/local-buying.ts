@@ -1,3 +1,4 @@
+import {reviewStatus} from './destination-review.ts';
 import labels from '../data/destination-labels-ar.json' with {type:'json'};
 import guidance from '../data/destination-ar.json' with {type:'json'};
 import registry from '../data/country_registry.json' with {type:'json'};
@@ -77,7 +78,9 @@ export const localGuides = registry.flatMap(c=>{
   const rows=(trade[iso]??[]).map(row=>({...row,url:citation(row)}));
   const retail=note.product!=='hold';
   const indexable=retail && sources.length>0 && Boolean(rows.length||note.example);
-  return [{...note,iso,answerAr,questionAr,exampleAr,titleAr,hrefAr,sourcesAr,name,nameAr:c.arabic_seed,slug,href,sources,rows,retail,indexable,
+  const review=reviewStatus(iso,{note,ar,titleAr,sourcesAr,rows,partners:rows.flatMap(r=>r.partners.map(([p])=>labelAr(p)))});
+  const indexableAr=indexable && review.approved;
+  return [{...note,iso,review,indexableAr,answerAr,questionAr,exampleAr,titleAr,hrefAr,sourcesAr,name,nameAr:c.arabic_seed,slug,href,sources,rows,retail,indexable,
     title:subjects[note.product]+(retail?' buying guide for ':' in ')+name}];
 });
 export type LocalGuideRecord = typeof localGuides[number];
@@ -96,4 +99,20 @@ export const tradeExport=buyingGuides.flatMap(g=>g.rows.flatMap(r=>r.partners.ma
   destination:g.name,iso:g.iso,year:2024,hs:r.hs,reported_flow:r.flow,
   reporter:r.flow==='imports'?g.name:partner,partner:r.flow==='imports'?partner:g.name,
   thousand_USD:value.toFixed(2),source:r.url,guide:g.href,
+}))));
+
+export const researchLimitAr='بحث مكتبي. تحقّق من قبول الناقل للشحنة والمخزون المحلي والتصاريح وأسعار التجزئة على حدة.';
+export function localReferencesAr(g:LocalGuideRecord){
+  return [
+    ...g.sourcesAr.map(([title,url])=>({title,url,scope:'العناوين والسياق المحلي. راجع شروط الخدمة مع الناقل.',publisher:new URL(url).hostname})),
+    ...g.rows.map(r=>({title:'بيانات التجارة لعام 2024 · '+r.hs+' · '+(r.flow==='imports'?'الواردات':'الصادرات'),
+      url:r.url,scope:'قيم تخص شركاء مختارين بآلاف الدولارات الأمريكية وتشمل منتجات أخرى غير العود.',publisher:'البنك الدولي'})),
+  ];
+}
+export const tradeExportAr=buyingGuides.flatMap(g=>g.rows.flatMap(r=>r.partners.map(([partner,value])=>({
+  'الوجهة':g.nameAr,'رمز الوجهة':g.iso,'السنة':2024,'رمز النظام المنسق':r.hs,
+  'التدفق التجاري':r.flow==='imports'?'واردات':'صادرات',
+  'الجهة المبلّغة':r.flow==='imports'?g.nameAr:labelAr(partner),
+  'الشريك التجاري':r.flow==='imports'?labelAr(partner):g.nameAr,
+  'القيمة بآلاف الدولارات الأمريكية':value.toFixed(2),'المصدر':r.url,'الدليل':g.hrefAr,
 }))));

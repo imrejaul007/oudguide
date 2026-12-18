@@ -23,14 +23,15 @@ for (const locale of ['en', 'ar'] as const) {
       const eligible = listReviewedArticles().filter((a) =>
         isIndexableInLocale(a, locale),
       );
-      const extra=locale==='en'?buyingGuides:[];
+      const extra=buyingGuides.filter(g=>locale==='en'||g.indexableAr);
       const expected=eligible.length+extra.length;
       assert.equal(feed.count,expected);
-      assert.deepEqual(feed.answers.slice(eligible.length).map(r=>r.url),extra.map(g=>SITE_URL+g.href));
+      assert.deepEqual(feed.answers.slice(eligible.length).map(r=>r.url),extra.map(g=>SITE_URL+(locale==='ar'?g.hrefAr:g.href)));
       for(const [i,g] of extra.entries()){
         const r=feed.answers[eligible.length+i];
-        assert.equal(r.answer,g.answer);
-        assert.ok(r.references.length && !r.reviewer && !r.alternate);
+        assert.equal(r.answer,locale==='ar'?g.answerAr:g.answer);
+        assert.equal(r.alternate,g.indexableAr?SITE_URL+(locale==='ar'?g.href:g.hrefAr):undefined);
+        assert.ok(r.references.length && !r.reviewer);
       }
       assert.equal(feed.answers.length, expected);
       assert.equal(

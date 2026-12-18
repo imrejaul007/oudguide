@@ -11,6 +11,7 @@ async function read(path){
 }
 const xml=await read('/sitemap.xml');
 const world=await read('/en/world');
+const [worldAr,faqAr,researchAr]=await Promise.all(['/ar/world','/ar/faq','/ar/research'].map(read));
 const faq=await read('/en/faq');
 let index=0;
 async function worker(){
@@ -20,7 +21,16 @@ async function worker(){
     assert.ok(world.includes('href="'+g.href+'"'),g.iso);
     assert.ok(page.includes('rel="canonical" href="'+site+g.href+'"'),g.href);
     assert.equal(xml.includes('<loc>'+site+g.href+'</loc>'),g.indexable,g.iso);
-    assert.ok(!xml.includes('<loc>'+site+g.href.replace('/en/','/ar/')+'</loc>'));
+    const ar=await read(g.hrefAr);
+    assert.ok(worldAr.includes('href="'+g.hrefAr+'"'),g.iso);
+    assert.ok(ar.includes('rel="canonical" href="'+site+g.hrefAr+'"'),g.iso);
+    assert.equal(xml.includes('<loc>'+site+g.hrefAr+'</loc>'),g.indexableAr,g.iso);
+    assert.equal(/<meta name="robots" content="noindex/.test(ar),!g.indexableAr,g.iso);
+    assert.equal(ar.includes('id="cost"'),g.indexable,g.iso);
+    for(const hub of [faqAr,researchAr])assert.equal(hub.includes('href="'+g.hrefAr+'"'),g.indexable,g.iso);
+    const text=ar.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<[^>]*>/g,'');
+    for(const copy of [g.questionAr,g.answerAr,g.exampleAr]) if(copy) assert.ok(text.includes(copy),g.iso);
+    for(const url of [...g.sourcesAr.map(x=>x[1]),...g.rows.map(r=>r.url)])assert.ok(ar.includes('href="'+url+'"'),url);
     assert.equal(/<meta name="robots" content="noindex/.test(page),!g.indexable,g.iso);
     assert.equal(page.includes('id="cost"'),g.indexable,g.iso);
     assert.equal(faq.includes('id="destination-'+g.iso.toLowerCase()+'"'),g.indexable,g.iso);
@@ -30,4 +40,4 @@ async function worker(){
   }
 }
 await Promise.all([worker(),worker(),worker()]);
-console.log('Verified',index,'destination pages, canonical URLs, local sources, FAQ and sitemap decisions');
+console.log('Verified',index*2,'destination pages, canonical URLs, local sources, FAQ and sitemap decisions');
