@@ -20,7 +20,7 @@ async function run() {
     const html = await res.text();
     assert.match(html, /<meta name="robots" content="noindex/);
     if(notes[iso2]?.product==='hold'){
-      assert.ok(html.includes('href="/en/guides/buying/in/'+countries.find(c=>c.iso2===iso2).proposed_slug+'"'));
+      assert.ok(html.includes('href="/'+locale+'/guides/buying/in/'+countries.find(c=>c.iso2===iso2).proposed_slug+'"'));
       assert.ok(!html.includes('/sourcing?to='+iso2));
       checked++;
       continue;

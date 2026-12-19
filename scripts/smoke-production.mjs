@@ -52,7 +52,7 @@ try {
   const publicPaths = ['/ar', '/en/directory', '/en/directory/brands', '/en/directory/map', '/en/directory/al-mutalib-perfumes', '/en/guides', '/en/products', '/en/products/oud-oil', '/en/products/attars', '/en/products/private-label-perfumes', '/en/glossary', '/en/world', '/en/world/AE', '/en/market', '/en/shortlist', '/en/rfq', '/en/b2b', '/en/b2b/quote', '/en/b2b/suppliers', '/en/inquiries', '/en/privacy', '/en/corrections', '/en/contact', '/robots.txt', '/llms.txt', '/llms-full.txt'];
   for (const path of publicPaths) await (await get(path)).arrayBuffer();
 
-  for (const [from, to] of [['/', '/en'], ['/en/brands', '/en/directory/brands'], ['/ar/brands', '/ar/directory/brands'], ['/en/products/dehn-al-oud', '/en/products/oud-oil'], ['/en/products/agarwood-chips', '/en/products/oud-wood'], ['/en/products/traditional-attars', '/en/products/attars'], ['/en/products/private-label', '/en/products/private-label-perfumes'], ['/en/request-quote/status', '/en/inquiries']]) {
+  for (const [from, to] of [['/', '/en'], ['/services', '/en/services'], ['/en/brands', '/en/directory/brands'], ['/ar/brands', '/ar/directory/brands'], ['/en/products/dehn-al-oud', '/en/products/oud-oil'], ['/en/products/agarwood-chips', '/en/products/oud-wood'], ['/en/products/traditional-attars', '/en/products/attars'], ['/en/products/private-label', '/en/products/private-label-perfumes'], ['/en/request-quote/status', '/en/inquiries']]) {
     const response = await get(from, 308);
     assert.equal(new URL(response.headers.get('location'), origin).pathname, to);
   }
