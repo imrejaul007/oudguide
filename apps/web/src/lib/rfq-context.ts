@@ -12,6 +12,7 @@ interface RfqContext {
   supplier?: string;
   samples?: string;
   purpose?: string;
+  bottles?: string;
 }
 
 /** Preserve a CTA's context while using the wizard's actual option values. */
@@ -29,6 +30,9 @@ export function initialRfqValues(context: RfqContext): Record<string, string | n
     product_trade_name: family && !knownFamily ? family : '',
     destination_country: queryText(context.destination),
     quantity: queryText(context.quantity),
+    ...(knownFamily === 'finished perfume' && queryText(context.bottles,80)
+      ? { bottle_size_count: queryText(context.bottles,80) } : {}),
+    ...(context.samples === 'no' ? { samples_requested: 'no' } : {}),
     ...(purpose ? { purchase_purpose: purpose } : {}),
     ...(context.samples === 'yes' ? { samples_requested: 'yes' } : {}),
   };

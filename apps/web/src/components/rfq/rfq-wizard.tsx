@@ -82,6 +82,7 @@ export function RfqWizard({
   initialQuantity,
   initialSamples,
   initialPurpose,
+  initialBottles,
   submissionAvailable = true,
 }: {
   locale: string;
@@ -94,6 +95,7 @@ export function RfqWizard({
   initialQuantity?: string;
   initialSamples?: string;
   initialPurpose?: string;
+  initialBottles?: string;
   submissionAvailable?: boolean;
 }) {
   const [values, setValues] = useState<Record<string, any>>(() => ({
@@ -105,6 +107,7 @@ export function RfqWizard({
       quantity: initialQuantity,
       samples: initialSamples,
       purpose: initialPurpose,
+      bottles: initialBottles,
     }),
   }));
   const [stageIndex, setStageIndex] = useState(0);
