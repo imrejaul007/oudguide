@@ -1,3 +1,5 @@
+import {arabicReading} from '@/lib/arabic-reading';
+import {OfferCost} from '@/components/offer-cost';
 import {LocalBuyingAr} from '@/components/knowledge/local-buying-ar';
 import {localGuide} from '@/lib/local-buying';
 import {LocalBuying} from '@/components/knowledge/local-buying';
@@ -99,6 +101,8 @@ export async function generateMetadata({
   const article = getArticle(fullSlug);
 
   if (article) {
+    const reading = locale === 'ar' && arabicReading(article);
+    if (reading) return buildMetadata({path:'/ar/guides/'+fullSlug,locale,title:reading.title,description:reading.answer,noindex:true});
     const otherLocale = locale === 'ar' ? 'en' : 'ar';
     return buildMetadata({
       path: `/${locale}/guides/${fullSlug}`,
@@ -147,6 +151,27 @@ export default async function GuideArticlePage({
   const article = getArticle(fullSlug);
 
   if (article) {
+    const reading = isAr && arabicReading(article);
+    if (reading) {
+      const service = sourcingServicePrefills.get(fullSlug.split('/').at(-1) ?? '');
+      const destination = fragranceSourcingDestinations[fullSlug.split('/').slice(0,3).join('/')];
+      return <article className="container container-narrow" dir="rtl" style={{paddingBlock:40,overflowWrap:'anywhere'}}>
+        <Link href="/ar/guides">أدلة العود</Link>
+        <p className="meta">ملخص عربي قيد المراجعة التحريرية · النص الكامل بالإنجليزية</p>
+        <h1>{reading.title}</h1>
+        <div id="answer" className="direct-answer-box"><p>{reading.answer}</p></div>
+        {reading.example && <section><h2>مثال للمقارنة</h2><p>{reading.example}</p></section>}
+        <h2>سجل المقارنة</h2>
+        <p>دوّن رمز العينة والكمية الصافية والعملة وتاريخ العرض. حدّد ما يشمله السعر من تعبئة وشحن ورسوم، واحتفظ بنسخة من المستندات المطابقة للعينة.</p>
+        <a download href="/inspection-ar.csv">تحميل سجل الفحص</a>
+        <OfferCost ar />
+        {service && destination && <Link className="btn btn-primary" href={detailedRfqHref('ar',{...service,destination})}>طلب عرض سعر للوجهة المحددة</Link>}
+        <h2>المراجع ونطاقها</h2>
+        <p>هذه خلاصة للأصل الإنجليزي. قد تتضمن المراجع كتالوجات تجارية. لا يثبت ورود المنتج توفره أو أصالته.</p>
+        <ul>{resolveSources(article.sourceIds).map(source=><li key={source.id}><a href={source.url} rel={source.id.startsWith('AFFILIATED_')?'sponsored noopener':undefined} dir="auto" >{source.labelAr || source.label}</a>{source.scopeAr && <p>{source.scopeAr}</p>}</li>)}</ul>
+        <Link href="/ar/about/ownership">العلاقات التجارية</Link> · <a href={'/en/guides/'+fullSlug} hrefLang="en">اقرأ النسخة الإنجليزية</a>
+      </article>;
+    }
     return <ReviewedArticle article={article} locale={locale} isAr={isAr} />;
   }
 
@@ -234,7 +259,7 @@ const fragranceGuideSlugs = new Set([
 /** The atlas edition supersedes the questions from the older English treatments. */
 function articleFaq(article: NonNullable<ReturnType<typeof getArticle>>, isAr: boolean) {
   if (!isAr && (agarwoodOriginAtlasEdition[article.slug] || Object.hasOwn(fragranceTradeEdition, article.slug))) return undefined;
-  return isAr && article.faqAr ? article.faqAr : article.faq;
+  return isAr ? article.faqAr : article.faq;
 }
 
 function ReviewedArticle({

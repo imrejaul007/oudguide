@@ -1,3 +1,4 @@
+import {OfferCost} from '@/components/offer-cost';
 import { ComparisonIndex } from '@/components/tools/comparison-guides';
 import Link from 'next/link';
 import { BuyerShell, buyerMeta } from '@/components/tools/buyer-shell';
@@ -141,6 +142,7 @@ export default async function Compare({
           {t('Update supplier comparison', 'تحديث مقارنة الموردين')}
         </button>
       </form>
+      <OfferCost ar={ar} />
       <section id="guides">
         <h2>{t('Compare reference guides', 'مقارنة الأدلة')}</h2>
         <form action="#guides">
