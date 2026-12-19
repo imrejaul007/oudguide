@@ -1,3 +1,4 @@
+import {hasReaderEdition,translatedSections} from '../data/articles/arabic-editions.ts';
 import { searchCopy } from './search-copy.ts';
 /**
  * The content layer.
@@ -262,6 +263,10 @@ export function isIndexableInLocale(article: Article | null, locale: string): bo
  * The locale-aware title of an article.
  */
 export function articleSections(article: Article, locale: string) {
+  if (locale === 'ar' && hasReaderEdition(article.slug)){
+    const current=englishArticleEditions[article.slug]?.sections??article.sections;
+    return translatedSections(article.slug,current);
+  }
   if (locale === 'ar') return article.sections.filter((section) => !section.englishOnly);
 
   const edition = englishArticleEditions[article.slug];

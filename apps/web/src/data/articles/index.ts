@@ -1,3 +1,4 @@
+import {applyTranslation} from './arabic-editions.ts';
 import { phaseThreeMaterialGuides } from './al-mutalib-phase-three-material-library.ts';
 import { phaseThreeBotanicalPackagingGuides } from './al-mutalib-phase-three-extracts-packaging.ts';
 import { phaseTwoRegionalGuides } from './al-mutalib-phase-two-regional.ts';
@@ -301,4 +302,4 @@ export const articles: Article[] = [
     sections: [...article.sections, addition.section],
     sourceIds: [...new Set([...article.sourceIds, ...(addition.sourceIds ?? [])])],
   };
-});
+}).map(applyTranslation);

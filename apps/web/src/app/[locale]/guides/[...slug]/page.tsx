@@ -1,5 +1,6 @@
 import {arabicReading} from '@/lib/arabic-reading';
 import {OfferCost} from '@/components/offer-cost';
+import {hasReaderEdition} from '@/data/articles/arabic-editions';
 import {LocalBuyingAr} from '@/components/knowledge/local-buying-ar';
 import {localGuide} from '@/lib/local-buying';
 import {LocalBuying} from '@/components/knowledge/local-buying';
@@ -272,6 +273,7 @@ function ReviewedArticle({
   isAr: boolean;
 }) {
   const routes = destinationLinks(article.slug, locale);
+  const comparison = isAr && hasReaderEdition(article.slug) ? arabicReading({...article,titleAr:undefined}) : undefined;
   const pendingArabic = isAr && !isIndexableInLocale(article, locale);
   const relatedBrands = oudBrands.filter((brand) => brand.guide === article.slug);
   const sources = resolveSources(article.sourceIds);
@@ -291,7 +293,7 @@ function ReviewedArticle({
   const faqItems = articleFaq(article, isAr) ?? [];
 
   return (
-    <article className="container container-narrow" style={{ paddingTop: 40, paddingBottom: 60 }}>
+    <article data-translation={pendingArabic && hasReaderEdition(article.slug)?article.slug:undefined} className="container container-narrow" style={{ paddingTop: 40, paddingBottom: 60 }}>
       {/* STRUCTURED DATA — built from the same record the page renders from */}
       {!pendingArabic && <ArticleJsonLd article={article} locale={locale} />}
 
@@ -321,7 +323,7 @@ function ReviewedArticle({
 
       {pendingArabic && (
         <aside className="card" style={{padding:20,marginBottom:20}}>
-          {article.directAnswerAr ? 'هذه الترجمة العربية قيد المراجعة التحريرية.' : 'هذا الدليل متاح حالياً بالإنجليزية. لم تكتمل الترجمة العربية بعد.'}{' '}
+          {article.directAnswerAr ? 'أُعدّت هذه الترجمة بمساعدة آلية، وهي بانتظار المراجعة التحريرية البشرية.' : 'هذا الدليل متاح حالياً بالإنجليزية. لم تكتمل الترجمة العربية بعد.'}{' '}
           <a href={`/en/guides/${article.slug}`} hrefLang="en">اقرأ النسخة الإنجليزية</a>
         </aside>
       )}
@@ -429,6 +431,13 @@ function ReviewedArticle({
           <Link href={`/${locale}/about/ownership`}>{isAr ? 'تفاصيل العلاقة' : 'Read the disclosure'}</Link>
         </aside>
       )}
+      {comparison && <section>
+        {comparison.example && <><h2>مثال للمقارنة</h2><p>{comparison.example}</p></>}
+        <h2>سجل المقارنة</h2>
+        <p>دوّن رمز العينة والكمية الصافية والعملة وتاريخ العرض. حدّد ما يشمله السعر من تعبئة وشحن ورسوم، واحتفظ بنسخة من المستندات المطابقة للعينة.</p>
+        <a download href="/inspection-ar.csv">تحميل سجل الفحص</a>
+        <OfferCost ar />
+      </section>}
       <LocalGuide locale={locale} slug={article.slug}/>
         <BuyerChecks slug={article.slug} ar={isAr} />
       {/* BODY */}

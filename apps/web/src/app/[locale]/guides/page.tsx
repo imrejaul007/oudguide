@@ -2,6 +2,8 @@ import { buildMetadata, SITE_URL } from '@/lib/metadata';
 import { jsonLdScript } from '@/lib/jsonld';
 import type { Props } from '@/lib/guide-search';
 import { guideIndex, findGuides } from '@/lib/guide-search';
+import {listReviewedArticles,articleTitle,articlePath,isIndexableInLocale} from '@/lib/articles';
+import {hasReaderEdition} from '@/data/articles/arabic-editions';
 import { articleCounts } from '@/lib/articles';
 import styles from './library.module.css';
 
@@ -237,6 +239,13 @@ export default async function Guides(props: Props) {
                 </a>
               ))}
             </div>
+            {ar && <details id="translations">
+              <summary>ترجمات عربية بانتظار المراجعة البشرية</summary>
+              <p>أُعدّت هذه الترجمات بمساعدة آلية. يتوفر رابط الأصل الإنجليزي في كل مقال.</p>
+              <ul>{listReviewedArticles().filter(a=>hasReaderEdition(a.slug)&&!isIndexableInLocale(a,'ar'))
+                .sort((a,b)=>articleTitle(a,'ar').localeCompare(articleTitle(b,'ar'),'ar'))
+                .map(a=><li key={a.slug}><a href={articlePath('ar',a.slug)}>{articleTitle(a,'ar')}</a></li>)}</ul>
+            </details>}
             <h2>{ar ? 'أحدث المراجعات' : 'Recently reviewed'}</h2>
             <div className={styles.cards}>
               {[...rows]

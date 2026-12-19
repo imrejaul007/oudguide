@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import {hasReaderEdition} from '@/data/articles/arabic-editions';
 import {localGuides} from '@/lib/local-buying';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -42,7 +43,7 @@ export default async function LocaleLayout({
       <body>
         <ToasterProvider>
           <Header locale={locale} arabicGuides={isAr ? [] : listReviewedArticles()
-            .filter(a => isIndexableInLocale(a, 'ar'))
+            .filter(a => isIndexableInLocale(a, 'ar') || hasReaderEdition(a.slug))
             .map(a => articlePath('ar', a.slug))
             .filter(path => path.startsWith('/ar/guides/')).concat(localGuides.map(g=>g.hrefAr))} />
           <main style={{ minHeight: '80vh' }}>{children}</main>

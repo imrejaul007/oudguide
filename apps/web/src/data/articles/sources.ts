@@ -1,3 +1,4 @@
+import translations from '../arabic-source-copy.json' with {type:'json'};
 import { phaseThreeMaterialSources } from './al-mutalib-phase-three-material-library.ts';
 import { phaseThreeBotanicalPackagingSources } from './al-mutalib-phase-three-extracts-packaging.ts';
 import { phaseTwoRegionalSources } from './al-mutalib-phase-two-regional.ts';
@@ -2126,6 +2127,6 @@ export function resolveSources(ids: string[]): ArticleSource[] {
     if (!source) {
       throw new Error(`Unknown source id "${id}". Add it to SOURCE_REGISTRY before citing it.`);
     }
-    return source;
+    return Object.hasOwn(translations,id) ? {...source,...translations[id as keyof typeof translations]} : source;
   });
 }
