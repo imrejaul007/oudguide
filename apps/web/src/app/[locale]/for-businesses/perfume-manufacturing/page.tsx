@@ -1,12 +1,13 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { buildMetadata } from '@/lib/metadata';
 import { ProductionPlanner } from '@/components/rfq/production-planner';
 
 type Props={params: Promise<{locale:string}>};
-export async function generateMetadata({params}:Props){
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const {locale}=await params;
   const ar=locale==='ar';
-  return buildMetadata({locale,path:'/'+locale+'/for-businesses/perfume-manufacturing',
+  return buildMetadata({locale,path: `/${locale}/for-businesses/perfume-manufacturing`,
     alternateLocalePath:(ar?'/en':'/ar')+'/for-businesses/perfume-manufacturing',
     title:ar?'تصنيع العطور والعلامات الخاصة في الإمارات والخليج':'Perfume manufacturing and private label in the UAE and GCC',
     description:ar?'احسب حجم دفعة العطر وقارن تكاليف الزجاجات والتعبئة والعيّنات وجهّز طلب تسعير للمراجعة.':'Calculate perfume fill volume and prepare a UAE or GCC manufacturing request with bottle counts, sample requirements and packaging specifications.'});

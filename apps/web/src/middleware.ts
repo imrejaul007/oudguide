@@ -28,7 +28,7 @@ const LOCALES = ['en', 'ar'];
 const KNOWN_UNPREFIXED_ROOTS = new Set([
   'guides',
   'directory',
-  'world', 'research', 'faq',
+  'world', 'research', 'faq', 'services',
   'products',
   'glossary',
   'rfq',

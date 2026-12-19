@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { buildMetadata, SITE_URL } from '@/lib/metadata';
 import { serializeJsonLd } from '@/lib/jsonld';
@@ -41,10 +42,10 @@ const sections = [
     ['about/ownership','Ownership and commercial relationships','الملكية والعلاقات التجارية'],['editorial-policy','Editorial standards','سياسة التحرير']]]
 ] as const;
 
-export async function generateMetadata({params}:Props) {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const {locale}=await params;
   const ar=locale==='ar';
-  return buildMetadata({locale,path:'/'+locale+'/services',alternateLocalePath:ar?'/en/services':'/ar/services',
+  return buildMetadata({locale,path: `/${locale}/services`,alternateLocalePath:ar?'/en/services':'/ar/services',
     title:ar?'خدمات دليل العود للمشترين والمورّدين':'OudGuide services for buyers and suppliers',
     description:ar?'ابحث عن مورّدي العود وقارن الأسعار واطلب عيّنات أو عرض سعر وتعرّف على إدارة ملف منشأتك.':'Find oud suppliers, compare delivered prices, request samples, manage a business profile or correct a listing.'});
 }

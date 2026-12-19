@@ -9,6 +9,7 @@ import {
   getArticle,
   hubChildren,
   isIndexable,
+  isIndexableInLocale,
   listReviewedArticles,
   resolvedRelated,
 } from '../apps/web/src/lib/articles.ts';
@@ -232,9 +233,25 @@ describe('OG-A14 — related links resolve to real pages', () => {
     assert.equal(resolvedRelated(orphan, 'en').length, 0);
   });
 
+  test('expanded hubs contain each published child exactly once and skip broken entries', () => {
+    for (const slug of ['products','glossary']) {
+      const hub = getArticle(slug);
+      assert.ok(hub);
+      for (const locale of ['en','ar']) {
+        const expected = listReviewedArticles().filter(a => a.slug.startsWith(slug + '/') && isIndexableInLocale(a,locale));
+        const children = hubChildren({...hub, children:[...(hub.children ?? []),{slug:'does/not/exist', label:'Broken', blurb:'x'}]},locale);
+        const paths = new Set(children.map(c => c.href));
+        assert.equal(paths.size,children.length);
+        assert.ok(children.every(c=>c.slug!=='does/not/exist'));
+        for(const article of expected) assert.ok(children.some(c=>c.slug===article.slug),article.slug);
+      }
+    }
+  });
+
   test('hubChildren drops children whose target is missing', () => {
     const orphan = {
       ...articles[0],
+      slug: 'fixture-hub',
       children: [{ slug: 'does/not/exist', label: 'Broken', blurb: 'x' }],
     };
     assert.equal(hubChildren(orphan, 'en').length, 0);

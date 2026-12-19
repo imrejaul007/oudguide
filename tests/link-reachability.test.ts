@@ -89,6 +89,8 @@ const CHROME_NON_ARTICLE_PATHS: string[] = [
   'research', 'faq',
   'tools',
   'about',
+  'about/ownership',
+  'services',
   'accessibility',
   'admin/inquiries',
   // The B2B wholesale portal's public pages.
