@@ -1,5 +1,6 @@
 'use client';
 
+import { quoteDestinations } from '@/data/quote-destinations';
 import { useId, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { FileText, ArrowRight, ShieldCheck } from 'lucide-react';
@@ -14,7 +15,7 @@ export function HeroQuickRfq({ locale, isAr }: HeroQuickRfqProps) {
   const formId = useId();
   const [material, setMaterial] = useState('');
   const [quantity, setQuantity] = useState('');
-  const [destination, setDestination] = useState('United Arab Emirates');
+  const [destination, setDestination] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,18 +87,13 @@ export function HeroQuickRfq({ locale, isAr }: HeroQuickRfqProps) {
             </label>
             <select
               id={`${formId}-destination`}
+              required
               value={destination}
               onChange={(e) => setDestination(e.target.value)}
               className="form-select"
             >
-              <option value="United Arab Emirates">{isAr ? 'الإمارات العربية المتحدة (دبي / أبوظبي)' : 'United Arab Emirates (Dubai / Abu Dhabi)'}</option>
-              <option value="Saudi Arabia">{isAr ? 'المملكة العربية السعودية (الرياض / جدة)' : 'Saudi Arabia (Riyadh / Jeddah)'}</option>
-              <option value="Kuwait">{isAr ? 'دولة الكويت (مدينة الكويت)' : 'Kuwait (Kuwait City)'}</option>
-              <option value="Qatar">{isAr ? 'دولة قطر (الدوحة)' : 'Qatar (Doha)'}</option>
-              <option value="Oman">{isAr ? 'سلطنة عمان (مسقط)' : 'Oman (Muscat)'}</option>
-              <option value="United Kingdom">{isAr ? 'المملكة المتحدة (لندن)' : 'United Kingdom (London)'}</option>
-              <option value="United States">{isAr ? 'الولايات المتحدة الأمريكية' : 'United States (New York)'}</option>
-              <option value="France">{isAr ? 'فرنسا (باريس / غراس)' : 'France (Paris / Grasse)'}</option>
+              <option value="" disabled>{isAr ? 'اختر بلد التسليم' : 'Choose a destination'}</option>
+              {quoteDestinations.map(([en,ar]) => <option key={en} value={en}>{isAr ? ar : en}</option>)}
             </select>
           </div>
         </div>

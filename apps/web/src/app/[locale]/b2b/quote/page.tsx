@@ -1,7 +1,9 @@
 import { isRfqIntakeConfigured } from '@/lib/rfq-availability';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/metadata';
-import { businessSummaryBySlug } from '@/lib/data';
+import { UnavailableSupplier } from '@/components/rfq/unavailable-supplier';
+import { supplierReference } from '@/lib/quote-selection';
+import { initialBusinesses, businessSummaryBySlug } from '@/lib/data';
 import { quickLeadCopy, pick } from '@/lib/copy/b2b-portal';
 import { QuickLeadForm } from '@/components/b2b/quick-lead-form';
 import { queryText } from '@/lib/rfq-context';
@@ -35,6 +37,8 @@ export default async function B2bQuotePage({
     supplier?: string;
     destination?: string;
     volume?: string;
+    quantity?: string;
+    samples?: string;
     // Aliases the hero widget and storefront CTAs use.
     country?: string;
     profile?: string;
@@ -49,8 +53,9 @@ export default async function B2bQuotePage({
   // sends family/destination/volume, a storefront sends the supplier.
   const initialFamily = queryText(sp.family, 60) || undefined;
   const initialDestination = queryText(sp.destination || sp.country) || undefined;
-  const initialQuantity = queryText(sp.volume) || undefined;
-  const supplierSlug = queryText(sp.supplier || sp.profile) || undefined;
+  const initialQuantity = queryText(sp.quantity || sp.volume) || undefined;
+  const supplierSlug = supplierReference(initialBusinesses, sp.supplier, sp.profile);
+  if (supplierSlug === null) return <UnavailableSupplier locale={locale} />;
   const selectedSupplier = supplierSlug
     ? businessSummaryBySlug[supplierSlug]
     : undefined;
@@ -79,23 +84,17 @@ export default async function B2bQuotePage({
             {publishedSupplier.displayTitle} · {publishedSupplier.locationLabel}
           </div>
         )}
-        {supplierSlug && !publishedSupplier && (
-          <p className="privacy-shield" style={{ marginBottom: 20 }}>
-            {isAr
-              ? 'المورد المحدد غير منشور حالياً. سيُعامل هذا الطلب كمتطلب توريد عام؛ وستحتاج إلى اعتماد أي مورد بالاسم قبل مشاركة بياناتك.'
-              : 'The selected supplier is not currently published. This will be a general sourcing request; you will need to approve any supplier by name before your contact details are shared.'}
-          </p>
-        )}
 
         <div className="card-frame" style={{ padding: 24 }}>
           {!submissionAvailable && <UnavailableIntake isAr={isAr} subject="OudGuide wholesale request" allowDraft />}
           <QuickLeadForm
-            key={[initialFamily, initialDestination, initialQuantity, publishedSupplier?.slug].join('|')}
+            key={[initialFamily, initialDestination, initialQuantity, sp.samples, publishedSupplier?.slug].join('|')}
             locale={locale}
             isAr={isAr}
             initialFamily={initialFamily}
             initialDestination={initialDestination}
             initialQuantity={initialQuantity}
+            initialSamples={sp.samples === "yes"}
             submissionAvailable={submissionAvailable}
             initialSupplierSlug={publishedSupplier?.slug}
             source="quick-lead-form"

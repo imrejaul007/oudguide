@@ -1,3 +1,5 @@
+import { supplierReference } from '@/lib/quote-selection';
+import { initialBusinesses } from '@/lib/data';
 import { isRfqIntakeConfigured } from '@/lib/rfq-availability';
 import { readFormBody } from '@/lib/request-body';
 import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
@@ -35,6 +37,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Consent to contact and supplier quotes is required' }, { status: 400 });
   }
 
+  const supplier = supplierReference(initialBusinesses, values.selected_supplier_slug || undefined, values.selected_supplier_id || undefined);
+  if (supplier === null) {
+    return NextResponse.json({ error: 'Please select a published supplier.' }, { status: 400 });
+  }
+  if (supplier) values.selected_supplier_id = supplier;
+  const destination = values.destination_country?.trim();
+  if (!destination || destination.length > 200) {
+    return NextResponse.json({ error: 'Choose a delivery destination.' }, { status: 400 });
+  }
   const rawName = (values.buyer_name ?? '').trim();
   const rawEmail = (values.buyer_email ?? '').trim().toLowerCase();
   const rawFamily = (values.product_family ?? '').trim();
@@ -60,12 +71,11 @@ export async function POST(request: Request) {
     locale: values.locale === 'ar' ? 'ar' : 'en',
     product_family: rawFamily,
     quantity: values.quantity?.trim() || undefined,
-    destination_country: values.destination_country?.trim() || 'United Arab Emirates',
+    destination_country: destination,
     timeline: values.timeline?.trim() || undefined,
     notes: values.notes?.trim() || undefined,
     samples_requested: flag(values.samples_requested),
-    selected_supplier_id:
-      values.selected_supplier_slug || values.selected_supplier_id || undefined,
+    selected_supplier_id: supplier,
     buyer_name: rawName,
     buyer_email: rawEmail,
     buyer_whatsapp: phone || undefined,

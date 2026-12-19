@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/metadata';
 import { policyPageFor } from '@/lib/copy/policy-pages';
@@ -42,5 +43,12 @@ export default async function Page({
   const { locale } = await params;
   const page = policyPageFor('about');
 
-  return <PolicyPageView page={page} locale={locale} />;
+  return <>
+    <PolicyPageView page={page} locale={locale} />
+    <nav className="container cluster" style={{gap:16,paddingBottom:36}} aria-label={locale==='ar'?'روابط ذات صلة':'Related pages'}>
+      <Link className="btn btn-primary" href={`/${locale}/services`}>{locale==='ar'?'جميع الخدمات':'Explore services'}</Link>
+      <Link href={`/${locale}/about/ownership`}>{locale==='ar'?'الملكية والعلاقات التجارية':'Ownership and referrals'}</Link>
+      <Link href={`/${locale}/contact`}>{locale==='ar'?'تواصل معنا':'Contact us'}</Link>
+    </nav>
+  </>;
 }

@@ -64,16 +64,16 @@ export default async function B2bPortalPage({
       icon: Building2,
       title: pick(locale, portalCopy.browseSuppliersCta),
       body: isAr
-        ? 'ملفات الموردين والأصناف والشروط الموثّقة في السجل.'
-        : 'Supplier profiles showing the materials and terms documented in the register.',
+        ? 'قارن الأصناف وشروط الطلب التي يذكرها كل مورّد.'
+        : 'Compare materials and order terms listed by each supplier.',
     },
     {
       href: `/${locale}/inquiries`,
       icon: Quote,
       title: pick(locale, portalCopy.myRequirementsCta),
       body: isAr
-        ? 'حالة طلبك الحالي والعروض التي وصلت.'
-        : 'Your current requirement and the quotes it has drawn.',
+        ? 'تابع طلباتك من هذا المتصفح.'
+        : 'Track your requests from this browser.',
     },
     {
       href: `/${locale}/b2b/supplier/login`,
@@ -93,7 +93,7 @@ export default async function B2bPortalPage({
           <div>
             <div className="hero-tag" style={{ marginBottom: 16 }}>
               <Zap size={12} style={{ color: 'var(--green-700)' }} />
-              <span>{isAr ? 'بوابة تجارة الجملة والربط المباشر' : 'Direct Wholesale Sourcing Command'}</span>
+              <span>{isAr ? 'بوابة تجارة الجملة والربط المباشر' : 'Wholesale sourcing'}</span>
             </div>
             <h1 style={{ fontSize: 'clamp(2rem, 3.8vw, 3.1rem)', lineHeight: 1.1, marginBottom: 16 }}>
               {pick(locale, portalCopy.landingTitle)}

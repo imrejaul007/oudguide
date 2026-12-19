@@ -1,5 +1,6 @@
 'use client';
 
+import { quoteDestinations } from '@/data/quote-destinations';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -15,6 +16,7 @@ interface QuickLeadFormProps {
   /** Pre-fill the destination, e.g. from the hero widget. */
   initialDestination?: string;
   initialQuantity?: string;
+  initialSamples?: boolean;
   submissionAvailable?: boolean;
   /** Address the request to one supplier rather than to matching. */
   initialSupplierSlug?: string;
@@ -32,22 +34,7 @@ const FAMILIES = [
   { value: 'Other', label: 'Other' },
 ];
 
-const DESTINATIONS = [
-  'United Arab Emirates',
-  'Saudi Arabia',
-  'Kuwait',
-  'Qatar',
-  'Oman',
-  'Bahrain',
-  'Jordan',
-  'Egypt',
-  'United Kingdom',
-  'United States',
-  'France',
-  'Germany',
-  'India',
-  'Other',
-];
+
 
 const TIMELINES = [
   'Within 2 weeks',
@@ -63,6 +50,7 @@ export function QuickLeadForm({
   initialFamily,
   initialDestination,
   initialQuantity,
+  initialSamples = false,
   submissionAvailable = true,
   initialSupplierSlug,
   source = 'quick-form',
@@ -73,7 +61,7 @@ export function QuickLeadForm({
   const [quantity, setQuantity] = useState(initialQuantity ?? '');
   const [destination, setDestination] = useState(initialDestination ?? '');
   const [timeline, setTimeline] = useState('');
-  const [samples, setSamples] = useState(false);
+  const [samples, setSamples] = useState(initialSamples);
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
@@ -164,10 +152,10 @@ export function QuickLeadForm({
               <option key={f.value} value={f.value}>
                 {isAr
                   ? {
-                      'Oud wood': 'خشب العود / القرع',
+                      'Oud wood': 'خشب العود',
                       'Oud oil': 'دهن العود',
                       'Perfume oil': 'زيت العطر',
-                      'Finished perfume': 'عطر جاهز / عطارة',
+                      'Finished perfume': 'عطر جاهز أو عطر زيتي',
                       'Bakhoor/incense': 'بخور',
                       Sandalwood: 'صندل',
                       Other: 'أخرى',
@@ -201,31 +189,9 @@ export function QuickLeadForm({
             <option value="" disabled>
               {isAr ? 'اختر...' : 'Select…'}
             </option>
-            {initialDestination && !DESTINATIONS.includes(initialDestination) && (
-              <option value={initialDestination}>{initialDestination}</option>
-            )}
-            {DESTINATIONS.map((d) => (
-              <option key={d} value={d}>
-                {isAr
-                  ? {
-                      'United Arab Emirates': 'الإمارات العربية المتحدة',
-                      'Saudi Arabia': 'المملكة العربية السعودية',
-                      Kuwait: 'الكويت',
-                      Qatar: 'قطر',
-                      Oman: 'عُمان',
-                      Bahrain: 'البحرين',
-                      Jordan: 'الأردن',
-                      Egypt: 'مصر',
-                      'United Kingdom': 'المملكة المتحدة',
-                      'United States': 'الولايات المتحدة',
-                      France: 'فرنسا',
-                      Germany: 'ألمانيا',
-                      India: 'الهند',
-                      Other: 'أخرى',
-                    }[d as keyof Record<string, string> | undefined] ?? d
-                  : d}
-              </option>
-            ))}
+            {initialDestination && !quoteDestinations.some(([en])=>en===initialDestination) &&
+              <option value={initialDestination}>{initialDestination}</option>}
+            {quoteDestinations.map(([en,ar]) => <option key={en} value={en}>{isAr ? ar : en}</option>)}
           </select>
         </div>
 
@@ -237,9 +203,9 @@ export function QuickLeadForm({
             onChange={(e) => setTimeline(e.target.value)}
           >
             <option value="">{isAr ? 'لا بأس بالانتظار' : 'Flexible'}</option>
-            {TIMELINES.map((t) => (
+            {TIMELINES.map((t,i) => (
               <option key={t} value={t}>
-                {t}
+                {isAr ? ['خلال أسبوعين','خلال شهر','خلال ثلاثة أشهر','خلال ستة أشهر','مرن أو حسب العقد'][i] : t}
               </option>
             ))}
           </select>

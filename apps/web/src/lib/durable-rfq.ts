@@ -1,3 +1,5 @@
+import { supplierReference } from '@/lib/quote-selection';
+import { initialBusinesses } from '@/lib/data';
 import { intakeAnswers } from './rfq-review';
 import { isRfqIntakeConfigured } from '@/lib/rfq-availability';
 import { NextResponse } from 'next/server';
@@ -30,6 +32,11 @@ export async function submitManualRfq(request: Request) {
     if (Object.keys(fields).length > 100)
       return NextResponse.json({ error: 'Too many fields.' }, { status: 400 });
     const locale = fields.locale === 'ar' ? 'ar' : 'en';
+    const supplier = supplierReference(initialBusinesses, fields.selected_supplier_slug || undefined, fields.selected_supplier_id || undefined);
+    if (supplier === null) {
+      return NextResponse.json({ error: 'Please select a published supplier.' }, { status: 400 });
+    }
+    if (supplier) fields.selected_supplier_id = supplier;
     const channel = fields.preferred_contact_channel || 'email';
     if (
       !fields.consent_approved ||

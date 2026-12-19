@@ -81,8 +81,8 @@ export interface PolicyPage {
 const about: PolicyPage = {
   path: 'about',
   basis: {
-    en: 'The twenty recorded decisions on the operating entity, billing, tax, data and introductions, and the three business records in the register.',
-    ar: 'القرارات العشرون المسجَّلة حول الكيان التشغيلي والفوترة والضرائب والبيانات والتقديمات، وسجلات الأعمال الثلاثة في السجل.',
+    en: 'The twenty recorded decisions on the operating entity, billing, tax, data and introductions, and the published business records in the register.',
+    ar: 'القرارات العشرون المسجَّلة حول الكيان التشغيلي والفوترة والضرائب والبيانات والتقديمات، وسجلات المنشآت المنشورة في السجل.',
   },
   reviewedOn: '2026-10-21',
   title: {
@@ -105,8 +105,12 @@ const about: PolicyPage = {
       },
       body: [
         {
-          en: 'OudGuide is three things that share one subject. The first is an encyclopedia of natural agarwood: how the resin forms, how it is distilled, how it is graded, and what the documents that govern its trade actually say. The second is a directory of suppliers, which records what each supplier says about itself and separates what has been checked from what has been declared. The third is a wholesale request service, where a buyer states a requirement and the platform routes it to named suppliers who have been approved to receive it.',
-          ar: 'دليل العود ثلاثة أشياء تتقاسم موضوعاً واحداً. الأول موسوعة في العود الطبيعي: كيف يتكوّن الراتنج، وكيف يُقطَّر، وكيف يُقيَّم، وما الذي تقوله الوثائق المنظِّمة لتجارته فعلاً. الثاني دليل للموردين، يسجّل ما يقوله كل مورد عن نفسه ويفصل ما جرى التحقق منه عمّا صرّح به. الثالث خدمة لطلبات التوريد بالجملة، يذكر فيها المشتري متطلباته وتوجّهها المنصّة إلى موردين بالاسم مُعتمد لهم استلامها.',
+          en: 'OudGuide helps collectors, perfumers and wholesale buyers compare agarwood, oud oils, attars and fragrance materials. Our English and Arabic guides explain how resin forms, how distillers extract oil and which claims require evidence for a particular batch.',
+          ar: 'يساعد دليل العود الهواة وصنّاع العطور ومشتري الجملة على مقارنة خشب العود ودهنه والزيوت العطرية. نشرح بالعربية والإنجليزية كيف يتكوّن الراتنج وكيف يُستخلص الدهن وما الذي يتطلب إثباتاً لكل دفعة.',
+        },
+        {
+          en: 'Compare supplier records, calculate delivered cost per gram and record the samples you try. Ask whether the bulk stock comes from the same batch. OudGuide reviews detailed enquiries manually. You choose who may receive your contact details.',
+          ar: 'قارن ملفات الموردين واحسب تكلفة الغرام بعد التوصيل وسجّل ملاحظاتك على العيّنات. اسأل إن كانت كمية الجملة من دفعة العيّنة نفسها. يراجع فريقنا الطلبات المفصّلة يدوياً وأنت تختار من يتلقى بيانات التواصل.',
         },
         {
           en: 'The encyclopedia and the directory are free and open to everyone. There is no subscription to read a guide, and no fee to browse the directory.',
@@ -125,8 +129,8 @@ const about: PolicyPage = {
           ar: 'يدير دليل العود هذا الموقع. تطلب نماذج التسعير والخصوصية بيانات التواصل لمراجعة الطلب والرد عليه. لا يزال تحديد الكيان القانوني والعنوان المسجل ومدد الاحتفاظ بالبيانات قيد التأكيد. اقرأ إشعار الخصوصية واكتفِ بالمعلومات اللازمة لطلبك.',
         },
         {
-          en: 'See ownership and advertising disclosures for commercial relationships and catalog referrals.',
-          ar: 'راجع صفحات الملكية والإعلانات لمعرفة العلاقات التجارية وإحالات الكتالوج.',
+          en: 'OudGuide has a commercial relationship with Al Mutalib Perfumes in Dubai. Our brand directory includes our own brands and commercial links to Aroma Souq. Read the ownership and advertising disclosures for details.',
+          ar: 'لدليل العود علاقة تجارية مع المطالب للعطور في دبي. يضم دليل العلامات بعض علاماتنا وروابط تجارية إلى أروما سوق. ترد التفاصيل في صفحتي الملكية والإعلانات.',
         },
       ],
     },
@@ -398,8 +402,8 @@ const verification: PolicyPage = {
 const directoryHowItWorks: PolicyPage = {
   path: 'directory/how-it-works',
   basis: {
-    en: 'The twenty-four role slugs, the three business records, and the published-route resolver that decides which addresses are served.',
-    ar: 'معرّفات الأدوار الأربعة والعشرون، وسجلات الأعمال الثلاثة، ومُحلِّل المسارات المنشورة الذي يقرر أي العناوين تُخدَم.',
+    en: 'The twenty-four role slugs, the published business records, and the published-route resolver that decides which addresses are served.',
+    ar: 'معرّفات الأدوار الأربعة والعشرون، وسجلات المنشآت المنشورة، ومُحلِّل المسارات المنشورة الذي يقرر أي العناوين تُخدَم.',
   },
   reviewedOn: '2026-10-21',
   title: {

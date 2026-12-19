@@ -11,7 +11,6 @@ import {
   getArticle,
   hubChildren,
   isIndexableInLocale,
-  listReviewedArticles,
 } from '@/lib/articles';
 import { buildMetadata, SITE_URL } from '@/lib/metadata';
 import { jsonLdScript } from '@/lib/jsonld';
@@ -86,7 +85,7 @@ export default async function ProductsIndexPage({
 
   const sources = resolveSources(article.sourceIds);
   const families = hubChildren(article, locale);
-  const count = listReviewedArticles().filter((a) => a.kind === 'product').length;
+  const count = families.length;
 
   return (
     <div className="section">

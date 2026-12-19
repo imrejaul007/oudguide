@@ -36,8 +36,8 @@ export default async function ContactPage({
       icon: FileText,
       titleEn: 'Wholesale Sourcing & RFQ',
       titleAr: 'طلب توريد بالجملة وعروض أسعار',
-      descEn: 'Submit your material specifications for neutral matching with listed distillers and plantations.',
-      descAr: 'حدد متطلبات الصنف والكمية للحصول على عروض أسعار مباشرة من مقطرين ومزارع معتمدة دون عمولات.',
+      descEn: 'Send a sample or wholesale request for manual review. You choose which supplier may receive your contact details.',
+      descAr: 'أرسل طلب عيّنة أو طلب جملة للمراجعة اليدوية. أنت تختار المورد الذي يتلقى بيانات التواصل.',
       href: `/${locale}/rfq`,
       btnTextEn: 'Start Wholesale RFQ',
       btnTextAr: 'تقديم طلب توريد',
@@ -47,7 +47,7 @@ export default async function ContactPage({
       icon: Sparkles,
       titleEn: 'AI Sourcing Assistant',
       titleAr: 'مساعد التوريد الذكي',
-      descEn: 'Consult our verified knowledge base regarding origins, extraction methods, lab testing, and CITES compliance.',
+      descEn: 'Explore questions about origin, extraction and documentation. Verify the evidence for each batch.',
       descAr: 'استشر المساعد حول أقاليم المنشأ، طرق التقطير، الفحوصات المخبرية، ولوائح اتفاقية سايتس.',
       href: `/${locale}/sourcing`,
       btnTextEn: 'Open Assistant',
@@ -56,13 +56,13 @@ export default async function ContactPage({
     },
     {
       icon: Building2,
-      titleEn: 'Producer Membership & Claims',
-      titleAr: 'عضوية وتوثيق المنتجين',
-      descEn: 'Verified distillers and plantations can publish direct contact channels and showcase verified facilities.',
-      descAr: 'يمكن للمقطرين والمزارع المعتمدة توثيق سجلاتهم ونشر بيانات الاتصال المباشرة للمشترين.',
-      href: `/${locale}/membership`,
-      btnTextEn: 'Supplier Membership',
-      btnTextAr: 'عضوية الموردين',
+      titleEn: 'Claim a business profile',
+      titleAr: 'إثبات ملكية ملف المنشأة',
+      descEn: 'Submit a free ownership claim for review. Membership controls which contact details you can publish. Checkout is currently closed.',
+      descAr: 'أرسل طلب إثبات ملكية الملف مجاناً للمراجعة. تتيح العضوية عرض بيانات التواصل التي تختارها. الدفع غير متاح حالياً.',
+      href: `/${locale}/for-businesses`,
+      btnTextEn: 'Review claim options',
+      btnTextAr: 'خيارات إثبات الملكية',
       primary: false,
     },
     {
@@ -78,13 +78,13 @@ export default async function ContactPage({
     },
     {
       icon: MessageSquare,
-      titleEn: 'Corporate Partnerships',
-      titleAr: 'الشراكات المؤسسية',
-      descEn: 'Inquiries regarding institutional research data, laboratory accreditation, and wholesale integration.',
-      descAr: 'استفسارات مراكز الأبحاث، المختبرات المعتمدة، وتكامل بيانات التجارة الدولية.',
+      titleEn: 'Supplier workspace',
+      titleAr: 'مساحة الموردين',
+      descEn: 'Read the access rules for approved suppliers and see what a sourcing brief can include.',
+      descAr: 'اطّلع على شروط دخول الموردين المعتمدين والبيانات التي قد يتضمنها موجز الطلب.',
       href: `/${locale}/partners/opportunities`,
-      btnTextEn: 'Partner Inquiries',
-      btnTextAr: 'فرص الشراكة',
+      btnTextEn: 'View access rules',
+      btnTextAr: 'شروط الدخول',
       primary: false,
     },
     {
@@ -127,8 +127,8 @@ export default async function ContactPage({
             </h1>
             <p className="lede" style={{ maxWidth: '64ch', margin: '0 auto' }}>
               {isAr
-                ? 'لحماية خصوصية المشترين والموردين ومنع التلاعب التجاري، يُوجَّه كل استفسار إلى مساره المتخصص والمشفر مباشرة.'
-                : 'To protect buyer and supplier privacy while eliminating broker bias, inquiries are routed directly to dedicated, encrypted procurement protocols.'}
+                ? 'اختر موضوع طلبك واقتصر على البيانات اللازمة لمراجعته.'
+                : 'Choose the subject of your request and include only the information needed to review it.'}
             </p>
           </div>
 

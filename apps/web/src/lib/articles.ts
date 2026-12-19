@@ -383,6 +383,17 @@ export function hubChildren(article: Article, locale: string): Array<{
     });
   }
 
+  // Retain curated order, then include every other published term or family.
+  if (article.slug === 'glossary' || article.slug === 'products') {
+    const seen = new Set(out.map(row => row.href));
+    for (const entry of listReviewedArticles()) {
+      if (!entry.slug.startsWith(article.slug + '/') || !isIndexableInLocale(entry, locale)) continue;
+      const href = articlePath(locale, entry.slug);
+      if (seen.has(href)) continue;
+      seen.add(href);
+      out.push({slug: entry.slug, href, label: articleTitle(entry, locale), blurb: articleSummary(entry, locale)});
+    }
+  }
   return out;
 }
 

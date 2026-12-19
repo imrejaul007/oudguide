@@ -4,7 +4,9 @@ import { ShieldCheck, Sparkles, Clock, CheckCircle2, Target } from 'lucide-react
 import { RfqWizard } from '@/components/rfq/rfq-wizard';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/metadata';
-import { businessSummaryBySlug } from '@/lib/data';
+import { UnavailableSupplier } from '@/components/rfq/unavailable-supplier';
+import { supplierReference } from '@/lib/quote-selection';
+import { initialBusinesses, businessSummaryBySlug } from '@/lib/data';
 import { buyerApprovalCopy, pick } from '@/lib/copy/policy';
 import { queryText } from '@/lib/rfq-context';
 import { UnavailableIntake } from '@/components/policy/unavailable-intake';
@@ -54,7 +56,8 @@ export default async function RfqPage({
   const samples = sp.samples === 'yes' ? sp.samples : undefined;
   const isAr = locale === 'ar';
 
-  const supplierSlug = queryText(sp.supplier || sp.profile);
+  const supplierSlug = supplierReference(initialBusinesses, sp.supplier, sp.profile);
+  if (supplierSlug === null) return <UnavailableSupplier locale={locale} />;
 
   // The readable business name, never the slug. A page that shows
   // "siam-trat-agarwood-co" to a buyer is showing a database key.
@@ -82,7 +85,7 @@ export default async function RfqPage({
             </h1>
             <p className="hero-lead">
               {isAr
-                ? 'يصلك متطلباتك إلى دليل العود أولاً. يتحول إلى موجز فني خالٍ من اسمك وبيانات اتصالك. لا يصل الطلب إلى مورد إلا بعد أن تعتمده بالاسم لهذا الطلب.'
+                ? 'تصل متطلباتك إلى دليل العود أولاً. يحوّلها الفريق إلى موجز فني خالٍ من اسمك وبيانات اتصالك. لا يصل الطلب إلى مورد إلا بعد أن تعتمده بالاسم لهذا الطلب.'
                 : 'Your requirement comes to OudGuide first. It becomes a technical brief with no name and no contact details. Nothing reaches a supplier until you approve them by name for that request.'}
             </p>
 
@@ -117,20 +120,6 @@ export default async function RfqPage({
               <p style={{ marginTop: 10, marginBottom: 0 }}>
                 {pick(buyerApprovalCopy.additionalRecipientRequiresApproval, locale)}
               </p>
-
-              {!selectedIsPublishable && (
-                <p
-                  style={{
-                    marginTop: 12,
-                    marginBottom: 0,
-                    fontSize: '0.9rem',
-                  }}
-                >
-                  {isAr
-                    ? 'هذا المورد غير منشور في الدليل العام حالياً، لذا سيُعامل طلبك كطلب توريد عام بدل أن يكون موجّهاً له.'
-                    : 'This supplier is not currently published in the public directory, so your request will be handled as a general wholesale requirement rather than as one addressed to them.'}
-                </p>
-              )}
             </div>
           </div>
         ) : null}

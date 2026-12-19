@@ -85,7 +85,7 @@ export default async function HomePage({
   const publishedRecords = directoryCounts.published;
 
 
-  const productCount = reviewedArticles.filter((a) => a.kind === 'product').length;
+  const productCount = getArticle('products') ? hubChildren(getArticle('products')!, locale).length : 0;
   const glossaryCount = getArticle('glossary')
     ? hubChildren(getArticle('glossary')!, locale).length
     : 0;
@@ -160,8 +160,8 @@ export default async function HomePage({
       icon: FileText,
       title: isAr ? 'طلب توريد بالجملة' : 'Wholesale RFQ',
       desc: isAr
-        ? 'استمارة شرطية محايدة لحماية بيانات المصنعين، تُقدَّم لأعضاء معتمدين فقط.'
-        : 'A neutral conditional form that protects supplier data, released only to accredited members.',
+        ? 'أرسل طلبك للمراجعة اليدوية واختر كل مورد بالاسم قبل مشاركة بيانات التواصل.'
+        : 'Submit a requirement for manual review and approve each supplier before sharing contact details.',
       count: '67 ' + (isAr ? 'مواصفة' : 'specifications'),
       href: `/${locale}/rfq`,
     },
@@ -208,6 +208,7 @@ export default async function HomePage({
               </div>
 
               <nav className="home-quick-links" aria-label={isAr ? 'أقسام دليل العود' : 'Explore OudGuide'}>
+                <Link href={`/${locale}/services`}>{isAr ? 'جميع الخدمات' : 'All services'}</Link>
                 <Link href={`/${locale}/tools`}>{isAr ? 'حاسبة الأسعار' : 'Price calculator'}</Link>
                 <Link href={`/${locale}/compare`}>{isAr ? 'المقارنة' : 'Compare'}</Link>
                 <Link href={`/${locale}/community`}>{isAr ? 'أسئلة وتقييمات' : 'Questions and reviews'}</Link>
@@ -633,8 +634,8 @@ export default async function HomePage({
               </h2>
               <p className="lede">
                 {isAr
-                  ? `يعمل المساعد مباشرة على سجل OudGuide الموثق: 249 أقالماً، ${reviewed} مقالة مراجعة، و67 مواصفة توريد شرطية. يطابق متطلباتك مع المنتجين المسجلين ويشرح الأقاليم والتقديرة وسياسات سايتس — على الإسقاط العلني الذي حُذفت منه حقول الاتصال على الخادم.`
-                  : `The assistant reads OudGuide's documented register directly: 249 territories, ${reviewed} reviewed articles and 67 conditional RFQ specifications. It matches your requirements against listed producers and explains terroirs, grading and CITES policy — on the public projection with contact fields already removed on the server.`}
+                  ? `اسأل عن المنشأ والدرجات والمستندات المطلوبة من البائع. قارن الإجابات بالأدلة الخاصة بالدفعة المعروضة.`
+                  : `Ask about origins, grading terms and the documents to request from a seller. Check individual claims against evidence for your batch.`}
               </p>
               <div className="cluster" style={{ marginTop: 28 }}>
                 <Link href={`/${locale}/sourcing`} className="btn btn-inverse btn-lg">
@@ -697,7 +698,7 @@ export default async function HomePage({
               { n: '01', t: isAr ? 'متطلبات الطلب' : 'Your requirements', d: isAr ? 'اذكر نوع المادة والكمية ووجهة التسليم. ضع بيانات التواصل في الحقول المخصصة لها فقط.' : 'Describe the material, quantity and destination. Keep personal details in the contact fields only.' },
               { n: '02', t: isAr ? 'مراجعة الطلب' : 'Request review', d: isAr ? 'يراجع الفريق الطلب المفصّل يدوياً وقد يتواصل معك لتأكيد التفاصيل. لا يرسل هذا المسار رمز تحقق.' : 'Our team reviews detailed requests manually and may contact you to confirm details. This route sends no one-time code.' },
               { n: '03', t: isAr ? 'الموجز المحجوب' : 'Redacted brief', d: isAr ? 'يرى الموردون المؤهلون المواصفات التقنية فقط — بدون أي اسم أو بريد أو هاتف.' : 'Eligible suppliers see technical specs only — no name, email or phone.' },
-              { n: '04', t: isAr ? 'الموافقة بالاسم' : 'Named approval', d: isAr ? 'راجع المرشحين واعتمد حتى ثلاثة موردين بالاسم قبل تسليم بياناتك لهم.' : 'Review candidates and approve up to three suppliers by name before your details are released.' },
+              { n: '04', t: isAr ? 'الموافقة بالاسم' : 'Named approval', d: isAr ? 'اختر كل مورد بالاسم قبل مشاركة بيانات التواصل معه لهذا الطلب.' : 'Approve each supplier by name for this request before sharing your contact details.' },
             ].map((s) => (
               <div className="step-tile" key={s.n}>
                 <div className="step-tile-num">

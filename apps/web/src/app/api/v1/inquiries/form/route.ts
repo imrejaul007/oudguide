@@ -1,3 +1,5 @@
+import { supplierReference } from '@/lib/quote-selection';
+import { initialBusinesses } from '@/lib/data';
 import { readFormBody } from '@/lib/request-body';
 import { apiErrorResponse, checkApiRequest } from '@/lib/api-errors';
 import { domain } from '@/lib/data';
@@ -47,6 +49,11 @@ export async function POST(request: Request) {
     || !['email', 'phone', 'whatsapp'].includes(channel)) {
     return NextResponse.json({ error: 'Please complete the required fields with valid values.' }, { status: 400 });
   }
+  const supplier = supplierReference(initialBusinesses, raw.selected_supplier_slug || undefined, raw.selected_supplier_id || undefined);
+  if (supplier === null) {
+    return NextResponse.json({ error: 'Please select a published supplier.' }, { status: 400 });
+  }
+  if (supplier) raw.selected_supplier_id = supplier;
   const contact = channel === 'email' ? raw.buyer_email : channel === 'whatsapp' ? raw.buyer_whatsapp || raw.buyer_phone : raw.buyer_phone;
   if (!contact || (channel === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact))) {
     return NextResponse.json({ error: 'A valid contact for the selected channel is required.' }, { status: 400 });
