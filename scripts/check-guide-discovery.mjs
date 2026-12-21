@@ -49,7 +49,14 @@ for (const service of [
   const path = '/ar/guides/buying/in/united-arab-emirates/' + service;
   const html = await (await read(path)).text();
   assert.match(html, /<meta[^>]*name="robots"[^>]*content="noindex/);
-  assert.ok(html.includes('هذه الترجمة العربية قيد المراجعة التحريرية'));
+  // The pending reader may be a clearly labelled summary or a full machine-assisted
+  // translation. Accept either precise notice, while retaining the index, English
+  // counterpart, Arabic heading and approved-badge assertions below.
+  assert.ok(
+    html.includes('ملخص عربي قيد المراجعة التحريرية · النص الكامل بالإنجليزية') ||
+      html.includes('أُعدّت هذه الترجمة بمساعدة آلية، وهي بانتظار المراجعة التحريرية البشرية.'),
+    'Missing explicit pending editorial review notice: ' + path,
+  );
   assert.ok(html.includes('href="' + path.replace('/ar/', '/en/') + '"'));
   assert.match(html, /<h1[^>]*>[^<]*[ء-ي]/u);
   assert.ok(!html.includes('مقال تحريري مُراجَع'));
