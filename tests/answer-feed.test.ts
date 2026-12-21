@@ -9,6 +9,7 @@ import {
   listReviewedArticles,
 } from '../apps/web/src/lib/articles.ts';
 import { SITE_URL } from '../apps/web/src/lib/metadata.ts';
+import { isPublishedPath } from '../apps/web/src/lib/route-resolver.ts';
 import { buildJsonLd } from '../apps/web/src/lib/jsonld.ts';
 
 for (const locale of ['en', 'ar'] as const) {
@@ -21,16 +22,16 @@ for (const locale of ['en', 'ar'] as const) {
       assert.equal(response.headers.get('x-robots-tag'), 'noindex');
       const feed = await response.json();
       const eligible = listReviewedArticles().filter((a) =>
-        isIndexableInLocale(a, locale),
+        isIndexableInLocale(a, locale) && isPublishedPath(articlePath(locale, a.slug)),
       );
-      const extra=buyingGuides.filter(g=>locale==='en'||g.indexableAr);
+      const extra=buyingGuides.filter(g=>isPublishedPath(locale==='ar'?g.hrefAr:g.href));
       const expected=eligible.length+extra.length;
       assert.equal(feed.count,expected);
       assert.deepEqual(feed.answers.slice(eligible.length).map(r=>r.url),extra.map(g=>SITE_URL+(locale==='ar'?g.hrefAr:g.href)));
       for(const [i,g] of extra.entries()){
         const r=feed.answers[eligible.length+i];
         assert.equal(r.answer,locale==='ar'?g.answerAr:g.answer);
-        assert.equal(r.alternate,g.indexableAr?SITE_URL+(locale==='ar'?g.href:g.hrefAr):undefined);
+        const alternate=locale==='ar'?g.href:g.hrefAr;assert.equal(r.alternate,isPublishedPath(alternate)?SITE_URL+alternate:undefined);
         assert.ok(r.references.length && !r.reviewer);
       }
       assert.equal(feed.answers.length, expected);
@@ -44,7 +45,7 @@ for (const locale of ['en', 'ar'] as const) {
         assert.equal(row.url, SITE_URL + path);
         assert.equal(
           row.alternate,
-          isIndexableInLocale(a, other)
+          isIndexableInLocale(a, other) && isPublishedPath(articlePath(other,a.slug))
             ? SITE_URL + articlePath(other, a.slug)
             : undefined,
         );
