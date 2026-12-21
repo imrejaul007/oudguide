@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import {hasReaderEdition} from '@/data/articles/arabic-editions';
-import {localGuides} from '@/lib/local-buying';
+import {localGuide, localGuides} from '@/lib/local-buying';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ToasterProvider } from '@/components/ui/use-toast';
@@ -43,9 +43,13 @@ export default async function LocaleLayout({
       <body>
         <ToasterProvider>
           <Header locale={locale} arabicGuides={isAr ? [] : listReviewedArticles()
-            .filter(a => isIndexableInLocale(a, 'ar') || hasReaderEdition(a.slug))
+            // The destination renderer takes precedence over overlapping article records.
+            // Reader editions must not bypass its destination-specific review gate.
+            .filter(a => !localGuide(a.slug) &&
+              (isIndexableInLocale(a, 'ar') ||
+                (!/^buying\/in\/[^/]+$/.test(a.slug) && hasReaderEdition(a.slug))))
             .map(a => articlePath('ar', a.slug))
-            .filter(path => path.startsWith('/ar/guides/')).concat(localGuides.map(g=>g.hrefAr))} />
+            .filter(path => path.startsWith('/ar/guides/')).concat(localGuides.filter(g => g.indexableAr).map(g => g.hrefAr))} />
           <main style={{ minHeight: '80vh' }}>{children}</main>
           <Footer locale={locale} />
         </ToasterProvider>
