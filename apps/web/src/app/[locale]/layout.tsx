@@ -45,7 +45,7 @@ export default async function LocaleLayout({
           <Header locale={locale} arabicGuides={isAr ? [] : listReviewedArticles()
             .filter(a => isIndexableInLocale(a, 'ar') || hasReaderEdition(a.slug))
             .map(a => articlePath('ar', a.slug))
-            .filter(path => path.startsWith('/ar/guides/')).concat(localGuides.map(g=>g.hrefAr))} />
+            .filter(path => path.startsWith('/ar/guides/')).concat(localGuides.filter(g => g.indexableAr).map(g => g.hrefAr))} />
           <main style={{ minHeight: '80vh' }}>{children}</main>
           <Footer locale={locale} />
         </ToasterProvider>
