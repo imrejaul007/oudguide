@@ -46,7 +46,8 @@ export default async function LocaleLayout({
             // The destination renderer takes precedence over overlapping article records.
             // Reader editions must not bypass its destination-specific review gate.
             .filter(a => !localGuide(a.slug) &&
-              (isIndexableInLocale(a, 'ar') || hasReaderEdition(a.slug)))
+              (isIndexableInLocale(a, 'ar') ||
+                (!/^buying\/in\/[^/]+$/.test(a.slug) && hasReaderEdition(a.slug))))
             .map(a => articlePath('ar', a.slug))
             .filter(path => path.startsWith('/ar/guides/')).concat(localGuides.filter(g => g.indexableAr).map(g => g.hrefAr))} />
           <main style={{ minHeight: '80vh' }}>{children}</main>
