@@ -1,0 +1,602 @@
+{
+  "portal": "Oud Guide",
+  "repository": "imrejaul007/oudguide",
+  "baseMain": "b35b2e8a0523cd085df2443167e740e2853dc4ac",
+  "date": "2026-12-26 IST",
+  "status": "review-only, never native registered or public",
+  "articleCount": 5,
+  "qaCount": 5,
+  "oldReviewCount": 5,
+  "proposedRefreshCount": 3,
+  "weeklyResourceCount": 1,
+  "visibilitySampleCount": 1,
+  "articles": [
+    {
+      "slug": "trade/agarwood-cites-purpose-code-reader",
+      "title": "What a CITES purpose code tells an agarwood buyer",
+      "summary": "Read the reported transaction purpose without confusing it with specimen source, permission or actual use.",
+      "directAnswer": "The purpose field on a CITES record describes the reported reason for the movement of the specimen. It is separate from the source field, which concerns how the specimen was obtained. The official Wildlife TradeView displays commercial, personal and scientific purposes among its categories. None of these labels alone resolves whether the particular material, transaction or destination requires a document. [1,2]",
+      "sections": [
+        {
+          "heading": "Start with the correct field",
+          "body": [
+            "A reader studying oud trade can find codes attached to a transaction on conservation paperwork or in a public statistical table. It helps to begin by separating normal language from the vocabulary of the record. A person who bought an oil for a collection may describe themselves as a private collector; the classification appearing in their official paperwork is a distinct matter. Record the code exactly as it appears and read the definition in the issuer's relevant reporting framework. Do not translate a retail description into regulatory language yourself. [1]",
+            "The purpose code is particularly easy to confuse with the source code because both can appear as one-letter fields. For example, the Wildlife TradeView legend identifies P with personal purposes, S with scientific purposes and T with commercial purposes. A reader should identify the column before interpreting the letter. Without its heading, an isolated code in a photograph of a document is inadequate evidence. The platform also lists separate fields for source, taxon and type of specimen. Save these distinctly rather than collapsing them into a single description. [2]"
+          ]
+        },
+        {
+          "heading": "Apply the distinction to a material rather than a seller",
+          "body": [
+            "A hypothetical distiller supplies laboratory research material to a university. The distiller's business is commercial, but the reader cannot decide which purpose code belongs on official documents solely from the identity of the business or the fact that money was exchanged. Equally, a person buying a packaged fragrance for personal enjoyment cannot use the label personal to decide what exemption applies. There may be distinct requirements concerning the species, form of the item, movement and national implementing rules. The competent authority should resolve any ambiguity, not a marketing caption. [3]",
+            "To understand an actual offer, request the identity of the material in plain language and the relevant specimen description when the transaction is regulated. Mark the relevant countries, transaction type and document reference separately in a private purchase record. The purpose of this record is not to copy all personal information from a document; it is to preserve enough context to ask a focused question. If the document applies to different material or a different movement, the apparent code match does not solve the mismatch."
+          ]
+        },
+        {
+          "heading": "Interpret statistical tables with particular care",
+          "body": [
+            "Imagine a table containing a row labelled commercial and a second row labelled scientific. Those rows do not show two named retailers or two specific sales. An aggregated report is a description of the reported transactions grouped into categories. The reader should compare identical taxon, term and quantity units and keep the reporting party explicit. A reported change in the mix of purposes may merit further investigation, but it cannot establish that the retail preference for oud has expanded by the same proportion. The Trade Database guide describes the aggregation and the fields that are used. [4]",
+            "The most helpful use of the purpose field is to refine the question, not to use it as a shortcut to a conclusion. If the question concerns commercial demand, a purpose filter might be one part of a reproducible statistical selection. It should not be the last step. The data may concern quantities rather than value, and the database does not cover all unreported or exempt trade. If the question instead concerns a proposed shipment, statistics are not a substitute for transaction-specific confirmation."
+          ]
+        },
+        {
+          "heading": "A reader's record of evidence",
+          "body": [
+            "Write down the source URL, date consulted, document type or report selection, and the exact wording returned. Keep three columns for what the document says, what the reader infers, and what remains unverified. A person reading the record later should be able to reproduce the observation without having to trust the seller or the author. If two reports use different codes or the document lacks an expected field, retain the discrepancy rather than correcting it in a spreadsheet without authority. This is how documentary literacy supports informed buying without turning a record into a certificate of quality."
+          ]
+        }
+      ],
+      "limitations": "This guide does not assign a code to a shipment, confirm a personal-use exception or give a legal determination. It does not certify an oud lot's origin, purity, value or permission to trade.",
+      "nextSteps": [
+        "Read the existing agarwood documentation guide; obtain transaction-specific advice from the relevant management authorities when needed."
+      ],
+      "sources": [
+        "https://cites.org/eng/node/12998",
+        "https://tradeview.cites.org/en/overview",
+        "https://cites.org/eng/disc/what.php",
+        "https://trade.cites.org/cites_trade_guidelines/en-CITES_Trade_Database_Guide.pdf#page=13"
+      ],
+      "mainWords": 767,
+      "status": "review-only",
+      "locale": "en",
+      "sourcesChecked": "2026-12-26 IST",
+      "proposedCanonical": "https://www.oudguide.com/en/guides/trade/agarwood-cites-purpose-code-reader",
+      "sourceScope": "Public source excerpts and official source records; qualified subject and Arabic review pending.",
+      "faq": [
+        {
+          "question": "If a CITES report marks a transaction P, can I assume my own different purchase is exempt?",
+          "answer": "No. P identifies a reported purpose; the material and movement must separately be assessed under applicable requirements."
+        }
+      ],
+      "state": "draft",
+      "indexableEn": false,
+      "indexableAr": false,
+      "pendingArabicReview": true,
+      "reviewerReceipt": null,
+      "reviewedOn": null,
+      "reviewer": null,
+      "sourceIds": [],
+      "related": [
+        "trade/agarwood-documentation",
+        "trade/document-review-limits"
+      ],
+      "citationMapping": [
+        {
+          "id": 1,
+          "url": "https://cites.org/eng/node/12998",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        },
+        {
+          "id": 2,
+          "url": "https://tradeview.cites.org/en/overview",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        },
+        {
+          "id": 3,
+          "url": "https://cites.org/eng/disc/what.php",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        },
+        {
+          "id": 4,
+          "url": "https://trade.cites.org/cites_trade_guidelines/en-CITES_Trade_Database_Guide.pdf#page=13",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        }
+      ]
+    },
+    {
+      "slug": "trade/agarwood-gross-net-comparative-tabulation",
+      "title": "Choose the right CITES trade table for an oud market question",
+      "summary": "Compare three official report types without mistaking aggregated records for transactions or market sales.",
+      "directAnswer": "A comparative tabulation preserves separately reported trade quantities and contextual fields, whereas gross/net reports summarize flows using a different method. The official CITES Trade Database guide recommends comparative tables for exploring trade trends. Use the release's documentation and keep unit, term and reporter fields visible; a summary number is not an observed retail market size. [1,2]",
+      "sections": [
+        {
+          "heading": "Define the question before the download",
+          "body": [
+            "Suppose a researcher wants to know whether reported movements of a particular agarwood taxon increased between two years. This is a quantitative question about the records, not yet a question about national demand or revenue. A defensible query identifies the taxon, period, countries, terms, purposes and source categories. Keep the downloaded table and save the filter selections. Because the database is derived from Parties' reports, no headline should be detached from the reporting period and coverage. The public selection tool requests both a period and a country or taxonomic selection. [3]",
+            "If the actual question is whether an individual business imported genuine material, pause before downloading a statistical table. Aggregated tables cannot answer that question. Their aggregation hides individual movement details; even a large reported quantity does not identify the buyer, the supplier, or the physical lot. The public tables can be useful context for a sourcing discussion while the private, transaction-specific documentation addresses the buyer's own order."
+          ]
+        },
+        {
+          "heading": "What the comparison view preserves",
+          "body": [
+            "The guide explains that comparative output groups records sharing contextual fields such as taxon, product term, exporting and importing countries, year, source and purpose. The reported quantities may be supplied by the two reporting sides. Keep the two quantities as distinct measurements rather than assuming that one is a second consignment or an independent observation to add. If a field is blank, investigate reporting coverage and coding before assigning a number. [1]",
+            "Here is a purely illustrative calculation. Suppose, for a matched group of hypothetical records, the importing side reports 80 kilograms and the exporting side reports 100 kilograms. The difference is 20 kilograms. That calculation describes a discrepancy in the two reported figures. It does not prove the loss of 20 kilograms, a violation or an undocumented sale. Do not add 80 and 100 to assert 180 kilograms of movement; the figures potentially describe the same set of transactions. A report of an issued permit can also differ from the amount that actually moved. [4]"
+          ]
+        },
+        {
+          "heading": "When a gross or net summary is appropriate",
+          "body": [
+            "The Database guide notes that the gross/net algorithm uses the larger of corresponding reported quantities; the result can consequently lean high. That may be useful for a precautionary overview, but it changes the meaning of the total. For our illustrative matching figures of 80 and 100, selecting the higher figure gives 100 kilograms, not a new independently measured quantity. Label the algorithm rather than silently replacing one column with the other. [2]",
+            "Net flow is a separate calculation that needs both incoming and outgoing observations for the intended geography. A table filtered only to exports from one country cannot establish the equivalent net flow if necessary imports were excluded. Set the geography and time frame before choosing the report. An apparent zero can mean a restriction in the selection rather than a country with no trade. A reproducible summary should explain the difference between no matching observation and a reported value of zero."
+          ]
+        },
+        {
+          "heading": "Publish a small audit trail beside the chart",
+          "body": [
+            "A useful chart has a data source and a saved retrieval date. Its title describes the specific material term, unit and report type. Beneath it, outline the selection rules, whether years have comparable reporting coverage, and how discrepancies were handled. Report only quantities of a meaningful common unit. If a unit is missing or counted as items, do not convert it to kilograms by guessing an average package weight. [1,4]",
+            "For a regional oud research note, readers should be able to download the original selection and follow the calculation. A report with a short methods box and an honest unknown can be more actionable than a confident statement about sales which the selected evidence cannot measure. In particular, a retailer should avoid using a national movement total to imply current inventory or a market price. Such claims need their own appropriate evidence."
+          ]
+        }
+      ],
+      "limitations": "No actual trade extract or current market total has been produced in this article. Numerical examples are fictional and do not represent a country or product. Annual trade records have reporting and coverage limitations.",
+      "nextSteps": [
+        "Save the unmodified comparative export first; document filters before constructing derived totals."
+      ],
+      "sources": [
+        "https://trade.cites.org/cites_trade_guidelines/en-CITES_Trade_Database_Guide.pdf#page=13",
+        "https://trade.cites.org/cites_trade_guidelines/en-CITES_Trade_Database_Guide.pdf#page=15",
+        "https://trade.cites.org/en/cites_trade/download",
+        "https://tradeview.cites.org/en/faqs"
+      ],
+      "mainWords": 748,
+      "status": "review-only",
+      "locale": "en",
+      "sourcesChecked": "2026-12-26 IST",
+      "proposedCanonical": "https://www.oudguide.com/en/guides/trade/agarwood-gross-net-comparative-tabulation",
+      "sourceScope": "Public source excerpts and official source records; qualified subject and Arabic review pending.",
+      "faq": [
+        {
+          "question": "Can I add importer- and exporter-reported quantities to estimate total movement?",
+          "answer": "No. They may refer to the same movement; keep reporting sides separate and explain discrepancies."
+        }
+      ],
+      "state": "draft",
+      "indexableEn": false,
+      "indexableAr": false,
+      "pendingArabicReview": true,
+      "reviewerReceipt": null,
+      "reviewedOn": null,
+      "reviewer": null,
+      "sourceIds": [],
+      "related": [
+        "trade/agarwood-documentation",
+        "trade/document-review-limits"
+      ],
+      "citationMapping": [
+        {
+          "id": 1,
+          "url": "https://trade.cites.org/cites_trade_guidelines/en-CITES_Trade_Database_Guide.pdf#page=13",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        },
+        {
+          "id": 2,
+          "url": "https://trade.cites.org/cites_trade_guidelines/en-CITES_Trade_Database_Guide.pdf#page=15",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        },
+        {
+          "id": 3,
+          "url": "https://trade.cites.org/en/cites_trade/download",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        },
+        {
+          "id": 4,
+          "url": "https://tradeview.cites.org/en/faqs",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        }
+      ]
+    },
+    {
+      "slug": "trade/agarwood-customs-origin-certificate-scope",
+      "title": "What a customs certificate of origin establishes about an oud offer",
+      "summary": "Distinguish customs origin and declared production history from botanical provenance with a document comparison.",
+      "directAnswer": "A commercial certificate of origin addresses the attributed origin of goods for trade purposes. The International Chamber of Commerce describes this in terms of where goods were obtained, made or processed. That is a different question from where a particular tree grew, and different again from conservation permits. Check the rules, issuer and consignment details rather than interpreting a country name as proof of every upstream claim. [1,2]",
+      "sections": [
+        {
+          "heading": "Name the document carefully",
+          "body": [
+            "Buyers of oud encounter documents carrying familiar words: origin certificate, manufacturer declaration, conservation paperwork, invoice and packing list. The similar language does not make the records interchangeable. A customs origin document responds to a trade requirement under a particular scheme or jurisdiction. A manufacturer's production statement describes an activity the business says it performed. A specimen-specific conservation document may contain information concerning the regulated material. None deserves a broader interpretation simply because several documents display the same country. [1,3]",
+            "The ICC distinguishes certificates used for preferential and non-preferential origin. The first category concerns eligibility under a particular preferential arrangement; the second serves other trade purposes. A reader does not need to calculate duties to understand the difference. Preserve the document title and applicable scheme as separate data fields. The information needed to establish customs treatment can differ from the information needed to document biological origin. Neither a preference claim nor a document stamped by an organisation is a sensory assessment. [1,2]"
+          ]
+        },
+        {
+          "heading": "Understand why the material description matters",
+          "body": [
+            "In an illustrative purchase, a seller describes an oil as having been distilled in country B from wood reportedly grown in country A. A commercial certificate names B as the origin of the exported oil. Those statements could be compatible under applicable origin criteria, but the precise determination depends on the rules and facts. It would be careless either to accuse the seller of false provenance or to announce that the wood necessarily grew in B. Separate the countries using labels for growing, processing, packing, customs origin and dispatch. The reader can then see which fields are actually supported.",
+            "Ask whether the document describes the same goods being ordered. For example, an origin certificate relating to a container of finished perfume provides different information from one concerning a batch of raw aromatic material. Match the commercial line description, lot or consignment cross reference and relevant quantity where these are available. If a shipment contains mixed product types, ask the issuer or supplier how each line is addressed. Avoid filling a missing field with a country inferred from the business address."
+          ]
+        },
+        {
+          "heading": "Check the issuing channel and the relevant scheme",
+          "body": [
+            "The ICC describes verification for certificates bearing the appropriate ICC label through its verification arrangements. That is a useful option for a document that actually carries that label. It does not follow that every certificate will be found in the same system, or that a negative search establishes fraud. Ask which authority issued the particular certificate, and whether it has its own verification mechanism. Preserve the original reference confidentially instead of publishing the buyer's documents. [2]",
+            "Read what the confirmation means: an issuer may confirm that it issued a particular document, yet the reader must still match it to the goods and the relevant trade rules. If the customs origin and conservation documents differ, ask qualified trade professionals and competent authorities to reconcile the underlying declarations. Do not demand a replacement merely to make the country names match; a legitimate difference in scope may explain the result."
+          ]
+        },
+        {
+          "heading": "Make the evidence useful without turning it into advertising",
+          "body": [
+            "A practical buyer note might say that a stated customs origin is supported by a named trade document while the growth location remains a supplier declaration pending further records. This language is deliberately specific rather than negative. It enables a buyer to compare offers using the same criteria without rewarding the most impressive-looking paperwork. The existing document-review guide discusses the broader distinction between a document and what it proves; the present article narrows that distinction to commercial origin. A subsequent change in the seller's source material should trigger a fresh evidence check, not an automatic transfer of old documentation to new stock."
+          ]
+        }
+      ],
+      "limitations": "This article does not establish origin criteria for any destination, eligibility for a preference, tariff rate, or legality of a shipment. Professional customs and conservation review is required for actual consignments.",
+      "nextSteps": [
+        "Keep customs origin, specimen provenance and processing claims in separate fields; verify the named issuing channel."
+      ],
+      "sources": [
+        "https://iccwbo.org/business-solutions/certificates-of-origin/",
+        "https://iccwbo.org/news-publications/policies-reports/the-icc-guide-to-authenticate-certificates-of-origin-for-international-business/",
+        "https://cites.org/eng/disc/what.php"
+      ],
+      "mainWords": 732,
+      "status": "review-only",
+      "locale": "en",
+      "sourcesChecked": "2026-12-26 IST",
+      "proposedCanonical": "https://www.oudguide.com/en/guides/trade/agarwood-customs-origin-certificate-scope",
+      "sourceScope": "Public source excerpts and official source records; qualified subject and Arabic review pending.",
+      "faq": [
+        {
+          "question": "Does a certificate naming a country of manufacture prove where the agarwood tree grew?",
+          "answer": "No. The certificate relates to customs origin under its applicable process; a botanical provenance claim requires separate supporting evidence."
+        }
+      ],
+      "state": "draft",
+      "indexableEn": false,
+      "indexableAr": false,
+      "pendingArabicReview": true,
+      "reviewerReceipt": null,
+      "reviewedOn": null,
+      "reviewer": null,
+      "sourceIds": [],
+      "related": [
+        "trade/agarwood-documentation",
+        "trade/document-review-limits"
+      ],
+      "citationMapping": [
+        {
+          "id": 1,
+          "url": "https://iccwbo.org/business-solutions/certificates-of-origin/",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        },
+        {
+          "id": 2,
+          "url": "https://iccwbo.org/news-publications/policies-reports/the-icc-guide-to-authenticate-certificates-of-origin-for-international-business/",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        },
+        {
+          "id": 3,
+          "url": "https://cites.org/eng/disc/what.php",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        }
+      ]
+    },
+    {
+      "slug": "quality/agarwood-lab-accreditation-scope-check",
+      "title": "How to check whether an oud laboratory's accreditation covers the test",
+      "summary": "Connect accreditation, method scope and sample identity without treating a laboratory badge as proof of authenticity.",
+      "directAnswer": "Accreditation can support confidence in a laboratory's competence for specified activities. It does not establish that every result a laboratory produces falls within its accredited scope. ISO/IEC 17025 addresses laboratory competence and operation; ILAC's guidance explains that accreditation certificates identify the assessed scope. For an oud oil report, inspect the relevant activity and the sample identity before relying on the result. [1,2]",
+      "sections": [
+        {
+          "heading": "Read the claim as a series of separate questions",
+          "body": [
+            "A fragrance buyer may receive a profile of volatile compounds with an accreditation logo at the top. The report might be useful, but the most important question is not whether the symbol looks official. First establish who performed the work. Then identify what the accredited activity covers, which method was actually applied, which sample was measured and what the reported conclusion states. These are distinct questions; evidence for one does not automatically answer the others.",
+            "The international standard's public description concerns competence, impartiality and consistent operation of testing and calibration laboratories. The ILAC explanation describes evaluation performed by accreditation bodies and certificates carrying the relevant scope. The reader should therefore use the laboratory name and location to locate the proper accreditor's record, rather than treating a general statement of standards compliance as a current accreditation certificate. The public descriptions are not a copy of the entire standard, and they are not evidence about a particular company. [1,2]"
+          ]
+        },
+        {
+          "heading": "Look for the actual activity and the submitted material",
+          "body": [
+            "Imagine that a laboratory has an accreditation entry for a defined physical measurement in a particular matrix. The buyer wants to commission a chemical analysis of an aromatic oil. Recognition of the first activity does not itself establish recognition of the second; the reader must examine the current documented scope and ask the laboratory about the method and matrix. If the scope is unclear to a non-specialist, a written explanation by the laboratory is useful, with the accreditation body consulted where necessary. [2,3]",
+            "Likewise, the method's name may cover different applications. A qualitative profile in a report is not necessarily a calibrated quantitative determination. Ask what the method was intended to demonstrate, how results are represented, which substances or characteristics were within scope and which were not. For a purchasing decision, ask which batch supplied the sample and whether the laboratory selected it or received it from another party. A sound result on a submitted sample can be irrelevant to a different bottle."
+          ]
+        },
+        {
+          "heading": "Keep accreditation and scientific evidence distinct",
+          "body": [
+            "Huang and colleagues investigated 30 commercial agarwood essential-oil batches using spectroscopic data and classification methods, finding distinctions related to samples and extraction methods. The research describes specific analytical markers and named adulterants examined under its design. It illustrates why the scope of a chemical inquiry matters, rather than demonstrating that all unknown oil blends can be classified with one routine test. [4]",
+            "An accreditation entry and that research can be useful for different reasons. The former addresses assessed competence within a defined scope. The latter gives an analytical approach and its evidence. Neither states that a particular supplier's oil meets a buyer's specification. For an actual report, preserve the laboratory's conclusion exactly rather than replacing a technical finding with an enthusiastic phrase such as authentic. If an extra assessment is needed, qualified analytical experts can define the question and the evidence required."
+          ]
+        },
+        {
+          "heading": "Create a claim-level release decision",
+          "body": [
+            "In a private procurement record, retain the laboratory identity, accreditation body, scope version, method, matrix, sample reference, result and unresolved issues. Record whether the document was confirmed through the applicable official channel. A blank field is a prompt for clarification, not a reason to invent an accreditation number or report date. A buyer can decide that a report is informative but insufficient for a specific claim, without asserting that the laboratory or supplier is dishonest.",
+            "A quality policy should allow a result to serve one purpose while holding another. For instance, a result may support further comparison between submitted oils without demonstrating origin or being sufficient for skin-use decisions. The existing OudGuide laboratory-report guide deals with interpreting the findings; this article adds verification of the laboratory's assessed scope. Together they help the buyer understand where further evidence is needed before a commercial decision."
+          ]
+        }
+      ],
+      "limitations": "This is not an accreditation audit, lab recommendation, purity certificate or interpretation of a specific sample. It does not reproduce the full standard or confirm any particular lab's recognition.",
+      "nextSteps": [
+        "Request the applicable scope and method details from the laboratory; reconcile the tested sample with the offered lot."
+      ],
+      "sources": [
+        "https://www.iso.org/standard/17025",
+        "https://ilac.org/ilac-mra-and-signatories/accredited-conformity-assessment-bodies/?trk=article-ssr-frontend-pulse_little-text-block",
+        "https://ilac.org/latest_ilac_news/latest-revisions-of-ilac-p9-and-g18-published/",
+        "https://www.frontiersin.org/journals/chemistry/articles/10.3389/fchem.2022.1036082/full"
+      ],
+      "mainWords": 743,
+      "status": "review-only",
+      "locale": "en",
+      "sourcesChecked": "2026-12-26 IST",
+      "proposedCanonical": "https://www.oudguide.com/en/guides/quality/agarwood-lab-accreditation-scope-check",
+      "sourceScope": "Public source excerpts and official source records; qualified subject and Arabic review pending.",
+      "faq": [
+        {
+          "question": "If a laboratory is accredited for one measurement, are all of its agarwood tests automatically accredited?",
+          "answer": "No. Verify whether the actual activity and material fall within its documented accreditation scope."
+        }
+      ],
+      "state": "draft",
+      "indexableEn": false,
+      "indexableAr": false,
+      "pendingArabicReview": true,
+      "reviewerReceipt": null,
+      "reviewedOn": null,
+      "reviewer": null,
+      "sourceIds": [],
+      "related": [
+        "quality/lab-report-reading",
+        "quality/assessment-and-testing-limits"
+      ],
+      "citationMapping": [
+        {
+          "id": 1,
+          "url": "https://www.iso.org/standard/17025",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        },
+        {
+          "id": 2,
+          "url": "https://ilac.org/ilac-mra-and-signatories/accredited-conformity-assessment-bodies/?trk=article-ssr-frontend-pulse_little-text-block",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        },
+        {
+          "id": 3,
+          "url": "https://ilac.org/latest_ilac_news/latest-revisions-of-ilac-p9-and-g18-published/",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        },
+        {
+          "id": 4,
+          "url": "https://www.frontiersin.org/journals/chemistry/articles/10.3389/fchem.2022.1036082/full",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        }
+      ]
+    },
+    {
+      "slug": "culture/incense-burner-museum-object-evidence",
+      "title": "What historic incense burners can tell us about fragrance culture",
+      "summary": "Read four museum catalogue records as historical evidence without guessing what was burned in them.",
+      "directAnswer": "Museum catalogues can establish curated information about the vessel, its material, attributed period, context and sometimes its collection history. They are not automatically records of the particular aromatic substances heated in the vessel. Four Metropolitan Museum of Art entries illustrate the difference between what an object shows and a broader historical interpretation. [1–4]",
+      "sections": [
+        {
+          "heading": "Begin with the object, not a romantic story",
+          "body": [
+            "A modern oud collector may see a decorated historic burner and assume that its owner enjoyed the same aromatic material now sold under the oud label. A museum record encourages a more disciplined question: what object is actually described, and what does the curator say about it? Read the entry name, attributed geography, period and material. Then distinguish the interpretation of its form or social setting from evidence about the actual substance placed inside it. This matters when a historical observation becomes a commercial narrative about a fragrance.",
+            "The Met's bird-shaped incense burner catalogue discusses aromatic smoke in reception settings in the medieval Islamic world. It presents the bird shape as a type of metalwork and explains possible cultural associations in the Seljuq period. That is evidence for the interpretation offered by the curator, rather than a document naming the botanical species burnt by a known person on a known day. The catalogue's own distinctions are more useful than a generalized story that every vessel had the same contents. [1]"
+          ]
+        },
+        {
+          "heading": "Compare the design features without equating functions",
+          "body": [
+            "A separately catalogued feline-shaped burner is described as having an opening for the incense drawer and perforations through which the aroma could pass. That reading relates structure to likely function. It does not prove the chemical composition of residues. A buyer looking at a contemporary product inspired by this shape should keep design inspiration separate from a claim that the seller has reproduced a documented historical incense mixture. The catalogue is a reference for object design, not a modern formulation specification. [2]",
+            "Another record illustrates a different type: a burner attributed to a western, probably Spanish context. The catalogue points to stylistic characteristics and comments on the significance of incense in al-Andalus. The uncertainty in the geographic attribution matters. A careful summary reports the tentative attribution rather than rewriting it as an absolutely confirmed place of manufacture. If someone wants stronger evidence about the path of a particular aromatic material, its own documentation needs to be investigated. [3]"
+          ]
+        },
+        {
+          "heading": "Ambiguous function is itself a finding",
+          "body": [
+            "A fourth catalogue entry is explicitly titled Spittoon or Incense Burner. Its description relates comparable vessel shapes to courtly representations. The two possible names show why a catalogue does not always offer a final single interpretation of function. An object may be classified using visual parallels, documentary contexts or physical analysis, and a reader needs to preserve the uncertainty when referring to it. [4]",
+            "Compare the four entries as a small desk study rather than as a representative sample of every historic burner. One can classify what kinds of claims each record actually supports: contextual interpretation, description of physical features, qualified geographic attribution and uncertain function. The categories overlap, but the method reveals how very different evidence can be hidden inside a single sentence about heritage. No chemical tests were performed for this article and no residues were investigated. A historical claim about agarwood itself must be grounded in sources that address agarwood, not inferred solely from an object's perceived purpose."
+          ]
+        },
+        {
+          "heading": "Use this method when reading modern fragrance heritage copy",
+          "body": [
+            "When a contemporary brand refers to a period or tradition, look for a clear reference to the historical observation that inspired it. A designer may borrow a shape or a decorative motif without claiming to reproduce the mixture once heated in an ancient vessel. A writer can explain those distinctions without dismissing the cultural importance of scent. It is possible to appreciate metalworking, hospitality and material culture while being precise about what has not been shown.",
+            "Keep the object link and its identification in your research notebook; state whether an interpretation is from the curator or your own. If a catalogue changes, update the cited reading rather than silently retaining an obsolete claim. The four entries discussed here are an accessible starting point for such evidence literacy. They should be read next to documentary research on fragrance traditions and trade, each source contributing the aspect it can establish. A record of a historic vessel is valuable in itself, without the need to claim a connection to a present-day product."
+          ]
+        }
+      ],
+      "limitations": "This is an original desk comparison of four collection descriptions, not an archaeological survey. The author has not examined the objects, chemical residues or unpublished provenance files. No image rights, ritual practices or historical formula claims are asserted.",
+      "nextSteps": [
+        "Read the existing agarwood trade history and cultural context guides; retain uncertainty when citing each object."
+      ],
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/451003",
+        "https://www.metmuseum.org/art/collection/search/449156?searchField=All",
+        "https://www.metmuseum.org/art/collection/search/451945",
+        "https://www.metmuseum.org/art/collection/search/456312"
+      ],
+      "mainWords": 795,
+      "status": "review-only",
+      "locale": "en",
+      "sourcesChecked": "2026-12-26 IST",
+      "proposedCanonical": "https://www.oudguide.com/en/guides/culture/incense-burner-museum-object-evidence",
+      "sourceScope": "Public source excerpts and official source records; qualified subject and Arabic review pending.",
+      "faq": [
+        {
+          "question": "Does a museum's identification of an incense burner prove that it was used with agarwood?",
+          "answer": "No. The catalogue may support the vessel's likely function and context; identifying its particular aromatic contents requires additional evidence."
+        }
+      ],
+      "state": "draft",
+      "indexableEn": false,
+      "indexableAr": false,
+      "pendingArabicReview": true,
+      "reviewerReceipt": null,
+      "reviewedOn": null,
+      "reviewer": null,
+      "sourceIds": [],
+      "related": [
+        "culture/agarwood-trade-history",
+        "culture/arabian-hospitality-and-fragrance"
+      ],
+      "citationMapping": [
+        {
+          "id": 1,
+          "url": "https://www.metmuseum.org/art/collection/search/451003",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        },
+        {
+          "id": 2,
+          "url": "https://www.metmuseum.org/art/collection/search/449156?searchField=All",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        },
+        {
+          "id": 3,
+          "url": "https://www.metmuseum.org/art/collection/search/451945",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        },
+        {
+          "id": 4,
+          "url": "https://www.metmuseum.org/art/collection/search/456312",
+          "checked": "2026-12-26 IST",
+          "evidence": "official indexed extract or original research indexed full-text; not product-specific approval"
+        }
+      ]
+    }
+  ],
+  "oldReviews": [
+    {
+      "slug": "quality/sinking-claims",
+      "reviewDate": "2026-10-20",
+      "currentCrawl": "today",
+      "disposition": "proposed substantive correction; not applied",
+      "finding": "Direct answer asserts categorical difference between resin-rich wood and ordinary wood; Yuan's 24-lot study documents sensitivity to temperature, purity, geometry and trapped air and overlapping densities for non-sinking and partial categories. No universal rule that resin-rich wood sinks or ordinary same-species wood floats.",
+      "proposal": "Water behaviour is an observation influenced by sample density and test conditions. In Yuan et al.'s 24 study lots, completely sinking samples had density above 1.0; the non-sinking and partly/completely submerged density bands overlapped. This study is not a threshold for authenticity or a universal grade. Remove the categorical introductory contrast, and revise FAQ to match. Do not recommend destructive or improvised handling.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13001647/"
+    },
+    {
+      "slug": "quality/age-claims",
+      "reviewDate": "2026-10-20",
+      "currentCrawl": "two weeks old",
+      "disposition": "proposed substantive correction; not applied",
+      "finding": "Cached page says tree age largely irrelevant to quality and resin age singled as plausible concentration connection, without study establishing comparative relevance. Huang et al. shows extraction and origin vary; the specific age ranking is not established.",
+      "proposal": "Tree age, induction history, harvest, distillation and storage answer different record questions; none independently establishes oil quality. Ask for dates and representative lot evidence. Remove unsupported ranking of tree age versus resin age, while preserving the existing limitations and distinction.",
+      "source": "https://www.frontiersin.org/journals/chemistry/articles/10.3389/fchem.2022.1036082/full"
+    },
+    {
+      "slug": "quality/lab-report-reading",
+      "reviewDate": "2026-10-20",
+      "currentCrawl": "today",
+      "disposition": "unchanged",
+      "finding": "Current English text explicitly links method and sample to lot, differentiates relative areas, library matches, calibration and evidence. Current draft scope-accreditation article is distinct and only future cross-link. No reassignment or date change.",
+      "source": "https://www.iso.org/standard/17025"
+    },
+    {
+      "slug": "production/oud-extraction-methods",
+      "reviewDate": "2026-10-20",
+      "currentCrawl": "last week",
+      "disposition": "unchanged current effective English edition; older indexed alternate text conflict held for source/locale reconciliation",
+      "finding": "Recent crawl has process comparison and no guaranteed sensory difference; older search snippet has copper leaching and unqualified speed/top-note language. Do not patch stale base from crawl alone; verify actual overridden locale source and all surfaces. New Dec 2026 scoping review underscores comparable material/process design and mass balance.",
+      "source": "https://www.mdpi.com/2076-3921/15/12/1686"
+    },
+    {
+      "slug": "quality/assessment-and-testing-limits",
+      "reviewDate": "2026-10-20",
+      "currentCrawl": "today",
+      "disposition": "proposed substantive correction; not applied",
+      "finding": "Current short answer broadly claims laboratory analysis says what compounds are in sample and analytical questions can be settled with a method and sample; lacks detection/identification scope.",
+      "proposal": "Laboratory analysis can address named analytes or profile features within the method's validated scope and sample conditions. Detection and quantification limits, reference standards, matrix and sampled lot constrain the inference. A non-detection does not establish complete absence, and tentative identification is not equivalent to calibrated quantification. Keep existing supplier and commercial decision distinctions.",
+      "source": "https://www.frontiersin.org/journals/chemistry/articles/10.3389/fchem.2022.1036082/full"
+    }
+  ],
+  "resource": {
+    "title": "Oud document and research scope decision worksheet",
+    "status": "blank original review resource; not published",
+    "csv": "record_id,decision_question,record_type,taxon_or_material,claimed_scope,document_term,purpose_code,reported_unit,reported_by,customs_origin,specimen_origin,processing_country,issuer_or_accreditor,scope_version,method_or_cultural_record,source_url,checked_date,observed_claim,limitation,next_action\n,,,,,,,,,,,,,,,,,,,\n"
+  },
+  "visibility": {
+    "method": "Qualitative public search sample, 26 Dec IST",
+    "query": "agarwood sinking claims lab report assessment testing limits",
+    "observed": "Current OudGuide source crawl returned several exact pages. CITES Trade Database official guide has detailed comparative and gross/net report methodology; ILAC provides scope-check pathways; museum entries demonstrate claim uncertainty. Distinct gaps in reader-purpose code, aggregate-tabulation reading, customs-origin scope, accreditation versus report scope, and historic object source literacy.",
+    "limit": "Not ranking, indexing, AI citations, traffic or conversion measurement."
+  },
+  "validation": {
+    "checks": [
+      {
+        "slug": "trade/agarwood-cites-purpose-code-reader",
+        "manifestExact": false,
+        "sourceSubsetExact": false,
+        "wordFloorPassed": true,
+        "uniqueQA": true
+      },
+      {
+        "slug": "trade/agarwood-gross-net-comparative-tabulation",
+        "manifestExact": false,
+        "sourceSubsetExact": false,
+        "wordFloorPassed": true,
+        "uniqueQA": true
+      },
+      {
+        "slug": "trade/agarwood-customs-origin-certificate-scope",
+        "manifestExact": false,
+        "sourceSubsetExact": false,
+        "wordFloorPassed": true,
+        "uniqueQA": true
+      },
+      {
+        "slug": "quality/agarwood-lab-accreditation-scope-check",
+        "manifestExact": false,
+        "sourceSubsetExact": false,
+        "wordFloorPassed": true,
+        "uniqueQA": true
+      },
+      {
+        "slug": "culture/incense-burner-museum-object-evidence",
+        "manifestExact": false,
+        "sourceSubsetExact": false,
+        "wordFloorPassed": true,
+        "uniqueQA": true
+      }
+    ],
+    "sourceCoverage": "Five source file subsets plus CONTENT_STATUS; exact full corpus duplicate check delegated to root if feasible. Previous Dec24/25 slugs and questions manually distinct.",
+    "nativeGate": "Native simpleGuide stamps reviewed state/date and reviewer automatically, so never call it for unreviewed records. Review draft English-only; no registration, no schema publication, no index/sitemap/RSS. A source-specific reviewer receipt and Arabic human-review pending entry required. Actual mainWordCount logic equivalent count performed, native TypeScript test not run here. Sources must be registered and link resolved after actual review. Reviewer/date null, not false attribution.",
+    "root": {
+      "exactGitMain": "b35b2e8a0523cd085df2443167e740e2853dc4ac",
+      "tree": "78002920c680b3893dbd53ac476d5fbeefe5f757",
+      "production": {
+        "deployment": "dpl_5j9xa9TrhHfY7DCvkzYqqJPiFzfA",
+        "state": "READY",
+        "exactMain": true,
+        "existingFiveOlderRoutes": "HTTP200 self-canonical indexable",
+        "newFiveRoutes": "HTTP404 (not public)",
+        "ownershipDisclosure": "HTTP200",
+        "publicEnglishAndArabicFeeds": "HTTP200"
+      },
+      "exactPublishedEnglishFeedCollisionCheck": {
+        "stringsScanned": 17246,
+        "slugUrlQuestionCollisions": 0,
+        "coverage": "published feed only; unpublished corpus and nearest-intent human review remain"
+      },
+      "nativeLocalGuardTest": "Nine assertions using extracted exact main functions: draft excluded EN/AR; synthetic reviewed without explicit AR pending entry can be indexable AR; generic guide route resolver ignores AR pending membership. Keep unapproved guide content outside native register until source-specific review and explicit localization receipt. No native change."
+    }
+  }
+}
