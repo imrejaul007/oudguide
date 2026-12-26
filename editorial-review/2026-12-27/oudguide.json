@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-27",
+  "portal": "Oud Guide",
+  "baseline": "b35b2e8a0523cd085df2443167e740e2853dc4ac",
+  "state": "review-only",
+  "author": "Oud Guide editorial team (draft, no qualified reviewer or reviewed date asserted)",
+  "requirements": "Genuine English and Arabic review, approved exact-source receipt, native integration and full route/build/sitemap checks. No live release.",
+  "articles": [
+    {
+      "slug": "trade/agarwood-annual-report-vintage",
+      "title": "Why an agarwood trade chart needs a reporting vintage",
+      "meta": "Read annual CITES trade reporting dates, submission coverage and revised tables before interpreting a recent year.",
+      "related": "trade/agarwood-documentation",
+      "source": [
+        "https://cites.org/eng/imp/reporting_requirements/annual_report",
+        "https://cites.org/sites/default/files/notifications/E-Notif-2025-021.pdf#page=1",
+        "https://tradeview.cites.org/en/faqs",
+        "https://trade.cites.org/cites_trade_guidelines/en-CITES_Trade_Database_Guide.pdf#page=7"
+      ],
+      "qa": [
+        "A chart falls sharply in its latest year. Is that evidence that fewer agarwood shipments occurred?",
+        "Not by itself. Check submissions, reporting basis, the exact filter and whether a later download revises that year."
+      ],
+      "body": "A recent-year blank in a trade chart can have several causes. It can describe a genuine absence of reported movement, a missing report, an excluded category or a transaction recorded later. The distinction matters when a buyer is trying to understand whether supplies are becoming scarce. Treat an annual data series as a dated snapshot of reports, not a live count of all wood in the world.\n\n**Start with a reporting calendar.** CITES Parties submit annual reports summarising trade in listed specimens. The Secretariat's annual reporting page gives a deadline of October 31 in the following year, and the February 2025 notification sets out the reporting guidance. A 2025 observation normally belongs to a reporting cycle ending October 31, 2026. A chart saved in December 2026 is still a particular extraction. It is not a guarantee that every report for 2025 arrived, was complete or was loaded without subsequent revision. The date printed at the top of an article and the date on which the underlying data were obtained should therefore be separate. The CITES Trade Database guide explicitly acknowledges late and incomplete reporting; the annual report page describes what the reports contain. Those are distinct from individual permit verification.\n\n**Separate direction, scope and timing.** An analyst should write down which reporting side is used, which countries and taxonomic names are included, which term identifies the material, and which units are allowed. An apparent reduction in quantity can arise if the newer extract uses a different filter. Even if the filter is unchanged, a reporter may submit data on authorisations while another uses actual trade. The TradeView FAQ explains this kind of discrepancy. Neither value is automatically superior for all research purposes. A buyer looking for finished fragrance sales needs an entirely different dataset; CITES reported trade covers listed specimens and does not measure ordinary sales of products outside that reporting scope.\n\n**Work a fictional example.** Imagine an extract saved in November gives reporter A a 2024 total of 180 kg and a 2025 total of 90 kg. Reporter B has 2024 data of 120 kg and no 2025 entry. Do not insert zero for B. If another December snapshot now shows B with 110 kg for 2025, the first chart's apparent decline of 70% (90 versus 300) depended on substituting zero for missing information. The later two-reporter total is 200, a decrease of about one third relative to 300, but this is still not proof of a real change in shipments. A could also revise its earlier year. The example is fabricated solely to teach how a changing denominator alters an inference; it measures no country or market.\n\n**Keep an evidence ledger.** Record the extraction date, reporting years, reporter set, inclusion of known missing reporters, record basis if supplied, accepted taxon filter, term, unit, treatment of missingness, and a reference to the file you actually used. Keep the previous version when updating an analysis; show a revision column instead of silently changing the published graph. If reporting completeness is unknown, say that rather than mark the table complete. If an analyst wants to reproduce a change, the original and revised datasets allow a comparison of individual rows. A screenshot alone seldom preserves those filters.\n\n**Read the chart as a question, not an order.** A commercial purchaser cannot use a rising report series to establish today's stock, quoted price, or an individual seller's right to supply a particular specimen. Ask for the appropriate material, lot and documentation independently. In conservation work, the annual reported series can orient further investigation, but domestic trade and illegal activity are separate evidence domains. The FAQ explicitly describes those limits. A reader should also avoid inferring that a frequently reported species is abundant in the wild.\n\nThis is a documentation-literacy guide rather than a legal assessment or market forecast. No annual trade totals were gathered for this article. The next useful step is to save an actual export of the chosen table, attach the scope ledger, and compare the same extract version against the following release. If a chart already exists without those fields, label its latest year provisional until the missing information is resolved. The related agarwood documentation guide explains why paperwork evidence cannot be substituted for a product identity claim.",
+      "lane": "Reporting freshness",
+      "bodyWords": 707,
+      "locale": "en",
+      "sourceChecked": "2026-12-27",
+      "titleAr": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "slug": "quality/agarwood-sampling-measurement-target",
+      "title": "Does an oud laboratory result describe the vial or the shipment?",
+      "meta": "Understand the measurement target and sampling uncertainty before applying a laboratory result to an agarwood lot.",
+      "related": "quality/lab-report-reading",
+      "source": [
+        "https://eurachem.org/index.php/publications/guides/musamp",
+        "https://www.eurachem.org/images/stories/Guides/pdf/UfS_2019_EN_P1.pdf#page=19",
+        "https://www.frontiersin.org/journals/chemistry/articles/10.3389/fchem.2022.1036082/full"
+      ],
+      "qa": [
+        "Can repeated analysis of one vial establish uniformity throughout a shipment?",
+        "No. Repeated measurements provide information about that vial and the method; a justified sampling plan is needed to assess the shipment."
+      ],
+      "body": "When a laboratory reports a measurement on oud oil, the numerical result has a scope. It might concern a sample sent for analysis, a particular container or a larger specified group of packages. Unless the sampling procedure connects the tested material to the intended target, these scopes are not interchangeable. This distinction is central to the 2019 second edition of EuraChem's guidance on uncertainty arising from sampling.\n\n**Write the question before selecting a test.** A purchasing team might need to know whether a delivered vial conforms to a written specification. A different team may be trying to estimate a characteristic of an entire production batch. The first question can involve the laboratory sample alone. The second requires an appropriate account of how material was selected from the wider batch and how it was prepared. EuraChem describes the measurement process in terms that include sampling and preparation, not just the analytical instrument. A precisely measured but unrepresentative sample can therefore be inadequate for the larger decision.\n\nA numerical value in a supplier's report may relate to a precisely defined analyte and measurement method. It does not necessarily relate to every ingredient, the oil's geographic origin or the smell of a finished composition. These other questions require additional evidence. The published study of commercially available agarwood oils using multiple analytical techniques illustrates that profiles can differ; it does not establish a universal test for any lot sold by any merchant.\n\n**Make the selection record explicit.** Ask which target the result is intended to represent. A retained reference vial from a previous distillation is different from a new shipment with the same named variety. Identify the exact lot, the time and place of selection, who took responsibility for selection, the sampling plan identifier and how the sample identifier was connected to the report. Record the state of the packaging and any approved handling method. Where a laboratory or independent sampling specialist has designed the procedure, keep its scope and limitations rather than improvising an alternative.\n\n**Consider heterogeneity.** Agarwood chips can differ from piece to piece. A field of oil containers could include material from different production runs, or the shipment may be homogeneous in some respects but variable in others. Do not treat those possibilities as facts about a particular seller; they are reasons to ask what target and process have been documented. Repeating an instrument reading on one subsample explores only part of the variation relevant to the shipment. EuraChem discusses empirical designs involving repeated sampling and analysis; determining the required design for a given product needs specialist judgment.\n\n**A fictional purchasing case.** A buyer requests a characteristic for lot L7 comprising ten containers. The report received says vial S1, taken from container 03. The result is within the buyer's specified interval, and five analytical repeats agree closely. Another condition in the purchasing brief says that every container must satisfy the same characteristic. The report is useful evidence about S1, but it does not directly test the unexamined containers. A purchaser should not rewrite the report as “all ten confirmed.” The same principle applies if a representative average rather than per-container compliance is intended: the target is different, and the design must be appropriate.\n\nThe buyer can request clarification without accusing the supplier of misrepresentation. A report with a narrow scope may be entirely accurate. A subsequent properly designed study may extend the scope, but that extension belongs to the new evidence and not to today's certificate. Preserve the original result rather than editing it into a broader claim.\n\n**Record the limit alongside the value.** A reasonable decision record includes the stated target, lot and sample codes, specification, selection method, measured quantity and units, the uncertainty stated for that quantity, and what uncertainty contributions the report includes. If sampling uncertainty is not estimated, it should be shown as not established rather than assumed to be zero. Ask an appropriately qualified laboratory whether the work is suitable for the target and the decision.\n\nNo actual oud shipment was sampled or analysed here. This guide gives a framework for reviewing an existing analytical record and does not provide a field sampling protocol, test threshold, certification, or handling directions. The next step is for the buyer and laboratory to agree a target before interpreting an existing certificate as lot evidence. Read the related laboratory report guide for the separate limits of test identification and quantification.",
+      "lane": "Technical reference",
+      "bodyWords": 730,
+      "locale": "en",
+      "sourceChecked": "2026-12-27",
+      "titleAr": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "slug": "trade/agarwood-hs-basket-not-market",
+      "title": "Why an essential-oil customs code cannot measure pure oud sales",
+      "meta": "Distinguish broad customs commodity categories from species, formulation and market demand.",
+      "related": "trade/shipping-wood-oil-perfume",
+      "source": [
+        "https://unstats.un.org/unsd/econstats/classifications/econ/detail/EN/2089/330129",
+        "https://unstats.un.org/unsd/classifications/Econ/Detail/EN/2089/330130",
+        "https://unstats.un.org/unsd/classifications/Econ/Detail/EN/2089/33",
+        "https://tradeview.cites.org/en/faqs"
+      ],
+      "qa": [
+        "Does a total for HS 330129 equal the amount of pure agarwood oil imported?",
+        "No. That heading contains multiple essential-oil products outside separately named categories; identifying oud would require product-specific evidence beyond the aggregate."
+      ],
+      "body": "Trade statistics are an attractive shortcut for learning about an aromatic material. Enter a commodity code into a trade database and a table appears with values and quantities. For agarwood research, the hard part is establishing what those observations measure. A customs category is a grouping of merchandise, not a botanical determination of the material in every parcel. The distinction is especially important for residual categories which contain products not covered by more specific subheadings.\n\n**Read the category itself before reading numbers.** The UN Statistics Division publishes classifications and their descriptions. In HS 2017, code 330129 includes other essential oils, including concretes and absolutes, not separately specified in that heading. The parent heading is broader still. It includes several forms of aromatic extract. A different subheading, 330130, concerns resinoids. At chapter level, the categories include industrial odoriferous mixtures and finished perfumery alongside essential oils. Consult the applicable version and product information; the number in an export dataset alone does not identify all the substances that contributed to it.\n\nThe presence of a residual code in a research table does not make it the correct customs classification for a specific oud product. Forms can differ substantially. A pure distillate, wood chips, a blend and a finished spray may need separate treatment. A buyer should seek classification for the item's actual composition, form, use and jurisdiction rather than selecting the nearest phrase in a market report. The guide to shipping wood, oil and perfume introduces the reason these formats cannot share one automatic document list.\n\n**Use precise names for results.** If a data table contains reported imports under 330129, label it reported imports under that heading, with the classification edition and reporting country. Do not rename the whole line “oud oil imports.” A research team may think part of the line is relevant, but the aggregate does not supply the required fraction. Neither growth in dollars nor growth in reported kilograms measures an oud-specific sales increase. The difference between import value and consumer sales matters too: stocks, onward exports and subsequent transactions can intervene.\n\n**The fictional arithmetic trap.** Say an imaginary market reports 400 kg and USD 40,000 for a broad essential-oil line in year one and 440 kg and USD 55,000 in year two. The quantity increases 10% and the reported value increases 37.5%. An aggregate ratio of USD 100 becomes USD 125 per kg. Without knowledge of the product mix, those figures might reflect a change from cheaper material to more expensive material, changed reporting, or many other factors. They are not proof of a 25% increase in oud oil prices. Even if an individual firm's actual purchases were exclusively oud, the firm's invoice would not convert the national aggregate into an oud-only measure.\n\n**Avoid an accidental crosswalk.** The CITES TradeView scope is different: it concerns reported trade in listed specimen categories, not all merchandise under one customs code. It may be relevant to investigating a listed agarwood species or specimen term, but it does not convert every kilogram of a broad customs code into a listed specimen. The reported type and unit may also differ. Keep the two systems independently labelled. Before exploring whether a more detailed shipment dataset is usable, identify its legal access basis and coverage, its actual descriptions and whether the descriptions distinguish wood, oil and mixtures.\n\n**Make a small reproducible chart.** Document the nomenclature edition, exact code and label, reporter, partner, trade flow, calendar years, monetary unit, mass or other reported quantity, extraction date, and missing figures. Keep reported quantity separate from inferred quantity. If calculating a value-to-mass ratio, use comparable reported units and explain that it is a mixture-weighted customs measure rather than a price quote. Show the unaltered data and the limit of the research alongside the chart.\n\nNo actual importer, shipment or price series is asserted here, and the hypothetical figures are not observed sales. This reference is about correctly naming a source and avoiding an unsupported commodity-to-species inference. If somebody offers an oud-only market figure based on a broad code, ask for its disaggregation method and reproducible evidence before relying on it. A narrower verified dataset would be valuable, but an unknown fraction should stay unknown.",
+      "lane": "Market literacy",
+      "bodyWords": 695,
+      "locale": "en",
+      "sourceChecked": "2026-12-27",
+      "titleAr": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "slug": "origins/agarwood-occurrence-record-evidence",
+      "title": "How to read an agarwood occurrence record without overstating origin",
+      "meta": "Distinguish a botanical observation, specimen voucher, collection location and evidence linked to a commercial lot.",
+      "related": "oud-basics/agarwood-botanical-identity",
+      "source": [
+        "https://dwc.tdwg.org/terms/",
+        "https://training.gbif.org/en/data-use/data-quality",
+        "https://docs.gbif.org/course-data-use/en/basis-of-record.html",
+        "https://powo.science.kew.org/taxon/830826-1"
+      ],
+      "qa": [
+        "If ten online records show a species in a region, does that prove ten individual trees or local supply?",
+        "No. Records may represent duplicate specimens, observations or cultivated plants. They neither count all trees nor connect a commercial lot to the locality."
+      ],
+      "body": "A dot on a biodiversity map looks like reassuring evidence about an oud origin. It can indeed lead to interesting botanical records. But the mapped point is a representation of an observation or specimen record, and each record deserves interpretation. For commercial provenance, three separate questions remain: what was recorded, what its location and identification actually mean, and how the seller's material is connected to the observation.\n\n**Begin with the record type.** The Darwin Core standard, maintained by Biodiversity Information Standards, provides data terms such as basis of record, occurrence identifier, event date, identification qualifier and locality information. GBIF's data-use material explains why record types can help users distinguish a preserved specimen from an observation or other kind of evidence. A preserved specimen may enable later examination of material in a collection, subject to access and preservation. An observation can also be useful evidence while lacking the same physical archive. Do not confuse the type of evidence with guaranteed correctness. GBIF training notes point out that record fields can themselves contain errors.\n\nRead the date on the biological event separately from the date the data were published online. A digitised older specimen may have a recent upload date. A collection held by an institution in another country may have been collected elsewhere. The collecting location and the location of the present repository are not necessarily the same. A cultivated specimen is not evidence of natural distribution at the place where it is growing. Record the supplied basis and establishment information if available instead of silently interpreting all records as wild trees.\n\n**Check uncertainty in identity and geography.** Darwin Core includes terms that communicate a determiner's reservation about identification. A record carrying a qualified or uncertain name is different from a definitive assignment. An accepted taxonomic name in Kew's Plants of the World Online is a useful independent vocabulary reference; for example, its Aquilaria crassna entry describes an accepted species and distribution. This is evidence about taxonomy at the named reference, not verification of each mapped record. A broad locality or coordinate with considerable uncertainty should not be presented as an estate-level origin. Preserve any appropriate generalisation or withholding of sensitive location information.\n\n**Count records, not automatically individuals.** GBIF training material describes cases where material from one biological individual is deposited at multiple institutions and becomes multiple digital records. One observation may also have related evidence from later analyses. Before tallying records, examine their identifiers, dates, institutions, collection details and any records linked by the publisher. Avoid merging distinct observations merely because their descriptions are similar. Conversely, do not count duplicate manifestations of one observation as separate trees. This guide does not publish sensitive locality coordinates or visit directions.\n\n**Worked example for an abstract label.** Suppose three fictional records describe species X in region R. One is a preserved leaf voucher, another is an observation, and the third is tissue from a specimen connected to the first record. Two carry a shared collection identifier. The records may support that a botanical event was documented in R, within the stated limits, but they do not support a claim that three different wild trees grew there. If a retailer later labels an oud bottle “from R,” the three records say nothing about its source wood or distillation site. A reliable commercial chain would need documentation and suitable identification evidence linked to the relevant material and lot.\n\n**Choose the next evidence instead of stretching the first.** If your question is species distribution, consult an authoritative species account and inspect the actual occurrence data with a documented filter. If your question is specimen identification, examine the collection record and the determiner's evidence. If your question is buying, ask for the documented identity and origin of the offered material and how the shipment relates to that record. Distinguish the shop's location, the growing location, and the production address.\n\nThe source descriptions establish the meanings and limits of the record fields; this article does not claim an occurrence count for a particular species or region. It also does not infer the conservation state, availability or trade eligibility of any material. The practical result is a cleaner evidence chain for reading origin claims, in support of the existing botanical identity guide rather than an alternative taxonomy or a route to locating trees.",
+      "lane": "Practical reader guide",
+      "bodyWords": 714,
+      "locale": "en",
+      "sourceChecked": "2026-12-27",
+      "titleAr": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "slug": "quality/agarwood-conformity-decision-rule",
+      "title": "Why a laboratory number near a limit needs a decision rule",
+      "meta": "Read a defined specification and measurement uncertainty before interpreting pass, fail or conditional conformity.",
+      "related": "quality/assessment-and-testing-limits",
+      "source": [
+        "https://www.eurachem.org/index.php/publications/guides/uncertcompliance",
+        "https://www.eurachem.org/images/stories/Guides/pdf/MUC2021_P1_EN.pdf#page=19",
+        "https://ilac.org/latest_ilac_news/revised-ilac-g8-published/"
+      ],
+      "qa": [
+        "If an analytical result is 9.8 against an upper limit of 10, is the item definitely compliant?",
+        "Not necessarily. The actual specification, uncertainty and agreed conformity decision rule determine how the result should be classified."
+      ],
+      "body": "A buyer sees a laboratory report with a value just under a limit. It is natural to call the product acceptable. But when the measurement is uncertain, the conclusion depends on the decision rule and the requirement to which it is applied. A statement of conformity should be distinguished from the measured number itself. EuraChem's compliance guidance from 2021 and ILAC G8 explain how rules for interpreting measurements can include uncertainty and the risk of error.\n\n**Start by identifying the limit.** A numerical requirement must identify what is measured, the unit, the applicable material, and the origin and version of the specification. A buyer's written purchasing requirement might differ from a regulatory limit. A supplier's internal target may differ from either. Do not treat a number from a scientific paper, an industry survey or a different product form as a mandatory specification for an oud lot. Some requirements use an upper limit, some a lower limit, and some an interval. The correct interpretation also depends on whether the sample or the entire batch is the intended measurement target.\n\n**A number has uncertainty even if it is precise-looking.** Decimal places alone do not establish how closely a result reflects the quantity of interest. Ask what uncertainty was reported, which conditions it describes, and whether sampling uncertainty matters for the intended target. If the result is an identification or qualitative observation rather than a quantitative determination, do not force a numerical interpretation onto it without relevant specialist guidance. The separate analytical scope guide describes why the method and sample must match the assertion; a conformity decision is an additional step once a specified measurement is available.\n\n**Decision rules can be different.** EuraChem's guide discusses acceptance and rejection zones, contributions to uncertainty and the use of guard bands. A business or regulator may have agreed or prescribed a particular rule. A stringent acceptance approach might require that the result be sufficiently inside the limit rather than simply on its acceptable side. A conditional outcome can be possible where the result and uncertainty leave the decision unresolved under that rule. Do not choose a rule after seeing a particular seller's result in order to obtain a preferred classification. Seek the applicable requirement and have the decision rule documented before analysis.\n\n**A purely invented example.** Imagine an arbitrary unit and an illustrative maximum of 10. Suppose the result is 9.8 with an expanded uncertainty of 0.5 in that same unit. The reported symmetric interval would extend from 9.3 to 10.3. Under a hypothetical simple comparison of the point estimate to the limit, 9.8 is on the acceptable side. Under a hypothetical rule requiring the upper end of that interval to remain at or below 10, the example would not meet the acceptance condition. Whether another outcome is designated rejection or inconclusive depends on the actual rule. These numbers are not a fragrance, agarwood, toxicological or legal threshold, and no statistical coverage probability should be assigned without understanding the uncertainty statement.\n\n**Read the report as a record of a decision.** Preserve the result and its units alongside the limit, specification version, documented decision rule, laboratory statement and exact sample reference. A purchaser receiving only the numerical result should ask whether the laboratory was commissioned to give a conformity opinion and, if so, what rule was agreed. If the report is for a different sample, material or characteristic, even a valid conformity statement may not apply to the requested purchase. Do not extend a single characteristic into a general guarantee of product safety, purity or commercial grade.\n\nA good purchasing decision can include deferring acceptance. Ask the qualified laboratory for clarification or an appropriate evaluation rather than interpreting an uncertainty interval as automatic permission to ship, sell or use a product. Preserve a conditional result as conditional. For a borderline finding, a later result should remain linked to its own sample, date and method rather than overwrite the initial observation.\n\nThis is an educational guide about reading reports. No real test result, approval, safe-use threshold or product claim is provided. The appropriate decision rule is a matter for the competent authority or relevant qualified laboratory and the actual contract. The reader's next step is to locate the specification and the report's conformity statement, and to record the missing rule as unknown if it is not supplied.",
+      "lane": "Original evidence synthesis",
+      "bodyWords": 719,
+      "locale": "en",
+      "sourceChecked": "2026-12-27",
+      "titleAr": null,
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  ],
+  "old": [
+    {
+      "slug": "oud-basics/agarwood-botanical-identity",
+      "reviewedDate": "2026-10-20",
+      "disposition": "unchanged",
+      "evidence": "Current crawl expressly distinguishes species, growing place, processing location and lot evidence; verified accepted A. crassna and A. malaccensis Kew records. No dated rewrite.",
+      "source": "https://powo.science.kew.org/taxon/830826-1"
+    },
+    {
+      "slug": "sourcing/wholesale-sample-plan",
+      "reviewedDate": "2026-10-20",
+      "disposition": "unchanged effective indexed edition, stale crawl conflict held",
+      "evidence": "Recent search index explicitly distinguishes representative profile sample and exact stock sample, approvals and lot link. Older open result has generic unsupported fungal/GC-MS/export assurances. Require exact current rendered override in both locales before changing; no verified material new evidence in effective recent edition.",
+      "source": "https://eurachem.org/index.php/publications/guides/musamp"
+    },
+    {
+      "slug": "sourcing/comparing-supplier-quotes",
+      "reviewedDate": "2026-10-20",
+      "disposition": "unchanged",
+      "evidence": "Current crawl explicitly separates material, carrier, units, commitment and hypothetical prices; arithmetic checks: 900/30=30; 600/30=20; 1000/40=25. No actual market price inferred.",
+      "source": "https://unstats.un.org/unsd/classifications/Econ/Detail/EN/2089/33"
+    },
+    {
+      "slug": "sourcing/minimum-order-quantities",
+      "reviewedDate": "2026-10-20",
+      "disposition": "unchanged",
+      "evidence": "Current crawl separates MOQ, MOV and pack rule with hypothetical 1600 versus 3×520=1560. Product and freight comparability qualified. No actual supplier MOQ claim.",
+      "source": "https://www.oudguide.com/en/guides/sourcing/minimum-order-quantities"
+    },
+    {
+      "slug": "sourcing/wholesale-vs-retail-buying-guide",
+      "reviewedDate": "2026-10-20",
+      "disposition": "substantive correction proposed, not applied",
+      "evidence": "Current search indexed source and exact Git vintage-and-burning-guides.ts directAnswer and EN/AR sections have blanket baggage exemption, guaranteed seizure, universal phytosanitary/quota requirements, GC-MS purity and fraud elimination claims, wholesale 40–75% discounts and asserted price ranges. Replace all surfaces including FAQ/schema with material-form/species/annotation/destination/route-specific review; no blanket baggage permission, authorities must confirm national measures and exclusions; non-detection only within a validated method and lot/sample, payment mechanisms cannot eliminate fraud; use written dated quote for MOQ/price rather than unsupported ranges. Reconcile actual CoP20 text before any exact rule. Existing review attribution does not validate these claims.",
+      "sources": [
+        "https://cites.org/eng/disc/text.php",
+        "https://cites.org/eng/app/appendices.php",
+        "https://www.frontiersin.org/journals/chemistry/articles/10.3389/fchem.2022.1036082/full"
+      ]
+    }
+  ],
+  "resource": {
+    "title": "Measurement and classification scope decision register",
+    "csv": "record_id,decision_intent,specimen_or_product,lot_or_dataset_id,source_url,source_version,source_checked_date,reporting_side,reporting_year,extract_date,unit,material_term,taxon_or_analyte,measurement_target,sample_reference,sampling_method,reported_value,uncertainty,decision_rule,scope_limit,next_evidence,decision_status\n,,,,,,,,,,,,,,,,,,,,,unknown"
+  },
+  "competitor": {
+    "status": "partial qualitative",
+    "observations": [
+      "GBIF training explicitly teaches duplicate record basis and presence/absence checks; Oud Guide needs a distinct reader-facing record versus lot workflow.",
+      "EuraChem provides uncertainty and decision rule examples; Oud Guide's buyer interpretation could link context without inventing tests.",
+      "TradeView FAQ identifies incomplete reporting and incompatible reporting basis; chart scope fields should be visible."
+    ],
+    "metrics": "No rank, traffic, AI citations or recommendations measured."
+  },
+  "monthlyAudit": {
+    "status": "internal coverage sample",
+    "findings": [
+      "Trade inventory has a current risky wholesale vs retail guide; prioritize exact bilateral translation and source review ahead of new activation.",
+      "Older search cache conflicts with effective English overrides; reconcile locale and metadata surfaces before patch.",
+      "Future reference guides need approved qualified reviewer, actual Arabic translations and explicit receipt; no public exposure of draft."
+    ]
+  },
+  "dedup": {
+    "nativeSourceFilesScanned": 95,
+    "exactSlugOrQuestionHits": 0,
+    "priorThreeDailyPackets": "Topics checked against Dec24/25/26 exact outcome notes; no duplicate intent except supporting context (new target scope rather than sample purchasing; decision rule not laboratory accreditation)."
+  }
+}
