@@ -32,21 +32,21 @@ export const searchCopy: Record<
   ] },
   'using-oud/oud-shelf-life-and-longevity': {
     en: [
-      'Does oud expire? Shelf life of wood, oil and bakhoor',
+      'Does oud expire? Shelf life vs. scent on skin',
       'Check stored oud by product type. Learn how damp chips, a leaking oil vial and fading bakhoor differ from a scent that fades on skin.',
-      'Oud has no single expiry period. Check wood for dampness or mould, oil for leakage or a marked change in smell, and scented bakhoor against its original aroma. Follow any expiry date on a formulated product. How long a scent lasts on skin is a separate question.',
+      'A scent that fades on skin does not tell you whether the bottle has expired. Shelf life depends on the product. Check wood for dampness or mould, oil for leakage or a marked change in smell, and scented bakhoor against its original aroma. Follow any expiry date on a formulated product.',
     ],
     ar: [
-      'هل تنتهي صلاحية العود؟ حفظ الخشب والدهن والبخور',
+      'هل تنتهي صلاحية العود؟ الفرق بين مدة الحفظ والثبات على الجلد',
       'تعرّف على علامات تغيّر خشب العود ودهنه والبخور المعطّر، والفرق بين مدة التخزين وثبات الرائحة على الجلد.',
-      'لا توجد مدة صلاحية واحدة لكل أنواع العود. افحص الخشب بحثاً عن الرطوبة والعفن، وتحقق من تسرّب الدهن أو تغيّر رائحته بوضوح، وقارن البخور المعطّر برائحته الأصلية. التزم بتاريخ الصلاحية المدوّن على المنتجات المركّبة. أما ثبات العطر على الجلد فمسألة أخرى.',
+      'زوال الرائحة عن الجلد لا يعني انتهاء صلاحية الدهن في العبوة. تختلف مدة الحفظ حسب نوع المنتج. افحص الخشب بحثاً عن الرطوبة والعفن، وتحقق من تسرّب الدهن أو تغيّر رائحته بوضوح، وقارن البخور المعطّر برائحته الأصلية. التزم بتاريخ الصلاحية المدوّن على المنتجات المركّبة.',
     ],
   },
   'trade/agarwood-documentation': {
     en: [
-      'Agarwood trade documents and CITES checks for oud buyers',
+      'Buying oud abroad? Check the invoice, route and CITES papers',
       'Match the species, product, quantity and route to the invoice and shipment paperwork. See what to ask before paying for chips or oud oil.',
-      'Start with a written lot description, invoice and shipping route. Ask the authorities at both ends which documents apply to the species, product form and shipment. Match names, quantities and dates across the records. A trade document alone cannot establish fragrance quality or oil purity.',
+      'Compare the invoice with the lot record line by line. If one lists a weight and the other a volume, ask the seller to reconcile them before you pay. Record the origin, transit points and destination. Ask the authorities at both ends which documents apply to the species, product form and shipment. Match names, quantities and dates across the records. A trade document alone cannot establish fragrance quality or oil purity.',
     ],
     ar: [
       'وثائق تجارة العود والتحقق من مستندات سايتس',
@@ -193,6 +193,8 @@ for (const [slug, copy] of Object.entries(countryIntentUpdates20261214)) {
 
 // This records an edit to the opening answer, separate from source review.
 export function answerUpdated(slug: string, locale = 'en') {
+  if (['en','ar'].includes(locale) && ['using-oud/oud-shelf-life-and-longevity','using-oud/how-to-burn-oud-and-bakhoor'].includes(slug)) return '2026-12-27';
+  if (locale === 'en' && slug === 'trade/agarwood-documentation') return '2026-12-27';
   if (/^origins\/[^/]+\/[^/]+$/.test(slug) && Object.hasOwn(regionalChecks, slug.split('/')[2])) return '2026-12-15';
   if (locale === 'en' && Object.hasOwn(countryIntentUpdates20261214, slug)) return '2026-12-14';
   // Existing locale-specific overrides (including Thailand) take precedence.

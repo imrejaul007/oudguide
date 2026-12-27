@@ -137,130 +137,39 @@ export const vintageAndBurningArticles: Article[] = [
   simpleGuide({
     slug: 'using-oud/how-to-burn-oud-and-bakhoor',
     parent: 'using-oud',
-    title: 'How to Burn Oud Wood and Bakhoor: Charcoal vs Electric Burners and Temperature Guide',
-    titleAr: 'طريقة تبخير خشب العود والبخور: الفحم مقابل المباخر الكهربائية ودليل درجات الحرارة',
-    summary:
-      'The thermodynamics of agarwood vaporization: charcoal ash-bed techniques, precision electric subitism heaters, temperature thresholds for sesquiterpenes versus scorching wood, and traditional Majlis fumigation protocols.',
-    summaryAr:
-      'الديناميكا الحرارية لتبخير العود: تقنيات طبقة الرماد فوق الفحم، المباخر الكهربائية الدقيقة، عتبات درجات الحرارة لتبخير الراتنج مقابل احتراق الخشب، وبروتوكولات التبخير في المجالس.',
-    directAnswer:
-      'Burning natural agarwood chips and blended bakhoor is a thermal vaporization process rather than open combustion. The goal is to heat the wood to between 110°C and 160°C, the temperature window where oleoresin, sesquiterpenes, and aromatic chromones gently boil and vaporize into fragrant, white, non-irritating smoke. If wood is placed directly on red-hot charcoal (which exceeds 500°C to 700°C), the raw cellulose wood fibers instantly catch fire and scorch, releasing acrid, acrid carbon smoke that destroys delicate floral and vanillic notes. To burn correctly on natural charcoal, the briquette must burn down until covered in a thick layer of grey ash, or the chip must sit atop a protective sheet of natural mica or folded aluminum foil. For connoisseur-grade sinking agarwood, electric ceramic heaters (such as subitism burners) calibrated between 120°C and 180°C provide the ultimate experience, delivering pure unadulterated resin vapor for up to an hour without a trace of burnt wood carbon.',
-    directAnswerAr:
-      'تبخير خشب العود الطبيعي والبخور المعطر عملية تسخين وتبخير حراري وليست حرقاً مباشراً. فالهدف الأساسي هو إيصال الخشب إلى درجة حرارة تتراوح بين مائة وعشر درجات ومائة وستين درجة مئوية، وهي العتبة الحرارية المثالية التي يفور عندها الراتنج وتتبخر مركبات السيسكويتربين البلسمية في صورة دخان أبيض نقي زكي الرائحة. أما إذا وُضعت كسرة العود مباشرة فوق جمر الفحم الملتهب (الذي تتجاوز حرارته خمسمائة إلى سبعمائة درجة مئوية)، فإن ألياف السيليلوز الخشبية تحترق فوراً وتتفحم، مطلقة دخاناً كربونياً لاذعاً يفسد النوتات العطرية الرقيقة. وللتبخير الصحيح على الفحم الطبيعي، يجب ترك الجمر حتى يتغطى بطبقة كثيفة من الرماد الرمادي لتخفيف وهج الحرارة، أو وضع صفيحة رقيقة من الميكا أو رقائق الألومنيوم كعازل حراري. أما لأخشاب الغطاس النادرة، فتعد المباخر الكهربائية الخزفية الدقيقة المضبوطة بين مائة وعشرين ومائة وثمانين درجة الخيار الأمثل للاستمتاع براتنج العود الصافي لساعات دون أي شوائب كربونية.',
+    title: 'Oud and bakhoor burners: charcoal, electric heat and smoke',
+    titleAr: 'مباخر العود والبخور ومخاطر الفحم والدخان',
+    summary: 'Check the heat source and the product label before using a burner. A temperature dial alone cannot tell you what is in the air.',
+    summaryAr: 'تحقق من مصدر الحرارة وتعليمات المنتج قبل استعمال المبخرة. لا يبيّن مؤشر الحرارة وحده ما يتصاعد في الهواء.',
+    directAnswer: 'Never burn charcoal indoors. It releases carbon monoxide, a gas you cannot see or smell. Avoid burning incense indoors as well. An electric heater removes the need for charcoal, but the material can still produce smoke.',
+    directAnswerAr: 'لا تشعل الفحم في الأماكن المغلقة أبداً، فهو يطلق أول أكسيد الكربون، وهو غاز لا لون له ولا رائحة. تجنب أيضاً حرق البخور داخل المنزل. تستغني المبخرة الكهربائية عن الفحم، لكن المادة المسخنة قد تصدر دخاناً.',
     sections: [
       {
-        heading: 'Thermal vaporization vs wood combustion: the resin temperature window',
-        headingAr: 'التبخير الحراري مقابل احتراق الخشب: العتبة الحرارية للراتنج',
-        body: [
-          'Understanding the physical composition of an agarwood chip is essential to burning it properly. A chip consists of two intertwined components: natural cellulose wood fibers and concentrated aromatic oleoresin deposited within the xylem parenchyma. These two materials respond to heat at drastically different temperatures.',
-          'Sesquiterpenoid resin and chromones begin to melt, bubble, and vaporize into aromatic compounds between 105°C and 140°C (221°F to 284°F). This is the golden zone where the true fragrance of the terroir—honeyed floral Cambodian, deep leathery Assam, or medicinal balsamic Kalimantan—is released into the room in pure, translucent vapor. At temperatures above 180°C (356°F), heavier resin fractions evaporate. However, once temperatures exceed 220°C (428°F), the dry wood fibers begin pyrolytic combustion, generating irritating carbon monoxide, acrolein, and charred carbon smoke that stings the eyes and overpowers the aroma.',
-          'Therefore, the art of burning oud is heat moderation: delivering enough energy to sustain the resin bubble while preventing the wood substrate from combusting into black ash.',
-        ],
-        bodyAr: [
-          'يعد فهم التركيب الفيزيائي لكسرة العود مفتاحاً للتبخير السليم. فالكسرة تتكون من عنصرين متداخلين: ألياف خشبية سيليلوزية، وراتنج زيتي عطري متراكم في أوعية الخشب. ويتفاعل هذان العنصران مع الحرارة بدرجات متفاوتة تماماً.',
-          'ويبدأ راتنج السيسكويتربين بالذوبان والفوران والتبخر العطري بين مائة وخمس درجات ومائة وأربعين درجة مئوية. وهذه هي المنطقة الذهبية التي ينطلق فيها عبير الموطن الأصلي — سواء كان حلاوة كمبودية فاكهية، أو عمقاً جلدياً هندياً، أو بلسمية كاليمانتان النقية — في صورة دخان شفاف نقي لا يسبب كحة أو اختناقاً. وعندما تتجاوز الحرارة مائتين وعشرين درجة مئوية، تبدأ ألياف الخشب نفسها بالاشتعال والتفحم، مطلقة دخاناً كربونياً لاذعاً يؤذي العينين ويطغى على شذى الراتنج.',
-          'وعليه، فإن فن التبخير هو موازنة الحرارة: توفير طاقة حرارية كافية لإدامة فوران الراتنج مع منع ألياف الخشب الحاملة له من الاحتراق المباشر.',
-        ],
+        heading: 'Check what supplies the heat',
+        headingAr: 'تحقق من مصدر الحرارة',
+        body: ['A charcoal disc is still a fuel source when the surface looks grey. Never bring it into a room, garage, vehicle or tent. An open window does not make indoor charcoal use safe.'],
+        bodyAr: ['يظل قرص الفحم مصدراً للاحتراق حتى لو غطاه الرماد. لا تدخله إلى غرفة أو مرآب أو سيارة أو خيمة. فتح النافذة لا يجعل استعمال الفحم في الداخل آمناً.'],
       },
       {
-        heading: 'The Charcoal Method: natural briquettes, ash bed, and mica plates',
-        headingAr: 'طريقة الفحم التقليدية: الفحم الطبيعي، وسادة الرماد، وصفائح الميكا',
-        body: [
-          'Natural charcoal remains the cultural standard in Arabian Majlis hospitality. However, using modern quick-light chemical briquettes is strongly discouraged; chemical accelerants, sulfur, and saltpeter emit foul petroleum odors that taint fine incense.',
-          'To burn oud properly using natural coconut-shell or lemonwood charcoal, follow these steps:',
-          '1. Ignition: Ignite the charcoal briquette completely on a stove or torch until it glows red throughout. Never place oud on charcoal that is still black or half-ignited.',
-          '2. Ash-bed tempering: Allow the charcoal to sit in the mabkhara for five to ten minutes until a fine layer of grey-white ash blankets the surface. This ash acts as an organic thermal buffer, reducing the surface heat from 600°C down to the safe 150°C zone.',
-          '3. The mica or foil barrier: For high-value sinking chips, place a small, paper-thin sheet of natural muscovite mica or double-folded clean aluminum foil directly over the glowing charcoal, then rest the wood chip on top. The chip will bubble gently for fifteen to thirty minutes, releasing pure fragrant resin without ever charring.',
-          '4. Orientation: When placing raw wood on charcoal, always place the less-resinous side (the lighter wood base) facing down toward the heat source, allowing the dark resinous face to warm gradually from below and bubble upward.',
-        ],
-        bodyAr: [
-          'يظل الفحم الطبيعي الخيار الأصيل في تقاليد الضيافة والمجالس العربية. ولكن يجب تجنب أقراص الفحم سريعة الاشتعال الكيميائية؛ لأن معجلات الاشتعال والكبريت تطلق روائح بترولية تفسد شذى العود الفاخر.',
-          'وللتبخير الصحيح باستخدام فحم قشور جوز الهند الطبيعي أو فحم الليمون، اتبع الخطوات التالية:',
-          'أولاً، الاشتعال الكامل: أشعل قرص الفحم جيداً حتى يتحول إلى جمر متقد بالكامل. وإياك ووضع العود فوق فحم لا يزال أسود أو مشتعلاً جزئياً.',
-          'ثانياً، وسادة الرماد العازلة: اترك الجمر في المبخرة لمدة خمس إلى عشر دقائق حتى تتكون على سطحه طبقة ناعمة من الرماد الرمادي الفاتح. وتعمل هذه الطبقة كعازل حراري طبيعي يخفض حرارة السطح المباشرة من ستمائة درجة إلى نطاق المائة وخمسين درجة الآمن.',
-          'ثالثاً، صفيحة الميكا أو رقائق الألومنيوم: للأخشاب الثمينة والغطاس، ضع صفيحة ميكا طبيعية رقيقة أو طبقة مزدوجة من رقائق الألومنيوم فوق الجمر، ثم ضع كسرة العود فوقها. وسيفور الراتنج بهدوء لمدة ربع إلى نصف ساعة مخرجاً أزكى الروائح دون أن تتفحم ألياف الخشب.',
-          'رابعاً، توجيه الكسرة: ضع دائماً الوجه الأقل راتنجاً (الأفتح لوناً) ملامساً لسطح الجمر، مما يسمح للراتنج الكثيف على الوجه العلوي بالتسخين التدريجي والفوران إلى الأعلى.',
-        ],
+        heading: 'Read the instructions for both products',
+        headingAr: 'اقرأ تعليمات المبخرة والمادة العطرية',
+        body: ['Check which materials the heater accepts. Instructions for a dry wood chip do not necessarily apply to scented bakhoor or liquid oil. If the manual does not identify your material, ask the manufacturer before using it.'],
+        bodyAr: ['تحقق من المواد التي تسمح بها تعليمات الجهاز. قد تختلف تعليمات رقائق الخشب الجافة عن البخور المعطر أو الدهن السائل. إذا لم يذكر الدليل المادة التي لديك، فاسأل الشركة المصنّعة قبل الاستعمال.'],
       },
       {
-        heading: 'Electric heaters and subitism burners: precision temperature control',
-        headingAr: 'المباخر الكهربائية الدقيقة: التحكم في درجات الحرارة للمقتنين',
-        body: [
-          'For connoisseurs evaluating rare vintage chips or delicate Japanese Kyara slivers, modern electric ceramic incense heaters (often called subitism burners) offer unmatched control. Unlike charcoal, which inevitably cools down over an hour, electric heaters provide constant, adjustable heat.',
-          'Optimal temperature settings by material type:',
-          '110°C to 130°C: Ideal for thin shaving slivers, high-grade Kyara, and delicate floral agarwood from Pursat or Trat. This temperature volatilizes monoterpenes and delicate top notes without burning.',
-          '140°C to 160°C: The prime operating temperature for dense wild Assam chips, sinking grade wood, and vintage stock. The resin bubbles vigorously and releases rich balsamic base notes.',
-          '170°C to 190°C: Suitable for blended bakhoor tablets, dense sugar-bound maamoul, and muattar wood chips saturated in perfume oils. The higher temperature is necessary to vaporize amber, frankincense, and musk bases.',
-        ],
-        bodyAr: [
-          'للمقتنين والخبراء الذين يقيمون أخشاب الكيارا النادرة أو رقائق الغطاس الثمينة، توفر المباخر الكهربائية الخزفية دقة لا تضاهى. فعلى عكس الفحم الذي تنخفض حرارته تدريجياً، تحافظ المباخر الكهربائية على حرارة ثابتة قابلة للمعايرة.',
-          'درجات الحرارة المثالية بحسب صنف المادة:',
-          'من مائة وعشر إلى مائة وثلاثين درجة مئوية: مثالية للرقائق النحيفة جداً وخشب الكيارا الرفيع وعود كوه كونغ وترات الزهري. وتطلق هذه الدرجة النوتات العليا الصافية دون أي أثر للاحتراق.',
-          'من مائة وأربعين إلى مائة وستين درجة مئوية: الدرجة الذهبية لأخشاب أسام البرية الكثيفة وكسر الغطاس الراتنجية، حيث يفور الراتنج بكثافة مطلقة النوتات البلسمية العميقة.',
-          'من مائة وسبعين إلى مائة وتسعين درجة مئوية: تناسب البخور المعمول المحتوي على سكر وعنبر ورقائق المعطر المشبعة بالزيوت، إذ تلزم حرارة أعلى لتبخير صمغ اللبان والعنبر والمسك.',
-        ],
-      },
-      {
-        heading: 'Format comparison: raw chips, Bakhoor, Maamoul, and Muattar',
-        headingAr: 'مقارنة الأصناف: الخشب الطبيعي، البخور المسقي، المعمول، والمعطر',
-        body: [
-          'Before igniting any burner, understand the differences among the commercial incense formats:',
-          'Raw Agarwood Chips (Oud Wood): 100% natural resin-infiltrated heartwood. Free of added oils, sugars, or binders. Smoke is dry, noble, woody, and long-lasting.',
-          'Bakhoor / Oud Masqi: Natural wood chips soaked and simmered in aromatic oils, floral absolutes, and liquid amber. Smoke is sweet, intense, and room-filling.',
-          'Maamoul: Pressed balls or tablets made from finely pulverized low-grade agarwood powder, frankincense (luban), amber resin, and perfume oils held together with natural gum or sugar syrup. Burns evenly and economically.',
-          'Muattar: Thin wood slivers or shavings scented with concentrated perfume oils. Best burned gently at low temperatures to avoid scorching the thin wood base.',
-        ],
-        bodyAr: [
-          'قبل إشعال المبخرة، يجب إدراك الفروق الجوهرية بين أصناف البخور في الأسواق:',
-          'خشب العود الطبيعي الصافي: خشب قلب طبيعي مشبع بالراتنج مائة بالمائة، خالٍ من أي عطور مضافة أو سكريات. دخانه نقي وأصيل وفاخر يمثل رائحة الشجرة بذاتها.',
-          'البخور والعود المسقي: رقائق خشب طبيعي منقوعة ومطبوخة في خلاصات دهن الورد والمسك والعنبر. دخانه كثيف وحلو يعطر أرجاء البيت والمجالس الكبيرة.',
-          'المعمول: كرات أو أقراص مضغوطة مصنوعة من مسحوق خشب العود الناعم الممزوج بصمغ اللبان والعنبر والزيوت العطرية ودبس التمر أو السكر الرابط. يتميز بانتظام احتراقه واقتصاديته.',
-          'المعطر: رقائق خشب ناعمة خفيفة معطرة بزيوت فواحة. يفضل تبخيرها على حرارة هادئة لحماية الرقائق الرقيقة من التفحم السريع.',
-        ],
-        callout: {
-          title: 'Safety and ventilation rule',
-          titleAr: 'قواعد السلامة والتهوية',
-          body:
-            'Never leave burning charcoal unattended. Always ensure adequate room ventilation when burning incense indoors, especially in rooms with young children, elderly family members, or respiratory sensitivities.',
-          bodyAr:
-            'لا تترك جمر الفحم مشتعلاً أبداً دون مراقبة. واحرص دائماً على وجود تهوية كافية في الغرف والمجالس عند التبخير، خاصة في وجود الأطفال أو كبار السن أو من يعانون من حساسية الصدر.',
-        },
+        heading: 'Why smoke colour is a poor guide',
+        headingAr: 'لماذا لا يكفي لون الدخان؟',
+        body: ['Incense smoke can contain fine particles. White smoke and a pleasant smell do not establish air quality. The Hong Kong indoor air quality programme recommends avoiding incense burning indoors.'],
+        bodyAr: ['قد يحتوي دخان البخور على جسيمات دقيقة. لا يثبت بياض الدخان أو طيب رائحته جودة الهواء. يوصي برنامج جودة الهواء الداخلي في هونغ كونغ بتجنب حرق البخور في الأماكن المغلقة.'],
       },
     ],
-    sourceIds: ['AGARWOOD_REVIEW_2014', 'TRAFFIC_UAE_AGARWOOD_TRADE', 'IFRA_STANDARDS'],
-    limitations:
-      'This guide provides thermodynamic and cultural operating procedures for burning agarwood and incense. It does not certify the fire safety of any burner device or establish health tolerances for smoke inhalation.',
-    limitationsAr:
-      'يوفر هذا الدليل إرشادات حرارية وعملية لتبخير العود والبخور. ولا يصادق على السلامة الصناعية لأي مبخرة بعينها، ولا يضع حدوداً صحية لاستنشاق الدخان.',
-    nextSteps: [
-      'Read the guide on commercial bakhoor forms and naming',
-      'Learn how to choose between raw wood and distilled oils',
-      'Review proper storage and curation protocols',
-      'Browse verified distillers and incense houses in the directory',
-    ],
-    nextStepsAr: [
-      'اقرأ دليل أصناف البخور ومسمياتها التجارية',
-      'تعلم كيف تختار بين الخشب الطبيعي والزيوت المقطرة',
-      'تعرف على طرق التخزين والحفظ السليم لمجموعات العود',
-      'تصفح دليل المنتجين وبيوت البخور المعتمدة',
-    ],
-    faq: [
-      {
-        question: 'Why does my oud wood smell like burning charcoal or burnt wood?',
-        answer:
-          'Your heat source is too hot. Direct contact with glowing charcoal exceeding 500°C scorches wood cellulose into acrid carbon smoke. Let the charcoal build a protective layer of grey ash first, or use a mica sheet to keep temperatures in the safe 120°C to 160°C resin vaporization zone.',
-      },
-      {
-        question: 'What is the best temperature to vaporize high-grade agarwood on an electric heater?',
-        answer:
-          'The ideal vaporization temperature is between 120°C and 160°C (248°F to 320°F). High-grade resin bubbles steadily at this threshold without burning the underlying wood fibers, releasing pure aroma for up to an hour.',
-      },
-      {
-        question: 'What is the difference between raw agarwood chips and Bakhoor?',
-        answer:
-          'Raw agarwood chips are 100% natural unadulterated heartwood that smells solely of natural resin. Bakhoor refers to wood chips, shavings, or powders that have been intentionally infused, simmered, or coated with perfume oils, musk, amber, and botanical essences.',
-      },
-    ],
+    sourceIds: ['CPSC_CHARCOAL', 'HK_INDOOR_AIR'],
+    limitations: 'These sources describe combustion risks. They do not test a specific burner or establish a universal temperature for oud.',
+    limitationsAr: 'تتناول المصادر مخاطر الاحتراق ولا تختبر مبخرة بعينها أو تحدد درجة حرارة موحدة للعود.',
+    nextSteps: ['Find the model number and check the permitted materials in the manual.'],
+    nextStepsAr: ['ابحث عن رقم الطراز وراجع المواد المسموح بها في دليل الجهاز.'],
+    faq: [{question:'Can I burn charcoal beside an open window?', answer:'No. Never burn charcoal indoors, even beside an open window.'}],
+    faqAr: [{question:'هل يمكن إشعال الفحم بجوار نافذة مفتوحة؟', answer:'لا. لا تشعل الفحم داخل المنزل حتى بجوار نافذة مفتوحة.'}],
     related: [
       { slug: 'products/bakhoor-forms', label: 'Commercial bakhoor and incense forms' },
       { slug: 'buying/choosing-oud-wood', label: 'Choosing an oud wood purchase' },

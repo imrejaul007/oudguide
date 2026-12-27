@@ -1886,6 +1886,22 @@ export const SOURCE_REGISTRY: Record<string, ArticleSource> = {
     kind: 'primary',
   },
 
+  CPSC_CHARCOAL: {
+    id: 'CPSC_CHARCOAL', label: 'Charcoal and carbon monoxide', labelAr: 'الفحم وأول أكسيد الكربون',
+    url: 'https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Charcoal',
+    publisher: 'U.S. Consumer Product Safety Commission', publisherAr: 'لجنة سلامة المنتجات الاستهلاكية الأمريكية',
+    retrievedOn: '2026-12-27',
+    scope: 'Warns against burning charcoal in enclosed spaces. Does not evaluate electric incense heaters.',
+    scopeAr: 'تحذير من حرق الفحم في الأماكن المغلقة، ولا يشمل اختبار المباخر الكهربائية.',
+  },
+  HK_INDOOR_AIR: {
+    id: 'HK_INDOOR_AIR', label: 'Common indoor air pollutants', labelAr: 'ملوثات الهواء الداخلي الشائعة',
+    url: 'https://www.iaq.gov.hk/en/what_is_iaq/common_indoor_air_pollutants.html',
+    publisher: 'Hong Kong Indoor Air Quality Information Centre', publisherAr: 'مركز معلومات جودة الهواء الداخلي في هونغ كونغ',
+    retrievedOn: '2026-12-27',
+    scope: 'Identifies incense as a particle source and advises avoiding indoor burning. Does not rate individual products.',
+    scopeAr: 'يحدد البخور مصدراً للجسيمات ويوصي بتجنب حرقه في الداخل دون تقييم منتجات بعينها.',
+  },
   AGARWOOD_REVIEW_2014: {
     id: 'AGARWOOD_REVIEW_2014',
     label: 'Agarwood: A review',

@@ -7,7 +7,8 @@ type Translation=Pick<Article,'titleAr'|'h1Ar'|'summaryAr'|'directAnswerAr'|'lim
     links:string[];
   };
 const editions:Record<string,Translation>=data;
-export function hasReaderEdition(slug:string){return Object.hasOwn(editions,slug)}
+export function hasReaderEdition(slug:string){// The revised burner guide supplies aligned Arabic sections and FAQs inline.
+  return slug !== 'using-oud/how-to-burn-oud-and-bakhoor' && Object.hasOwn(editions,slug)}
 
 export function applyTranslation(article:Article):Article{
   if(!hasReaderEdition(article.slug))return article;
