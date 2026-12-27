@@ -1,0 +1,412 @@
+{
+  "classification": "editorial-review-only",
+  "publication_enabled": false,
+  "source_main": "b56e5a955a646138a85fc9d50ed15c6d349ce91f",
+  "prior_review_commit": "d9b633f4d4a8dc363ee7e56820d1ca54e51864e4",
+  "counts": {
+    "dailyArticles": 5,
+    "contextualQAs": 5,
+    "oldReviewed": 5,
+    "oldProposed": 5,
+    "oldApplied": 0,
+    "pillars": 1,
+    "resources": 1,
+    "public": 0
+  },
+  "records": [
+    {
+      "slug": "trade/agarwood-significant-trade-review-status",
+      "title": "Reading a CITES significant-trade review without assuming a shipment ban",
+      "candidate_path": "/en/guides/trade/agarwood-significant-trade-review-status",
+      "source_urls": [
+        "https://cites.org/eng/imp/sigtradereview",
+        "https://cites.org/eng/dec/index.php/55890?decision_directed_to%5Bsc%5D=sc",
+        "https://cites.org/eng/disc/text.php",
+        "https://cites.org/eng/resources/ref/suspend.php"
+      ],
+      "contextual_qa": "Does inclusion in a Review of Significant Trade automatically prohibit every shipment of that species? No. A review is a process; check the exact current recommendation, country, taxon, form and applicable national requirements with the competent authority.",
+      "publish": false
+    },
+    {
+      "slug": "trade/agarwood-legal-acquisition-finding-evidence",
+      "title": "Agarwood legal acquisition findings: why an invoice is only one part of the record",
+      "candidate_path": "/en/guides/trade/agarwood-legal-acquisition-finding-evidence",
+      "source_urls": [
+        "https://cites.org/eng/imp/legal_acquisition_findings",
+        "https://cites.org/sites/default/files/eng/prog/laf/Legal-Acquisition-Findings-Handbook-English_Final.pdf#page=7",
+        "https://cites.org/eng/disc/text.php"
+      ],
+      "contextual_qa": "Does an invoice showing payment for agarwood establish a legal acquisition finding? No. Payment records support a transaction history; the competent Management Authority assesses applicable legal-acquisition requirements and evidence.",
+      "publish": false
+    },
+    {
+      "slug": "oud-basics/agarwood-herbarium-voucher-record",
+      "title": "What an agarwood herbarium voucher can establish about a scientific name",
+      "candidate_path": "/en/guides/oud-basics/agarwood-herbarium-voucher-record",
+      "source_urls": [
+        "https://msbp.kew.org/Content/Projects/msbp/Files/02_Resources/02_TechnicalResources/15-making-herbarium-specimens.pdf#page=1",
+        "https://msbp.kew.org/Content/Projects/msbp/Files/02_Resources/02_TechnicalResources/ENSCONET_Curation_protocol_English.pdf#page=37",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7992328/"
+      ],
+      "contextual_qa": "Does a study's herbarium voucher prove that an unrelated commercial vial contains the same species? No. A voucher supports identification of the linked research specimen; a commercial lot requires its own traceable identity evidence.",
+      "publish": false
+    },
+    {
+      "slug": "production/agarwood-transcriptome-data-note-scope",
+      "title": "Reading agarwood transcriptome evidence: gene activity is not the aroma of a finished oil",
+      "candidate_path": "/en/guides/production/agarwood-transcriptome-data-note-scope",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7992328/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7992328/pdf/#page=2",
+        "https://pubmed.ncbi.nlm.nih.gov/33766087/"
+      ],
+      "contextual_qa": "Can transcriptome data from induced agarwood establish that its distilled perfume will smell the same as naturally formed oud? No. The data concern gene-expression measurements in selected trunk samples. Chemistry of extracted material and sensory comparisons need their own appropriately designed evidence.",
+      "publish": false
+    },
+    {
+      "slug": "origins/agarwood-pollination-seed-dispersal-evidence",
+      "title": "Why an agarwood-producing tree depends on more than the trees counted in a plantation",
+      "candidate_path": "/en/guides/origins/agarwood-pollination-seed-dispersal-evidence",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6112233/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6112233/pdf/#page=4"
+      ],
+      "contextual_qa": "Does planting a large number of Aquilaria trees establish that a supplier has demonstrated natural regeneration? No. Tree counts, reproductive ecology, seed survival and regeneration outcomes are separate evidence questions, and actual supplier records must support the claimed outcomes.",
+      "publish": false
+    }
+  ],
+  "old_source_records": [
+    {
+      "slug": "glossary/mori",
+      "path": "apps/web/src/data/articles/glossary-terms.ts",
+      "sha": "f6a7d425f79af0e87325a27925d61c9efc41d776",
+      "reviewedDate": "2026-10-20",
+      "disposition": "proposed, not applied",
+      "claim": "The source claims widespread Gulf and South Asian category usage and no protected designation; the references do not establish those claims.",
+      "proposal": "Describe Mori as a recorded catalogue label, not a region-wide agreed type. Do not make a protected-designation assertion without jurisdiction-specific evidence; retain supplier definition and lot-specific scope.",
+      "source": "https://www.itto.int/news/2022/11/22/cites_cop_examines_agarwood_after_release_of_itto_cites_report/",
+      "evidence": "Exact source text and cited source scope inspected. ITTO issuer summary discusses agarwood resources and glossary work, not direct attestation of these named definitions. No assertion that the full report lacks the terms. Require evidence specific to the labels and independent bilingual review; no date bump."
+    },
+    {
+      "slug": "glossary/mini-muri",
+      "path": "apps/web/src/data/articles/glossary-terms.ts",
+      "sha": "f6a7d425f79af0e87325a27925d61c9efc41d776",
+      "reviewedDate": "2026-10-20",
+      "disposition": "proposed, not applied",
+      "claim": "The direct answer asserts this is a size-qualified form of Mori, while later limitations explicitly say that relationship is not established.",
+      "proposal": "The words may suggest a comparison to a buyer, but Mini Muri is a distinct recorded spelling. Obtain the supplier definition and measured dimensions or other agreed attributes; do not establish a hierarchy to Mori without evidence.",
+      "source": "https://www.itto.int/news/2022/11/22/cites_cop_examines_agarwood_after_release_of_itto_cites_report/",
+      "evidence": "Exact source text and cited source scope inspected. ITTO issuer summary discusses agarwood resources and glossary work, not direct attestation of these named definitions. No assertion that the full report lacks the terms. Require evidence specific to the labels and independent bilingual review; no date bump."
+    },
+    {
+      "slug": "glossary/ball-muri",
+      "path": "apps/web/src/data/articles/glossary-terms.ts",
+      "sha": "f6a7d425f79af0e87325a27925d61c9efc41d776",
+      "reviewedDate": "2026-10-20",
+      "disposition": "proposed, not applied",
+      "claim": "Direct answer treats Ball Muri as a form-qualified form of Mori despite disclaiming actual shape and relationship.",
+      "proposal": "Keep the recorded label distinct. The literal English word is not a verified shape or synonym. Request the measured or described form, supplier-specific definition and lot record.",
+      "source": "https://www.itto.int/news/2022/11/22/cites_cop_examines_agarwood_after_release_of_itto_cites_report/",
+      "evidence": "Exact source text and cited source scope inspected. ITTO issuer summary discusses agarwood resources and glossary work, not direct attestation of these named definitions. No assertion that the full report lacks the terms. Require evidence specific to the labels and independent bilingual review; no date bump."
+    },
+    {
+      "slug": "glossary/salla",
+      "path": "apps/web/src/data/articles/glossary-terms.ts",
+      "sha": "f6a7d425f79af0e87325a27925d61c9efc41d776",
+      "reviewedDate": "2026-10-20",
+      "disposition": "proposed, not applied",
+      "claim": "The opening states market-wide category usage and a relationship with Baby Salla and Salda without direct trade-terminology evidence.",
+      "proposal": "Treat Salla as a recorded trade label; do not assert region-wide prevalence or relationships between spellings. Distinguish seller definition, product form, and lot evidence.",
+      "source": "https://www.itto.int/news/2022/11/22/cites_cop_examines_agarwood_after_release_of_itto_cites_report/",
+      "evidence": "Exact source text and cited source scope inspected. ITTO issuer summary discusses agarwood resources and glossary work, not direct attestation of these named definitions. No assertion that the full report lacks the terms. Require evidence specific to the labels and independent bilingual review; no date bump."
+    },
+    {
+      "slug": "glossary/baby-salla",
+      "path": "apps/web/src/data/articles/glossary-terms.ts",
+      "sha": "f6a7d425f79af0e87325a27925d61c9efc41d776",
+      "reviewedDate": "2026-10-20",
+      "disposition": "proposed, not applied",
+      "claim": "The opening says Baby Salla is size-qualified and below Salla; later text admits no established scale.",
+      "proposal": "Record Baby Salla independently. Do not assign relative size, grade or equivalence without supplier definitions and measured characteristics. Preserve original spelling and bilingual identity.",
+      "source": "https://www.itto.int/news/2022/11/22/cites_cop_examines_agarwood_after_release_of_itto_cites_report/",
+      "evidence": "Exact source text and cited source scope inspected. ITTO issuer summary discusses agarwood resources and glossary work, not direct attestation of these named definitions. No assertion that the full report lacks the terms. Require evidence specific to the labels and independent bilingual review; no date bump."
+    }
+  ],
+  "packet": {
+    "date": "2026-12-28",
+    "portal": "Oud Guide",
+    "baseline": "b56e5a955a646138a85fc9d50ed15c6d349ce91f",
+    "sourceTree": "aec73d8a4dc3a5523866ebd8d2a86b4e12d43833",
+    "state": "review-only",
+    "publish": false,
+    "author": "Oud Guide editorial team draft; no reviewer or Arabic approval asserted",
+    "requirements": "qualified scientific, legal, Arabic and technical native release review; no actual approvals; no Git writes/deploy",
+    "articles": [
+      {
+        "slug": "trade/agarwood-significant-trade-review-status",
+        "title": "Reading a CITES significant-trade review without assuming a shipment ban",
+        "meta": "Distinguish an active conservation review, recommendation and applicable restriction before drawing a trade conclusion.",
+        "sources": [
+          "https://cites.org/eng/imp/sigtradereview",
+          "https://cites.org/eng/dec/index.php/55890?decision_directed_to%5Bsc%5D=sc",
+          "https://cites.org/eng/disc/text.php",
+          "https://cites.org/eng/resources/ref/suspend.php"
+        ],
+        "qa": {
+          "question": "Does inclusion in a Review of Significant Trade automatically prohibit every shipment of that species?",
+          "answer": "No. A review is a process; check the exact current recommendation, country, taxon, form and applicable national requirements with the competent authority."
+        },
+        "body": "When a buyer encounters a notice mentioning significant trade, it is tempting to read the words as a judgment on all exports of a tree species. CITES uses the Review of Significant Trade (RST) for a specific conservation and implementation purpose. The Secretariat describes it as identifying Appendix-II taxa that may face unsustainable levels of international trade and problems in implementing parts of Article IV. The label is not a commodity grade or a universal declaration that every piece of agarwood is forbidden.\n\nBegin with the official process description, not an image passed around in a messaging group. A review can involve biological information, trade data, information supplied by Parties, and a series of recommendations. Those records concern implementation and potentially needed action. A Party or taxon mentioned in a review document therefore cannot be assumed to be covered by every recommendation in the document. Identify the particular taxon and jurisdiction, the date and stage of the review, and any decision or recommendation relevant to the case. The current Secretariat portal provides the process overview and tracking resources, including its separately maintained list of countries subject to trade-suspension recommendations; official decisions 20.27–20.30 describe further institutional work on the country-wide review approach.\n\nA news report may state that a species is under consideration, while a later document might record a specific recommendation or a change in its status. Keep both documents, including publication and effective dates when the latter is explicitly stated. Distinguish proposed steps from applicable controls. A seller who quotes a meeting document out of context is not supplying a complete legal basis for the proposed consignment. Conversely, a buyer should not declare a named seller unlawful just because the buyer sees a conservation review mentioned in a general article.\n\nConsider a fictional enquiry for raw wood chips. An importer finds a technical discussion of the relevant genus in a committee record, but the seller offers a different taxon from a different country than the text discusses. That record may help establish what to investigate, but it does not settle whether the actual consignment is lawful. Ask for the precise specimen identity and product description, the relevant Party and actual route, and the competent authority's interpretation. Do not transfer a decision about a different specimen or country into the proposed purchase.\n\nThere are also two separate questions about timing. The first is when the evidence was published. The second concerns whether a recommendation or implemented measure is relevant at the intended movement date. A saved PDF is not necessarily the current position. The responsibility for issuing, accepting or declining relevant documents lies with the appropriate authorities under current rules. The buyer's dossier can help those parties evaluate the request; it cannot issue its own permission.\n\nA reference-library entry should name the review process, cite the source publication, and state which stage and scope were observed rather than hiding them behind a single green or red flag. Include a separately dated authority check field and leave it unresolved when no applicable confirmation has been obtained. A record can be useful for research even if it does not determine commercial eligibility. In particular, never infer how much material a seller has available from the fact that a review has occurred.\n\nOud Guide is affiliated with Al Mutalib; this educational comparison is not independent certification of any business, product or stock. No current prohibition, approval, route eligibility or conservation outcome is asserted for a particular species or seller. Before a shipment, have the relevant national and technical specialists check current requirements for the exact proposal.\n\nAn editorial example should also show the direction of a possible correction. If a previously cited recommendation is withdrawn or replaced, retain the original reference as historical context and update the active entry only after checking the official replacement. Show whether the earlier statement was accurate at the time or overbroad from the start. The reader needs this version history because a search engine may continue to return an older extract.",
+        "publish": false,
+        "state": "review-only",
+        "words": 664
+      },
+      {
+        "slug": "trade/agarwood-legal-acquisition-finding-evidence",
+        "title": "Agarwood legal acquisition findings: why an invoice is only one part of the record",
+        "meta": "Learn what the Management Authority evaluates and distinguish transaction evidence from legal acquisition findings.",
+        "sources": [
+          "https://cites.org/eng/imp/legal_acquisition_findings",
+          "https://cites.org/sites/default/files/eng/prog/laf/Legal-Acquisition-Findings-Handbook-English_Final.pdf#page=7",
+          "https://cites.org/eng/disc/text.php"
+        ],
+        "qa": {
+          "question": "Does an invoice showing payment for agarwood establish a legal acquisition finding?",
+          "answer": "No. Payment records support a transaction history; the competent Management Authority assesses applicable legal-acquisition requirements and evidence."
+        },
+        "body": "An oud purchase generates commercial documents. A quotation may be accepted, a supplier may issue an invoice and a carrier may prepare a consignment. Those steps tell a buyer what was offered and what transaction took place. They do not automatically establish that a specimen was obtained consistently with the laws applicable to its acquisition. The CITES Secretariat's legal acquisition guidance describes a distinct determination made by the Management Authority under relevant Convention provisions before granting an export permit.\n\nThere is an important practical difference between a document submitted as evidence and an authority's finding based on evidence. A receipt might identify the party who sold material, its stated form and its quantity. It might even refer to an earlier transaction. The competent authority decides whether these records satisfy the applicable requirements, including what additional documents or verification are necessary. The Secretariat handbook sets out a framework for developing the legal acquisition process; national requirements and the precise circumstances remain important.\n\nFor an actual agarwood offer, start by separating the chain of acquisition from the claims about the finished product. Keep the original seller description, scientific name when substantiated, product form and reference number. Record which entity held the material and when documented changes of possession occurred. A label on an oil bottle is not the same record as the acquisition of wood used to make it. A manufacturing or repacking transaction may create a further record, but cannot retroactively establish any missing evidence about an earlier step.\n\nImagine that a buyer has two fictional invoices for similarly named oil. One invoice has a date and total but no traceable batch or source-material reference. The second includes a product identifier and cross-reference to supporting source documents. The second may be easier for an authority to assess, but neither invoice is itself a finding and neither proves what is inside the bottle. Ask the counterparty for the relevant evidence through lawful channels. If confidential source documents must be assessed, use a controlled review process rather than publishing sensitive identifiers online.\n\nThe conservation and scientific questions remain separate. An authority's finding concerning acquisition does not establish a scent profile, a grade or a resin concentration. Conversely, a qualified laboratory might identify chemical constituents in a sample without saying anything about the legal conditions of the wood's acquisition. Keep those conclusions in separate columns. This prevents a buyer from substituting an aesthetically pleasing sample or technically impressive report for a missing documentary determination.\n\nA useful practical register has a source-record reference, its date, the entity or role that issued it, the product and lot references, the scope of the claim, the competent authority and the verification state. It has no automatic approval button. Where a chain is incomplete, document the missing link and ask the authorized parties to establish what evidence is relevant. Do not invent receipts, infer an earlier owner from a location or guess the terms of a record not supplied.\n\nThis article describes evidence literacy. It does not establish whether a particular lot is listed, has been legally acquired, must have a permit or qualifies for any special provision. Verify the current rules for the actual specimen form, applicable annotation, destination and proposed movement. Oud Guide's affiliation with Al Mutalib is disclosed; no seller is independently certified by this discussion.\n\nRead the wording of a source document as well as its identifier. A record that describes a previous holder may not establish the quantities remaining in the current inventory. If a processing record refers to inputs and outputs, compare the references rather than assuming the original quantity is still available. This is a reconciliation question for those who maintain the records. An encyclopedia cannot reconstruct the supply chain from a partial invoice, and a document identifier without its supporting record cannot resolve omissions.",
+        "publish": false,
+        "state": "review-only",
+        "words": 633
+      },
+      {
+        "slug": "oud-basics/agarwood-herbarium-voucher-record",
+        "title": "What an agarwood herbarium voucher can establish about a scientific name",
+        "meta": "Read botanical voucher identifiers, labels and linked collections separately from commercial stock evidence.",
+        "sources": [
+          "https://msbp.kew.org/Content/Projects/msbp/Files/02_Resources/02_TechnicalResources/15-making-herbarium-specimens.pdf#page=1",
+          "https://msbp.kew.org/Content/Projects/msbp/Files/02_Resources/02_TechnicalResources/ENSCONET_Curation_protocol_English.pdf#page=37",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC7992328/"
+        ],
+        "qa": {
+          "question": "Does a study's herbarium voucher prove that an unrelated commercial vial contains the same species?",
+          "answer": "No. A voucher supports identification of the linked research specimen; a commercial lot requires its own traceable identity evidence."
+        },
+        "body": "A scientific paper may describe an agarwood-producing tree and state that a botanical specimen is held in a herbarium. A voucher provides a durable reference for the material associated with scientific work. Kew's seed-bank technical information describes herbarium specimens as dried plant material linked to a time, place and identifying information, and explains their relationship to seed collection verification. That relationship is far more specific than a seller placing a botanical name in a catalogue.\n\nThe key question is which material is linked to the voucher. A collection number, collector, institution and identification provide a chain of references. A herbarium may hold a specimen that supports interpretation of a linked research collection. It is not necessarily a sample of the processed material sold in commerce, nor evidence that every tree named similarly has identical resin composition. When a paper supplies an institution and voucher number, record those details exactly. Retain the scientific name used in the report and, if separately checked, the current accepted name. An identification and its later interpretation must not be conflated with a commercial guarantee.\n\nKew's practical guidance discusses mature diagnostic plant features and complete accompanying information. This illustrates why a photograph of a fragment of processed wood cannot simply substitute for a research voucher. The evidence available from a whole or representative plant may differ from what can be examined in a piece of resinous wood. A reference entry should describe which evidence exists and avoid claiming that an unrelated commercial oil can be identified through the voucher alone.\n\nA useful example comes from the 2021 Aquilaria malaccensis transcriptome data note by Abdul Kadir and colleagues. The authors identify an associated herbarium voucher in the paper, in addition to the descriptions of the trunk tissue samples under different conditions. That is a meaningful scientific link between the stated taxon and the documented research. It does not make every substance sold as A. malaccensis equivalent to the tissue in the project. The paper's data concern the samples and methods described in the research. It is not a certificate for a seller's current product.\n\nConsider a fictional buyer requesting an oil associated with a stated taxon. The supplier shares a link to a published study that includes a voucher but offers no record linking the oil to the study. Keep the study as botanical or scientific context only. Ask the supplier for the actual lot identity reference, processing record and any appropriately qualified sample assessment. If the taxon cannot be substantiated for the specific material, record that uncertainty. A shared scientific name is an entry point for research, not proof of traceability.\n\nA useful reading worksheet has fields for publication, reported taxon, institution, voucher identifier, collector, linked research collection, processing state and the exact claim the record can support. Keep a separate lot identifier for actual purchased material and do not fill missing values by borrowing them from a paper. If no voucher is available in a study, do not invent one or assume the study has no value; simply acknowledge the limitation and review the other identity evidence.\n\nThis educational guide does not authorize collection, export or handling of any protected plant material. Applicable national and local requirements and the scientific institution's procedures remain separate. No commercial identity, origin, grade or chemical profile is verified. Oud Guide's affiliation with Al Mutalib must remain visible in any publication.\n\nHerbarium labels may record previous identifications and later determinations. When a source contains two different names, keep the dates and record relationships in the entry. A revised name helps users understand the scientific history, but it does not mean that a product bearing the older name has been checked. Record the underlying specimen identity independently of any catalogue-search synonym. Avoid publishing collection locations that institutions or conservation specialists have deliberately restricted.",
+        "publish": false,
+        "state": "review-only",
+        "words": 632
+      },
+      {
+        "slug": "production/agarwood-transcriptome-data-note-scope",
+        "title": "Reading agarwood transcriptome evidence: gene activity is not the aroma of a finished oil",
+        "meta": "A 2021 data note compares trunk tissue profiles but leaves age and downstream sensory claims unresolved.",
+        "sources": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC7992328/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC7992328/pdf/#page=2",
+          "https://pubmed.ncbi.nlm.nih.gov/33766087/"
+        ],
+        "qa": {
+          "question": "Can transcriptome data from induced agarwood establish that its distilled perfume will smell the same as naturally formed oud?",
+          "answer": "No. The data concern gene-expression measurements in selected trunk samples. Chemistry of extracted material and sensory comparisons need their own appropriately designed evidence."
+        },
+        "body": "Agarwood formation is a biological process, while the scent of an oil is a sensory outcome that depends on the composition of the material and the process used to obtain it. A study on molecular activity can illuminate formation without directly measuring the scent people perceive from a finished product. Abdul Kadir, Azizan and Othman published a 2021 data note on Aquilaria malaccensis transcriptomes from healthy trunks and trunks containing naturally or artificially formed agarwood. The paper provides a resource for investigating formation mechanisms rather than a commercial product comparison.\n\nThe researchers describe sequencing RNA from trunk samples and assembling transcript sequences. The reported collection contains 38.4 gigabases of clean reads and a Q30 rate of at least 91 percent. These numbers describe aspects of the sequence dataset and its quality. They do not describe the quantity of oil produced, its constituent percentages, its sensory characteristics or its market value. The study also reports annotation methods and links to associated datasets. Such information helps researchers understand what was measured and whether the data might support a particular molecular question.\n\nThe limitations section is especially important for a reader comparing natural and induced wood. The authors state that the samples came from trees of different ages: the healthy tree was younger, while naturally formed agarwood came from substantially older trees than the artificially induced material. Age, time and formation circumstances therefore cannot be treated as identical across these observations. The reported differences do not isolate a single causal variable for every agarwood-producing tree. Nor can a reader extract a universal quality hierarchy by treating group names as quality grades.\n\nSuppose a seller provides a citation to this research to support a claim that its current oil is chemically identical to naturally formed material. The citation can introduce a legitimate question about formation mechanisms, but the actual claim concerns specific commercial products. A competent assessment would need identity and lot traceability, relevant material and extraction records, and chemical or sensory evidence designed for the intended comparison. A tissue transcriptome does not substitute for these observations. No amount of sequence data alone establishes that two bottles have interchangeable scent profiles.\n\nConsider a second fictional claim: one production approach is better because it produces more annotated transcripts. The number of features recovered in a dataset depends on study design, tissue, processing and analysis. It is not a consistent product-quality metric. The original publication's comparison of assembly statistics helps assess the data resource, not the economic performance of suppliers. Readers should keep the authors' numerical findings in their actual units instead of relabeling them as fragrance scores.\n\nA study appraisal note should identify the material, species, tissue, group definitions, sampling context, reported measurement, possible confounding variables and the researcher's own limitations. Then record the buyer or reader question separately and ask whether its endpoint was measured. If the study did not measure finished oil chemistry or human perception, mark those endpoints as not established. A paper can be valuable even when it does not answer the question that brought a reader to it.\n\nThis is a desk interpretation of an open scientific data note, not a replication, extraction protocol, biological intervention recommendation or assessment of any particular tree or commercial batch. It provides no product superiority, sustainable sourcing or clinical claim. Qualified specialist review is required before applying research conclusions.\n\nThe public data note also describes how sequence reads were assembled and annotated using several reference databases. An annotation is an evidence-supported description of a sequence feature rather than a direct assay of the final product's properties. Keep the original annotation reference and interpretation with the dataset. A finished fragrance claim needs evidence corresponding to the actual material and the stated sensory or chemical endpoint, not merely a plausible biological explanation.",
+        "publish": false,
+        "state": "review-only",
+        "words": 626
+      },
+      {
+        "slug": "origins/agarwood-pollination-seed-dispersal-evidence",
+        "title": "Why an agarwood-producing tree depends on more than the trees counted in a plantation",
+        "meta": "A field study on Aquilaria sinensis distinguishes pollination and seed movement from commercial sustainability claims.",
+        "sources": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC6112233/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC6112233/pdf/#page=4"
+        ],
+        "qa": {
+          "question": "Does planting a large number of Aquilaria trees establish that a supplier has demonstrated natural regeneration?",
+          "answer": "No. Tree counts, reproductive ecology, seed survival and regeneration outcomes are separate evidence questions, and actual supplier records must support the claimed outcomes."
+        },
+        "body": "An agarwood conservation discussion often begins with the number of trees planted or harvested. Those figures matter, but they do not describe every process that influences whether a population can reproduce and persist. A 2016 study by Chen and colleagues examined pollination and seed dispersal in Aquilaria sinensis in China. It offers a concrete example of ecological interactions that cannot be inferred merely from a picture of a plantation or a count of standing trees.\n\nThe study describes observations of seed movement by hornets, including the role of the fleshy seed-associated structure in attracting dispersers. The authors report an average dispersal distance of about 80 metres in the observed context. This is a measurement from the research setting, not a prescribed planting distance, a prediction for all species or a guarantee that an individual seed establishes a viable tree. The paper itself discusses the relevance of pollination and dispersal to threatened populations and identifies questions for further investigation.\n\nKeep the endpoint clear. Moving a seed from its parent tree is not equivalent to germination, establishment, recruitment or long-term population persistence. Each is a separate stage and may be affected by many conditions. The study provides evidence about interactions and movement in its specific setting; it does not measure the ecological performance of an unrelated commercial operation. It also cannot determine whether a particular region, population or species will have identical interactions.\n\nConsider a hypothetical supplier statement that 10,000 trees were planted and therefore natural regeneration has been secured. Even if the stated planting number were documented, it would be necessary to distinguish planted trees from surviving trees, reproductively mature individuals, observed seeds and established successors. A plantation inventory, management records and appropriately designed ecological observations could support different portions of the account. A paper from another location is not evidence that those outcomes occurred in that supplier's operation.\n\nThere is a similar distinction for habitat claims. A record of an animal visiting a fruit in one study does not establish its abundance at a different plantation or the influence of management practices there. Do not turn a published dispersal measurement into advice to introduce, handle or attract potentially hazardous insects. Ecological decisions should be made by appropriate local professionals considering the actual site and species. Educational reference material can explain why these relationships matter without prescribing interventions.\n\nFor conservation-conscious buyers, a useful evidence request asks which outcome the seller is claiming and what records support it. Is the statement about planting events, plant survival, habitat retention, reproductive observations or documented recruitment? Are the observations dated and linked to the claimed site and species? Have the relevant specialists assessed their scope? Do any statements about commercial stock depend on additional acquisition or processing records? Keep these evidence questions separate rather than giving a general sustainability badge on the basis of one attractive number.\n\nThe 2016 field study is a primary research reference about Aquilaria sinensis interactions. It should not be extrapolated into an official conservation status, procurement decision, product grade, price or verified sustainable sourcing claim. For actual ecological assessments and trade matters, obtain qualified local advice and current authoritative documentation. Oud Guide's ownership affiliation does not establish seller independence or conservation performance.\n\nTo use this research responsibly in a country guide, cite the authors and year and explain the particular study environment and endpoint. Avoid treating the average distance as a rule that applies in other geographic locations. An updated local assessment could describe quite different interactions or constraints, and the natural regeneration of a particular population remains a question for appropriate field studies. Such uncertainty can be an important part of a useful conservation guide rather than a weakness to be concealed.",
+        "publish": false,
+        "state": "review-only",
+        "words": 613
+      }
+    ],
+    "pillar": {
+      "slug": "oud-basics/agarwood-evidence-layered-reference-guide",
+      "title": "A layered evidence guide for reading agarwood claims",
+      "publish": false,
+      "body": "Start with the claim that needs to be evaluated. An offer may combine a scientific name, a conservation statement, a legal source statement, a sensory description and a claim about how material was produced. Those are not synonyms. To evaluate each, identify the actual entity it concerns and a source that has an appropriate scope. Keep the original statement and an evidence reference together rather than letting a polished description erase uncertainty.\n\nFirst distinguish scientific identity from the physical lot. A herbarium voucher can link a named collection to research specimens, while a separate commercial record must connect any identity evidence to the offered material. A name used by the seller cannot itself prove that link. Record the scientific name as stated in the source, any later determination separately, and the scope of the sample actually investigated. A research citation is useful context even when it cannot identify an actual stock item.\n\nSecond distinguish biological mechanisms from commercial performance. A data note about transcriptomes measures RNA-related features of tissue in a defined research setting; it does not directly compare finished perfume scent. Field observations of seed dispersal answer a different conservation question than regeneration, population growth or supplier performance. Record the endpoint and study location, design, dates and limitations before using its results. Do not copy unrelated numbers into a price or grade framework.\n\nThird distinguish official process and actual transaction. A CITES significant-trade review may identify concerns or recommendations, while the applicability of a specific current measure requires appropriate jurisdiction and specimen checks. A legal acquisition finding concerns an authority's evaluation of the applicable laws and supplied evidence. An invoice can support a transaction history but is not the finding itself. The right current authority, exact product, specimen form, applicable annotation and proposed movement determine what requires review.\n\nThe accompanying worksheet records one claim at a time. Mark missing source identifiers, undocumented conditions and unresolved authority questions explicitly. Keep publication dates separate from effective dates or the time when a sample was collected. Where one document supports only certain claims, record those limits rather than expanding its meaning by association. For example, a botanical paper may support the species name used for its linked research collection, but does not establish the species in a seller's unlabeled vial.\n\nA qualified reviewer should examine the evidence, source rights, language accuracy, application boundaries and conflicts of interest before a reference is published. Oud Guide is affiliated with Al Mutalib. That affiliation must remain visible, independent review cannot be invented, and the guide provides no conservation, legal, technical or product approval for a particular seller.",
+      "sources": [
+        "https://cites.org/eng/imp/sigtradereview",
+        "https://cites.org/eng/imp/legal_acquisition_findings",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7992328/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6112233/",
+        "https://msbp.kew.org/Content/Projects/msbp/Files/02_Resources/02_TechnicalResources/15-making-herbarium-specimens.pdf"
+      ]
+    },
+    "resource": {
+      "title": "Blank layered reference evidence register",
+      "csv": "claim_ref,claim_text,entity_type,material_identity,lot_reference_private,source_title,source_url,source_date,version,authority_role,study_type,study_endpoint,matrix,location_scope,measurement,unit,limitations,review_stage,effective_date,document_scope,local_authority_ref,reviewer_role,decision,review_date\n",
+      "publish": false
+    },
+    "old": {
+      "eligible": 5,
+      "reviewed": 5,
+      "proposed": 5,
+      "applied": 0,
+      "ordering": "Five previously unreviewed tied 20 October glossary source entries in exact module order; cannot establish global oldest, no public date bump. Same systemic source qualification across five distinct pages; no repeat of earlier CITES or GCMS claims.",
+      "records": [
+        {
+          "slug": "glossary/mori",
+          "path": "apps/web/src/data/articles/glossary-terms.ts",
+          "sha": "f6a7d425f79af0e87325a27925d61c9efc41d776",
+          "reviewedDate": "2026-10-20",
+          "disposition": "proposed, not applied",
+          "claim": "The source claims widespread Gulf and South Asian category usage and no protected designation; the references do not establish those claims.",
+          "proposal": "Describe Mori as a recorded catalogue label, not a region-wide agreed type. Do not make a protected-designation assertion without jurisdiction-specific evidence; retain supplier definition and lot-specific scope.",
+          "source": "https://www.itto.int/news/2022/11/22/cites_cop_examines_agarwood_after_release_of_itto_cites_report/",
+          "evidence": "Exact source text and cited source scope inspected. ITTO issuer summary discusses agarwood resources and glossary work, not direct attestation of these named definitions. No assertion that the full report lacks the terms. Require evidence specific to the labels and independent bilingual review; no date bump."
+        },
+        {
+          "slug": "glossary/mini-muri",
+          "path": "apps/web/src/data/articles/glossary-terms.ts",
+          "sha": "f6a7d425f79af0e87325a27925d61c9efc41d776",
+          "reviewedDate": "2026-10-20",
+          "disposition": "proposed, not applied",
+          "claim": "The direct answer asserts this is a size-qualified form of Mori, while later limitations explicitly say that relationship is not established.",
+          "proposal": "The words may suggest a comparison to a buyer, but Mini Muri is a distinct recorded spelling. Obtain the supplier definition and measured dimensions or other agreed attributes; do not establish a hierarchy to Mori without evidence.",
+          "source": "https://www.itto.int/news/2022/11/22/cites_cop_examines_agarwood_after_release_of_itto_cites_report/",
+          "evidence": "Exact source text and cited source scope inspected. ITTO issuer summary discusses agarwood resources and glossary work, not direct attestation of these named definitions. No assertion that the full report lacks the terms. Require evidence specific to the labels and independent bilingual review; no date bump."
+        },
+        {
+          "slug": "glossary/ball-muri",
+          "path": "apps/web/src/data/articles/glossary-terms.ts",
+          "sha": "f6a7d425f79af0e87325a27925d61c9efc41d776",
+          "reviewedDate": "2026-10-20",
+          "disposition": "proposed, not applied",
+          "claim": "Direct answer treats Ball Muri as a form-qualified form of Mori despite disclaiming actual shape and relationship.",
+          "proposal": "Keep the recorded label distinct. The literal English word is not a verified shape or synonym. Request the measured or described form, supplier-specific definition and lot record.",
+          "source": "https://www.itto.int/news/2022/11/22/cites_cop_examines_agarwood_after_release_of_itto_cites_report/",
+          "evidence": "Exact source text and cited source scope inspected. ITTO issuer summary discusses agarwood resources and glossary work, not direct attestation of these named definitions. No assertion that the full report lacks the terms. Require evidence specific to the labels and independent bilingual review; no date bump."
+        },
+        {
+          "slug": "glossary/salla",
+          "path": "apps/web/src/data/articles/glossary-terms.ts",
+          "sha": "f6a7d425f79af0e87325a27925d61c9efc41d776",
+          "reviewedDate": "2026-10-20",
+          "disposition": "proposed, not applied",
+          "claim": "The opening states market-wide category usage and a relationship with Baby Salla and Salda without direct trade-terminology evidence.",
+          "proposal": "Treat Salla as a recorded trade label; do not assert region-wide prevalence or relationships between spellings. Distinguish seller definition, product form, and lot evidence.",
+          "source": "https://www.itto.int/news/2022/11/22/cites_cop_examines_agarwood_after_release_of_itto_cites_report/",
+          "evidence": "Exact source text and cited source scope inspected. ITTO issuer summary discusses agarwood resources and glossary work, not direct attestation of these named definitions. No assertion that the full report lacks the terms. Require evidence specific to the labels and independent bilingual review; no date bump."
+        },
+        {
+          "slug": "glossary/baby-salla",
+          "path": "apps/web/src/data/articles/glossary-terms.ts",
+          "sha": "f6a7d425f79af0e87325a27925d61c9efc41d776",
+          "reviewedDate": "2026-10-20",
+          "disposition": "proposed, not applied",
+          "claim": "The opening says Baby Salla is size-qualified and below Salla; later text admits no established scale.",
+          "proposal": "Record Baby Salla independently. Do not assign relative size, grade or equivalence without supplier definitions and measured characteristics. Preserve original spelling and bilingual identity.",
+          "source": "https://www.itto.int/news/2022/11/22/cites_cop_examines_agarwood_after_release_of_itto_cites_report/",
+          "evidence": "Exact source text and cited source scope inspected. ITTO issuer summary discusses agarwood resources and glossary work, not direct attestation of these named definitions. No assertion that the full report lacks the terms. Require evidence specific to the labels and independent bilingual review; no date bump."
+        }
+      ]
+    },
+    "comparator": {
+      "status": "partial",
+      "name": "ITTO & CITES RST and Kew reference workflows",
+      "sources": [
+        "https://cites.org/eng/imp/sigtradereview",
+        "https://www.itto.int/news/2022/11/22/cites_cop_examines_agarwood_after_release_of_itto_cites_report/",
+        "https://msbp.kew.org/Content/Projects/msbp/Files/02_Resources/02_TechnicalResources/15-making-herbarium-specimens.pdf"
+      ],
+      "gap": "Use dated source/process stage and specimen-link fields. No ranking traffic or independent competitor performance assessed."
+    },
+    "audit": {
+      "monthly": "December six taxon range overlap report already done. No repeated monthly.",
+      "delta": "Distinct review stage, legal acquisition determination, voucher linkage, gene expression endpoint, and reproductive ecology. Five exact source glossary entries need terminology attestation before making unsupported relationship assertions. Earlier wholesale CITES and GCMS corrections remain pending and not counted again.",
+      "release": "No genuine qualified reviewer or AR receipt; no deployment. Current native main separately advanced by Group C developer."
+    },
+    "validation": {
+      "nativeSourceFiles": 95,
+      "priorDailyRecords": 20,
+      "allNewSlugsAndActualQuestionsDistinct": true,
+      "minimumBodyWords": 613,
+      "publish": false
+    }
+  },
+  "validation": {
+    "errors": [],
+    "controls": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prior": [
+      20,
+      20
+    ],
+    "native": 105,
+    "words": [
+      [
+        "trade/agarwood-significant-trade-review-status",
+        664
+      ],
+      [
+        "trade/agarwood-legal-acquisition-finding-evidence",
+        633
+      ],
+      [
+        "oud-basics/agarwood-herbarium-voucher-record",
+        632
+      ],
+      [
+        "production/agarwood-transcriptome-data-note-scope",
+        626
+      ],
+      [
+        "origins/agarwood-pollination-seed-dispersal-evidence",
+        613
+      ]
+    ],
+    "bodyValid": true,
+    "pillarUnique": true,
+    "pillarHeld": true,
+    "blankHeaderCount": 24,
+    "blank": true,
+    "resourceHeld": true,
+    "old": [
+      {
+        "slug": "glossary/mori",
+        "exact": true,
+        "prior": false
+      },
+      {
+        "slug": "glossary/mini-muri",
+        "exact": true,
+        "prior": false
+      },
+      {
+        "slug": "glossary/ball-muri",
+        "exact": true,
+        "prior": false
+      },
+      {
+        "slug": "glossary/salla",
+        "exact": true,
+        "prior": false
+      },
+      {
+        "slug": "glossary/baby-salla",
+        "exact": true,
+        "prior": false
+      }
+    ],
+    "rootSourceRefinement": "Added Secretariat current suspension recommendation list and alternate PubMed record for transcriptome; no legal decision or product outcome."
+  },
+  "savePolicy": "Durable exact manuscript plus detached Git object without ref or preview build. Genuine qualified technical, legal, Arabic review and actual native release pending."
+}
