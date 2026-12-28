@@ -34,7 +34,7 @@ export async function generateMetadata({
     path: `/${locale}/world`,
     title: isAr ? `خريطة الأقاليم — ${count} دولة وإقليماً` : `Territory Register — ${count} countries and territories`,
     description: isAr
-      ? 'سجل جغرافي لـ 249 دولة وإقليماً يوثّق هوياتها ISO وعلاقتها بالعود. كل صفحة إقليم تبيّن ما هو موثّق وما هو غير موثّق فيها.'
+      ? `سجل جغرافي يضم ${count} دولة وإقليماً، ويعرض رموز ISO وما هو موثّق عن علاقة كل منها بالعود.`
       : `A register of ${count} countries and territories, each with its ISO identity and its relationship to oud, stating what is documented and what is not.`,
     locale,
     alternateLocalePath: `/${locale === 'ar' ? 'en' : 'ar'}/world`,
@@ -88,6 +88,18 @@ export default async function WorldExplorerPage({
 
   return (
     <div className="section">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: isAr ? 'جغرافيا العود والعطور' : 'The Geography of Agarwood & Fragrance',
+        inLanguage: isAr ? 'ar' : 'en',
+        url: 'https://www.oudguide.com/' + (isAr ? 'ar' : 'en') + '/world',
+        mainEntity: {
+          '@type': 'ItemList',
+          name: isAr ? 'السجل الجغرافي' : 'The Geographic Register',
+          numberOfItems: countries.length,
+        },
+      }).replace(/</g, '\\u003c') }} />
       <div className="container" style={{ maxWidth: 1180 }}>
         <section className="masthead">
           <div className="masthead-inner">
