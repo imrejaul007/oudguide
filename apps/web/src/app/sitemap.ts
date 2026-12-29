@@ -125,16 +125,24 @@ const ARABIC_STATIC_PAGES: string[] = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const urls: MetadataRoute.Sitemap = [];
-  const seen = new Set<string>();
+  const seen = new Map<string, MetadataRoute.Sitemap[number]>();
 
   function push(path: string, reviewedOn?: string) {
     const clean = normalizePath(path);
-    if (!clean || seen.has(clean) || !isPublishedPath(clean)) return;
-    seen.add(clean);
-    urls.push({
-      url: `${SITE_URL}${clean}`,
+    if (!clean || !isPublishedPath(clean)) return;
+    const previous = seen.get(clean);
+    if (previous) {
+      if (reviewedOn && (!previous.lastModified || Date.parse(reviewedOn) > Date.parse(String(previous.lastModified)))) {
+        previous.lastModified = reviewedOn;
+      }
+      return;
+    }
+    const entry = {
+      url: SITE_URL + clean,
       ...(reviewedOn ? { lastModified: reviewedOn } : {}),
-    });
+    };
+    seen.set(clean, entry);
+    urls.push(entry);
   }
 
   const locales = ARABIC_HUMAN_REVIEW_COMPLETE ? ['en', 'ar'] : ['en'];
