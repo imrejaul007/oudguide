@@ -9,6 +9,11 @@ async function read(path){
   assert.equal(r.status,200,path);
   return r.text();
 }
+// Decode HTML entities once in both languages, including query separators.
+function rendered(html){
+  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
+    .replaceAll('&#x27;',"'").replaceAll('&quot;','"').replaceAll('&amp;','&');
+}
 const xml=await read('/sitemap.xml');
 const world=await read('/en/world');
 const [worldAr,faqAr,researchAr]=await Promise.all(['/ar/world','/ar/faq','/ar/research'].map(read));
@@ -21,20 +26,20 @@ async function worker(){
     assert.ok(world.includes('href="'+g.href+'"'),g.iso);
     assert.ok(page.includes('rel="canonical" href="'+site+g.href+'"'),g.href);
     assert.equal(xml.includes('<loc>'+site+g.href+'</loc>'),g.indexable,g.iso);
-    const ar=await read(g.hrefAr);
+    const ar=rendered(await read(g.hrefAr));
     assert.ok(worldAr.includes('href="'+g.hrefAr+'"'),g.iso);
     assert.ok(ar.includes('rel="canonical" href="'+site+g.hrefAr+'"'),g.iso);
     assert.equal(xml.includes('<loc>'+site+g.hrefAr+'</loc>'),g.indexableAr,g.iso);
     assert.equal(/<meta name="robots" content="noindex/.test(ar),!g.indexableAr,g.iso);
     assert.equal(ar.includes('id="cost"'),g.indexable,g.iso);
     for(const hub of [faqAr,researchAr])assert.equal(hub.includes('href="'+g.hrefAr+'"'),g.indexable,g.iso);
-    const text=ar.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<[^>]*>/g,'');
+    const text=ar.replace(/<[^>]*>/g,'');
     for(const copy of [g.questionAr,g.answerAr,g.exampleAr]) if(copy) assert.ok(text.includes(copy),g.iso);
     for(const url of [...g.sourcesAr.map(x=>x[1]),...g.rows.map(r=>r.url)])assert.ok(ar.includes('href="'+url+'"'),url);
     assert.equal(/<meta name="robots" content="noindex/.test(page),!g.indexable,g.iso);
     assert.equal(page.includes('id="cost"'),g.indexable,g.iso);
     assert.equal(faq.includes('id="destination-'+g.iso.toLowerCase()+'"'),g.indexable,g.iso);
-    const visible=page.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replaceAll('&#x27;',"'").replaceAll('&amp;','&');
+    const visible=rendered(page);
     assert.ok(visible.includes(g.question) && visible.includes(g.answer),g.iso);
     for(const url of [...g.sources.map(x=>x[1]),...g.rows.map(r=>r.url)]) assert.ok(visible.includes('href="'+url+'"'),url);
   }
