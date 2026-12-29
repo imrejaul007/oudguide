@@ -176,6 +176,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       row.alternates = { languages: { en, ar, 'x-default': en } };
     }
   }
+  // Translated slugs may differ. Pair only reviewed routes already in the sitemap.
+  function pair(english: string, arabic: string) {
+    const left = seen.get(normalizePath(english) || '');
+    const right = seen.get(normalizePath(arabic) || '');
+    if (!left || !right || left === right) return;
+    const languages = { en: left.url, ar: right.url, 'x-default': left.url };
+    left.alternates = right.alternates = { languages };
+  }
+  if (ARABIC_HUMAN_REVIEW_COMPLETE) {
+    for (const guide of localGuides) {
+      if (guide.indexable && guide.indexableAr) pair(guide.href, guide.hrefAr);
+    }
+    for (const article of articles) {
+      if (isIndexableInLocale(article, 'en') && isIndexableInLocale(article, 'ar')) {
+        pair(articlePath('en', article.slug), articlePath('ar', article.slug));
+      }
+    }
+  }
   return urls;
 }
 
