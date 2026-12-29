@@ -45,7 +45,13 @@ def check(browser, width, lang):
     if lang == "ar":
         for service in ["fragrance-oils", "wholesale-perfumes", "white-label-perfume", "perfume-manufacturing"]:
             page.goto(base + path + "/buying/in/united-arab-emirates/" + service)
-            assert "قيد المراجعة" in page.locator("main").inner_text()
+            content = page.locator("main").inner_text()
+            assert ("ملخص عربي قيد المراجعة التحريرية · النص الكامل بالإنجليزية" in content or
+                    "أُعدّت هذه الترجمة بمساعدة آلية، وهي بانتظار المراجعة التحريرية البشرية." in content), page.url
+            assert "مقال تحريري مُراجَع" not in content, page.url
+            assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content"), page.url
+            english = "/en/guides/buying/in/united-arab-emirates/" + service
+            assert page.locator(f'main a[href="{english}"]').first.is_visible(), page.url
             fits(page)
     assert not errors, errors
     page.close()
@@ -53,7 +59,11 @@ def check(browser, width, lang):
 
 
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
+    browser = pw.chromium.launch(
+        executable_path=os.getenv("CHROMIUM_PATH"),
+        args=["--disable-gpu", "--disable-dev-shm-usage", "--disable-software-rasterizer",
+              "--renderer-process-limit=1"],
+    )
     for width in [360, 1440]:
         for lang in ["en", "ar"]:
             check(browser, width, lang)

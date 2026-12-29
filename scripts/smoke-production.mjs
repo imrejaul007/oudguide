@@ -19,6 +19,7 @@ delete env.OUDGUIDE_ENABLE_DEMO;
 const server = spawn(process.execPath, [require.resolve('next/dist/bin/next'), 'start', '--hostname', '127.0.0.1', '--port', String(port)], {
   cwd: webRoot, env, stdio: ['ignore', 'pipe', 'pipe'],
 });
+const stopped = () => server.exitCode !== null || server.signalCode !== null;
 let logs = '';
 for (const stream of [server.stdout, server.stderr]) stream.on('data', (chunk) => { logs = (logs + chunk).slice(-8_000); });
 let checks = 0;
@@ -35,7 +36,7 @@ async function jsonPost(path, body, expected, headers = {}) {
 try {
   let ready = false;
   for (let attempt = 0; attempt < 100; attempt++) {
-    if (server.exitCode !== null) throw new Error(`Next server exited: ${logs}`);
+    if (stopped()) throw new Error(`Next server exited (${server.signalCode ?? server.exitCode}): ${logs}`);
     try { await fetch(`${origin}/robots.txt`, { signal: AbortSignal.timeout(500) }); ready = true; break; } catch { await delay(200); }
   }
   assert.ok(ready, `Next server did not start: ${logs}`);
@@ -199,12 +200,24 @@ try {
     for (const script of ['check-arabic-readings.mjs','check-local-guides.mjs','check-knowledge.mjs','check-priority-routes.mjs','check-territory-planning.mjs','check-comparison-pages.mjs', 'check-answer-discovery.mjs', 'check-guide-discovery.mjs', 'audit-rendered.mjs']) {
       const child=spawn(process.execPath,[fileURLToPath(new URL(script,import.meta.url)),origin],{stdio:'inherit'});
       const [code]=await once(child,'exit');
+      if (stopped()) throw new Error(`Next server exited during ${script} (${server.signalCode ?? server.exitCode}): ${logs}`);
       assert.equal(code,0,script+' failed');
     }
     crawled=paths.length;
   }
   console.log(JSON.stringify({ success: true, httpChecks: checks, homepageHtmlBytes: homeBytes, sitemapUrls: paths.length, sitemapUrlsCrawled: crawled }, null, 2));
 } finally {
-  server.kill('SIGTERM');
-  await new Promise((resolve) => { if (server.exitCode !== null) return resolve(); server.once('exit', resolve); setTimeout(() => { server.kill('SIGKILL'); resolve(); }, 3_000).unref(); });
+  // A process killed by a signal has a null exitCode even after exit.
+  // Register the listener before requesting shutdown so an early exit
+  // cannot hide the original assertion behind an unsettled await.
+  if (!stopped()) {
+    const exited = once(server, 'exit');
+    const timeout = setTimeout(() => server.kill('SIGKILL'), 3_000);
+    try {
+      server.kill('SIGTERM');
+      await exited;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
 }
