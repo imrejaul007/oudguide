@@ -51,6 +51,7 @@ export default async function LocaleLayout({
             .map(a => articlePath('ar', a.slug))
             .filter(path => path.startsWith('/ar/guides/')).concat(localGuides.filter(g => g.indexableAr).map(g => g.hrefAr))} />
           <main style={{ minHeight: '80vh' }}>{children}</main>
+          <aside style={{textAlign:"center",padding:"1rem"}}><a href="/fieldwork.html">Provenance worksheet (EN)</a></aside>
           <Footer locale={locale} />
         </ToasterProvider>
       </body>
