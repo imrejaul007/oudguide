@@ -67,7 +67,7 @@ for (const locale of ['en', 'ar'] as const) {
             SITE_URL,
           ).find((x) => x['@type'] === 'Article') as any;
           assert.equal(schema.abstract, row.answer);
-          assert.equal(schema.dateModified, '2026-12-05');
+          assert.equal(schema.dateModified, locale === 'en' ? '2026-12-27' : '2026-12-05');
           assert.equal(schema.dateModified, row.answerUpdated);
           assert.equal(schema.mainEntityOfPage.lastReviewed, row.reviewedOn);
           assert.deepEqual(

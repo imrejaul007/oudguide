@@ -337,24 +337,16 @@ describe('Formatting & availability helpers', () => {
     assert.equal(status.text, '');
   });
 
-  test('getAvailabilityStatus reports open during working hours', () => {
-    const now = new Date();
-    const day = now.getDay();
-    // Build a schedule guaranteed to contain "now".
-    const hours = [
-      { dayOfWeek: day, openTime: '00:00', closeTime: '23:59' },
-    ];
-    const status = getAvailabilityStatus(hours);
-    assert.equal(status.label, 'Open');
-    assert.ok(status.text.includes('Distillery open'));
-  });
-
-  test('getAvailabilityStatus reports closed outside working hours', () => {
-    const now = new Date();
-    const day = now.getDay();
-    const hours = [{ dayOfWeek: day, openTime: '00:00', closeTime: '00:01' }];
-    const status = getAvailabilityStatus(hours);
-    assert.equal(status.label, 'Closed');
+  test('availability respects opening, the last hour and exact closing time', () => {
+    const hours = [{ dayOfWeek: 1, openTime: '09:00', closeTime: '17:00' }];
+    const at = (hour: number, minute: number) =>
+      getAvailabilityStatus(hours, new Date(2026, 0, 5, hour, minute));
+    assert.equal(at(8, 59).label, 'Closed');
+    assert.equal(at(9, 0).label, 'Open');
+    assert.match(at(16, 0).text, /Distillery open for 1h/);
+    assert.equal(at(16, 59).label, 'Open');
+    assert.match(at(16, 59).text, /closes in 1m/);
+    assert.equal(at(17, 0).label, 'Closed');
   });
 
   test('default working hours skip Sunday and run six days', () => {

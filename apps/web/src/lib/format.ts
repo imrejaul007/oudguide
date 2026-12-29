@@ -78,10 +78,9 @@ export interface AvailabilityStatus {
  * schedule. Mirrors IndexOrbit's `getOpeningStatus` but reports in the
  * OudGuide domain vocabulary.
  */
-export function getAvailabilityStatus(hours: WorkingHours[] | undefined): AvailabilityStatus {
+export function getAvailabilityStatus(hours: WorkingHours[] | undefined, now = new Date()): AvailabilityStatus {
   if (!hours || hours.length === 0) return { label: '', text: '' };
 
-  const now = new Date();
   const dayOfWeek = now.getDay();
   const currentMinutes = now.getHours() * 60 + now.getMinutes();
 

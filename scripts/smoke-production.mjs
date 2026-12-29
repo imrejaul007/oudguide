@@ -173,6 +173,7 @@ try {
       ['buying/in/thailand', 'Reading a Thai oud oil offer', 'قراءة عرض دهن عود تايلاندي'],
       ['buying/in/united-arab-emirates', 'Comparing a Dubai wholesale offer', 'مقارنة عرض جملة في دبي'],
       ['trade/agarwood-documentation', 'Before paying for a documented lot', 'قبل دفع ثمن دفعة موثّقة'],
+      ['using-oud/how-to-burn-oud-and-bakhoor', 'Compare samples without lighting them', 'كيف تقارن بين العينات من دون إشعالها؟'],
       ['using-oud/oud-shelf-life-and-longevity', csv, csv],
     ]) {
       const path = '/' + locale + '/guides/' + slug;
@@ -195,7 +196,7 @@ try {
   let crawled = 0;
   if (process.argv.includes('--crawl')) {
     // The server must keep running while the independent rendered checks execute.
-    for (const script of ['check-arabic-readings.mjs','check-knowledge.mjs','check-priority-routes.mjs','check-territory-planning.mjs','check-comparison-pages.mjs', 'check-answer-discovery.mjs', 'check-guide-discovery.mjs', 'audit-rendered.mjs']) {
+    for (const script of ['check-arabic-readings.mjs','check-local-guides.mjs','check-knowledge.mjs','check-priority-routes.mjs','check-territory-planning.mjs','check-comparison-pages.mjs', 'check-answer-discovery.mjs', 'check-guide-discovery.mjs', 'audit-rendered.mjs']) {
       const child=spawn(process.execPath,[fileURLToPath(new URL(script,import.meta.url)),origin],{stdio:'inherit'});
       const [code]=await once(child,'exit');
       assert.equal(code,0,script+' failed');
