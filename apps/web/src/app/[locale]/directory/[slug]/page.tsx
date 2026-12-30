@@ -278,7 +278,7 @@ export default async function BusinessProfilePage({
                 margin: '4px 0 6px',
                 color: '#ffffff',
               }}>
-                {biz.name}
+                {isAr ? <>ملف <bdi>{biz.name}</bdi></> : biz.name}
               </h1>
               {biz.slug === 'al-mutalib-perfumes' && <p style={{color:'white'}}>
                 {isAr ? 'ترتبط منصة دليل العود بشركة Al Mutalib Perfumes. ' : 'Oud Guide is related to Al Mutalib Perfumes. '}

@@ -83,7 +83,7 @@ export default async function B2bSupplierStorefrontPage({
               <span>{isAr ? 'متجر جملة' : 'Wholesale storefront'}</span>
             </div>
             <h1>
-              {summary.displayTitle}
+              {isAr ? <>المورّد <bdi>{summary.displayTitle}</bdi></> : summary.displayTitle}
             </h1>
             <p className="badge">{supplierStatus(summary.verificationState, isAr)}</p>
             <p>

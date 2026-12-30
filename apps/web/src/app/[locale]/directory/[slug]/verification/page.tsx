@@ -134,11 +134,11 @@ export default async function BusinessVerificationPage({
             {isAr ? 'سجل التحقق' : 'Verification record'}
           </span>
           <h1 className="h2" style={{ marginBottom: 12 }}>
-            {raw.name}
+            {isAr ? <>سجل التحقق من بيانات <bdi>{raw.name}</bdi></> : raw.name}
           </h1>
           <p className="lede">
             {isAr
-              ? 'يسجّل هذا الصفحة ما تحقّق منه دليل العود فعلاً، وما لم يتحقق منه بعد. الحقول غير الموثقة تظل معلومات يقدّمها المورد.'
+              ? 'تسجّل هذه الصفحة ما تحقّق منه دليل العود فعلاً، وما لم يتحقق منه بعد. الحقول غير الموثقة تظل معلومات يقدّمها المورد.'
               : 'This page records what OudGuide has actually checked for this business, and what it has not. A field without a verification entry below is supplier-declared.'}
           </p>
         </header>

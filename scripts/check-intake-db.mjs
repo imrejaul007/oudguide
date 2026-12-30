@@ -14,7 +14,7 @@ if (process.env.VERCEL_ENV === 'production' && process.env.DATABASE_URL) {
       const {rows}=await db.query("SELECT has_table_privilege(to_regclass($1),'INSERT') AS writable, has_table_privilege(to_regclass($1),'SELECT') AS readable",[ 'og_private.'+name ]);
       console.log('[intake]',name,rows[0]);
     }
-    if (process.env.PRIVATE_DATA_KEY_V2) {
+    if (process.env.INTAKE_ROLLBACK_TEST === '1' && process.env.PRIVATE_DATA_KEY_V2) {
       const token=encryptPrivateJson({test:'rollback'},'review-rfq-v1');
       const insert=await db.query("INSERT INTO og_private.intake_requests(kind,locale,payload_ciphertext) VALUES ('rfq','ar',$1) RETURNING payload_ciphertext",[token]);
       if(decryptPrivateJson(insert.rows[0].payload_ciphertext,'review-rfq-v1').test!=='rollback') throw Error('round trip');

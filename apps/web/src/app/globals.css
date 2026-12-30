@@ -4112,6 +4112,8 @@ a.btn-crimson {
   margin: 32px 0 40px;
   box-shadow: 0 4px 16px rgba(10, 61, 49, 0.04);
 }
+article .text-body { overflow-wrap: anywhere; }
+.direct-answer-box h2,
 .direct-answer-box h3 {
   font-family: var(--font-display);
   font-size: 1.15rem;
