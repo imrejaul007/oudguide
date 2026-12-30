@@ -1,3 +1,4 @@
+import { answerFeed } from '../../lib/answer-feed.ts';
 import {buyingGuides,compiledOn,localReferences,researchLimit} from '../../lib/local-buying.ts';
 import { articleLimitations } from '../../lib/articles.ts';
 import { resolveSources } from '../../data/articles/sources.ts';
@@ -122,6 +123,18 @@ export function GET() {
   for(const g of buyingGuides){
     lines.push('### '+g.title+' · '+g.question,g.answer,'','Source: '+SITE_URL+g.href,
       'Compiled: '+compiledOn,'References: '+localReferences(g).map(s=>s.url).join(' '),'');
+  }
+  const arabic = answerFeed('ar');
+  lines.push('## الأدلة والمصطلحات العربية', '',
+    'الملكية والعلاقات التجارية — '+arabic.ownership,
+    'إرسال تصحيح — '+arabic.corrections, '');
+  for (const row of arabic.answers) {
+    lines.push('### '+row.title, row.answer, '',
+      'الصفحة — '+row.url,
+      'المراجع — '+row.referencesUrl);
+    if (row.limitations) lines.push('حدود الإجابة — '+row.limitations);
+    for (const ref of row.references) lines.push('- '+ref.title+' — '+ref.url);
+    lines.push('');
   }
   return new NextResponse(lines.join('\n'), {
     headers: {

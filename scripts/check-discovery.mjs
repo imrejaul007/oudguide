@@ -83,6 +83,11 @@ for (const locale of ['en','ar']) {
 }
 console.log('Verified both indexes against',pages.size,'sitemap entries.');
 
+const textIndexes = await Promise.all(['/llms.txt','/llms-full.txt'].map(async path=>{
+  const body=await read(path);
+  assert.ok(!body.includes('[object Object]'),path);
+  return new Set(body.match(/https:\/\/www\.oudguide\.com\/[a-z0-9_/-]+/gi));
+}));
 for (const language of ['en','ar']) {
   const response = await fetch(home+'/data/answers-'+language+'.json');
   assert.equal(response.status,200);
@@ -94,6 +99,7 @@ for (const language of ['en','ar']) {
     assert.ok(entry.url===home+path && path.startsWith('/'+language+'/') && pages.has(path),path);
     assert.ok(!seen.has(path),path);
     seen.add(path);
+    for (const index of textIndexes) assert.ok(index.has(entry.url),'Missing in text index '+path);
     assert.ok(entry.answer.trim() && entry.references.length,path);
     assert.equal(entry.answerUrl,entry.url+'#answer');
     assert.ok(['#sources','#references'].some(id=>entry.referencesUrl===entry.url+id),path);

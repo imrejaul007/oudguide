@@ -1,3 +1,4 @@
+import { answerFeed } from '../../lib/answer-feed.ts';
 import {buyingGuides,researchLimit} from '../../lib/local-buying.ts';
 import { NextResponse } from 'next/server.js';
 import { SITE_URL } from '../../lib/metadata.ts';
@@ -21,7 +22,7 @@ export const dynamic = 'force-static';
  * (absolute-URL) — one-line description`. The whole point is that an AI
  * answer engine can read this in one request instead of crawling the HTML
  * tree, so the content is kept deliberately short and points only at pages
- * that are genuinely indexable EN pages.
+ * that are published in their respective languages.
  *
  * It is generated from the live corpus at build time, not hand-maintained:
  * the hubs come from the article layer and the original datasets are
@@ -192,9 +193,10 @@ export function GET() {
   );
   lines.push(``);
 
-  lines.push('## أدلة عربية مراجعة');
-  for (const article of hubs.filter(a => isIndexableInLocale(a, 'ar'))) {
-    lines.push(`- [${articleTitle(article, 'ar')}](${SITE_URL}${articlePath('ar', article.slug)})`);
+  lines.push('## الأدلة والمصطلحات العربية', '');
+  for (const row of answerFeed('ar').answers) {
+    const label = row.title.replace(/[\[\]\r\n]/g, ' ').trim();
+    lines.push('- ['+label+']('+row.url+')');
   }
   lines.push('');
   lines.push(`## Sitemap`);
