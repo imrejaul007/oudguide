@@ -1612,11 +1612,11 @@ termEntry({
   termEntry({
     slug: 'glossary/moattaq',
     title: 'Moattaq',
-    titleAr: 'معتق',
+    titleAr: 'ما معنى دهن العود المعتّق؟',
     summary:
       'The traditional Arabic trade descriptor for aged, matured Dehn Al Oud, signifying natural oxidation and sesquiterpene rounding.',
     summaryAr:
-      'الوصف التجاري العربي التراثي لدهن العود المتقادم والناضج، دالاً على التأكسد الطبيعي وتبلمر السيسكويتربين.',
+      'كيف تتحقق من عمر دهن العود المعتّق؟ اسأل عن تاريخ التقطير والتعبئة وظروف التخزين، وقارن العينة بالدفعة المعروضة.',
     directAnswer:
       'Moattaq (معتق, meaning aged or matured) is the primary commercial descriptor in Gulf perfumery for Dehn Al Oud that has undergone years of patient curation in airtight dark glass. Natural maturation allows sharp monoterpenic distillation top notes to dissipate while heavy sesquiterpene alcohols polymerize into a smooth, balsamic, leathery profile. The term is a qualitative market descriptor, not an analytical certification of age, and genuine vintage lots command substantial price premiums over fresh distillations.',
     directAnswerAr:
@@ -1628,15 +1628,15 @@ termEntry({
     usage:
       'In trade usage, Moattaq designates an oil whose initial raw pungency has been smoothed through chronological aging. When applied legitimately, it reflects real vintage inventory; when abused, it is applied to fresh oils baked under artificial heat to mimic darkness and viscosity.',
     usageAr:
-      'في الاستعمال التجاري، يطلق «معتق» على دهن العود الذي لُطفت حدته الأولية بمرور السنين. وعندما يستعمل بأمانة، يعبر عن مخزون عتيق حقيقي؛ وعند التلاعب، يطلق على زيوت حديثة طُبخت حرارياً لمحاكاة القوام الداكن واللزوجة.',
+      'يسمّي بعض البائعين الدهن معتّقاً بعد فترة من التخزين. اسأل عن تاريخ بداية هذه الفترة ونهايتها، وهل بقي الدهن في الوعاء نفسه أم نُقل إلى عبوات أصغر. قد يكون تاريخ التعبئة أحدث بكثير من تاريخ التقطير.',
     examples:
       'Two examples. A connoisseur cellar presents a 1995 Assam distillation documented in borosilicate glass, correctly labeled as Hindi Moattaq. A commercial kiosk labels a fresh, watery Thai oil as Moattaq after heating it with caramelizing sugars.',
     examplesAr:
-      'مثالان. خزانة مقتنٍ تعرض تقطيراً لعام 1995 من أسام محفوظاً في زجاج بوروسيليكات وموسوماً بدقة كـ«هندي معتق». وكشك تجاري يسمي زيتاً تايلاندياً حديثاً خفيفاً «معتق» بعد تسخينه حرارياً لإكسابه لوناً داكناً.',
+      'إذا قال المورد إن دهن العود عُتّق خمس سنوات، فاطلب رقم دفعة التقطير وسجلّ نقل الدهن إلى العبوة الحالية. وإذا قدّم تاريخ شراء الخشب وحده، فلا يمكن حساب مدة تعتيق الدهن منه.',
     alternatives:
       'Moattaq (aged/cured) vs Jadeed (freshly distilled) vs Qadeem (vintage/historical). The entry records the chronological trade distinction.',
     alternativesAr:
-      'معتق (ناضج مخزون) مقابل جديد (مقطر حديثاً) مقابل قديم (تاريخي). تسجل المدخلة التمييز الزمني التجاري.',
+      'قد يشير وصف قديم إلى الخشب أو إلى مخزون لدى البائع، بينما يصف تعتيق الدهن عادةً الفترة التالية للتقطير. اسأل عن المادة والفترة المقصودتين في العرض.',
     doesNotProve:
       'The term Moattaq does not establish a laboratory measurement of age, a legal warranty of vintage, or a test of chemical purity. It is an editorial and commercial descriptor.',
     doesNotProveAr:

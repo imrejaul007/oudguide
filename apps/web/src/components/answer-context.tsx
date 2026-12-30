@@ -3,6 +3,25 @@ import { answerUpdated } from '@/lib/search-copy';
 import { gramsPerUnit } from '@/lib/buyer-math';
 import { OudUnitConverter } from './tools/oud-unit-converter';
 
+const furtherReading: Record<string, [string, string, string][]> = {
+  'fragrance/sandalwood-versus-agarwood': [
+    ['products/sandalwood-materials', 'Sandalwood materials', 'أنواع مواد الصندل'],
+    ['products/oud-wood', 'Agarwood chips and wood', 'رقائق العود وأخشابه'],
+  ],
+  'sourcing/wholesale-vs-retail-buying-guide': [
+    ['tools','Compare delivered cost per gram','احسب تكلفة الغرام بعد التوصيل'],
+    ['guides/sourcing/comparing-supplier-quotes','Compare supplier quotes','قارن عروض الموردين'],
+  ],
+  'comparisons/laos-and-vietnam-oud': [
+    ['guides/sourcing/supplier-origin-destination','Trace a claim of origin','تحقق من بلد المنشأ'],
+    ['guides/buying/evaluating-agarwood-samples','Compare two samples','قارن عيّنتين من العود'],
+  ],
+  'glossary/moattaq': [
+    ['guides/quality/age-claims','Check an age claim','تحقق من عمر العود'],
+    ['guides/using-oud/oud-shelf-life-and-longevity','How to store oud oil','كيف تحفظ دهن العود؟'],
+  ],
+};
+
 export function AnswerContext({
   slug,
   locale,
@@ -10,6 +29,7 @@ export function AnswerContext({
   slug: string;
   locale: string;
 }) {
+  const reading = Object.hasOwn(furtherReading, slug) ? furtherReading[slug] : undefined;
   const date = answerUpdated(slug, locale);
   const check = fieldCheck(slug);
   if (!date && !check) return null;
@@ -32,11 +52,25 @@ export function AnswerContext({
         </p>
 
       </section>}
-      {slug.startsWith('buying/in/') ? (
+      {reading ? (
+        <nav className="cluster" aria-label={ar ? 'أدلة ذات صلة' : 'Related guides'}>
+          {reading.map(([path,en,arabic]) => (
+            <a key={path} href={'/'+locale+'/'+path}>{ar ? arabic : en}</a>
+          ))}
+          {slug === 'fragrance/sandalwood-versus-agarwood' && (
+            <a href="https://english.icfre.gov.in/books-file/book27.pdf#page=39">
+              {ar ? 'مرجع الصندل الهندي (PDF باللغة الإنجليزية)' : 'Indian sandalwood reference (ICFRE, PDF)'}
+            </a>
+          )}
+        </nav>
+      ) : slug.startsWith('buying/in/') ? (
         <nav aria-label={ar ? 'أدوات الشراء' : 'Buying resources'}>
           {slug === 'buying/in/saudi-arabia' && <>
             <a href={`/${locale}/market/saudi-arabia`}>{ar ? 'أسعار العود بالريال' : 'Saudi prices by pack weight'}</a>{' · '}
           </>}
+          {slug === 'buying/in/saudi-arabia' && (
+            <><a href={`/${locale}/tools#oud-ounce`}>{ar ? 'كم غراماً في أوقية العود؟' : 'Check the weight of an oud ounce'}</a>{' · '}</>
+          )}
           <a href={`/${locale}/tools`}>{ar ? 'قارن تكلفة العروض' : 'Compare delivered prices'}</a>
           {' · '}
           <a href={`/${locale}/guides/trade/agarwood-documentation`}>{ar ? 'وثائق تجارة العود' : 'Check shipment records'}</a>

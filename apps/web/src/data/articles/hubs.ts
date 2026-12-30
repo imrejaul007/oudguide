@@ -1076,9 +1076,9 @@ const SPECS: HubSpec[] = [
       {
         slug: 'fragrance/sandalwood-versus-agarwood',
         label: 'Sandalwood and agarwood: different materials',
-        labelAr: 'السنط والعنبر: مواد مختلفة',
+        labelAr: 'ما الفرق بين خشب الصندل والعود في العطور والبخور؟',
         blurb: 'The two materials on the producing and regulation records, and the value order the record does not carry.',
-        blurbAr: 'المادتان على سجلَي الإنتاج والضبط، وترتيب القيمة الذي لا يحمله السجل.',
+        blurbAr: 'مصدر الرائحة في كل خشب، وطريقة مقارنة عبوتين من الزيت حسب التركيز والسعر.',
       },
       {
         slug: 'fragrance/oud-blending-ratios',

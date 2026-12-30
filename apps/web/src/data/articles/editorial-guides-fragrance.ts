@@ -225,93 +225,93 @@ export const editorialGuideFragrance: Article[] = [
     slug: 'fragrance/sandalwood-versus-agarwood',
     parent: 'fragrance',
     title: 'Sandalwood and agarwood: different materials',
-    titleAr: 'السنط والعنبر: مواد مختلفة',
+    titleAr: 'ما الفرق بين خشب الصندل والعود في العطور والبخور؟',
     summary:
-      'What the record says about sandalwood and agarwood as two different materials: the documented difference on the two records, and the boundary where the record stops.',
+      'Compare sandalwood and agarwood chips, oils and finished fragrances. Learn which details to ask for before comparing prices.',
     summaryAr:
-      'ما يقوله السجل عن السنط والعنبر بوصفهما مادتين مختلفتين: الفرق الموثق على السجلين، والحد الذي ينتهي عنده السجل.',
+      'تعرّف إلى مصدر الرائحة في كل خشب، وكيف تقرأ وصف الزيت أو البخور قبل مقارنة السعر والمكونات.',
     directAnswer:
-      'Sandalwood and agarwood are two different materials, and the record the register carries is the record of the two on two sides: the producing side and the regulation side. The producing record states the producing geography of the resinous wood, which is the record of agarwood’s own side, and the market study states the forms the market carries, which is the record of the two materials’ movement through the market. The regulation record places the resinous-wood genera under the listing that covers all of them, which is the record of agarwood’s status, and the same listing does not place the sandalwood genus under it, which is the recorded difference on the regulation side. What the record does not carry is a quality comparison of the two: no source in the register ranks one material against the other on value, and the difference is the documented difference of two materials, not a value order the record does not carry.',
+      'Indian sandalwood is valued for its fragrant heartwood. Agarwood is the resin-rich wood that forms in certain trees, including Aquilaria and Gyrinops. A perfume can contain both materials, or it can reproduce either scent with an accord. If the ingredient matters, ask what was extracted, how it was prepared and whether anything was added.',
     directAnswerAr:
-      'السنط والعنبر مادتان مختلفتان، والسجل الذي يحمله الدفتر هو سجل الاثنين على جانبين: جانب الإنتاج وجانب الضبط. فسجل الإنتاج يقرر جغرافيا إنتاج الخشب الراتنجي، وهذا هو سجل جانب العنبر الخاص، ودراسة السوق تقرر الأشكال التي يحملها السوق، وهذا هو سجل حركة المادتين عبر السوق. وسجل الضبط يضع أجناس الخشب الراتنجي تحت التسمية التي تطوقها كلها، وهذا هو سجل حال العنبر، ونفس التسمية لا تضع جنس السنط تحته، وهذا هو الفرق المسجل على جانب الضبط. وما لا يحمله السجل هو مقارنة جودة بين الاثنين: لا مصدر في السجل يرتب مادة على الأخرى على القيمة، والفرق هو الفرق الموثق لمادتين، ليس ترتيب قيمة لا يحمله السجل.',
+      'خشب الصندل والعود مادتان مختلفتان. يشتهر الصندل الهندي برائحة خشب القلب العطرية، أما العود فتأتي رائحته من الراتنج المتكوّن داخل خشب أشجار مثل الأكويلاريا. قد يجمعهما عطر واحد، وقد تحاكي تركيبته إحدى الرائحتين من دون استخدام الزيت الطبيعي. تحقّق من وصف المكونات إذا كان مصدر الرائحة يهمك.',
     sections: [
       {
-        heading: 'The two materials on the producing record',
-        headingAr: 'المادتان على سجل الإنتاج',
+        heading: 'Where the fragrance comes from',
+        headingAr: 'من أين تأتي رائحة الصندل والعود؟',
         body: [
-          'The producing record is the side the two materials meet on the record, and the side is the record’s own. The review of the producing genera documents the producing geography of the resinous wood: the countries and the regions where the resinous-wood genera form the material, which is the record of agarwood’s own producing side. The market study adds the movement of the material through the market, which is the record of the material’s trade side, and the two records together are the record of agarwood’s own: the producing geography and the trade movement. The sandalwood side is the side the record does not carry as a producing record: the record does not document the producing geography of the sandalwood material, and the absence of the producing record is the recorded difference, not a claim the page makes about the sandalwood material’s own producing record.',
+          'Start with the tree and the part of it that the supplier is offering. Indian sandalwood, Santalum album, has a sweet-smelling heartwood that can be used as wood or processed for its oil. Agarwood develops where resin accumulates within the wood of a producing tree. The resin can be distributed unevenly, so even pieces from the same source can look quite different. A label that says sandalwood describes a different material from agarwood. It is not a lower grade of oud. Ask for the botanical name and the form being offered before drawing conclusions from the scent. A bottle labelled with a sandalwood note may be a finished perfume, even if a photograph beside the bottle shows a piece of wood.',
         ],
         bodyAr: [
-          'سجل الإنتاج هو الجانب الذي المادتان يلتقيان فيه على السجل، والجانب هو الخاص بالسجل. فمراجعة الأجناس المنتجة توثق جغرافيا إنتاج الخشب الراتنجي: الدول والمناطق التي أجناس الخشب الراتنجي تكوّن فيها المادة، وهذا هو سجل جانب العنبر الخاص من الإنتاج. ودراسة السوق تضيف حركة المادة عبر السوق، وهذا هو سجل جانب المادة من التجارة، وسجلان معا هما سجل الخاصية بالعنبر: الجغرافيا الإنتاجية وحركة التجارة. وجانب السنط هو الجانب الذي لا يحمله السجل كسجل إنتاج: السجل لا يوثق جغرافيا إنتاج مادة السنط، وغياب سجل الإنتاج هو الفرق المسجل، ليس ادعاء تصنعه الصفحة عن سجل إنتاج مادة السنط الخاصة.',
+          'الصندل الهندي شجرة اسمها العلمي Santalum album. يتميّز الجزء الداخلي من خشبها برائحة حلوة، ويُستخدم الخشب وزيته في العطور. أما العود فيتكوّن عندما يتراكم الراتنج في أجزاء من خشب أشجار منها Aquilaria وGyrinops. لذلك لا تعني تسمية خشب الصندل أنه عود قليل الراتنج، ولا يتحوّل أحدهما إلى الآخر بالتعتيق. وعند شراء زيت، اسأل عن المادة التي استُخدمت في التقطير، لأن وصف الرائحة على العبوة قد يشير إلى طابع العطر فقط.',
         ],
       },
       {
-        heading: 'The two materials on the regulation record',
-        headingAr: 'المادتان على سجل الضبط',
+        heading: 'What to check on the offer and shipping records',
+        headingAr: 'كيف تتحقق من هوية الخشب عند الشراء؟',
         body: [
-          'The regulation side is the side the two materials meet on the record, and the side is the record’s own. The regulation record places the resinous-wood genera under the listing that covers all of them, which is the record of agarwood’s status: the material is under the listing, and the movement of the material is under the listing. The same listing does not place the sandalwood genus under it, and the absence is the recorded difference on the regulation side: the sandalwood material is not under the listing, and the movement of the sandalwood material is not under the listing. The two records together are the regulation’s own on the two: the resinous-wood material is under the listing, and the sandalwood material is not, and the difference is the record’s own, not a claim the page makes about the two against one another.',
+          'For chips, ask for a photograph of several pieces from the actual batch. Ask whether an oil, fragrance or surface treatment has been added. For oil, check whether the seller is quoting a distillation of a single material, an oil diluted in a carrier or a blend. A list of fragrance notes describes an intended smell and may leave all of these questions open. Keep the sample code with the written description. If you are ordering across borders, use the botanical name, physical form and actual route when checking requirements with the authorities involved. A record for an earlier shipment of agarwood does not tell you what is required for a consignment of sandalwood. A finished perfume and a bag of raw chips may also need different records. Compare the description on the quote with what is actually going into the parcel.',
         ],
         bodyAr: [
-          'جانب الضبط هو الجانب الذي المادتان يلتقيان فيه على السجل، والجانب هو الخاص بالسجل. فسجل الضبط يضع أجناس الخشب الراتنجي تحت التسمية التي تطوقها كلها، وهذا هو سجل حال العنبر: المادة تحت التسمية، ونقل المادة تحت التسمية. ونفس التسمية لا تضع جنس السنط تحتها، والغياب هو الفرق المسجل على جانب الضبط: مادة السنط ليست تحت التسمية، ونقل مادة السنط ليس تحت التسمية. وسجلان معا هما الخاص بالضبط على المادتين: مادة الخشب الراتنجي تحت التسمية، ومادة السنط ليست تحتها، والفرق هو الخاص بالسجل، ليس ادعاء تصنعه الصفحة عن الاثنين ضد بعض.',
+          'إذا كان المعروض رقائق، فاطلب اسم الخشب وصورة من الدفعة الفعلية واسأل إن أُضيف إليها زيت أو عطر. وإذا كان زيتاً، فاسأل هل هو ناتج تقطير مادة واحدة أم مزيج، وما الزيت الحامل إن وُجد. وعند الشحن بين بلدين، تحقّق من المتطلبات بناءً على الاسم النباتي وشكل المنتج ومسار الشحنة. لا تفترض أن مستندات شحنة عود سابقة تنطبق على الصندل أو أن زجاجة عطر تخضع لمتطلبات رقائق الخشب نفسها.',
         ],
       },
       {
-        heading: 'Where the record stops',
-        headingAr: 'أين ينتهي السجل',
+        heading: 'Which costs more, sandalwood or agarwood?',
+        headingAr: 'أيهما أغلى، الصندل أم العود؟',
         body: [
-          'The record stops at the quality comparison, and the page states that plainly. No source in the register ranks one material against the other on value: the record does not state that the resinous-wood material is better, rarer or more valuable than the sandalwood material, and it does not state the reverse, because the record is the record of the two materials’ own sides, not of a value order between the two. The buyer’s position is to compare the two on the two records: the producing record and the regulation record, and to be told plainly that a quality or value order between the two is not something the record settles. The comparison is a comparison of two documented materials, and the order is not the record’s, which is the whole of what the record supports on the two against one another.',
+          'There is no reliable price order based on the two names alone. A shopper might compare a finished fragrance that smells of sandalwood with an undiluted oud oil and mistake a difference in formulation for a difference in the value of the woods. First decide what you want the material to do. If you need wood for incense, compare net weight, piece sizes, treatment and the proportion of fine fragments. If you need an oil for a perfume trial, compare extraction, dilution and the amount you would need for that trial. When a quote is by volume and another is by weight, ask for a comparable unit from the seller. A millilitre describes volume, so treating it as a gram can distort a close comparison. Record the dates of the quotations and whether delivery is included before making a decision.',
         ],
         bodyAr: [
-          'السجل ينتهي عند مقارنة الجودة، والصفحة تقول ذلك بوضوح. فلا مصدر في السجل يرتب مادة على أخرى على القيمة: السجل لا يقرر أن مادة الخشب الراتنجي أفضل أو نادرة أو أقيمة من مادة السنط، ولا يقرر العكس، لأن السجل هو سجل الجانبين الخاصين بالمادتين، ليس ترتيب قيمة بينهما. وموضع المشتري أن يقارن الاثنين على السجلين: سجل الإنتاج وسجل الضبط، وأن يُلزم بوضوح أن ترتيبا في الجودة أو القيمة بين الاثنين ليس ما يحسمه السجل. فالمقارنة مقارنة مادتين موثقتين، والترتيب ليس الخاص بالسجل، وهذا هو كل ما يدعمه السجل في أحد المادتين ضد الأخرى.',
+          'لا يمكن ترتيب السعر اعتماداً على اسم الخشب وحده. قد يقارن أحدهم سعر عطر برائحة الصندل بسعر دهن عود مقطّر، فيكون الفرق بين تركيبتين ودرجتي تركيز مختلفتين. ابدأ بتحديد الاستخدام المقصود. إذا كنت تبحث عن رقائق للتبخير، فقارن الوزن الصافي وحجم القطع وأي معالجة. وإذا كنت تشتري زيتاً لصناعة عطر، فقارن طريقة الاستخلاص والتركيز وتكلفة الكمية المطلوبة من كل عرض.',
         ],
         list: [
-          'Compare the two materials on the producing record: the producing geography the record names for the resinous-wood material.',
-          'Compare the two materials on the regulation record: the listing the record places the resinous-wood genera under.',
-          'Refuse to order the two on value, because no source in the register does.',
+          'Identify the form offered, whether wood, oil or finished perfume.',
+          'Match the name and batch identifier on the sample to the quotation.',
+          'Use the same quantity and include delivery when comparing unit prices.',
         ],
         listAr: [
-          'قارن المادتين على سجل الإنتاج: الجغرافيا الإنتاجية التي يسميها السجل لمادة الخشب الراتنجي.',
-          'واقارن المادتين على سجل الضبط: التسمية التي يضع السجل أجناس الخشب الراتنجي تحتها.',
-          'وامتنع عن ترتيب الاثنين على القيمة، لأنه لا مصدر في السجل يفعل ذلك.',
+          'دوّن شكل المادة المعروضة، سواء كانت خشباً أو زيتاً أو عطراً جاهزاً.',
+          'طابق اسم المادة ورقم الدفعة في وصف العينة مع عرض السعر.',
+          'وحّد كمية المقارنة وأضف الشحن قبل حساب تكلفة الغرام أو الملليلتر.',
         ],
       },
     ],
-    sourceIds: ['AGARWOOD_CITES_2022', 'AGARWOOD_REVIEW_2014'],
+    sourceIds: ['AGARWOOD_CITES_2022', 'AGARWOOD_REVIEW_2014', 'KEW_SANTALUM_ALBUM'],
     workedExample: {
       situation:
-        'A hypothetical buyer is told that “sandalwood is just a cheaper agarwood” and wants to know what the record says about that.',
+        'A shop offers 12 ml of sandalwood oil for AED 180 and 6 ml of oud oil for AED 150. Which is cheaper per millilitre? These figures are illustrative.',
       situationAr:
-        'قيل لمشتري افتراضي أن “السنط ما هو إلا عنبر أرخص” ويريد أن يعرف ماذا يقول السجل في ذلك.',
+        'مثال افتراضي. يعرض متجر زيت صندل بعبوة سعتها ١٢ مل بسعر ١٨٠ درهماً، ودهن عود بعبوة سعتها ٦ مل بسعر ١٥٠ درهماً. أيهما أقل تكلفة للملليلتر؟',
       steps: [
-        'Check the producing record: the resinous-wood material’s producing geography is on the record, and the sandalwood material’s is not, so the two are different on the producing side.',
-        'Check the regulation record: the resinous-wood genera are under the listing and the sandalwood genus is not, so the two are different on the regulation side.',
-        'Check the “cheaper” claim: no source in the register ranks the two on value, so the claim is not the record’s.',
-        'Report: the two are different materials on the two records, and the value order is the seller’s word, not the record’s.',
+        'Divide 180 by 12. The sandalwood oil costs AED 15 per millilitre.',
+        'Divide 150 by 6. The oud oil costs AED 25 per millilitre.',
+        'Ask about dilution in each bottle. A lower price per millilitre does not establish the cost of the undiluted ingredient.',
+        'Check that the two offers apply to the samples you evaluated.',
       ],
       stepsAr: [
-        'افحص سجل الإنتاج: جغرافيا إنتاج مادة الخشب الراتنجي على السجل وجغرافيا إنتاج مادة السنط ليست، فالثنيتان مختلفتان على جانب الإنتاج.',
-        'وافحص سجل الضبط: أجناس الخشب الراتنجي تحت التسمية وجنس السنط ليس تحتها، فالثنيتان مختلفتان على جانب الضبط.',
-        'وافحص ادعاء “الأرخص”: لا مصدر في السجل يرتب الاثنين على القيمة، فالادعاء ليس الخاص بالسجل.',
-        'وقيل: المادتان مادتان مختلفتان على السجلين، وترتيب القيمة هو كلمة البائع، ليس السجل.',
+        'اقسم ١٨٠ على ١٢ لتحصل على ١٥ درهماً للملليلتر من زيت الصندل.',
+        'اقسم ١٥٠ على ٦ لتحصل على ٢٥ درهماً للملليلتر من دهن العود.',
+        'اسأل عن التخفيف في كل عبوة. إذا كان أحد الزيتين مخفّفاً، فإن سعر الملليلتر وحده لا يبيّن تكلفة الزيت الخالص.',
+        'تأكّد من أن كل عرض يخص العينة التي جرّبتها قبل اعتماد الطلب.',
       ],
       takeaway:
-        'The example shows the comparison read on the two records: the two materials are different on the producing side and on the regulation side, and the value order is not the record’s. A buyer who compares the two on the two records and refuses the value order is comparing the two correctly, not buying a fact the record does not carry.',
+        'The oud bottle costs less at checkout but more per millilitre. This example cannot establish market prices or rank the quality of the oils.',
         takeawayAr:
-      'يبيّن المثال قراءة المقارنة على السجلين: المادتان مختلفتان على جانب الإنتاج وعلى جانب الضبط، وترتيب القيمة ليس الخاص بالسجل. ومشتري يقارن الاثنين على السجلين ويرت ترتيب القيمة يقارن الاثنين صحيحا، لا يشتري حقيقة لا يحمله السجل.',
+      'عبوة العود في المثال أرخص عند الدفع، لكن تكلفة الملليلتر أعلى. هذه مقارنة لعرضين افتراضيين، ولا تدل على أسعار السوق أو تفوّق مادة على الأخرى.',
     },
     limitations:
-      'This page compares the two materials on the two records, the producing record and the regulation record. It does not rank the two on quality or value, because no source in the register does, and it does not document the sandalwood material’s producing geography, because the record does not carry it.',
+      'This comparison explains how to read a quotation. It cannot verify the contents or origin of a particular batch, grade the material, or determine the rules for a specific shipment.',
       limitationsAr:
-      'تقوم هذه الصفحة بمقارنة المادتين على السجلين، سجل الإنتاج وسجل الضبط. ولا ترتب الاثنين على الجودة أو القيمة، لأنه لا مصدر في السجل يفعل ذلك، ولا توثق الجغرافيا الإنتاجية لمادة السنط، لأن السجل لا يحملها.',
+      'تشرح المقارنة الفرق بين المادتين وكيفية قراءة عروض البيع. لا تثبت مكونات عبوة بعينها أو منشأ دفعة أو درجتها، ولا تحدّد المتطلبات النظامية لشحنة محددة.',
     nextSteps: [
       'Read the page on what agarwood is for the producing record',
       'Read the page on the listing for the regulation record',
       'Read the page on what a finished fragrance carries for the form side',
     ],
     nextStepsAr: [
-      'اقرأ صفحة ما هو العنبر لسجل الإنتاج',
-      'اقرأ صفحة التسمية لسجل الضبط',
-      'اقرأ صفحة ما يحمله عطر منتهى لجانب الشكل',
+      'كيف يتكوّن العود في الخشب؟',
+      'كيف تتحقق من مستندات الشحنة؟',
+      'ما الفرق بين المادة العطرية والعطر الجاهز؟',
     ],
     related: [
       { slug: 'products/sandalwood-materials', label: 'The recorded sandalwood form' },
