@@ -171,15 +171,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // Production release d48a6ff added contextual navigation to retail guides
-  // and reviewed articles. Keep this fixed to the actual release date.
-  // Access advisories have no reading links. Never promote their dates.
+  // Fixed release of navigation, source anchors and destination breadcrumbs.
   const navigationReleased = '2026-12-30';
-  const advisories = new Set<string>(localGuides.filter(g => !g.retail)
-    .flatMap(g => [g.href, g.hrefAr]));
   for (const row of urls) {
     const path = new URL(row.url).pathname;
-    if (!/^\/(en|ar)\/(site-index$|guides\/)/.test(path) || advisories.has(path)) continue;
+    if (!/^\/(en|ar)\/(site-index$|glossary(?:$|\/)|products(?:$|\/)|guides\/)/.test(path)) continue;
     if (!row.lastModified || Date.parse(String(row.lastModified)) < Date.parse(navigationReleased)) {
       row.lastModified = navigationReleased;
     }

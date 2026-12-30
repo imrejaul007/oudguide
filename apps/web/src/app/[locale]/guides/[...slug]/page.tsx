@@ -1,3 +1,4 @@
+import { ArticleContents } from '@/components/knowledge/ArticleContents';
 import { ReadingLinks } from '@/components/knowledge/ReadingLinks';
 import {arabicReading} from '@/lib/arabic-reading';
 import {OfferCost} from '@/components/offer-cost';
@@ -366,6 +367,7 @@ function ReviewedArticle({
 
       {sources.length > 0 && <a href="#references">{isAr ? "عرض المصادر" : "See sources and what they cover"}</a>}
       <AnswerContext slug={article.slug} locale={locale}/>
+      <ArticleContents ar={isAr} sections={articleSections(article, locale)} sources={sources.length>0} />
       {article.slug === 'comparisons/attar-oud-oil-fragrance-oil' && <MaterialComparison locale={locale} />}
       <ComparisonGuide locale={locale} slug={article.slug}/>
 
@@ -469,7 +471,7 @@ function ReviewedArticle({
 
       <div className="text-body" style={{ fontSize: '1rem' }}>
         {articleSections(article, locale).map((section, index) => (
-          <section key={index}>
+          <section key={index} id={'section-'+(index+1)} style={{scrollMarginTop:'7rem'}}>
             <h2 style={{ marginTop: index === 0 ? 0 : 44, marginBottom: 14 }}>
               {isAr && section.headingAr ? section.headingAr : section.heading}
             </h2>

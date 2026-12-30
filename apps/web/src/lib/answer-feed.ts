@@ -1,4 +1,4 @@
-import {buyingGuides,compiledOn,localReferencesAr,researchLimitAr,localReferences,researchLimit} from './local-buying.ts';
+import {localGuides,compiledOn,localReferencesAr,researchLimitAr,localReferences,researchLimit} from './local-buying.ts';
 import {
   articleDirectAnswer,
   articleLimitations,
@@ -36,16 +36,20 @@ export function answerFeed(locale: 'en' | 'ar') {
         retrievedOn: s.retrievedOn,
       })),
     }));
-  const destinations = buyingGuides.filter(g=>isPublishedPath(locale==='ar'?g.hrefAr:g.href)).map(g=>locale==='ar'?{
+  const destinations = localGuides.filter(g=>isPublishedPath(locale==='ar'?g.hrefAr:g.href)).map(g=>locale==='ar'?{
     url:SITE_URL+g.hrefAr,title:g.titleAr,question:g.questionAr,answer:g.answerAr,
-    limitations:researchLimitAr,compiledOn,evidenceType:'desk-research',
-    references:localReferencesAr(g),alternate:isPublishedPath(g.href)?SITE_URL+g.href:undefined,
+    limitations:g.retail?researchLimitAr:'معلومات عن قيود الوصول إلى الوجهة فقط. لا تعني توافر خدمة الشحن أو البيع.',compiledOn,evidenceType:g.retail?'desk-research':'access-advisory',
+    references:localReferencesAr(g),alternate:g.indexable && isPublishedPath(g.href)?SITE_URL+g.href:undefined,
   }:({
     url:SITE_URL+g.href, title:g.title, question:g.question, answer:g.answer,
     limitations:researchLimit, compiledOn, evidenceType:'desk-research',
-    references:localReferences(g), alternate:isPublishedPath(g.hrefAr)?SITE_URL+g.hrefAr:undefined,
+    references:localReferences(g), alternate:g.indexableAr && isPublishedPath(g.hrefAr)?SITE_URL+g.hrefAr:undefined,
   }));
-  const answers=[...articles,...destinations];
+  const answers=[
+    ...articles.map(row=>({...row,answerUrl:row.url+'#answer',
+      referencesUrl:row.references.length ? row.url+'#references' : undefined})),
+    ...destinations.map(row=>({...row,answerUrl:row.url+'#answer',referencesUrl:row.url+'#sources'})),
+  ];
   return {
     language: locale,
     ownership: SITE_URL + '/' + locale + '/about/ownership',

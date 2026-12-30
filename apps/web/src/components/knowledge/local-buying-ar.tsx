@@ -43,7 +43,12 @@ export function LocalBuyingAr({guide:g}:{guide:LocalGuideRecord}){
   const code=g.iso.toLowerCase();
   const schema={'@context':'https://schema.org','@type':'Article',inLanguage:'ar',headline:g.titleAr,
     description:g.questionAr,abstract:g.answerAr,url:SITE_URL+g.hrefAr,mainEntityOfPage:SITE_URL+g.hrefAr,
-    translationOfWork:{'@type':'Article',url:SITE_URL+g.href,inLanguage:'en'},
+    ...(g.indexable?{translationOfWork:{'@type':'Article',url:SITE_URL+g.href,inLanguage:'en'}}:{}),
+    isPartOf:{'@type':'WebPage',url:SITE_URL+g.hrefAr,breadcrumb:{'@type':'BreadcrumbList',itemListElement:[
+      {'@type':'ListItem',position:1,name:'دليل العود',item:SITE_URL+'/ar'},
+      {'@type':'ListItem',position:2,name:'البلدان والأقاليم',item:SITE_URL+'/ar/world'},
+      {'@type':'ListItem',position:3,name:g.nameAr,item:SITE_URL+g.hrefAr},
+    ]}},
     author:{'@type':'Organization',name:'دليل العود',url:SITE_URL+'/ar/about'},
     spatialCoverage:{'@type':'Place',name:g.nameAr},citation:[...g.sourcesAr.map(s=>s[1]),...g.rows.map(r=>r.url)]};
   return <article lang="ar" dir="rtl" data-review-digest={g.review.digest} data-destination={g.iso} className="container og-work" style={{maxWidth:860,paddingBlock:24}}>

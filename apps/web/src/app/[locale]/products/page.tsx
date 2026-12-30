@@ -129,7 +129,7 @@ export default async function ProductsIndexPage({
                   : `${count} product famil${count === 1 ? 'y' : 'ies'}`}
               </span>
             </h1>
-            <p className="hero-lead">{articleDirectAnswer(article, locale)}</p>
+            <p id="answer" className="hero-lead">{articleDirectAnswer(article, locale)}</p>
           </div>
         </section>
 
@@ -211,7 +211,7 @@ export default async function ProductsIndexPage({
         </section>
 
         {sources.length > 0 && (
-          <section style={{ marginTop: 32 }}>
+          <section id="references" style={{ marginTop: 32 }}>
             <span className="eyebrow" style={{ display: 'block', marginBottom: 10 }}>
               {isAr ? 'المصادر' : 'Sources'}
             </span>

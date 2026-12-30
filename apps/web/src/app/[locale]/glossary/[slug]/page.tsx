@@ -1,3 +1,4 @@
+import { ArticleContents } from '@/components/knowledge/ArticleContents';
 import { ReadingLinks } from '@/components/knowledge/ReadingLinks';
 import { AnswerContext } from '@/components/answer-context';
 import { searchCopy } from '@/lib/search-copy';
@@ -142,10 +143,11 @@ export default async function GlossaryTermPage({
         {sources.length>0 && <a href="#references">{isAr?'راجع المصادر':'View sources'}</a>}
         <AnswerContext slug={article.slug} locale={locale}/>
       </header>
+      <ArticleContents ar={isAr} sections={article.sections} sources={sources.length>0} />
 
       <div className="text-body" style={{ fontSize: '1rem' }}>
         {article.sections.map((section, index) => (
-          <section key={index}>
+          <section key={index} id={'section-'+(index+1)} style={{scrollMarginTop:'7rem'}}>
             <h2 style={{ marginTop: index === 0 ? 0 : 36, marginBottom: 12 }}>
               {isAr && section.headingAr ? section.headingAr : section.heading}
             </h2>

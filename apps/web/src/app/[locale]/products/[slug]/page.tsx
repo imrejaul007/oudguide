@@ -1,3 +1,4 @@
+import { ArticleContents } from '@/components/knowledge/ArticleContents';
 import { ReadingLinks } from '@/components/knowledge/ReadingLinks';
 import { EditorialFigure } from '@/components/editorial-figure';
 import Link from 'next/link';
@@ -132,6 +133,7 @@ export default async function ProductFamilyPage({
         <p id="answer" className="lede">{articleDirectAnswer(article, locale)}</p>
         {sources.length>0 && <a href="#references">{isAr?'راجع المصادر':'View sources'}</a>}
       </header>
+      <ArticleContents ar={isAr} sections={article.sections} sources={sources.length>0} />
       <EditorialFigure slug={article.slug} ar={isAr} />
 
       {(slug === 'perfume-oils' || slug === 'sample-sets') && (
@@ -140,7 +142,7 @@ export default async function ProductFamilyPage({
 
       <div className="text-body" style={{ fontSize: '1rem' }}>
         {article.sections.map((section, index) => (
-          <section key={index}>
+          <section key={index} id={'section-'+(index+1)} style={{scrollMarginTop:'7rem'}}>
             <h2 style={{ marginTop: index === 0 ? 0 : 36, marginBottom: 12 }}>
               {isAr && section.headingAr ? section.headingAr : section.heading}
             </h2>

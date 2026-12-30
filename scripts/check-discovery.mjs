@@ -82,3 +82,26 @@ for (const locale of ['en','ar']) {
   }
 }
 console.log('Verified both indexes against',pages.size,'sitemap entries.');
+
+for (const language of ['en','ar']) {
+  const response = await fetch(home+'/data/answers-'+language+'.json');
+  assert.equal(response.status,200);
+  const feed = await response.json();
+  const seen = new Set();
+  assert.equal(feed.count,feed.answers.length);
+  for (const entry of feed.answers) {
+    const path = new URL(entry.url).pathname;
+    assert.ok(entry.url===home+path && path.startsWith('/'+language+'/') && pages.has(path),path);
+    assert.ok(!seen.has(path),path);
+    seen.add(path);
+    assert.ok(entry.answer.trim() && entry.references.length,path);
+    assert.equal(entry.answerUrl,entry.url+'#answer');
+    assert.ok(['#sources','#references'].some(id=>entry.referencesUrl===entry.url+id),path);
+    if (entry.alternate) assert.ok(pages.has(new URL(entry.alternate).pathname),path);
+  }
+  for (const path of pages.keys()) {
+    if (path.startsWith('/'+language+'/') && /^\/(en|ar)\/(guides\/|glossary(?:$|\/)|products(?:$|\/))/.test(path))
+      assert.ok(seen.has(path),'Missing feed row '+path);
+  }
+  console.log(language,seen.size,'published answers');
+}
