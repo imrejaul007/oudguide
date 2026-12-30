@@ -1,3 +1,4 @@
+import { EvidenceNotes } from '@/components/knowledge/EvidenceNotes';
 import {buyingGuides,labelAr} from '@/lib/local-buying';
 import type { Metadata } from 'next';
 import {buildMetadata} from '@/lib/metadata';
@@ -66,6 +67,7 @@ export default async function Research({params}:Props) {
    </details>});
  }
  return <KnowledgeCenter kind="research" locale={locale}>
+ <EvidenceNotes locale={locale} />
  <section id="destinations">
    <a className="og-action" href={ar?'/data/destination-trade-ar.csv':'/data/destination-trade.csv'}>{t('Download 2024 trade records with sources (CSV)','تنزيل بيانات التجارة لعام ٢٠٢٤ مع المصادر')}</a>
    <h2>{t('How we research buying destinations','منهجية البحث حسب الوجهة')}</h2>

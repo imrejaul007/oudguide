@@ -54,6 +54,10 @@ export function BuyerSteps({locale,slug}:{locale:string;slug?:string}) {
   const links = targets.map(target=>rows.find(r=>r.slug===target && r.slug!==slug));
   if (!links.some(Boolean)) return null;
   const title = decision ? decision.heading[i] : i ? 'ابدأ بسؤالك عن العود' : 'Start with your oud question';
+  const topic=slug?.split('/')[0];
+  const evidence=slug && (slug.includes('price') || slug.includes('oil-offers') || slug.includes('quotes')) ? ['research#evidence','See dated UAE oil prices per ml','أسعار الدهن بالملليلتر في الإمارات'] :
+    slug && (topic==='quality'||topic==='origins'||slug.includes('thailand')) ? ['research#sample-evidence','Compare two published GC–MS results','مقارنة نتيجتين منشورتين للتحليل'] :
+    slug && (topic==='sourcing'||topic==='trade'||topic==='buying') ? ['tools#lot-check','Match a sample to a quote','طابق العينة مع عرض السعر'] : null;
   return <aside data-buyer-steps="" aria-label={title} style={{marginBlock:'1.5rem',padding:'1rem',borderInlineStart:'3px solid var(--green-700)',overflowWrap:'anywhere'}}>
     <h2 style={{fontSize:'1.2rem',marginTop:0}}>{title}</h2>
     {decision && <p>{decision.example[i]}</p>}
@@ -62,5 +66,6 @@ export function BuyerSteps({locale,slug}:{locale:string;slug?:string}) {
         <a style={{textDecoration:'underline'}} href={r.href}>{decision ? r.title : decisions[j].heading[i]}</a>
       </li>)}
     </ul>
+    {evidence && <p><a className="og-action" href={'/'+locale+'/'+evidence[0]}>{evidence[i+1]}</a></p>}
   </aside>;
 }
