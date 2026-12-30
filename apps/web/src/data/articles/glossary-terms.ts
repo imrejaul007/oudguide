@@ -76,19 +76,19 @@ function termEntry(spec: {
     sections: [
       {
         heading: 'Spelling, language and market',
-        headingAr: 'الإملاء واللغة والسوق',
+        headingAr: 'كتابة الاسم والأسواق التي تستخدمه',
         body: [spec.spelling],
         bodyAr: [spec.spellingAr],
       },
       {
         heading: 'Attested usage',
-        headingAr: 'الاستعمال المشهود',
+        headingAr: 'الاستعمال في السوق',
         body: [spec.usage],
         bodyAr: [spec.usageAr],
       },
       {
         heading: 'Named examples and neighbouring spellings',
-        headingAr: 'أمثلة مسمّاة وإملاءات مجاورة',
+        headingAr: 'أمثلة وأسماء متقاربة',
         body: [spec.examples],
         bodyAr: [spec.examplesAr],
       },
@@ -128,11 +128,11 @@ export const glossaryTermArticles: Article[] = [
     summary:
       'A wood-type name in Gulf and South Asian trade vocabulary; the referent is general, the attribution is local.',
     summaryAr:
-      'اسم من مفردات أنواع الخشب في تجارة الخليج وجنوب آسيا؛ المرجع عام والإسناد محلي.',
+      'ما المقصود باسم موري في قوائم العود؟ تعرّف إلى الفرق بين اسم الصنف وبيانات المنشأ.',
     directAnswer:
       'Mori is a wood-type name used in Gulf and South Asian trade for a category of agarwood. The general referent can be stated: it names material of the kind that sellers using this family of names sell and describe, listed alongside terms such as Hindi Muri and Salla. What the name attributes — a provenance, a treatment, a quality tier — is settled locally and varies between sellers, and it is not established here that any neighbouring spelling is a variant of it.',
     directAnswerAr:
-      '«موري» اسم لنوع من الخشب تستعمله تجارة الخليج وجنوب آسيا لفئة من العود. ويمكن قول المرجع العام: يسمّي مادةً من ذلك الصنف الذي يبيعه ويصفه البائعون المستعملون لهذه العائلة من الأسماء، مقروءاً إلى جانب أمثال «هندي موري» و«سلة». أما ما ينسبه الاسم — منشأً أو معالجةً أو مرتبة جودة — فيُحسم محلياً ويختلف بين البائعين، وليس مثبتاً هنا أن أيّ إملاء مجاور صورة منه.',
+      'موري (Mori) اسم تجاري لخشب العود في بعض أسواق الخليج وجنوب آسيا. قد يختلف المقصود به من مورد إلى آخر. اسأل البائع عن نوع الخشب ومقاس القطع والمنشأ الذي يمكنه توثيقه.',
     spelling:
       'The name is written in Latin script in invoices, listings and warehouse notes, as Mori, mori or MORI. No trade body fixes an orthography for it, and the Gulf usage carries the same letters in Arabic script. Transliteration is not a fixed procedure, so a written form is evidence of the writer rather than of the material. The vocabulary it belongs to circulates between South Asian suppliers and Gulf buyers.',
     spellingAr:
@@ -144,7 +144,7 @@ export const glossaryTermArticles: Article[] = [
     examples:
       'The same usage records the qualified forms Mini Muri and Ball Muri, and the separately recorded name Hindi Muri. Whether the qualified forms are subdivisions of Mori, selling names for the same material, or labels borrowed from elsewhere in the trade is not established here. What would settle it is documentary and ordinary: the same supplier’s own wording on two invoices, or a written definition from the counterparty at the point of quotation. Until one of those exists, each lot is described on its own terms.',
     examplesAr:
-      'يسجّل الاستعمال نفسه الصور المزوّنة «ميني موري» و«بال موري»، واسم «هندي موري» المسجَّل على حدة. وأمّا إن كانت هذه الصور تقسيمات لموري أم أسماء بيع للمادة نفسها أم تسميات مستعارة من مواضع أخرى في التجارة، فليس مثبتاً هنا. وما يحسم ذلك وثائقي عادي: صياغة المورد نفسه في فاتورتين، أو تعريف مكتوب من الطرف الآخر عند التسعير. وإل أن يواحد منهما تُوصف كل دفعة بشروطها هي.',
+      'قد يرد ميني موري وبال موري وهندي موري في القائمة نفسها. اطلب وصف كل صنف وأبعاده، ولا تفترض أن الأسماء تشير إلى خشب من مصدر واحد.',
     alternatives:
       'Outside the trade the same letters are common as a surname and as a given name in South Asian usage, and unrelated words are written the same way in other languages. A listing that carries a name and a name alone can be read in several ways, and the buyer should not assume the trade sense is the one intended. There is also the risk of over-reading a short word: in commerce generally a one-word label may denote a form, a treatment or a part rather than a category.',
     alternativesAr:
@@ -174,7 +174,7 @@ export const glossaryTermArticles: Article[] = [
     summary:
       'A size-qualified form of the wood-type name Mori, and the question the qualifier leaves open.',
     summaryAr:
-      'صورة مزيَّنة بالمقاس من اسم نوع الخشب «موري»، والسؤال الذي يتركه المؤهل مفتوحاً.',
+      'ماذا يعني وصف ميني موري، وكيف تتحقّق من أبعاد القطع؟',
     directAnswer:
       'Mini Muri describes size. Request the length range in millimetres and a photograph of several pieces with a ruler before comparing an unsized Muri offer.',
     directAnswerAr:
@@ -182,19 +182,19 @@ export const glossaryTermArticles: Article[] = [
     spelling:
       'The name is written with an English qualifier in front of the wood-type term: Mini Muri, mini muri, Mini-Muri. This is worth noting because the qualifier is not transliterated into Arabic script, which is unusual for this vocabulary; in Gulf usage the wood-type term is carried in Arabic script with the English word left in Latin letters in front of it. The English word is doing a job in the term that no other part of the name does, and it is doing it by comparison rather than by measurement.',
     spellingAr:
-      'يُكتب الاسم بمؤهل إنجليزي يسبق اسم نوع الخشب، وتُكتب صوره في الفواتير بأشكال إملائية مختلفة. وهذا يستحق التنبيه لأن المؤهل لا يُرحَّم إلى الحرف العربي، وهو شاذ في هذه المفردات؛ فالصيغة العربية في الاستعمال الخليجي «ميني موري». والكلمة الإنجليزية تؤدّي في الاسم عملاً لا يقوم به أي جزء آخر منه، تؤدّيه بالمقارنة لا بالقياس.',
+      'تظهر التسمية في بعض العروض بصيغة Mini Muri. احتفظ بالتهجئة التي كتبها المورد في العرض كي تتمكن من مطابقة العينة مع الفاتورة.',
     usage:
       'A qualified form of this kind appears in lists of wood offered for sale, alongside the unqualified name and alongside other qualified forms. The comparison it makes is normally understood within a single seller’s stock rather than across the trade, so two lots described as the same qualified form by two sellers need not be comparable. Ask what the smaller size is measured against, and against whose material, before treating the label as informative.',
     usageAr:
-      'تظهر هذه الصورة المزوّنة في قوائم الخشب المعروض للبيع، إلى جانب الاسم المجرَّد وإلى جانب صور مزوّنة أخرى. والمقارنة التي تجريها يفهمها البائع عادةً في مخزونه وحده لا في التجارة كلها، فدفعة موصوفة بالصورة نفسها من بائعين اثنين قد لا تكونان قابلتين للمقارنة. واسأل عن صغر الحجم مقابل ماذا، ومقابل مادّة من، قبل أن تعدّ التسمية مفيدة.',
+      'قد يضع المورد ميني موري بجانب موري في قائمة واحدة. لمعرفة الفرق، اطلب صورة للمجموعتين بمقياس واحد ونطاق أطوال القطع في كل مجموعة.',
     examples:
       'The neighbouring records are Mori, the unqualified name, and Ball Muri, which qualifies the same base term by form rather than by size. The three are frequently listed together, which is a fact about the listings and not about the material. What would establish the relationship is a supplier’s own written hierarchy, a batch record showing how the same source labels two lots, or a quotation in which the bare term and a qualified form are used of the same material.',
     examplesAr:
-      'الإملاءات المجاورة هي «موري» الاسم المجرَّد، و«بال موري» الذي يقيّد الاسم نفسه بالشكل لا بالمقاس. والثلاثة تُدرَج معاً في كثير من القوائم، وهذه واقعة عن القوائم لا عن المادة. وما يُثبت الصلة هو تسلسل مكتوب من المورد نفسه، أو سجل دفعة يبيّن كيف يسمّي المصدر نفسه دفعتين، أو عرض سعر يُستعمل فيه الاسم المجرَّد والصورة المزوّنة للمادة نفسها.',
+      'تشير كلمة ميني عادةً إلى الحجم، بينما قد تشير كلمة بال إلى الشكل. اسأل البائع هل القطع من الدفعة نفسها وفُرزت حسب المقاس أم أن لكل صنف مصدراً مختلفاً.',
     alternatives:
       'The word mini is ordinary English for small, and in Gulf trade the same qualifier is applied to unrelated goods, which gives the word no particular standing here. It is also a common form of address and nickname, so a description that carries only the qualified name may be read as a personal or brand name. And nothing in the qualifier states whether the comparison is about length, thickness, chip size or weight.',
     alternativesAr:
-      'كلمة «ميني» إنجليزية عادية بمعنى الصغر، وتُستعمل في تجارة الخليج للسلع المتباينة، فلا تحمل هنا مكانة خاصة. وهي أيضاً صورة شائعة من المخاطبة واللقب، فالوصف الذي يحمل الاسم المزوَّن وحده قد يُقرأ اسماً شخصياً أو اسماً تجارياً. وفي المؤهل لا شيء يبيّن إن كانت المقارنة في الطول أم في السماكة أم في حجم الرقائق أم في الوزن.',
+      'قد تعني ميني أن القطع أصغر من مقاس آخر لدى البائع نفسه. لا تحدد الكلمة طولاً ثابتاً بالملليمتر ولا نسبة الفتات.',
     doesNotProve:
       'The name does not establish a size in any unit, a shape, a grade, a species, a country of origin, or the resin content of the material. Nor does it establish that a Mini Muri lot is Mori at all, or that Mori and Mini Muri are graded points on a single scale. The word is a comparative label in a seller’s description, and a comparison the buyer cannot check is not a specification.',
     doesNotProveAr:
@@ -202,7 +202,7 @@ export const glossaryTermArticles: Article[] = [
     limitations:
       'This entry gives the general trade referent of the qualified form and the neighbouring spellings. It does not establish a size, shape, grade, composition or origin, and it does not establish a hierarchy between the qualified and the unqualified name.',
     limitationsAr:
-      'تعطي هذه المدخلة المرجع التجاري العام للصورة المزوّنة والإملاءات المجاورة. ولا تثبت حجماً ولا شكلاً ولا درجةً ولا تركيباً ولا منشأً، ولا تثبت تدرّجاً بين الاسم المزوَّن والاسم المجرَّد.',
+      'يشرح هذا المدخل استعمال الاسم في قوائم البيع. يُحدَّد المقاس الفعلي بقياس عينة ممثّلة من الدفعة.',
     related: [
       { slug: 'glossary/mori', label: 'Mori' },
       { slug: 'glossary/ball-muri', label: 'Ball Muri' },
@@ -220,19 +220,19 @@ export const glossaryTermArticles: Article[] = [
     summary:
       'A form-qualified form of the wood-type name Mori, and why no shape is assigned to it here.',
     summaryAr:
-      'صورة مزيَّنة بالشكل من اسم نوع الخشب «موري»، ولماذا لا تُنسب إليها هنا شكلٌ محدد.',
+      'علامَ تدل كلمة بال في اسم بال موري؟ اطلب صور القطع ومقاساتها قبل المقارنة.',
     directAnswer:
       'Ball Muri is the form-qualified form of the wood-type name Mori, recorded in the same trade usage. The qualifier in this vocabulary is commonly a shape word, and this entry does not assign a shape to it: whether it denotes a rounded prepared piece, a cut form, or a maker’s trade name for something else is not established here. The general referent is a qualified category of agarwood wood, and what the qualifier specifies is a question for the counterparty.',
     directAnswerAr:
-      '«بال موري» هي الصورة المزوّنة بالشكل من اسم نوع الخشب «موري»، وهي مسجَّلة في الاستعمال التجاري نفسه. والمؤهل في هذه المفردات كلمة شكل عادةً، وهذه المدخلة لا تنسب شكلاً بعينه: فهل تدل على قطعة معالَجة مستديرة أم على شكل مقطوع أم على اسم صنعٍ لشيء آخر، فليس مثبتاً هنا. فالمرجع العام فئة من خشب العود موصوفة بمؤهل، وما يحدده المؤهل سؤال للطرف الآخر.',
+      'بال موري (Ball Muri) تسمية تجارية قد تصف شكل قطع العود. لا يضمن الاسم أن القطع كروية أو مشكّلة بطريقة محددة. اطلب صورة لعدة قطع من زوايا مختلفة واسأل هل قُصّت أو صُقلت.',
     spelling:
       'The name is written as Ball Muri, ball muri or Ball-Muri, with the English qualifier untransliterated and the wood-type term in Latin script. In Gulf usage the same arrangement is kept in Arabic script, with the English word in Latin letters. The two parts of the name are of different origins and behave differently: the base term belongs to a shared trade vocabulary, while the qualifier belongs to the general commercial language of the buyers who write the list.',
     spellingAr:
-      'يُكتب الاسم بمؤهل إنجليزي غير مُرحَّم واسم نوع الخشب بحروف لاتينية، وتختلف صوره الإملائية بين البائعين. والصيغة العربية في الاستعمال الخليجي «بال موري». وجزءا الاسم من أصلين وسلوكهما مختلف: فاسم الأساس من مفردات تجارية مشتركة، والمؤهل من اللغة التجارية العامة لمن يكتبون القائمة.',
+      'قد يُكتب الاسم Ball Muri أو Ball-Muri. دوّن التهجئة كما وردت في عرض المورد واربطها برقم الصنف.',
     usage:
       'Qualified forms of this kind appear in descriptions of wood offered for sale, and their comparative sense is normally read against the unqualified name within one seller’s stock. The qualifier also tends to survive into later documents without explanation, so a piece of paperwork may carry the term long after anyone at the counter remembers why it was used. If the form matters to the buyer, ask for it in writing rather than in a description.',
     usageAr:
-      'تظهر هذه الصور المزوّنة في أوصاف الخشب المعروض للبيع، وتُقرأ معناها النسبي في العادة في مخزون البائع الواحد مقابل الاسم المجرَّد. كما يميل المؤهل إلى البقاء في الأوراق اللاحقة بلا تفسير، فقد تحمل وثيقة ما هذه الكلمة بعد أن ينسى أحد عند المنضدة سبب استعمالها. وإن كان الشكل مهماً للمشتري، فليطلبه كتابةً لا في وصف شفهي.',
+      'تظهر التسمية في أوصاف الخشب المعروض للبيع. إذا كان الشكل مهماً لاستخدامك، فاطلب الأبعاد وصورة جانبية لقطعة ممثّلة.',
     examples:
       'The neighbouring records are Mori and Mini Muri, which qualify the same base term in different ways, and Hindi Muri, which is recorded separately. The four are commonly offered in a single list, and a list is a place where terms are assembled for a customer rather than a place where a taxonomy is fixed. A supplier’s own written definition, or a record showing the same source using the term and the unqualified name of one material, would settle the question.',
     examplesAr:
@@ -240,7 +240,7 @@ export const glossaryTermArticles: Article[] = [
     alternatives:
       'The word ball has its ordinary English senses of a sphere and of a social gathering, and it appears in Gulf trade in other names entirely unrelated to wood. A description carrying only the qualified name can therefore be read as a shape, a brand, or a form of address. And nothing in the qualifier itself settles whether it describes the shape of the piece or a stage in its preparation.',
     alternativesAr:
-      'لكلمة «بال» معانيها الإنجليزية المعتادة: الكرة، والعرس. وتظهر في تجارة الخليج في أسماء لا علاقة لها بالخشب إطلاقاً. فالوصف الذي يحمل الاسم المزوَّن وحده قد يُقرأ شكلاً أو اسماً تجارياً أو صورة من المخاطبة. ولا يَحسم المؤهل في نفسه إن كان يصف شكل القطعة أم مرحلة في إعدادها.',
+      'قد يشير البائع إلى استدارة طبيعية أو إلى شكل نتج عن القص. اسأله عن طريقة تجهيز القطع قبل مقارنة السعر بالموري العادي.',
     doesNotProve:
       'The name does not establish a shape, a size, a grade, a species, a country of origin, or the resin content of the material. Nor does it establish that Ball Muri is Mori, or that the term describes a form rather than a maker. Where a particular physical form is what the purchase turns on, the description has to come from the counterparty; a trade word cannot supply it.',
     doesNotProveAr:
@@ -248,7 +248,7 @@ export const glossaryTermArticles: Article[] = [
     limitations:
       'This entry gives the general trade referent of the qualified form and the neighbouring spellings. It does not assign a shape, size, grade, composition or origin, and it does not establish the relationship between the qualified and the unqualified name.',
     limitationsAr:
-      'تعطي هذه المدخلة المرجع التجاري العام للصورة المزوّنة والإملاءات المجاورة. ولا تنسب لها شكلاً ولا حجماً ولا درجةً ولا تركيباً ولا منشأً، ولا تثبت الصلة بين الاسم المزوَّن والاسم المجرَّد.',
+      'المقصود هنا شرح تسمية تجارية. لا يمكن منها وحدها استنتاج طريقة التصنيع أو المقاس أو المنشأ.',
     related: [
       { slug: 'glossary/mori', label: 'Mori' },
       { slug: 'glossary/mini-muri', label: 'Mini Muri' },
@@ -270,7 +270,7 @@ export const glossaryTermArticles: Article[] = [
     directAnswer:
       'Salla is a wood-type name used in Gulf trade for a category of agarwood. It appears in lists of wood types and in descriptions of material offered for sale, and it is used loosely enough that the general referent can be stated while the attribution cannot. A qualified form, Baby Salla, and a near-spelling, Salda, are recorded in the same usage. Whether they are the same word written three ways, subdivisions of one name, or separate names is not established here.',
     directAnswerAr:
-      '«سلة» اسم لنوع من الخشب تستعمله التجارة الخليجية لفئة من العود. وهو يظهر في قوائم أنواع الخشب وفي أوصاف المواد المعروضة للبيع، ويُستعمل فضفاضةً بما يكفي لقول المرجع العام دون القدرة على قول الإسناد. وقد سُجِّلت في الاستعمال نفسه صورة مزوّنة بالمقاس هي «بيبي سلة»، وإملاء قريب هو «سلدة». وأمّا إن كانت هذه كلمة واحدة تُكتب على ثلاث صور أم تقسيمات لاسم واحد أم أسماء متباينة، فليس مثبتاً هنا.',
+      'سلة اسم تجاري يستخدمه بعض بائعي العود في الخليج لفئة من الخشب. قد تجد في القائمة أيضاً بيبي سلة أو سلدة. اطلب من المورد توضيح الفروق بين الأصناف وبيان مقاس كل منها ومنشئه.',
     spelling:
       'The name is written in Latin script in Gulf trade records and invoices, as Salla or salla, and the Gulf usage carries the same letters in Arabic script. It is worth separating the script from the word: the same spelling, in ordinary Arabic, is a common noun meaning a basket, and a reader meeting the word in a trade list may carry that sense into it. That ordinary sense is not the trade referent, and the two should not be allowed to blur into one another.',
     spellingAr:
@@ -282,7 +282,7 @@ export const glossaryTermArticles: Article[] = [
     examples:
       'The usage records Baby Salla, a size-qualified form, and Salda, a near-spelling that is written with a different vowel. The three are often listed together, and a shopfront that lists them together is making a commercial arrangement rather than a classification. What would settle the relationship is a seller’s written definition, or a record in which the same material is called by two of these names, or a quotation that uses the bare name and the qualified form of one lot.',
     examplesAr:
-      'يسجّل الاستعمال «بيبي سلة» صورةً مزوّنة بالمقاس، و«سلدة» إملاءً قريباً يختلف في حركة من الحركات. والثلاثة تُدرَج معاً في كثير من القوائم، واجهةُ محل تدرجها معاً ترتيبٌ تجاري لا تصنيف. وما يحسم الصلة هو تعريف مكتوب من البائع، أو سجل فيه مادة واحدة سُمّيت باسمين من هذه، أو عرض سعر يستعمل فيه الاسم المجرَّد والصورة المزوّنة لدفعة واحدة.',
+      'قد يشير وصف بيبي سلة إلى قطع أصغر. أما سلدة فاسم قريب في الكتابة، وقد يخص صنفاً مختلفاً. تحقّق من رمز كل صنف لدى البائع.',
     alternatives:
       'Two readings are worth keeping apart. In ordinary Arabic the word means a basket, and in several Gulf and South Asian languages the same string is also a place name, so a reader may take the term for an origin when it is a name. Separately, Salla is a common personal name, and a description in which the term stands alone may be naming a person rather than a material.',
     alternativesAr:
@@ -312,7 +312,7 @@ export const glossaryTermArticles: Article[] = [
     summary:
       'A size-qualified form of the wood-type name Salla, and the scale it leaves unspecified.',
     summaryAr:
-      'صورة مزيَّنة بالمقاس من اسم نوع الخشب «سلة»، والمقياس الذي تتركه غير محدد.',
+      'كيف تعرف مقاس قطع بيبي سلة ونسبة القطع الصغيرة في العبوة؟',
     directAnswer:
       'Baby Salla is a size label within Salla. Ask how many pieces typically make up a stated weight. A single photograph cannot show the size distribution across a bag.',
     directAnswerAr:
@@ -320,7 +320,7 @@ export const glossaryTermArticles: Article[] = [
     spelling:
       'The name is written with the English qualifier in front of the wood-type term: Baby Salla, baby salla, Baby-Salla. The qualifier is not transliterated, which is the pattern in this vocabulary for words borrowed from commercial English, and in Gulf usage the English word is left in Latin letters in front of the term in Arabic script. Baby and mini are used interchangeably by some sellers and not by others; the choice between them is not recorded anywhere and is not treated here as meaningful.',
     spellingAr:
-      'يُكتب الاسم بمؤهل إنجليزي يسبق اسم نوع الخشب، وتختلف صوره الإملائية بين البائعين. والمؤهل غير مُرحَّم، وهو النمط في هذه المفردات للكلمات المستعارة من الإنجليزية التجارية، والصيغة العربية في الاستعمال الخليجي «بيبي سلة». ويشيع استعمال «بيبي» و«ميني» كلمتين متبادلتين عند بعض البائعين دون غيرهم؛ ولا يُسجَّل هذا الاختيار في أي مكان، ولا يُعدّ هنا ذا معنى.',
+      'تظهر التسمية بالإنجليزية بصيغة Baby Salla. اسأل البائع عن معيار الفرز الذي يميّزها عن سلة في قائمته.',
     usage:
       'The form appears in descriptions of wood offered for sale, and its comparative sense is read against the unqualified name within a single seller’s stock rather than across the trade. The word does not tell the buyer what the comparison is measured on. Where size matters, ask what the seller compares the material against, and what a buyer would be expected to receive for the name.',
     usageAr:
@@ -328,7 +328,7 @@ export const glossaryTermArticles: Article[] = [
     examples:
       'The neighbouring records are Salla, the unqualified name, and Salda, a near-spelling recorded in the same usage. All three are commonly listed together. That is evidence of how the trade presents itself to a buyer, not of how the words are related to one another. A supplier’s written definition, or a quotation in which the bare and the qualified form describe one lot, would settle the matter.',
     examplesAr:
-      'الإملاءات المجاورة هي «سلة» الاسم المجرَّد، و«سلدة» إملاءً قريباً مسجَّلاً في الاستعمال نفسه. والثلاثة تُدرَج معاً في الغالب. وهذه واقعة عن طريقة عرض التجارة نفسها للمشتري، لا عن صلة الكلمات ببعضها. وما يحسم المسألة هو تعريف مكتوب من المورد، أو عرض سعر يصف فيه الاسم المجرَّد والصورة المزوّنة دفعةً واحدة.',
+      'إذا عرض البائع سلة وبيبي سلة وسلدة، فاطلب صوراً لوزن متساوٍ من كل صنف، مع مسطرة بجانب القطع.',
     alternatives:
       'Baby is ordinary English for a small child and is used in Gulf trade as a general qualifier for many unrelated goods, so it carries no particular trade standing. It is also a form of endearment, and a short description that names a material this way may be read as a brand, a nickname or a personal name. Neither reading is excluded by the label itself.',
     alternativesAr:
@@ -340,7 +340,7 @@ export const glossaryTermArticles: Article[] = [
     limitations:
       'This entry gives the general trade referent of the qualified form and the neighbouring spellings. It does not establish a size, shape, grade, composition or origin, and it does not establish a synonymy or a hierarchy between the spellings.',
     limitationsAr:
-      'تعطي هذه المدخلة المرجع التجاري العام للصورة المزوّنة والإملاءات المجاورة. ولا تثبت حجماً ولا شكلاً ولا درجةً ولا تركيباً ولا منشأً، ولا تثبت ترادفاً ولا تدرّجاً بين الإملاءات.',
+      'لا توجد في الاسم أبعاد محددة. اتفق مع البائع على نطاق المقاسات ونسبة الكسور المقبولة قبل الطلب.',
     related: [
       { slug: 'glossary/salla', label: 'Salla' },
       { slug: 'glossary/salda', label: 'Salda' },
@@ -374,7 +374,7 @@ export const glossaryTermArticles: Article[] = [
     examples:
       'The neighbouring records are Salla and its qualified form Baby Salla, and the wider wood-type family including Mori and Hindi Muri. These appear together in the same listings, which is a commercial arrangement rather than a taxonomy. The three things that would settle the question are ordinary: a seller’s own definition of the word, a record in which one material carries two of these names, and a quotation in which Salla and Salda are used of different lots with the difference explained.',
     examplesAr:
-      'الإملاءات المجاورة هي «سلة» وصورتها المزوّنة «بيبي سلة»، وعائلة أنواع الخشب الأوسع التي فيها «موري» و«هندي موري». وهذه تظهر معاً في القوائم نفسها، وهو ترتيب تجاري لا تصنيف. والأشياء الثلاثة التي تحسم السؤال عادية: تعريف البائع للكلمة، وسجل يحمل فيه اسم واحد اسمين من هذه، وعرض سعر يستعمل فيه «سلة» و«سلدة» لدفعتين مختلفتين مع بيان الفرق.',
+      'قد ترى سلة وبيبي سلة إلى جانب سلدة في القائمة. اطلب وصفاً منفصلاً لكل صنف قبل أن تعتبر أحدها بديلاً عن الآخر.',
     alternatives:
       'The same string is in use as a place name in more than one country, so a reader may read the term as an origin; nothing in the trade usage supports that reading. It is also used as a personal name in South Asian usage, so a description that carries it alone may be naming a person. And in a short trade list a single word can be a house name, a brand or a grade the writer has not defined.',
     alternativesAr:
@@ -419,7 +419,7 @@ export const glossaryTermArticles: Article[] = [
     examples:
       'The name is listed alongside the other wood-type terms of this vocabulary, including Mori, Salla and Hindi Muri, and it has no qualified or near-spelling of its own recorded here. What a supplier means by it is documented by that supplier\'s own listings and quotations, and those documents are the record worth keeping.',
     examplesAr:
-      'يُدرَج الاسم إلى جانب سائر مصطلحات أنواع الخشب في هذه المفردات، ومنها «موري» و«سلة» و«هندي موري»، ولا يُسجَّل له هنا صورة مزوّنة ولا إملاء قريب. وما يعنيه به المورد موثَّق في قوائمه وعروض أسعاره، وهذه هي الوثيقة التي تستحق الحفظ.',
+      'يَرِد اسم زوايا إلى جانب أسماء أخرى لخشب العود. اطلب صورة توضّح الحواف والشكل الفعلي للقطع واسأل عن طريقة الفرز.',
     alternatives:
       'The same string is a common Arabic and South Asian place name, and in a trade list a reader may take it for an origin when the sense is a type name. It is also used as a personal name. Neither reading is excluded by the word, which is exactly why the term needs a definition attached to it rather than an inference drawn from the letters.',
     alternativesAr:
@@ -633,7 +633,7 @@ export const glossaryTermArticles: Article[] = [
     directAnswer:
       'Kudi is a term in the wood-type vocabulary of Gulf and South Asian agarwood trade. The general referent can be stated: it is used to name a category of wood, alongside terms such as Mori and Salla. The attribution is not something this entry fixes, and there is no qualified form or near-spelling of the word recorded in the same usage. Where a purchase turns on what the term excludes as much as what it includes, the definition has to come from the counterparty.',
     directAnswerAr:
-      '«كودي» مصطلح في مفردات أنواع الخشب في تجارة العود الخليجية وجنوب آسيوية. ويمكن قول المرجع العام: يُستعمل لتسمية فئة من الخشب، إلى جانب أمثال «موري» و«سلة». أما الإسناد فلا تُثبّته هذه المدخلة، ولا يُسجَّل للكلمة في الاستعمال نفسه صورة مزوّنة ولا إملاء قريب. وحيث كان الشراء معتمداً على ما يخرجه المصطلح كما على ما يدخله، فلا بد أن يأتي التعريف من الطرف الآخر.',
+      'كودي اسم تجاري يُستخدم لوصف فئة من خشب العود في بعض أسواق الخليج وجنوب آسيا. لا يحدّد الاسم وحده نوع الشجرة أو بلد المنشأ. عند طلب عرض سعر، اسأل عن أبعاد القطع ووزن العينة وبيانات الدفعة.',
     spelling:
       'The term is written in Latin script in trade records and quotations, and the Gulf usage carries the same letters in Arabic script. It is a short word with no other settled sense in the languages of the region, and a buyer who meets it for the first time in an invoice has little to go on beyond the fact that it is a name in a familiar family.',
     spellingAr:
@@ -674,7 +674,7 @@ termEntry({
     summary:
       'A material-type name in Gulf trade vocabulary, with a size-qualified form recorded alongside it.',
     summaryAr:
-      'اسم من مفردات المواد في تجارة العود الخليجية، وله صورة مزوّنة بالمقاس مسجَّلة معه.',
+      'كيف يفرّق البائع بين بيسا وميني بيسا في قائمة العود؟',
     directAnswer:
       'Bisa is a trade name that can appear alongside Mini Bisa. Compare size ranges, the fraction of broken pieces and the price for the same net weight.',
     directAnswerAr:
@@ -690,7 +690,7 @@ termEntry({
     examples:
       'Mini Bisa is the size-qualified form recorded in the same usage, and the neighbouring names in the same lists are Mori, Salla and Hindi Muri. Whether these are subdivisions of one name or separate names is not established here. Two ordinary documents would settle it: the supplier\'s own written definition, and a quotation that uses both forms of the same material.',
     examplesAr:
-      '«ميني بيسا» هي الصورة المزوّنة بالمقاس المسجَّلة في الاستعمال نفسه، وأسماء أخرى مجاورة في القوائم نفسها هي «موري» و«سلة» و«هندي موري». وأمّا إن كانت هذه تقسيمات لاسم واحد أم أسماء متباينة، فليس مثبتاً هنا. ووثيقتان عاديتان تحسمان ذلك: تعريف المورد المكتوب لنفسه، وعرض سعر يُستعمل فيه الاسمان للمادة نفسها.',
+      'إذا كان المورد يعرض ميني بيسا أيضاً، فاسأله هل يفصل بين الصنفين حسب طول القطعة أم وزنها، وما نسبة الكسور في كل عبوة.',
     alternatives:
       'Outside the trade the same letters are used as an Indian given name and as a surname, and in other languages the same letters spell words with no connection to wood at all. A description that carries the name on its own may therefore be read as a brand, a house name or a person. There is also the general risk of a short trade word: in ordinary commerce a short label can denote a form, a treatment or a part rather than a category, and nothing in the letters themselves prevents that reading.',
     alternativesAr:
@@ -719,7 +719,7 @@ termEntry({
     summary:
       'A size-qualified form recorded in the same usage as Bisa, and the question the qualifier leaves open.',
     summaryAr:
-      'صورة مزوّنة بالمقاس مسجَّلة في الاستعمال نفسه الذي فيه «بيسا»، والسؤال الذي يتركه المؤهل مفتوحاً.',
+      'ما حجم قطع ميني بيسا؟ قارنها بقطع بيسا التي يعرضها المورد نفسه.',
     directAnswer:
       'Mini Bisa describes a smaller selection within Bisa. Ask whether fine fragments are included in the weight used to calculate the price.',
     directAnswerAr:
@@ -727,19 +727,19 @@ termEntry({
     spelling:
       'The name is written in Latin script with an English qualifier in front of the base name, and its spellings vary between sellers. The qualifier is not transliterated into Arabic script in the Gulf usage, which is unusual in this vocabulary: there the English word is left in Latin letters in front of the base name in Arabic script. The English qualifier does a job no other part of the name does, and it does it by comparison rather than by measurement.',
     spellingAr:
-      'يُكتب الاسم بمؤهل إنجليزي يسبق اسم الأساس، وتختلف صوره الإملائية بين البائعين. والمؤهل لا يُرحَّم إلى الحرف العربي في الاستعمال الخليجي، وهو شاذ في هذه المفردات، فالصيغة العربية فيه «ميني بيسا». والكلمة الإنجليزية تؤدّي في الاسم عملاً لا يقوم به أي جزء آخر منه، تؤدّيه بالمقارنة لا بالقياس.',
+      'تظهر التسمية باللاتينية بصيغة Mini Bisa. احتفظ برقم الصنف والتهجئة الواردة في عرض السعر.',
     usage:
       'The qualified form appears in sale lists alongside the base name and alongside other qualified forms. The comparison a seller makes is usually understood within that seller\'s own stock rather than across the trade, so two lots described with the same qualifier from two sellers may not be comparable at all. Ask what the smaller size is measured against, and what material it is measured from.',
     usageAr:
-      'تظهر الصورة المزوّنة في قوائم البيع إلى جانب الاسم المجرَّد وإلى جانب صور مزوّنة أخرى. والمقارنة التي يجريها البائع يفهمها عادةً في مخزونه وحده لا في التجارة كلها، فدفعة موصوفة بالصورة نفسها من بائعين اثنين قد لا تكونان قابلتين للمقارنة. واسأل عمّا يقاس الصغر مقابل ماذا، ومن أي مادة.',
+      'قد يعرض المورد القطع الأصغر في عبوة منفصلة. اطلب الوزن الصافي وصورة توضّح توزيع الأحجام داخل العبوة.',
     examples:
       'The neighbouring names are Bisa, the unqualified base, and the other qualified forms in the same lists, including Mori and its own qualified forms. The list is the place where the terms are gathered for a customer, not the place where the categories are fixed. What settles the relationship is a written sequence from the supplier, a batch record showing how one source names two lots, or a quotation that uses the base name and the qualified form of the same material.',
     examplesAr:
-      'الإملاءات المجاورة هي «بيسا» الاسم المجرَّد، والصور المزوّنة الأخرى في القوائم نفسها، ومنها «موري» وصورها المزوّنة. والقائمة مكان تُجمَع فيه المصطلحات لعميل لا مكان تُضبط فيه التصنيفات. وما يحسم الصلة هو تسلسل مكتوب من المورد، أو سجل دفعة يبيّن كيف يسمّي المصدر نفسه دفعتين، أو عرض سعر يُستعمل فيه الاسم المجرَّد والصورة المزوّنة للمادة نفسها.',
+      'قارن ميني بيسا وبيسا على أساس وزن متساوٍ، واطلب من المورد توضيح الحد الفاصل بين المقاسين.',
     alternatives:
       'The qualifier is an ordinary English word meaning small, and it is used across Gulf trade for goods of no particular relation to each other, so it carries no special standing here. It is also a familiar form of address and a nickname, so a description carrying the qualified name on its own may be read as a personal or house name. And nothing in the qualifier says whether the comparison is being made on length, on thickness, on the size of the chips, or on weight.',
     alternativesAr:
-      'كلمة «ميني» إنجليزية عادية بمعنى الصغر، وتُستعمل في تجارة الخليج للسلع المتباينة، فلا تحمل هنا مكانة خاصة. وهي أيضاً صورة شائعة من المخاطبة واللقب، فالوصف الذي يحمل الاسم المزوَّن وحده قد يُقرأ اسماً شخصياً أو اسماً تجارياً. وفي المؤهل لا شيء يبيّن إن كانت المقارنة في الطول أم في السماكة أم في حجم الرقائق أم في الوزن.',
+      'تصف كلمة ميني عادةً حجماً أصغر، لكنها لا تحدد عدداً ثابتاً من القطع في كل غرام.',
     doesNotProve:
       'The name does not establish a size, a weight, a shape, a grade, the species, the resin content, the oil yield, the age, or the country of origin. It does not establish that a lot described this way is Bisa at all, and it does not establish that the qualified name and the base name sit on one scale.',
     doesNotProveAr:
@@ -747,7 +747,7 @@ termEntry({
     limitations:
       'This entry gives the general trade referent of the qualified form and the neighbouring names recorded with it. It does not establish a size, a grade, a species, an origin or a composition, and it does not establish a relationship between the two names.',
     limitationsAr:
-      'تعطي هذه المدخلة المرجع التجاري العام للصورة المزوّنة والأسماء المجاورة المسجَّلة معها. ولا تثبت حجماً ولا درجةً ولا نوعاً ولا منشأً ولا تركيباً، ولا تثبت صلة بين الاسمين.',
+      'هذا شرح للتسمية المتداولة. لا يحدّد مقاساً موحّداً أو درجة جودة أو سعراً.',
     related: [
       { slug: 'glossary/bisa', label: 'Bisa' },
       { slug: 'glossary/mini-muri', label: 'Mini Muri' },
@@ -1046,7 +1046,7 @@ termEntry({
     usage:
       'The name appears in lists of material types and in short descriptions of material offered for sale, with the usual qualifiers attached — an area, a treatment, or a use. Sellers do not use it consistently across the trade, and a lot described with it in one market may be described differently in another. Where the word decides what the buyer is getting, the definition has to be obtained in writing.',
     usageAr:
-      'يظهر الاسم في قوائم أنواع المواد وفي أوصاف قصيرة لما هو معروض للبيع، مع المؤهلات المعتادة — مكان، أو معالجة، أو استعمال. ولا يستعمله البائعون باتساق في التجارة كلها، فدفعة موصوفة به في سوق قد توصف على نحو مختلف في سوق آخر. وحيث كان اللفظ يحسم ما يحصل عليه المشتري، فلا بد من التعريف كتابةً.',
+      'قد يرد اسم سيلاني مع وصف للمصدر أو المعالجة أو الاستخدام. دوّن العبارة الكاملة كما وردت في العرض واسأل البائع أي جزء منها يصف بلد المنشأ.',
     examples:
       'Seylani and Malino are the neighbouring records, and the wider lists they sit in also contain Mori, Salla and Hindi Muri. Whether the three are subdivisions of one name or separate names is not established here. Three ordinary documents would settle it: the supplier\'s own written definition, a batch record in which one material carries more than one of the names, and a quotation in which two of them are used of different lots with the difference explained.',
     examplesAr:
@@ -1091,7 +1091,7 @@ termEntry({
     usage:
       'The name appears where Silani appears: in lists of material types and in short sale descriptions, with the usual qualifiers. A list carrying both spellings gives a reader no way to tell which is intended in a given line, and the practical answer is to ask for the description in writing rather than to choose between the spellings. The usage is loose, and the meaning a seller attaches to it has to be established from that seller.',
     usageAr:
-      'يظهر الاسم حيث يظهر «سيلاني»: في قوائم أنواع المواد وفي أوصاف البيع القصيرة، مع المؤهلات المعتادة. والقائمة التي تحمل الإملاءين لا تعطي القارئ وسيلة لمعرفة أيّهما هو المقصود في سطر بعينه، والجواب العملي أن يطلب الوصف كتابةً لا أن يختار بين الإملاءين. والاستعمال فضفاض، والمعنى الذي يربطه البائع به لا بد من استخراجه منه.',
+      'إذا وجدت Silani وSeylani في قائمة واحدة، فاطلب رقم الصنف ووصفه لكل تهجئة. قد يستخدمهما البائع بالتبادل أو يفرّق بينهما.',
     examples:
       'The neighbouring record is Silani, and another is Malino, and all three appear in the same lists. A seller\'s own written definition, a batch record in which one material carries more than one of the names, and a quotation in which two of them are used of different lots with the difference explained are the three ordinary documents that would settle the question.',
     examplesAr:
@@ -1181,7 +1181,7 @@ termEntry({
     usage:
       'The name appears where Kynam appears: in lists of material types and in short sale descriptions, with the usual qualifiers. A list carrying both spellings gives a reader no way to tell which is intended in a given line, and the practical answer is to ask for the description in writing rather than to choose between the spellings. The usage is loose, and the meaning a seller attaches to it has to be established from that seller.',
     usageAr:
-      'يظهر الاسم حيث يظهر «كينام»: في قوائم أنواع المواد وفي أوصاف البيع القصيرة، مع المؤهلات المعتادة. والقائمة التي تحمل الإملاءين لا تعطي القارئ وسيلة لمعرفة أيّهما هو المقصود في سطر بعينه، والجواب العملي أن يطلب الوصف كتابةً لا أن يختار بين الإملاءين. والاستعمال فضفاض، والمعنى الذي يربطه البائع به لا بد من استخراجه منه.',
+      'تَرِد تهجئتا Kinam وKynam في عروض العود. اسأل المورد إن كانتا تشيران إلى الدفعة نفسها أو إلى صنفين مختلفين.',
     examples:
       'The neighbouring record is Kynam, and the wider lists it sits in also contain Mori, Salla and Hindi Muri. A seller\'s own written definition, a batch record in which one material carries both forms, and a quotation in which the two are used of different lots with the difference explained are the three ordinary documents that would settle the question.',
     examplesAr:
@@ -1226,7 +1226,7 @@ termEntry({
     usage:
       'The name appears in lists of material types and in short descriptions of material offered for sale, with the usual qualifiers attached. The word crosses markets, and the sense a seller attaches to it travels with the word even where the reading of it has changed. Where the term decides what the buyer is getting, ask what the seller calls it, in the seller\'s own language, and ask for that in writing.',
     usageAr:
-      'يظهر الاسم في قوائم أنواع المواد وفي أوصاف قصيرة لما هو معروض للبيع، مع المؤهلات المعتادة. والكلمة تعبر الأسواق، ومعنى البائع يسير مع الكلمة حيثما تغيّرت قراءتها. وحيث كان المصطلح يحسم ما يحصل عليه المشتري، فاسأل ماذا يسمّيه البائع، بلغته هو، واطلب ذلك كتابةً.',
+      'قد يستخدم البائع اسم كيارا للإشارة إلى فئة من الخشب أو إلى طابع عطري. تحقّق أولاً مما يُباع بالضبط، ثم اسأل عن مصدر المادة.',
     examples:
       'The neighbouring names in the same lists include Mori, Salla and Hindi Muri, and the wider set of material names in this vocabulary. A record in which the same lot is written in two languages is the most useful document here, because it shows the reading each side used. A seller\'s own written definition is the other one.',
     examplesAr:
@@ -1299,15 +1299,15 @@ termEntry({
   termEntry({
     slug: 'glossary/murruxi',
     title: 'Murruxi (Murūki): the market name, not a grower region',
-    titleAr: '«مرُوكي» أو «مرُوكي»: الاسم التسويقي وليس منطقة إنتاج',
+    titleAr: 'العود المروكي ومعنى الاسم في السوق',
     summary:
       'What the spelling records, where the market name is attested, the reading that confuses it with Morocco, and what the name does not establish about the material behind it.',
     summaryAr:
-      'ما يثبته الإملاء، وأين وُجد الاسم التسويقي، والقراءة التي تحشره مع المغرب، وما لا يثبته الاسم عن المادة التي يقف وراءه.',
+      'هل يدل اسم المروكي على بلد بعينه؟ ما الذي ينبغي أن تطلبه لإثبات المنشأ؟',
     directAnswer:
       '«Murruxi», also written Murūki, Marouki, or المرويكي, is not a species, not a grower region, and not a botanically defined material. It is a trade name: a category that Gulf retail and wholesale price lists use to describe a quality tier of agarwood that is frequently sold as a blend or a mixed-origin lot. No source establishes a single botanical origin, a single harvest year, or a resin percentage behind the name, which is why a label on a bottle or a chip tray is a seller\'s classification, not a fact. A buyer who sees the name should press it against the questions this site sets for any grade label: what is the stated origin, what is the stated form, and what paperwork proves each.',
     directAnswerAr:
-      '«مِرُوكِي»، وتُكتب أحياناً ماروخي أو المرويكي، ليست نوعاً علمياً ولا منطقة إنتاج ولا مادة محددة نباتياً. إنها لقب تسويقي: فئة تستخدمها قوائم التجزئة والجملة الخليجية لوصف مرحلة جودة في تجارة العود، وتُباع عادة خليطاً أو دفعة متعددة المصادر. ولا تثبت أيّة جهة مصدره النباتي الوحيد ولا سنة جنيّ محددة ولا نسبة راتنج ثابتة، ومن ثمّ فإن الوسم على الزجاجة أو صينية الشرائح تصنيف البائع لا حقيقة يجب التحقق من منشأها المزعوم وشكلها المزعوم ووثائقها.',
+      'المروكي تسمية تجارية للعود، وترد بتهجئات منها Marouki وMurruxi. لا تكفي التسمية لنسبة الخشب إلى المغرب أو أي بلد آخر. اسأل عن مصدر الدفعة ورقمها والمستند الذي يربطهما.',
     spelling:
       'The name circulates in the Gulf in Arabic as المرويكي or مرُوكي, and in English transliteration as Murruxi, Murūki, Marouki, or even Moroccan oud. The Latin spelling is not stable: one retailer will print the Arabic word, another the Latinised Murruxi, and a third will treat it as a descriptor of Moroccan origin. The instability is part of the point. The name has no fixed reference, which is why it is useful to the trade: it names a tier, and a tier is a marketing slot, not a botanical one.',
     spellingAr:
@@ -1315,7 +1315,7 @@ termEntry({
     usage:
       'In the Gulf market lists recorded in this site\'s own price baseline, the spelling is used as a category a seller can put on a tray of chips, a bottle of attar, or a wholesale box, alongside the grade names such as Seufi or VIP. It is associated in the market with a sweet, honeyed, resin-dense lot; the sweet profile is a sensory description, not a definition, and a different lot can carry the same name and read differently on the nose. The spelling also appears on retail pages as an origin name, where it is being used to mean a particular place, and there the name is stretched past its documented use as a tier.',
     usageAr:
-      'في قوائم السوق الخليجية المسجّلة في خطّ الأساس الخاص بالموقع، يُستعمل اللقب خانة يضعها البائع على صينية شرائح أو زجاجة مطارية أو كرتون جملة، في جملة مع أسماء المراتب مثل سعوفي وفي بي. ويُوصف في السوق بطابع حلو عسلي كثيف الراتنج؛ الوصف الحسي وصف ليس تعريفا، وقد يحمل لوط آخر الاسم نفسه ويختلف على الشمّ. كما يظهر اللقب على صفحات تجزئة اسماً لمنطقة، فيكون مددّا على استعماله الموثّق كمرحلة.',
+      'قد يظهر الاسم على صينية رقائق أو على عبوة دهن أو في عرض جملة. تحقّق من نوع المادة قبل مقارنة الأسعار.',
     examples:
       'Two examples show the name in the market. A Gulf wholesaler lists a Murruxi oil at a per-tola price between the Seufi and the VIP tiers and describes it as sweet and smoky; the listing does not record the source country or the harvest vintage. A retail page in a GCC market calls a bundle of chips Murruxi and, in the same text, describes it as «from the forests of Morocco». The second example is the one to flag: Morocco is not a range state for any agarwood-producing genus. That is why the name, when it is used as a place, is a claim that needs the same paperwork check as any other origin claim.',
     examplesAr:
@@ -1323,11 +1323,11 @@ termEntry({
     alternatives:
       'The name invites three readings. The trade reading is the one this site documents: a Gulf market name for a quality tier, usually sold as a blended or mixed-origin lot. A second reading treats it as a botanical origin, Morocco; that reading is not supported by the documented range of the genus, so a listing that offers the name that way is asserting a provenance the name does not carry. A third reading stretches the name to mean a scent profile, sweet and honeyed; the profile is a description of many lots, not a marker of any lot, so the name, read as scent, is a promise about character rather than a fact about a sample.',
     alternativesAr:
-      'الاسم يستدعي ثلاث قراءات. القراءة الأولى التي يوثقها الموقع: لقب سوق خليجي لمرحلة جودة، يُباع غالباً خليطاً أو من عدة مصادر. والقراءة الثانية: أنه اسم منطقة، المغرب؛ وهي قراءة لا تدعمها مدوّنة نطاق الجنسين، فإذا قدّمت قائمة الاسم بهذه الطريقة فهي تدّعي منشأً لا يحمله اللقب. والقراءة الثالثة: أنه وصف حسي، حلو عسلي؛ والوصف صفات كثيرة لوطات لا علامة لوط بعينه، فالاسم مقروءاً كرائح وعد بشخصية لا حقيقة عن عيّنة.',
+      'قد يقصد البائع فئة من الخشب أو وصفاً للرائحة. إذا كان يقصد منطقة إنتاج، فاطلب اسم المنطقة وسجل التوريد.',
     doesNotProve:
       'The name does not establish the species, the country of harvest, the harvest year, the resin density, or the price. It does not establish that a lot labeled Murruxi is from Morocco, and it does not establish that two lots with the same label came from the same source or that one is finer. The name is a marketing tier; the tier does not clear the material.',
     doesNotProveAr:
-      'لا يثبته الاسم النوع ولا بلد الجنيّ ولا سنة الجنيّ ولا كثافة الراتنج ولا السعر. ولا يثبت أن لوطاً موصوماً به من المغرب، ولا أن لوطين يحملان الاسم نفسه من مصدر واحد، ولا أن أحدهما أرقى. الاسم خانة تسويقية، والخانة لا تُنقّي المادة.',
+      'لا يثبت الاسم وحده نوع الشجرة أو سنة الحصاد أو نسبة الراتنج. وقد تختلف دفعتان تحملان الاسم نفسه.',
     limitations:
       'This entry documents the name as it circulates in the Gulf market lists and the market names in a GCC retail text; it does not record a botanical origin, a species, a harvest date, or a resin figure. The trade name is a category, and this entry states what the category does not prove rather than assigning it a meaning.',
     limitationsAr:
@@ -1342,31 +1342,31 @@ termEntry({
   termEntry({
     slug: 'glossary/kashmuri',
     title: 'Kashmuri (Kashmiri): the perfumery accord, not a species',
-    titleAr: '«كشميري»: الوصف العطري وليس نوعاً علمياً',
+    titleAr: 'العود الكشميري وطابعه العطري',
     summary:
       'Why Kashmiri oud is a perfumery term for a scent character rather than a plant from the Kashmir valley, and what the name does and does not establish.',
     summaryAr:
-      'لماذا عود كشميري لقب عطري لصفة رائحة وليس نوعاً نبتياً من وادي كشمير، وما يثبته الاسم وما لا يثبته.',
+      'ما الذي يصفه اسم كشميري في العطور الزيتية، وكيف تتحقق من مكونات العطر؟',
     directAnswer:
       '«Kashmiri» or «Kashmuri» oud is not the name of a species, not a name for wood harvested in the Kashmir valley, and not a documented botanical origin. In the perfumery and attar trade the name refers to a scent character: a sweet, often honeyed or incense-adjacent profile, usually an attar or a blended attar, that is sold under the Kashmiri label. The name is a category of odor, not a material; a bottle labeled Kashmiri may contain any oil and any origin, and the label, like other sell-through vocabulary in the trade, does not establish what is in the bottle. A buyer who wants to know what the name refers to should treat it the way this site treats grade labels: press the seller for origin, form, and documentation.',
     directAnswerAr:
-      '«كشميري» أو «كشميري» ليس اسم نوع علمي، ولا اسماً لخشب جُني في وادي كشمير، ولا منشأ نباتي موثّق. في تجارة العطور والمطاريات يشير اللقب إلى صفة في الرائحة: طابع حلو غالباً يميل إلى عسلي أو بخور، يُباع غالباً مطارياً أو خليط مطارية على وسم كشميري. اللقب خانة في الريح لا خانة في المادة؛ فالزجاجة الموصومة بالكشميري قد تحتوي أي زيت وأي منشأ، والوسم، كغيره من التسميات التجارية، لا يثبت ما في الزجاجة. المشتري الذي يريد معرفة المرجع يضغط على البائع بالسؤال عن المنشأ والشكل والوثائق، كما تفعل هذه الصفحة مع كل أوصاف جودة.',
+      'قد يصف اسم كشميري في تجارة العطور الزيتية رائحة حلوة تميل إلى العسل أو البخور. لا يثبت الاسم أن الخشب جُمع في كشمير أو أن العطر يحتوي على دهن عود طبيعي. اطلب قائمة المكونات إذا كان ذلك مهماً لك.',
     spelling:
       'The name circulates in the Gulf and South-Asian attar trade as Kashmiri in English, as kashmuri or كشميري in the Arabic attar catalogues, and in a transliterated form that does not stabilize. The English spelling Kashmiri is the one that carries a place reading: Kashmir, the region. The Arabic spelling is a trade word. Neither spelling is stable, and neither is defined. A catalog of attar tiers in a GCC shop will list Kashmiri next to the other attar tiers, and the reader takes the name as a tier, not as a place, and that is the documented usage.',
     spellingAr:
-      'ينتشر اللقب في تجارة الخليج وجنوب آسيا للمطاريات، كشميري بالإنجليزية وكشميري بالعربية، وبصورة مُرحَّمة غير مستقرة. الإملاء الإنجليزي يحمل قراءة مكانية: كشمير، المنطقة؛ والإملاء العربي اسم سوق. كلاهما غير مستقر وغير متعريف. قوائم المطاريات في محلات الخليج تحتفي «كشميري» في جملة مع المراحل الأخرى من المطارية، والقارئ يأخذ اللقب مرحلة لا مكاناً، وهذا هو الاستعمال الموثّق.',
+      'تظهر التسمية بصيغ منها Kashmiri وKashmuri. احتفظ بالاسم كما طُبع على العبوة لمقارنة الإصدارات.',
     usage:
       'In the attar market the name is a tier, the way the grade labels are tiers in the chip trade. A seller offers a Kashmiri attar that is sweet, honeyed, and often compared to a particular incense character; the description is a promise about the scent, not a description of a plant. The word also surfaces on retail pages where it is stretched to mean a place of origin; that reading is a category error, because no source records the Kashmir region as a producing state for the genus. The usage that carries weight is the attar-tier usage, and the place usage is a claim that the tier does not establish.',
     usageAr:
-      'في سوق المطارية اللقب مرحلة، كما المراحل في تجارة الشرائح. يقدّم البائع مطارة «كشميري» حلو يميل إلى عسلي وغالباً يوصف بوصفه قريب من البخور؛ الوصف وعد بطابع الرائحة لا وصف نبات. والاسم يظهر أيضاً على صفحات تجزئة يمدّدها البائع إلى منطقة إنتاج؛ وهي قراءة غير صائبة، لأن لا جهة سجّلت منطقة كشمير من مواطن إنتاج الجنسين. الاستعمال الذي يملّكه اللقب هو استعمال مرحلة المطارية، وقراءة المكان ادعاء تبيّن الخانة أنها لا تثبته.',
+      'قد يُباع عطر زيتي مركّب بهذا الاسم. اسأل البائع عن مكونات المزيج والزيت الحامل قبل أن تقارنه بدهن عود خالص.',
     examples:
       'Two examples. A Gulf attar counter lists Kashmiri as one of its tier names, describes the tier as sweet and incense-leaning, and sells it per tola; the listing does not record the origin of the oil, and that is consistent with the name as used in the market. A GCC retail page describes a Kashmiri oud oil as «a premium Kashmiri origin from the Kashmir valley», stretching the name into a place claim; the name, as a tier, does not carry that reading, and the place reading needs paperwork that the name alone does not supply.',
     examplesAr:
-      'مثالا: عارض مطارية خليجي يدرج «كشميري» بين مراحل المطارية، ويصف المرحلة بأنها حلو يميل إلى البخور، وبيعه بالتولة؛ ولا يسجّل المنشأ، وهذا متسق مع الاستعمال الموثق. وصف تجزئة خليجي يبيّن «زيت عود كشميري فاخر من وادي كشمير»، فيمدّد اللقب إلى ادعاء مكان؛ فمرحلة «كشميري» لا تحمل القراءة المكانية، والقراءة المكانية تتطلّب وثائق لا يسدّها اللقب وحده.',
+      'إذا عرض متجر عطراً كشميرياً إلى جانب دهن عود، فاستفسر عن طبيعة المنتجين ثم قارن السعر للكمية نفسها.',
     alternatives:
       'The name has two documented readings and one undocumented one. The attar-tier reading is the one this site records: a tier in the oil market with a sweet, incense-leaning character. The place reading, Kashmir as a producing region, is not a documented usage; it is a claim that needs the same paperwork check as any origin claim. A third reading, Kashmiri as a single plant, is not supported by the documented range of the genus, and it is a misreading of the name.',
     alternativesAr:
-      'يحمل اللقب قراءتين موثّقتين وقراءة غير موثّقة. قراءة مرحلة المطارية هي الموثّقة هنا: مرحلة في سوق الزيوت بطابع حلو يميل إلى البخور. قراءة المكان، كشمير بوصفها منطقة إنتاج، ليست استعمالاً موثّقا؛ بل ادعاء يتطلّب نفس فحص أوراق المنشأ. والقراءة الثالثة، أن «كشميري» نبات واحد، لا تدعمها مدوّنة نطاق الجنسين، وهي قراءة خاطئة للاسم.',
+      'قد يتبادر إلى الذهن اسم المنطقة الجغرافية، لكن وصف الرائحة لا يوثّق منشأ المادة.',
     doesNotProve:
       'The name does not establish the species, the producing region, the oil origin, the harvest year, or the composition of a bottle. It does not establish that a lot sold as Kashmiri came from Kashmir or from any particular country, and it does not establish that the scent character of one bottle is the character of another. It is a tier, and a tier does not clear the material behind it.',
     doesNotProveAr:
@@ -1374,7 +1374,7 @@ termEntry({
     limitations:
       'This entry records the attar-tier usage of the name and states that the place usage is a claim, not a documented origin. It does not assign the name to a species, a producing region, or a resin figure. The limit of the entry is that the market name is a category, and the category does not clear the material behind it.',
     limitationsAr:
-      'تسجّل هذه المدخلة استعمال «كشميري» مرحلة في المطارية، وتوضّح أن القراءة المكانية ادعاء لا منشأ موثّق. ولا تربط اللقب بنوع علمي ولا منطقة إنتاج ولا رقم راتنج. حدّ المدخلة أن الاسم التسويقي خانة، والخانة لا تُنقّي ما وراها من مادة.',
+      'يشرح هذا المدخل استعمال التسمية في تجارة العطور. تختلف التركيبات من منتج إلى آخر.',
     related: [
       { slug: 'quality/gulf-market-grade-labels', label: 'Gulf-market oud grading vocabulary' },
       { slug: 'quality/grade-label-dataset', label: 'The OudGuide grade-label dataset' },
@@ -1395,7 +1395,7 @@ termEntry({
     directAnswer:
       'Jura is a shape-qualified trade name in the same vocabulary as Salla, Mori and Girmit. The recorded usage puts it in the form-and-shape word family that Gulf and South Asian counters use to name a lot, and the general referent is a cut of resinous wood sold under that name alongside the other recorded shapes. What the name does not settle is the lot behind it: the form, the grade, the origin and the resin content are the checks a lot has to pass, not facts the name carries. No source in the register settles Jura as a synonym of a specific recorded shape, and the entry leaves that open.',
     directAnswerAr:
-      '«جورة» اسم تجاري مؤهل بالشكل، في نفس عائلة مفردات «سلة» و«موري» و«جيرمي». والاستعمال المسجل يضعه في عائلة كلمات الشكل والحجم التي تعتمدها منصات الخليج وجنوب آسيا لسمّ لوط، والمرجع العام قطعة خشب راتنجي تبيعها منصة ذلك الاسم إلى جانب الأشكال المسجلة الأخرى. وما لا يحسمه الاسم هو اللوط خلفه: فالشكل والدرجة والمنشأ ومحتوى الراتنج هي الفحوصات التي يمر بها اللوط، ليست حقائق يحملها الاسم. ولا مصدر في السجل يحسم «جورة» مرادفاً لشكل مسجل معين، والمدخلة تترك ذلك مفتوحا.',
+      'جورة اسم تجاري قد يصف شكل قطع العود. اطلب صورة للدفعة ومقاسات القطع، وتأكد من طريقة الفرز قبل مقارنة السعر.',
     spelling:
       'The name circulates in the same word family as the other recorded shape names: Jura, or a transliteration of it, in the Latin-script listings, and the Arabic-market spelling alongside it. No trade body fixes an orthography for it, and the written form is evidence of the writer, not of the material. The usage is the form-and-shape vocabulary of the counter, and the spelling is the counter’s, not the record’s.',
     spellingAr:
@@ -1403,23 +1403,23 @@ termEntry({
     usage:
       'At the counter Jura sits with Salla, Mori, Girmit and the other recorded shape names, and a lot sold under it is sold as a shape: a cut of the wood named by that word in the same vocabulary. The name is the shape’s, and the shape does not clear the lot: the resin, the grade and the origin are the checks the lot has to pass, and the name carries none of them. A buyer who wants more than the shape reads the name as the counter’s word and asks the checks that the word does not settle.',
       usageAr:
-      'في المنصة «جورة» تجلس مع «سلة» و«موري» و«جيرمي» والأسما الشكلية المسجلة الأخرى، ولوط تبيع تحتها يباع كشكل: قطعة من الخشب يسميها الكلمة تلك في نفس المفردات. فالاسم للشكل، والشكل لا ينقّي اللوط: فالراتنج والدرجة والمنشأ هي الفحوصات التي يمر بها اللوط، ولا يحمل الاسم شيئا منها. ومشتري يريد أكثر من الشكل يقرأ الكلمة كلمة المنصة ويسأل الفحوصات التي لا تحسمها الكلمة.',
+      'قد يعرض البائع جورة وسلة وموري وجيرمي في قائمة واحدة. اسأل عن الفروق التي يعتمد عليها عند تصنيف الخشب.',
     examples:
       'Two examples. A counter in a trade centre offers a lot sold as Jura next to one sold as Salla, and the two are two shape names in the same vocabulary, not two grades of the same name: the check is the lot, not the name. A listing sells a lot described as Jura with no grade, no origin and no resin figure, and the description is the shape’s word: the checks the lot has to pass are the grade, the origin and the resin, and the name clears none of them.',
     examplesAr:
-      'مثالا: منصة في مركز تجاري تعرض لوطاً يباع بوصف «جورة» بجانب لوط يباع بوصف «سلة»، والاثنان اسما شكل في نفس المفردات، ليسا درجتيْن لنفس الاسم: فالشك هو اللوط، ليس الاسم. وقائمة تبيع لوطاً موصوفاً «جورة» بلا درجة ولا منشأ ولا رقم راتنج، والوصف هو كلمة الشكل: والفحوصات التي يمر بها اللوط هي الدرجة والمنشأ والراتنج، ولا يحسم الاسم شيئاً منها.',
+      'عند مقارنة عرضين باسم جورة، اطلب صورة للوزن نفسه من كل عرض كي تلاحظ اختلاف أحجام القطع.',
     alternatives:
       'The word invites two readings, and the entry keeps both open. The recorded reading is the shape reading: Jura as a cut of resinous wood in the form-and-shape vocabulary. The readings it does not carry are the ones that need the lot’s checks: a specific grade, a specific origin, a specific resin content, a specific treatment. And the synonym question, Jura as a variant of another recorded shape, is a question the record does not settle, and the entry states that rather than merging the two spellings.',
     alternativesAr:
-      'تدعو الكلمة قراءتين، والمدخلة تترك الاثنتين مفتوحتين. فالقراءة المسجلة هي قراءة الشكل: «جورة» قطعة من الخشب الراتنجي في مفردات الشكل والحجم. والقراءات التي لا تحملها هي التي تحتاج فحوص اللوط: درجة معينة، منشأ معيّن، محتوى راتنج معيّن، معالجة معينة. وسؤال المرادف، «جورة» صورةً لشكل آخر مسجل، سؤال لا يحسمه السجل، والمدخلة تقرر ذلك بدل دمج الإملاءين.',
+      'قد يكون المقصود شكل القطعة أو اسم صنف لدى المورد. اطلب تعريفاً مكتوباً إذا كان الشكل شرطاً للطلب.',
     doesNotProve:
       'The name does not establish the grade, the origin, the resin content or the treatment of a lot sold under it. It does not establish a synonymy with another recorded shape, and it does not carry a figure: a weight, a price or a percentage. It is a shape word in the form vocabulary, and a shape word does not clear the lot it names.',
     doesNotProveAr:
-      'لا يثبت الاسم درجة لوط يُباع تحت اسمها ولا منشأه ولا محتوى راتنجه ولا معالجته. ولا يثبت مرادفة مع شكل آخر مسجل، ولا يحمل رقماً: وزناً أو سعراً أو نسبة. وهو كلمة شكل في مفردات الشكل، وكلمة شكل لا تُخلص اللوط الذي تسميه.',
+      'لا يدل الاسم وحده على الدرجة أو المنشأ أو كمية الراتنج أو طريقة المعالجة.',
     limitations:
       'This entry records the shape reading of the name and states the readings it does not carry. It does not assign the name to a grade, an origin, a resin figure or a treatment, and it does not settle the synonym question with another recorded shape: the checks the lot has to pass are the checks, and the name is the counter’s word, not the checks themselves.',
       limitationsAr:
-      'تسجل هذه المدخلة قراءة الشكل للاسم، وتقرر القراءات التي لا يحملها. ولا ترسم الاسم لدرجة أو منشأ أو رقم راتنج أو معالجة، ولا تحسم سؤال المرادف مع شكل آخر مسجل: فالفحوصات التي يمر بها اللوط هي الفحوصات، والاسم هو كلمة المنصة، ليست الفحوصات نفسها.',
+      'يقتصر هذا الشرح على دلالة الاسم. يلزم فحص عينة لتحديد خصائص الخشب المعروض.',
     related: [
       { slug: 'glossary/salla', label: 'Salla, the recorded shape vocabulary' },
       { slug: 'glossary/girmit', label: 'Girmit, a neighbouring recorded shape' },
@@ -1436,35 +1436,35 @@ termEntry({
     summary:
       'A trade name in the recorded wood-type vocabulary, and the near-spellings and qualified forms that sit alongside it in the same lists.',
     summaryAr:
-      'اسم تجاري في مفردات أنواع الخشب المسجلة، والإملاءات القريبة والصيغ المؤهلة التي تجاوره في القوائم نفسها.',
+      'كيف تميّز بين تهجئة Muri والأسماء القريبة منها في عروض العود؟',
     directAnswer:
       'Muri is a trade name in the recorded wood-type vocabulary, and the recorded usage lists it in the same word family as Mori, Hindi Muri and the other recorded qualified forms. The general referent is a category of resinous-wood material, and the name is one of the counter’s words, not the record’s. The entry records the family the name belongs to and the spellings that sit alongside it, and it leaves open the question of whether Muri is a variant of Mori or of another recorded name: the synonym question is the record’s, not the counter’s, and no source in the register settles it.',
       directAnswerAr:
-      '«موري» اسم تجاري في مفردات أنواع الخشب المسجلة، والاستعمال المسجل يدرجه في نفس عائلة المفردات الخاصة بـ«موري» و«هندي موري» والصور المؤهلة المسجلة الأخرى. والمرجع العام فئة من الخشب الراتنجي، والاسم هو من أفعال المنصة، ليس السجل. والمدخلة تسجل العائلة التي ينتمي إليها الاسم والإملاءات المجاورة له، وتترك مفتوحاً إن كان «موري» صورةً من «موري» أو من اسم آخر مسجل: فسؤال المرادف هو الخاص بالسجل، ليس الخاص بالمنصة، ولا مصدر في السجل يحسمه.',
+      'موري (Muri) تسمية تجارية للعود قد تبدو مطابقة بالعربية لكلمة Mori. اسأل البائع إن كان يستخدم الاسمين للصنف نفسه واطلب رقم الدفعة في كل عرض.',
     spelling:
       'The name circulates in Latin script in invoices and listings, and in Arabic script in the Gulf market, alongside the recorded near-spellings Mori and Hindi Muri. No trade body fixes an orthography for it, and the written form is evidence of the writer, not of the material. The qualified forms that carry the name, ball-muri and mini-muri, are the counter’s own on the same word.',
     spellingAr:
-      'يدور الاسم بالحروف اللاتينية في الفواتير والقوائم، وبالحروف العربية في سوق الخليج، إلى جانب الإملاءات القريبة المسجلة «موري» و«هندي موري». ولا يثبّت أي جهاز تجاري إملاءً معيّن له، والصيغة المكتوبة دليل على الكاتب، لا على المادة. والصور المؤهلة التي تحمل الاسم، «بال موري» و«ميني موري»، هي الخاصة بالمنصة على نفس الكلمة.',
+      'يُكتب الاسم بالعربية موري، وقد تختلف كتابته باللاتينية. انقل التهجئة الواردة في عرض السعر عند طلب العينة.',
     usage:
       'In the recorded usage the name is a wood-type word: a lot sold under it is a lot in the category the name marks in the counter’s vocabulary. The qualified forms, ball-muri and mini-muri, are the counter’s own on the same word: a form qualifier and a size qualifier on the same name, and the qualifier does not clear the lot. The check is the lot, not the name: the form, the grade, the origin and the resin content are the checks a lot has to pass, and the name carries none of them.',
       usageAr:
-      'في الاستعمال المسجل الاسم كلمة نوع خشب: لوط تبيعها منصة تحت اسمها لوط في الفئة التي يحددها الاسم في مفردات المنصة. والصور المؤهلة، «بال موري» و«ميني موري»، هي الخاصة بالمنصة على نفس الكلمة: مؤهل شكل ومؤهِّل مقاس على نفس الاسم، والمؤهل لا يُنقّي اللوط. والشك هو اللوط، ليس الاسم: فالشكل والدرجة والمنشأ ومحتوى الراتنج هي الفحوصات التي يمر بها اللوط، والاسم لا يحمل شيئاً منها.',
+      'قد تتضمن القائمة أوصافاً إضافية للحجم أو الشكل أو المنشأ. اسأل عن كل وصف على حدة.',
     examples:
       'Two examples. A listing offers ball-muri and mini-muri side by side, and the two are two qualified forms of the same word, not two different recorded names: the check is the lot, not the qualifier. A counter sells a lot under Muri and a neighbouring spelling sits in the same list as Mori, and the two are the counter’s own in the same list, and the synonym question between them is the record’s, not the counter’s.',
       examplesAr:
-      'مثالا: قائمة تعرض «بال موري» و«ميني موري» إلى جنب، والاتنين صيغتان مؤهلتان من نفس الكلمة، ليسا اسمين مسجلين مختلفين: فالشك هو اللوط، ليس المؤهل. ومنصة تبيع لوطاً تحت «موري» وإملاء مجاور يجاورها في نفس القائمة بوصف «موري»، والاتنان الخاصان بالمنصة في نفس القائمة، وسؤال المرادف بينهما هو الخاص بالسجل، ليس الخاص بالمنصة.',
+      'قد يفرّق البائع بين ميني موري وبال موري حسب المقاس أو الشكل. اطلب صوراً للمقارنة.',
     alternatives:
       'The word invites the readings it does not carry, and the entry keeps them open. The readings it does not settle: a specific grade, a specific origin, a specific resin content, and the synonym question with Mori or another recorded name. The qualifier in the qualified forms, ball- and mini-, is the counter’s own: a form and a size qualifier on the same word, and the qualifier does not clear the lot. And the entry does not merge Muri with Mori or any other recorded spelling, because the merger is a synonymy the record does not establish.',
       alternativesAr:
-      'تدعو الكلمة القراءات التي لا تحملها، والمدخلة تتركها مفتوحة. فالقراءات التي لا تحسمها: درجة معينة، منشأ معيّن، محتوى راتنج معيّن، وسؤال المرادف مع «موري» أو اسم مسجل آخر. والمؤهِّل في الصيغ المؤهلة، «بال» و«ميني»، هو الخاص بالمنصة: مؤهل شكل ومؤهِّل مقاس على نفس الكلمة، والمؤهل لا يُنقّي اللوط. والمدخلة لا تدمج «موري» مع «موري» أو أي إملاء مسجل آخر، لأن الدمج هو مرادفة لا يثبتها السجل.',
+      'التشابه في اللفظ لا يضمن تطابق الصنفين أو اختلافهما. تحقّق من رمز المنتج لدى المورد.',
     doesNotProve:
       'The name does not establish the grade, the origin, the resin content or the treatment of a lot sold under it. It does not establish a synonymy with Mori or another recorded name, and it does not carry a figure: a weight, a price or a percentage. It is a wood-type word in the recorded vocabulary, and the word is the counter’s, not the record’s.',
       doesNotProveAr:
-      'لا يثبت الاسم درجة لوط تبيعها منصة تحت اسمها ولا منشأه ولا محتوى راتنجه ولا معالجته. ولا يثبت مرادفة مع «موري» أو اسم مسجل آخر، ولا يحمل رقماً: وزناً أو سعراً أو نسبة. وهو كلمة نوع خشب في المفردات المسجلة، والكلمة خاصة بالمنصة، ليس الخاص بالسجل.',
+      'لا يثبت الاسم درجة الخشب أو منشأه أو محتوى الراتنج أو المعالجة.',
     limitations:
       'This entry records the wood-type usage of the name and the qualified forms that carry it, and it leaves the synonym question open. It does not assign the name to a grade, an origin, a resin figure or a treatment, and it does not merge Muri with Mori or another recorded spelling, because the merger is a synonymy the record does not establish.',
       limitationsAr:
-      'تسجل هذه المدخلة استعمال النوع الخشبي للاسم والصيغ المؤهلة التي تحملها، وتترك سؤال المرادف مفتوحاً. ولا ترسم الاسم لدرجة أو منشأ أو رقم راتنج أو معالجة، ولا تدمج «موري» مع «موري» أو إملاء آخر مسجل، لأن الدمج هو مرادفة لا يثبتها السجل.',
+      'توضّح هذه الصفحة طريقة قراءة التسمية في العروض، ولا تصادق على جودة دفعة محددة.',
     related: [
       { slug: 'glossary/mori', label: 'Mori, the recorded near-spelling' },
       { slug: 'glossary/hindi-muri', label: 'Hindi Muri, the recorded qualified form' },
@@ -1485,7 +1485,7 @@ termEntry({
     directAnswer:
       'Kalakasi is a name in the producing-region vocabulary that points to a place, and the record the register carries is the recorded producing geography of the resinous wood, which states the countries and regions where the material is recorded to form. The association the name carries, Kalakasi as a producing place, is stated as a recorded association: the name points to a place in the producing geography, and the place is recorded rather than established. The name does not clear the lot: a lot sold under it is a lot whose checks are the form, the grade, the origin and the resin content, and the name is the counter’s word for the place, not the checks themselves.',
       directAnswerAr:
-      '«كالاقسي» اسم في مفردات مناطق الإنتاج يشير إلى مكان، والسجل الذي يحمله الدفتر هو الجغرافيا الإنتاجية المسجلة للخشب الراتنجي، التي تقرر الدول والمناطق التي تُسجل فيها المادة. والعلاقة التي يحملها الاسم، «كالاقسي» مكاناً لإنتاج، معلنة علاقا مسجلا: فالاسم يشير إلى مكان في الجغرافيا الإنتاجية، والمكان مسجل لا محسوم. والاسم لا يُنقّي اللوط: فلول تُباع تحتها لوط فحوصه هي الشكل والدرجة والمنشأ ومحتوى الراتنج، والاسم كلمة المنصة للمكان، ليست الفحوصات نفسها.',
+      'كالاقسي اسم قد يشير في تجارة العود إلى منطقة إنتاج. لمعرفة منشأ الخشب المعروض فعلياً، اطلب من المورد تحديد المنطقة وربطها بسجل الدفعة.',
     spelling:
       'The name circulates in the Latin script of the trade, and in the Arabic of the Gulf market, alongside the recorded producing-region vocabulary. No trade body fixes an orthography for it, and the written form is evidence of the writer, not of the place. The name is a place word, and the place it points to is the recorded association, not the settled claim.',
     spellingAr:
@@ -1493,23 +1493,23 @@ termEntry({
     usage:
       'In the recorded usage the name points to a place in the producing geography: a lot sold under it is a lot that the counter names after the place. The place reading is the recorded association, and the check is the lot, not the name: the form, the grade, the origin and the resin content are the checks a lot has to pass, and the name is the counter’s word for the place, not the checks themselves. A buyer who wants the place, and not the word, asks the check that the word does not settle.',
       usageAr:
-      'في الاستعمال المسجل الاسم يشير إلى مكان في الجغرافيا الإنتاجية: فلول تُباع تحتها لوط يسميها المنصة باسم المكان. وقراءة المكان هي العلاقة المسجلة، والشك هو اللوط، ليس الاسم: فالشكل والدرجة والمنشأ ومحتوى الراتنج هي الفحوصات التي يمر بها اللوط، والاسم هو كلمة المنصة للمكان، ليست الفحوصات نفسها. ومشتري يريد المكان، ليس الكلمة، يسأل الشك الذي لا يحسمه الكلمة.',
+      'فرّق بين المنطقة التي يذكرها البائع ومكان تعبئة الخشب وميناء شحنه. قد تختلف المواقع الثلاثة.',
     examples:
       'Two examples. A counter lists a lot sold under Kalakasi next to one sold under another recorded producing-region name, and the two are two place words in the producing vocabulary, not two grades of the same place: the check is the lot, not the word. A listing sells a lot described as Kalakasi with no form, no grade and no resin figure, and the description is the place word: the checks the lot has to pass are the form, the grade and the resin, and the word clears none of them.',
       examplesAr:
-      'مثالا: منصة تدرج لوطاً يُباع تحت اسم «كالاقسي» بجانب لوط يُباع تحت اسم منطقة إنتاج مسجل آخر، والاتنان كلمتا مكان في مفردات الإنتاج، ليسا درجتيْن لنفس المكان: فالشك هو اللوط، ليس الكلمة. وقائمة تبيع لوطاً موصوفاً «كالاقسي» بلا شكل ولا درجة ولا رقم راتنج، والوصف هو كلمة المكان: والفحوصات التي يمر بها اللوط هي الشكل والدرجة والراتنج، والكلمة لا تحسم شيئاً منها.',
+      'إذا نُسبت دفعتان إلى كالاقسي، فاطلب من البائع سجل التوريد لكل منهما قبل اعتبارهما من المصدر نفسه.',
     alternatives:
       'The word invites the place reading, and the entry records it as the recorded association. The readings it does not settle: a specific grade, a specific resin content, a specific treatment, and the producing claim beyond the recorded association. The entry states the name as the place word, and it keeps the producing claim open, because the place is the recorded association, and the claim is the checks, not the word.',
       alternativesAr:
-      'تدعو الكلمة قراءة المكان، والمدخلة تسجلها علاقا مسجلا. والقراءات التي لا تحسمها: درجة معينة، محتوى راتنج معيّن، معالجة معينة، وادعاء إنتاج يتجاوز العلاقة المسجلة. والمدخلة تقرر الاسم كلمة مكان، وتبقي ادعاء الإنتاج مفتوحاً، لأن المكان هو العلاقة المسجلة، والادعاء هو الفحوصات، ليس الكلمة.',
+      'قد يستخدم المورد الاسم للإشارة إلى مكان أو إلى فئة في كتالوجه. اطلب منه تحديد المعنى في عرض السعر.',
     doesNotProve:
       'The name does not establish the grade, the resin content or the treatment of a lot sold under it. It does not establish the producing claim beyond the recorded association, and it does not carry a figure: a weight, a price or a percentage. It is a place word in the producing-region vocabulary, and the word is the counter’s, not the record’s.',
       doesNotProveAr:
-      'لا يثبت الاسم درجة لوط تُباع تحت اسمها ولا محتوى راتنجه ولا معالجته. ولا يثبت ادعاء إنتاج يتجاوز العلاقة المسجلة، ولا يحمل رقماً: وزناً أو سعراً أو نسبة. وهو كلمة مكان في مفردات مناطق الإنتاج، والكلمة خاصة بالمنصة، ليس الخاص بالسجل.',
+      'لا تحدّد التسمية وحدها درجة الخشب أو محتوى الراتنج أو طريقة المعالجة.',
     limitations:
       'This entry records the place word and the recorded association it carries. It does not establish the producing claim beyond the recorded association, and it does not assign the name to a grade, a resin figure or a treatment. The limit of the entry is that the word is the counter’s place word, and the checks the lot has to pass are the checks, not the word.',
       limitationsAr:
-      'تسجل هذه المدخلة كلمة المكان والعلاقة المسجلة التي تحملها. ولا تثبت ادعاء إنتاج يتجاوز العلاقة المسجلة، ولا ترسم الاسم لدرجة أو رقم راتنج أو معالجة. وحدّ المدخلة أن الكلمة هي كلمة المكان الخاصة بالمنصة، والفحوصات التي يمر بها اللوط هي الفحوصات، ليست الكلمة.',
+      'يشرح المدخل دلالة الاسم الجغرافية المحتملة. يحتاج إثبات المنشأ إلى مستندات تخص الدفعة.',
     related: [
       { slug: 'glossary/jura', label: 'Jura, a shape word in the same vocabulary' },
       { slug: 'origins/india', label: 'The recorded producing geography' },
@@ -1526,35 +1526,35 @@ termEntry({
     summary:
       'An ageing descriptor in the recorded trade vocabulary, stated as a recorded descriptor rather than as a measurement of the material it describes.',
     summaryAr:
-      'مؤلِّق عمر في المفردات التجارية المسجلة، معلنا مؤلِّقا مسجلا لا قياسا للمادة التي يصفها.',
+      'كيف تتحقق من عمر العود عندما يصفه البائع بأنه قديم؟',
     directAnswer:
       'Qadeem is an ageing descriptor in the recorded trade vocabulary: it names a material as aged, and the descriptor is the counter’s word for the age, not a measurement of it. The record the register carries is the recorded trade vocabulary, and the descriptor sits in it as a recorded word, and the check the word opens is the check on the lot, not the check on the word: the age, the grade and the resin content are the checks a lot has to pass, and the word is the counter’s, not the record’s. No source in the register measures the age the descriptor names, and the entry keeps the descriptor open to that check.',
       directAnswerAr:
-      '«قديم» مؤلِّق عمر في المفردات التجارية المسجلة: يسمي مادة عتيقة، والتؤلُّق هو كلمة المنصة للعمر، ليس قياسا له. والسجل الذي يحمله الدفتر هو المفردات التجارية المسجلة، والمؤلِّق فيها فعل مسجل، والشك الذي يفتحه الكلمة هو الشك على اللوط، ليس الشك على الكلمة: فالعمر والدرجة ومحتوى الراتنج هي الفحوصات التي يمر بها اللوط، والكلمة هي الخاصة بالمنصة، ليست الخاص بالسجل. ولا مصدر في السجل يقيس العمر الذي يسميه المؤلِّق، والمدخلة تترك المؤلِّق مفتوحاً لتلك الفحوصة.',
+      'قديم وصف تجاري لا يحدّد عدد السنوات. اسأل البائع إن كان يقصد عمر الشجرة أو الوقت الذي مضى منذ حصاد الخشب أو مدة تخزينه. اطلب تاريخاً وسجلاً يخصّان الدفعة نفسها.',
     spelling:
       'The descriptor circulates in the Arabic of the trade, and in the Latin script alongside it, as a recorded word in the trade vocabulary. No trade body fixes a procedure for it, and the written form is evidence of the writer, not of the age. The descriptor is the counter’s word for the age, and the word is the counter’s, not the record’s.',
     spellingAr:
-      'يدور المؤلِّق في العربية الخاصة بالتجارة، وفي اللاتينية بجانبه، كشكل مسجل في مفردات التجارة. ولا يثبّت أي جهاز تجاري إجراءً له، والصيغة المكتوبة دليل على الكاتب، لا على العمر. والمؤلِّق هو كلمة المنصة للعمر، والكلمة خاصة بالمنصة، ليست الخاص بالسجل.',
+      'قد يظهر وصف قديم بصيغة Qadeem في الفاتورة. اطلب إضافة التاريخ المقصود إلى الوصف.',
     usage:
       'In the recorded usage the descriptor is a word for the age: a lot sold under it is a lot the counter names as aged. The word is the counter’s, not the record’s, and the check the word opens is the check on the lot: the age, the grade and the resin content are the checks a lot has to pass, and the descriptor is the counter’s word for the age, not the check itself. A buyer who wants the age, and not the word, asks the check the word does not settle.',
       usageAr:
-      'في الاستعمال المسجل المؤلِّق كلمة العمر: فلول تُباع تحتها لوط يسميه المنصة عتيقا. والكلمة خاصة بالمنصة، ليست الخاص بالسجل، والشك الذي تفتحه الكلمة هو الشك على اللوط: فالعمر والدرجة ومحتوى الراتنج هي الفحوصات التي يمر بها اللوط، والمؤلِّق هو كلمة المنصة للعمر، ليست الفحوصة نفسها. ومشتري يريد العمر، ليس الكلمة، يسأل الشك الذي لا تحسمه الكلمة.',
+      'قد يشير التاجر إلى مخزون احتفظ به سنوات، بينما يقصد آخر خشباً من شجرة معمّرة. يختلف الدليل المطلوب في الحالتين.',
     examples:
       'Two examples. A counter sells a lot described as Qadeem next to one without the descriptor, and the two are two stated readings of the age, not two measurements: the check is the lot, not the word. A listing sells a lot described as Qadeem with no grade, no origin and no resin figure, and the description is the word: the checks the lot has to pass are the grade, the origin and the resin, and the word clears none of them.',
       examplesAr:
-      'مثالا: منصة تبيع لوطاً موصوفاً «قديم» بجانب لوط بلا المؤلِّق، والاتنان قراءتان معلنتان للعمر، ليسا قياسين: فالشك هو اللوط، ليس الكلمة. وقائمة تبيع لوطاً موصوفاً «قديم» بلا درجة ولا منشأ ولا رقم راتنج، والوصف هو الكلمة: والفحوصات التي يمر بها اللوط هي الدرجة والمنشأ والراتنج، والكلمة لا تحسم شيئاً منها.',
+      'إذا عرض مورد خشباً قديماً بسعر أعلى، فاسأله متى تسلّمه وكيف خزّنه وهل يملك فاتورة أو سجل مخزون يحمل رقم الدفعة.',
     alternatives:
       'The word invites the age reading, and the entry records it as the recorded descriptor. The readings it does not settle: a specific measurement of the age, a specific grade, a specific resin content. The entry states the word as the counter’s descriptor for the age, and it keeps the check on the lot open, because the word is the counter’s, and the check is the record’s, not the word’s.',
       alternativesAr:
-      'تدعو الكلمة قراءة العمر، والمدخلة تسجلها مؤلِّقا مسجلا. والقراءات التي لا تحسمها: قياس معين للعمر، درجة معينة، محتوى راتنج معين. والمدخلة تقرر الكلمة مؤلِّق المنصة للعمر، وتبقي الشك على اللوط مفتوحاً، لأن الكلمة خاصة بالمنصة، والشك خاص بالسجل، ليس الخاص بالكلمة.',
+      'عمر الشجرة ومدة تكوّن الراتنج ومدة التخزين فترات مختلفة. تأكد من الفترة التي يستند إليها السعر.',
     doesNotProve:
       'The word does not establish a measurement of the age it names, the grade, the origin or the resin content of a lot sold under it. It does not carry a figure: a year, a weight, a price or a percentage. It is a descriptor in the recorded trade vocabulary, and the word is the counter’s, not the record’s.',
       doesNotProveAr:
-      'لا تثبت الكلمة قياسا للعمر الذي تسميه، ولا درجة لوط تُباع تحت اسمها ولا منشأه ولا محتوى راتنجه. ولا تحمل رقماً: سنة أو وزناً أو سعراً أو نسبة. وهي مؤلِّق في المفردات التجارية المسجلة، والكلمة خاصة بالمنصة، ليس الخاص بالسجل.',
+      'لا تثبت الكلمة عدد السنوات أو درجة الخشب أو منشأه. ولا تكفي شدة الرائحة وحدها لتحديد عمره.',
     limitations:
       'This entry records the descriptor as a recorded word in the trade vocabulary. It does not establish a measurement of the age it names, and it does not assign the word to a grade, an origin or a resin figure. The limit of the entry is that the word is the counter’s descriptor, and the check the lot has to pass is the check, not the word.',
       limitationsAr:
-      'تسجل هذه المدخلة المؤلِّق كشكل مسجل في مفردات التجارة. ولا تثبت قياسا للعمر الذي يسميه، ولا ترسم الكلمة لدرجة أو منشأ أو رقم راتنج. وحدّ المدخلة أن الكلمة مؤلِّق المنصة، والشك الذي يمر به اللوط هو الشك، ليس الكلمة.',
+      'يشرح هذا المدخل معنى الوصف في السوق. ولا يقدّم تقديراً لعمر أي عينة.',
     related: [
       { slug: 'quality/resin-measurement', label: 'Why a resin-content claim is not a measurement' },
       { slug: 'quality/oud-misdescription-warning-signs', label: 'The signs where a claim does not fit the material' },
@@ -1575,7 +1575,7 @@ termEntry({
     directAnswer:
       'Boya is the trade descriptor for the pale, non-resinous or sparsely veined sapwood of the Aquilaria tree and the viscous, low-sesquiterpene oil distilled from it. In South Asian distillation centers, it represents the lowest extraction grade, valued as an affordable base for traditional attar compounding, but distinct in chemical density, aroma, and commercial value from pure heartwood Dehn Al Oud. In Southeast Asian trade, the phonetically similar Gaharu Buaya refers to Aetoxylon sympetalum, an entirely separate swamp species.',
     directAnswerAr:
-      '«البويا» مصطلح تجاري يطلق على خشب الحطب الأبيض غير المشبع بالراتنج لشجرة الأكيلاريا، وعلى الزيت الشمعي الفاتح قليل السيسكويتربين المقطر منه. ويمثل في مراكز التقطير بجنوب آسيا أدنى درجات الاستخلاص التجاري، ويستخدم كقاعدة اقتصادية لتثبيت الخلطات العطرية، ولكنه يختلف كلياً في كثافته الكيميائية وقيمته السوقية عن دهن العود الخالص. وفي جنوب شرق آسيا، يشير مصطلح «غارو بوايا» إلى فصيلة الإيتوكسيلون المستنقعية المستقلة.',
+      'البويا اسم تجاري قد يشير إلى الخشب الفاتح القليل الراتنج أو إلى دهن يُستخلص منه. اسأل إن كان العرض للخشب أم للدهن، واطلب بيان طريقة المعالجة قبل مقارنة السعر.',
     spelling:
       'The term is written as Boya in South Asian trade lists and English market descriptions, and as بويا in Arabic market usage. In Malay and Indonesian trade, Gaharu Buaya (crocodile agarwood) refers to Aetoxylon sympetalum.',
     spellingAr:
@@ -1620,7 +1620,7 @@ termEntry({
     directAnswer:
       'Moattaq (معتق, meaning aged or matured) is the primary commercial descriptor in Gulf perfumery for Dehn Al Oud that has undergone years of patient curation in airtight dark glass. Natural maturation allows sharp monoterpenic distillation top notes to dissipate while heavy sesquiterpene alcohols polymerize into a smooth, balsamic, leathery profile. The term is a qualitative market descriptor, not an analytical certification of age, and genuine vintage lots command substantial price premiums over fresh distillations.',
     directAnswerAr:
-      '«معتق» هو الوصف التجاري الأبرز في أسواق العطور الخليجية لدهن العود الذي خضع لسنوات من النضج الطبيعي الهادئ في زجاج داكن محكم. ويسمح التعتيق الطبيعي بتلاشي النوتات الحادة المتطايرة الناتجة عن التقطير الحديث، بينما تندمج كحوليات السيسكويتربين في قوام بلسمي ناعم يميل إلى الجلد والحلاوة. والكلمة وصف سوقي كيفي وليست شهادة تحليلية لعمر الزيت، وتحقق الأدهان المعتقة الأصيلة أسعاراً تفوق الزيوت الحديثة بأضعاف.',
+      'معتّق وصف قد يستخدمه المورد لدهن عود خزّنه بعد التقطير. اسأل عن تاريخ التقطير وبداية التعتيق وظروف التخزين. لا يحدّد الوصف وحده مدة التعتيق أو قيمة الدهن.',
     spelling:
       'The term is written as Moattaq, Muattaq, or Mottaq in Latin transliterations, and as معتق in Arabic trade usage. In historical catalogs it frequently appears alongside Qadeem.',
     spellingAr:
@@ -1665,7 +1665,7 @@ termEntry({
     directAnswer:
       'Attar is not the oud oil itself but a finished application of it: the scent material is fixed onto a carrier base, most often sandalwood, and used as a concentrated, alcohol-free skin preparation, as opposed to a sprayed or diluted perfume. An attar is therefore a formulation, and what makes one good is the base and the ratio, not the fact that oud is in it.',
     directAnswerAr:
-      'الإيتار ليس دهن العود بذاته بل استعمال مكتمل له: تُثبَّت المادة العطرية على قاعدة حاملة، غالباً الصندل، ويُستعمل إعداداً مركّزاً خالياً من الكحول للبشرة، على خلاف العطر المُرشَّ أو المُخفَّف. فالإيتار صيغة، وما يُميز الجودة منه هو الأساس والنسبة لا حقيقة وجود العود فيه.',
+      'العطر الزيتي المعروف باسم Attar قد يجمع مواد عطرية مع زيت حامل مثل زيت الصندل. إذا كنت تريد دهن عود خالصاً، فاطلب مكونات العطر ونسبة دهن العود فيه قبل الشراء.',
     spelling:
       'The term is written attar, ittar, ittar, and itr in Latin transliterations, and عطر إيتار or اتّار in Arabic. The spelling does not settle the carrier: two attars can carry the same name over different bases and different ratios.',
     spellingAr:

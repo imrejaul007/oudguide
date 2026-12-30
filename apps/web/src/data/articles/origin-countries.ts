@@ -92,7 +92,7 @@ export const originCountryArticles: Article[] = [
       'هل كانت المادة مزروعة أم برية، وأي سنة ينطبق عليها الجواب',
       'على أي مساحة مزروعة يقوم الادعاء، وفي أي سنة قُيّست',
       'كيف قُطِّر الزيت، وهل جرى التقطير في فيتنام أم في غيرها',
-      'ما مرجع الدفعة الذي يعرّف اللوط، وهل يذكر تصريح التصدير هذا المرجع',
+      'ما الرقم المرجعي للدفعة، وهل يذكر تصريح التصدير هذا المرجع',
     ],
     related: [
       { slug: 'origins/cambodia', label: 'Cambodia origin guide' },
@@ -168,7 +168,7 @@ export const originCountryArticles: Article[] = [
     questionsAr: [
       'هل المادة برية أم مزروعة، ومن أي ولاية جاءت',
       'أي نوع، وكيف حُدِّد النوع لا استناج من الولاية وحدها',
-      'هل يغطي حصص الحصاد لتلك الولاية هذا اللوط، وهل هناك سجل للحصة',
+      'هل تشمل حصة الحصاد في تلك الولاية هذه الدفعة، وأين سُجّلت الحصة',
       'ما مرجع الدفعة، وهل يطابقه تصريح التصدير',
       'وللزيت، هل قُطِّر في إندونيسيا وبأي طريقة',
     ],
@@ -239,7 +239,7 @@ export const originCountryArticles: Article[] = [
     terminology:
       'Cambodian material is described in the trade in terms of its species and its province rather than in a grade series, and the province names are the vocabulary that matters: a buyer who knows whether a lot is described as Koh Kong or as Pursat is asking a different question from one who has only a seller\'s name for it. The distinction between the wild Cardamom material and the cultivated material elsewhere in the country is the distinction the restoration programme was set up to address, and it is the distinction a buyer should ask about.',
     terminologyAr:
-      'توصف المادة الكمبودية في التجارة بالنوع والمقاطعة لا بسلسلة درجات، وأسماء المقاطعات هي المفردات المهمة: فمشتري يعرف أن اللوط موصوف بأنه من كوه كونغ أو من بورسات يسأل سؤالاً مختلفاً عمّن لا يملك إلا اسم البائع. والفصل بين مادة كارداموم البرية والمادة المزروعة في بقية البلد هو الفصل الذي أُنشئ برنامج الاستعادة لمعالجته، وهو الفصل الذي ينبغي أن يُسأل عنه.',
+      'توصف المادة الكمبودية في التجارة بالنوع والمقاطعة لا بسلسلة درجات، وأسماء المقاطعات هي المفردات المهمة: فمشتري يعرف أن الخشب موصوف بأنه من كوه كونغ أو من بورسات يسأل سؤالاً مختلفاً عمّن لا يملك إلا اسم البائع. والفصل بين مادة كارداموم البرية والمادة المزروعة في بقية البلد هو الفصل الذي أُنشئ برنامج الاستعادة لمعالجته، وهو الفصل الذي ينبغي أن يُسأل عنه.',
     questions: [
       'Is the material wild Cardamom material or cultivated, and how is that established',
       'Which province, and is that a growing area or a collection point',
@@ -304,11 +304,11 @@ export const originCountryArticles: Article[] = [
     trade:
       'The TRAFFIC export series records Thailand at 327,283 kilograms for 1993 to 1998, third in that window, and the ITTO review records Thailand as one of the three major Aquilaria exporters. The distinguishing fact is the origin: the review states that the wood from Thailand is all plantation-origin, and that starting in 2017 more plantation-origin than wild-origin agarwood exports were recorded in the CITES database across the trade as a whole. The same review also records that plantation agarwood is reported to be of inferior quality and worth less than wild material, and that demand for wild stock remains very high. So a Thai lot is renewable and more traceable, and those two things pull the price in opposite directions.',
     tradeAr:
-      'تسجّل سلسلة التصدير في TRAFFIC تايلاند عند 327,283 كيلوجراما للفترة 1993-1998، في المرتبة الثالثة في تلك الحقبة، وتسجّل مراجعة ITTO تايلاند بوصفها إحدى ثلاث دول المصدّرة الرئيسيين لـ Aquilaria. والحقيقة الفارقة هي المنشأ: فالمراجعة تذكر أن خشب تايلاند كله مزروع، وأن ابتداءً من 2017 سُجِّلت في قاعدة بيانات سايتس صادرات عود مزروع أكثر من البرّي في التجارة كلها. وتسجّل المراجعة نفسها أن عود المزارع أدنى جودةً وأقل قيمة من البرّي، وأن الطلب على المخزون البري لا يزال شديداً. فاللوط التايلندي متجدَّد وأوثق تتبّعاً، وهذان الأمران يجذبان السعر في اتجاهين متضادين.',
+      'تسجّل سلسلة التصدير في TRAFFIC تايلاند عند 327,283 كيلوجراما للفترة 1993-1998، في المرتبة الثالثة في تلك الحقبة، وتسجّل مراجعة ITTO تايلاند بوصفها إحدى ثلاث دول المصدّرة الرئيسيين لـ Aquilaria. والحقيقة الفارقة هي المنشأ: فالمراجعة تذكر أن خشب تايلاند كله مزروع، وأن ابتداءً من 2017 سُجِّلت في قاعدة بيانات سايتس صادرات عود مزروع أكثر من البرّي في التجارة كلها. وتسجّل المراجعة نفسها أن عود المزارع أدنى جودةً وأقل قيمة من البرّي، وأن الطلب على المخزون البري لا يزال شديداً. فالخشب التايلندي متجدَّد وأوثق تتبّعاً، وهذان الأمران يجذبان السعر في اتجاهين متضادين.',
     control:
       'Thailand is one of the four countries that have produced a non-detriment finding for Aquilaria species, and the country that proposed the A. crassna listing. It answered the 2020 CITES questionnaire and the ITTO questionnaire. The ITTO review records that the country has a formal registration requirement for agarwood and that wild harvesting is controlled, and that Thailand is one of the four countries where wild Aquilaria harvesting is illegal. The practical consequence for a buyer is that a Thai export permit is a document with a known basis, and a Thai plantation lot can be traced to a registered holding.',
     controlAr:
-      'تايلاند إحدى أربع دول أنتجت تقريراً عن عدم الإضرار بنوع Aquilaria، وهي البلد الذي اقترح إدراج A. crassna. وقد أجابت عن استبيان سايتس 2020 وعن استبيان ITTO. وتسجّل مراجعة ITTO أن في البلد متطلب تسجيل رسمي للعود وأن الجمع البري منضبط، وأن تايلاند إحدى الدول الأربع التي يكون فيها جمع Aquilaria البري غير قانوني. والنتيجة العملية للمشتري أن تصريح التصدير التايلندي وثيقة ذات أساس معلوم، وأن اللوط المزروع التايلندي يمكن تتبّعه إلى حيازة مسجَّلة.',
+      'تايلاند إحدى أربع دول أنتجت تقريراً عن عدم الإضرار بنوع Aquilaria، وهي البلد الذي اقترح إدراج A. crassna. وقد أجابت عن استبيان سايتس 2020 وعن استبيان ITTO. وتسجّل مراجعة ITTO أن في البلد متطلب تسجيل رسمي للعود وأن الجمع البري منضبط، وأن تايلاند إحدى الدول الأربع التي يكون فيها جمع Aquilaria البري غير قانوني. والنتيجة العملية للمشتري أن تصريح التصدير التايلندي وثيقة ذات أساس معلوم، وأن الخشب المزروع التايلندي يمكن تتبّعه إلى حيازة مسجَّلة.',
     terminology:
       'The Thai name for the tree is mai kritsana, and the trade uses a set of names for the material that are worth having before a conversation. The grades the Thai trade uses sit on a ladder — the Super series appears in the merchant catalogues and the ITTO review records that the country publishes its own grading guide — and the country\'s practice of steam-distilling from resin-rich wood gives its oil a character that buyers describe as cleaner and less animalic than a wood-distilled oil. Neither the name nor the description is a measurement, and a buyer who has been given a grade label and a scent note has been given two claims and no evidence.',
     terminologyAr:
@@ -321,7 +321,7 @@ export const originCountryArticles: Article[] = [
       'For an oil, what is the concentration and the carrier, and was the water separated or not',
     ],
     questionsAr: [
-      'هل اللوط من حيازة مزروعة مسجَّلة، وهل يتيسر إبراز التسجيل',
+      'هل جاءت الدفعة من مزرعة مسجّلة، وهل يتيسر إبراز التسجيل',
       'أي نوع، وهل قُطِّر الزيت بالبخار من خشب غني بالراتنج',
       'ما سنة الزراعة، وهل الخشب ناضج بما فيه راتنج',
       'هل يذكر تصريح التصدير الدفعة والحيازة',
@@ -485,7 +485,7 @@ export const originCountryArticles: Article[] = [
     directAnswer:
       'Sri Lanka is the only range state the ITTO review records for Gyrinops walla, and it is one of the two countries the review names as the major exporters of Gyrinops, alongside Indonesia. That makes it the one place in the trade where a Gyrinops name on a listing is a materially different claim from an Aquilaria name — different genus, different chemistry, different trade. The species is the walla patta of the wet zone, and it is recorded as a tree of the wet zone of Sri Lanka and very rarely in south-west India. The consequence for a buyer is that a Sri Lankan lot should be asked about its genus before anything else, because the answer changes what the rest of the questions mean.',
     directAnswerAr:
-      'سريلانكا هي دولة الانتشار الوحيدة التي تسجّلها مراجعة ITTO للنوع Gyrinops walla، وهي إحدى الدولتين اللتين تسمّيهما المراجعة المصدّرين الرئيسيين لـ Gyrinops، إلى جانب إندونيسيا، وهو ما يجعلها المكان الوحيد في التجارة الذي يختلف فيه ادعاء اسم Gyrinops على لطف جوهرياً عن ادعاء اسم Aquilaria — جنس مختلف، وكيمياء مختلفة، وتجارة مختلفة. والنوع هو «والا باتا» في المنطقة الرطبة، ومسجَّل أنه شجرة في المنطقة الرطبة بسريلانكا ونادراً جداً في جنوب غرب الهند. والنتيجة العملية للمشتري أن اللوط السريلانكي ينبغي أن يُسأل عنه عن جنسه قبل أي شيء آخر، لأن الجواب يغيّر معنى بقية الأسئلة.',
+      'سريلانكا هي دولة الانتشار الوحيدة التي تسجّلها مراجعة ITTO للنوع Gyrinops walla، وهي إحدى الدولتين اللتين تسمّيهما المراجعة المصدّرين الرئيسيين لـ Gyrinops، إلى جانب إندونيسيا، وهو ما يجعلها المكان الوحيد في التجارة الذي يختلف فيه ادعاء اسم Gyrinops على لطف جوهرياً عن ادعاء اسم Aquilaria — جنس مختلف، وكيمياء مختلفة، وتجارة مختلفة. والنوع هو «والا باتا» في المنطقة الرطبة، ومسجَّل أنه شجرة في المنطقة الرطبة بسريلانكا ونادراً جداً في جنوب غرب الهند. والنتيجة العملية للمشتري أن الخشب السريلانكي ينبغي أن يُسأل عنه عن جنسه قبل أي شيء آخر، لأن الجواب يغيّر معنى بقية الأسئلة.',
     scope:
       'This page covers the species recorded for Sri Lanka, the country\'s position as a Gyrinops exporter, the wet-zone distribution of the species, the conservation and trade-control position, and the questions a buyer should put to a seller who states a Sri Lankan origin. It does not cover the two provinces, which have their own pages, and it does not cover Sri Lanka as a destination market.',
     scopeAr:
@@ -520,7 +520,7 @@ export const originCountryArticles: Article[] = [
       'أي نوع داخل الجنس، وعلى أي أساس حُدِّد النوع',
       'هل المادة برية أم مزروعة، ومن أي مقاطعة',
       'وللزيت، هل قُطِّر في سريلانكا ومن أي نوع',
-      'ما مرجع الدفعة الذي يعرّف اللوط، وهل يذكره تصريح التصدير',
+      'ما الرقم المرجعي للدفعة، وهل يذكره تصريح التصدير',
     ],
     related: [
       { slug: 'origins/indonesia', label: 'Indonesia origin guide' },
@@ -545,7 +545,7 @@ export const originCountryArticles: Article[] = [
     directAnswer:
       'Papua New Guinea is where the genus Gyrinops is most diverse and most documented: the ITTO review records Gyrinops ledermannii, G. caudata, G. moluccana, G. salicifolia and G. versteegii across Papua and Papua New Guinea, plus Aquilaria filaria in the country. The TRAFFIC study of the national trade records that the country was one of the major exporters of agarwood in international trade, that the material was recorded in trade under the name Aquilaria malaccensis even where the producing species were Gyrinops, and that the principal market was the Middle East. So a Papua New Guinean lot in the trade may be filed under a name that is not its genus, which is a filing error with a real price consequence: the two genera are traded in different markets by different buyers.',
     directAnswerAr:
-      'بابوا غينيا الجديدة هي حيث يكون جنس Gyrinops أكثر تنوعاً وأكثر توثيقاً: فتسجّل مراجعة ITTO الأنواع Gyrinops ledermannii وGyrinops caudata وGyrinops moluccana وGyrinops salicifolia وGyrinops versteegii عبر بابوا وبابوا غينيا الجديدة، وتسجّل Aquilaria filaria في البلد. وتسجّل دراسة TRAFFIC للتجارة الوطنية أن البلاد كانت من المصدّرين الكبار للعود في التجارة الدولية، وأن المادة سُجِّلت في التجارة باسم Aquilaria malaccensis حتى حيث كانت الأنواع المنتِجة من Gyrinops، وأن السوق الرئيسي كان الشرق الأوسط. فاللوط البابوازي في التجارة قد يكون مسجَّلاً تحت اسم ليس جنسه، وهو خطأ في التوثيق له أثر سعري حقيقي: فالجنسان يُتداولان في سوقين مختلفين وبمشترين مختلفين.',
+      'بابوا غينيا الجديدة هي حيث يكون جنس Gyrinops أكثر تنوعاً وأكثر توثيقاً: فتسجّل مراجعة ITTO الأنواع Gyrinops ledermannii وGyrinops caudata وGyrinops moluccana وGyrinops salicifolia وGyrinops versteegii عبر بابوا وبابوا غينيا الجديدة، وتسجّل Aquilaria filaria في البلد. وتسجّل دراسة TRAFFIC للتجارة الوطنية أن البلاد كانت من المصدّرين الكبار للعود في التجارة الدولية، وأن المادة سُجِّلت في التجارة باسم Aquilaria malaccensis حتى حيث كانت الأنواع المنتِجة من Gyrinops، وأن السوق الرئيسي كان الشرق الأوسط. فالخشب البابوازي في التجارة قد يكون مسجَّلاً تحت اسم ليس جنسه، وهو خطأ في التوثيق له أثر سعري حقيقي: فالجنسان يُتداولان في سوقين مختلفين وبمشترين مختلفين.',
     scope:
       'This page covers the species recorded for Papua New Guinea, the country\'s export position, the fact that the material was filed in trade under an Aquilaria name, the conservation and trade-control position, and the questions a buyer should put to a seller who states a Papua New Guinean origin. It does not cover the two provinces, which have their own pages, and it does not cover the country as a destination market.',
     scopeAr:
@@ -573,11 +573,11 @@ export const originCountryArticles: Article[] = [
     control:
       'All the species in the two genera are in CITES Appendix II, so an export permit is required, and the ITTO review records the country among the range states for five Gyrinops species and for Aquilaria filaria. The TRAFFIC study is a management study, and it documents the harvest and trading arrangements and the pressure they put on the resource, including the pattern of cutting trees to determine whether agarwood is present. That is a trade-compliance finding, and it is the reason a Papua New Guinean lot with a documented wild origin needs its own evidence rather than a general assurance.',
     controlAr:
-      'جميع أنواع الجنسين في ملحق سايتس الثاني، فتلزم تصريح تصدير، وتسجّل مراجعة ITTO البلاد ضمن دول الانتشار لخمسة أنواع من Gyrinops وللنوع Aquilaria filaria. ودراسة TRAFFIC دراسة إدارية، وهي توثّق ترتيبات الجمع والتجارة والضغط الذي تُحدثه على المورد، بما في ذلك نمط قطع الأشجار لمعرفة هل فيها عود أم لا. وهذه نتيجة في الالتزام التجاري، وهي سبب أن اللوط البابوازي ذي المنشأ البري الموثَّق يحتاج إلى دليل خاص به لا إلى اطمئنان عام.',
+      'جميع أنواع الجنسين في ملحق سايتس الثاني، فتلزم تصريح تصدير، وتسجّل مراجعة ITTO البلاد ضمن دول الانتشار لخمسة أنواع من Gyrinops وللنوع Aquilaria filaria. ودراسة TRAFFIC دراسة إدارية، وهي توثّق ترتيبات الجمع والتجارة والضغط الذي تُحدثه على المورد، بما في ذلك نمط قطع الأشجار لمعرفة هل فيها عود أم لا. وهذه نتيجة في الالتزام التجاري، وهي سبب أن الخشب البابوازي ذي المنشأ البري الموثَّق يحتاج إلى دليل خاص به لا إلى اطمئنان عام.',
     terminology:
       'The material is called gaharu in Papua New Guinea as it is in Indonesia, and the country also has its own name for the gaharu trade. What matters for a buyer is the genus question rather than the vocabulary: because the material was filed in trade statistics under an Aquilaria name, a lot sold with that name may be a Gyrinops material, and a buyer comparing it against a reference Aquilaria sample would be comparing two different things. The provincial names — East Sepik and Sandaun — are the vocabulary that identifies where within the country the material came from.',
     terminologyAr:
-      'تسمى المادة «غاهارو» في بابوا غينيا الجديدة كما في إندونيسيا، وللبلد اسمه الخاص أيضاً لتجارة الغاهارو. والمهم للمشتري هو سؤال الجنس لا سؤال المفردات: فلأن المادة سُجِّلت في إحصاءات التجارة باسم من Aquilaria، قد يكون اللوط المباع بذلك الاسم مادة من Gyrinops، ومن قارنه بعينة مرجعية من أكويلاريا يكون قد قارن شيئين مختلفين. وأسماء المقاطعات — سيبك الشرقية وسنداون — هي المفردات التي تعرّف موقع المادة داخل البلد.',
+      'تسمى المادة «غاهارو» في بابوا غينيا الجديدة كما في إندونيسيا، وللبلد اسمه الخاص أيضاً لتجارة الغاهارو. والمهم للمشتري هو سؤال الجنس لا سؤال المفردات: فلأن المادة سُجِّلت في إحصاءات التجارة باسم من Aquilaria، قد يكون الخشب المباع بذلك الاسم مادة من Gyrinops، ومن قارنه بعينة مرجعية من أكويلاريا يكون قد قارن شيئين مختلفين. وأسماء المقاطعات — سيبك الشرقية وسنداون — هي المفردات التي تعرّف موقع المادة داخل البلد.',
     questions: [
       'Is the material Aquilaria or Gyrinops, and how was the genus determined rather than read off the paperwork',
       'Which species, and which province',
@@ -648,7 +648,7 @@ export const originCountryArticles: Article[] = [
     ],
     questionsAr: [
       'أي نوع، وعلى أي أساس حُدِّد النوع',
-      'ما مرجع الدفعة، وأي تصريح رافق اللوط',
+      'ما رقم الدفعة، وأيّ تصريح رافقها',
       'هل المادة برية أم مزروعة، ومن جمعها',
       'عبر أي بلد تحركت المادة، وأين عولجت',
       'ما السجل الموجود للجمع نفسه، بصرف النظر عن البيع',
@@ -710,7 +710,7 @@ export const originCountryArticles: Article[] = [
     questionsAr: [
       'أي نوع، وعلى أي أساس حُدِّد النوع',
       'هل المادة من حيازة صغيرة أم من مزرعة مسجَّلة',
-      'ما مرجع الدفعة، وأي تصريح رافق اللوط',
+      'ما رقم الدفعة، وأيّ تصريح رافقها',
       'ما العملية المستعملة لاستحثاث الراتنج، ومنذ متى',
       'وللزيت، أين قُطِّر وبأي طريقة',
     ],
@@ -838,7 +838,7 @@ export const originCountryArticles: Article[] = [
     terminology:
       'The Philippine material is traded under the same names as the material from elsewhere, which is the first thing to check: Aquilaria filaria and A. cumingiana are Philippine range states in their own right, and a lot sold under an Aquilaria malaccensis name may be either. The local vocabulary is the Tagalog name agar and the trade\'s Philippine terms, and the four data-deficient species have almost no trade vocabulary at all — which is itself the point, because a name with no trade meaning is a name that has not been traded under, and a buyer should ask what the seller is actually selling.',
     terminologyAr:
-      'تُتداول المادة الفلبينية بالأسماء نفسها التي تُتداول بها المادة من غيرها، وهذا أول ما ينبغي فحصه: فـ Aquilaria filaria وA. cumingiana دولتا نطاق فلبينيتان بذاتهما، واللوط المبيع باسم Aquilaria malaccensis قد يكون أيّهما. والمفردات المحلية هي اسم التاغالوغي «آغار» ومفردات الفلبين التجارية، والأنواع الأربعة ناقصة البيانات تكاد لا تملك مفردات تجارية البتة — وهذا عين المطلوب، فاسم لا معنى تجاري له اسم لم يُتداول تحت، وعلى المشتري أن يسأل عمّا يبيعه البائع فعلاً.',
+      'تُتداول المادة الفلبينية بالأسماء نفسها التي تُتداول بها المادة من غيرها، وهذا أول ما ينبغي فحصه: فـ Aquilaria filaria وA. cumingiana دولتا نطاق فلبينيتان بذاتهما، والخشب المبيع باسم Aquilaria malaccensis قد يكون أيّهما. والمفردات المحلية هي اسم التاغالوغي «آغار» ومفردات الفلبين التجارية، والأنواع الأربعة ناقصة البيانات تكاد لا تملك مفردات تجارية البتة — وهذا عين المطلوب، فاسم لا معنى تجاري له اسم لم يُتداول تحت، وعلى المشتري أن يسأل عمّا يبيعه البائع فعلاً.',
     questions: [
       'Which species, and how was the species determined rather than assumed from the origin',
       'Is the material A. filaria, A. cumingiana or A. malaccensis, and what distinguishes the one in this lot',
@@ -848,9 +848,9 @@ export const originCountryArticles: Article[] = [
     ],
     questionsAr: [
       'أي نوع، وعلى أي أساس حُدِّد النوع لا بالافتراض من المنشأ',
-      'هل المادة A. filaria أم A. cumingiana أم A. malaccensis، وما الذي يميز ما في هذا اللوط',
+      'هل المادة A. filaria أم A. cumingiana أم A. malaccensis، وما دليل تحديد النوع في هذه الدفعة',
       'هل المادة برية أم مزروعة، وما السجل الذي يسند ذلك',
-      'ما مرجع الدفعة الذي يعرّف اللوط، وهل يذكره تصريح التصدير ويسمّي النوع',
+      'ما الرقم المرجعي للدفعة، وهل يذكره تصريح التصدير ويسمّي النوع',
       'هل مرّت المادة عبر بلد وسيط أو عبر إعادة تصدير',
     ],
     related: [
@@ -961,7 +961,7 @@ export const originCountryArticles: Article[] = [
     control:
       'Bhutan is not a Party to CITES, which the TRAFFIC study records as a plain fact with an immediate consequence: the country\'s agarwood does not appear in the CITES annual report data, and there is no Bhutan CITES permit to produce. The country answered the 2020 CITES questionnaire, so it is inside the review process even though it is outside the permit system, and the 2000 study records the material moving through the Indian market as one of the flows it examined. A buyer should ask where a Bhutan lot was documented and by whom, because the answer will not be a Bhutan permit.',
     controlAr:
-      'بوتان ليست طرفاً في سايتس، وهو ما تسجّله دراسة TRAFFIC واقعاً عادياً له أثر فوري: فلا يظهر عود بوتان في بيانات التقارير السنوية لسايتس، ولا يوجد تصريح بوتاني رسمي صادر. وقد أجابت البلاد عن استبيان سايتس 2020، فهي داخل عملية المراجعة وإن كانت خارج نظام التصاريح، وتسجّل دراسة عام 2000 المادة تمرّ عبر السوق الهندي ضمن التدفقات التي فحصتها. وعلى المشتري أن يسأل أين وُثّق لوط بوتاني ومن وثّقه، فالجواب لن يكون تصريحاً بوتانياً.',
+      'بوتان ليست طرفاً في سايتس، وهو ما تسجّله دراسة TRAFFIC واقعاً عادياً له أثر فوري: فلا يظهر عود بوتان في بيانات التقارير السنوية لسايتس، ولا يوجد تصريح بوتاني رسمي صادر. وقد أجابت البلاد عن استبيان سايتس 2020، فهي داخل عملية المراجعة وإن كانت خارج نظام التصاريح، وتسجّل دراسة عام 2000 المادة تمرّ عبر السوق الهندي ضمن التدفقات التي فحصتها. وعلى المشتري أن يسأل أين وُثّق منشأ الخشب البوتاني ومن وثّقه، فالجواب لن يكون تصريحاً بوتانياً.',
     terminology:
       'Bhutan carries a reputation in the Gulf trade that outruns its recorded trade, and the 2000 study is careful about how it reports that: a Dubai dealer\'s order of preference, in which Bhutan came first, and the largest Indian trading company gave a different order while reporting Assam material as the most sought after. Two traders, two orders, no standard behind either. The 2000 study also records that the highest-quality agarwood was reported to come from Aquilaria baillonii in Cambodia, A. crassna in Thailand, A. grandiflora in Hainan and A. agallocha, which the researchers considered a variant of A. malaccensis, in Bangladesh, Bhutan, Myanmar and the north-eastern Indian border districts.',
     terminologyAr:
@@ -977,7 +977,7 @@ export const originCountryArticles: Article[] = [
       'أين وُثّقت المادة، بما أن بوتان ليست طرفاً في سايتس',
       'أي نوع، وعلى أي أساس حُدِّد',
       'هل المادة برية أم مزروعة، وهل الزراعة حديثة',
-      'ما مرجع الدفعة الذي يعرّف اللوط، ومن يحتفظ بالسجل الأصلي',
+      'ما الرقم المرجعي للدفعة، ومن يحتفظ بالسجل الأصلي',
       'عبر أي سوق بلغت المادة المشتري',
     ],
     related: [

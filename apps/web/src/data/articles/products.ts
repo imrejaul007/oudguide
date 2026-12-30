@@ -152,7 +152,7 @@ export const productFamilyArticles: Article[] = [
     directAnswer:
       'Oud wood is a raw-material family: the resinous heartwood of Aquilaria and Gyrinops, sold in physical forms — chips, chips-and-dust, blocks, shavings and offcuts — for distilling, for burning or as an object. It is not a particular lot, it carries no fragrance formulation, and none of its fields is governed by a published standard. What a buyer settles is the species, the physical form, the treatment and the batch.',
     directAnswerAr:
-      'خشب العود عائلة مواد خام: قلب الشجرة الراتنجي من جنسَي Aquilaria وGyrinops، يُباع بأشكال فيزيائية — رقائق، ورقائق ونشارة، وكتل، وشظايا، وقطع متبقية — للتقطير أو للحرق أو كقطعة. وهو ليس لوطاً بعينه، ولا يحمل تركيبة عطرية، ولا يخضع أي من حقوله لمعيار منشور. وما يحسمه المشتري هو النوع والشكل الفيزيائي والمعالجة ومرجع الدفعة.',
+      'خشب العود هو الجزء الغني بالراتنج من أخشاب أشجار منها Aquilaria وGyrinops. يُباع على هيئة رقائق وقطع وكتل ونشارة للتبخير أو التقطير أو صناعة المشغولات. يختلف الفرز بين الموردين، فاطلب صوراً للدفعة ووزنها الصافي ومقاسات القطع قبل مقارنة الأسعار.',
     sections: [
       {
         ...HEADINGS.includes,
@@ -202,7 +202,7 @@ export const productFamilyArticles: Article[] = [
           'Settle the use before the price, because a distillation buyer and a burning buyer want different cuts. Then ask for the species, the treatment, the batch reference and the weight basis, and ask whether the quoted price belongs to a specific lot or to a market level. A price per kilo with no resin figure attached is a market level, and a market level moves between quotations.',
         ],
         bodyAr: [
-          'حدّد الغرض قبل السعر، لأن مشتري التقطير ومشتري الحرق يريدان قطعاً مختلفة. ثم اسأل عن النوع، وعن المعالجة، وعن مرجع الدفعة، وعن أساس الوزن، واسأل إن كان السعر المعروض لوطاً بعينه أم مستوى سوق. فسعر الكيلو بلا نسبة راتنج هو مستوى سوق، ومستوى السوق يتحرك بين عرض وآخر.',
+          'حدّد أولاً هل تريد الخشب للتقطير أم للتبخير، فقد تختلف مواصفات القطع المطلوبة. اسأل عن النوع والمعالجة ورقم الدفعة والوزن الصافي. تحقّق من أن العرض يخص الدفعة التي عاينتها وأن السعر قابل للتطبيق على الكمية التي تحتاجها.',
         ],
       },
       {
@@ -229,7 +229,7 @@ export const productFamilyArticles: Article[] = [
     limitations:
       'This page defines the family and the fields a buyer should fill in. It does not assess any lot, does not state a resin content or a yield, and does not establish the legal status of any specific shipment.',
     limitationsAr:
-      'تحدد هذه الصفحة العائلة والحقول التي ينبغي للمشتري أن يملأها. ولا تقيّم أي لوط، ولا تذكر نسبة راتنج ولا مردوداً، ولا تثبت الوضع القانوني لشحنة بعينها.',
+      'تساعدك الصفحة على وصف الخشب المطلوب. ولا تحدّد درجة دفعة بعينها أو نسبة الراتنج أو مردود التقطير أو شروط نقل شحنة محددة.',
     nextSteps: ['Search the supplier directory', 'Start a request for quote', 'Read choosing an oud wood purchase'],
     nextStepsAr: ['ابحث في دليل الموردين', 'ابدأ طلب عرض سعر', 'اقرأ صفحة كيف تختار خشب العود للتبخير؟'],
     related: [
@@ -246,11 +246,11 @@ export const productFamilyArticles: Article[] = [
     summary:
       'The distilled family, sold as a concentrate or a carrier dilution, and the fields that separate one oil from another.',
     summaryAr:
-      'عائلة التقطير، المباعة مركّزة أو مخففة بحامل، والحقول التي تفصل زيتاً عن آخر.',
+      'كيف تميّز بين دهن العود المركّز والمخفّف؟ تعرّف إلى طريقة الاستخلاص والزيت الحامل وبيانات الدفعة التي تحتاجها للمقارنة.',
     directAnswer:
       'Oud oil is the family of distillates made from agarwood heartwood, sold either as a near-undiluted concentrate or diluted into a carrier for handling and price. It is not a particular distillation, and the word on the label establishes none of the things a buyer needs: the plant, the method, the date, the carrier or the proportion. Those are the fields, and they are what the price is actually attached to.',
     directAnswerAr:
-      'دهن العود عائلة نواتج التقطير من قلب شجرة العود، تُباع أماً مركّزة قريبة من الخالص أو مخففة في حامل لتسهيل التعامل والسعر. وهو ليس تقطيراً بعينه، والكلمة المكتوبة على الملصق لا تثبت شيئاً مما يحتاجه المشتري: النبات ولا الطريقة ولا التاريخ ولا الحامل ولا النسبة. هذه هي الحقول، وهي ما يرتبط به السعر في الحقيقة.',
+      'دهن العود زيت عطري يُستخلص من خشب العود الغني بالراتنج. قد يُباع من دون تخفيف أو ممزوجاً بزيت حامل. لمعرفة ما تشتريه، اطلب طريقة الاستخلاص ونسبة دهن العود واسم الزيت الحامل ورقم الدفعة. لا يكفي اسم المنتج أو شدة رائحته لتحديد تركيزه.',
     sections: [
       {
         ...HEADINGS.includes,
@@ -259,8 +259,8 @@ export const productFamilyArticles: Article[] = [
           'It also covers the question of scale. The same distillation can be a single copper pot in a workshop or a plant with several stills, and the difference shows up in consistency between batches rather than in the name on the bottle.',
         ],
         bodyAr: [
-          'تغطي العائلة الزيوت المستخرجة من خشب العود بالتقطير المائي، وبالتقطير البخاري، وبالاستخلاص بالمذيبات، وتغطي الطرق التي يصل بها هذا الزيت إلى المشتري: مركّزاً في قارورة صغيرة محكمة، أو مخففاً في حامل داخل قارورة أكبر، أو ممزوجاً بقاعدة عطرية زيتاً مركّباً.',
-          'وتغطي مسألة الحجم أيضاً. فالتقطير نفسه قد يكون دِقّاً نحاسياً واحداً في ورشة، أو مصنعاً بعدة مُقطَّرات، والفرق يظهر في اتساق الدفعات لا في الاسم على القارورة.',
+          'اسأل إن كان الدهن ناتجاً عن التقطير بالماء أو بالبخار. وإذا ذكر المورد الاستخلاص بالمذيبات، فاطلب وصف المستخلص بوضوح حتى لا تقارنه بزيت مقطّر على أنهما المنتج نفسه.',
+          'قد ينتج الدهن في ورشة تستخدم وعاء تقطير نحاسياً واحداً أو في مصنع يضم عدة أجهزة. قارن بيانات الدفعة التي ستشتريها بنتيجة العينة، فحجم المنشأة وحده لا يحدّد الجودة.',
         ],
       },
       {
@@ -270,8 +270,8 @@ export const productFamilyArticles: Article[] = [
           'It is also not a perfume. Oil is a concentrate without a finished formulation around it, and it is not a blend sold under a fragrance brand name. A label that says "oud oil" tells the buyer the source category and nothing about what is in the bottle.',
         ],
         bodyAr: [
-          'دهن العود ليس خشب العود؛ فالدهن ما ينتجه الخشب لا الخشب نفسه. وليس بخوراً، وهو خشب حامل للزيت. وليس أكورد عود، وهو مادة مصنّعة تحاكي العود ولا يحتوي منه شيئاً.',
-          'وليس عطراً أيضاً. فالدهن مركّز بلا تركيبة منتهية حوله، وليس مزيجاً يُباع تحت اسم علامة عطرية. والملصق الذي يقول «دهن عود» يخبر المشتري بمصدر المادة فقط لا بما في القارورة.',
+          'خشب العود هو المادة التي يُستخرج منها الدهن. وقد يُعطّر الخشب لصنع البخور. أما أكورد العود فتركيبة تحاكي الرائحة وقد تتكوّن من مواد أخرى.',
+          'قد يحتوي العطر الجاهز على دهن العود مع مكونات أخرى. إذا كنت تبحث عن الدهن وحده، فاطلب قائمة المكونات وتأكيداً مكتوباً يوضح إن كان المنتج مخفّفاً أو مخلوطاً.',
         ],
       },
       {
@@ -281,7 +281,7 @@ export const productFamilyArticles: Article[] = [
           'On the standards side, note what the scope actually is. IFRA states that it does not itself issue certificates, does not create them and does not authorise any organisation to certify on its behalf, and that IFRA certificates are generally not issued for raw materials. A distillation offered as a raw material therefore sits outside that certificate mechanism by construction. What the standards do reach is the finished consumer product into which a buyer may put the oil, and the limits there are expressed in that finished product rather than in the mixture.',
         ],
         bodyAr: [
-          'الحقول هي: النبات ونوعه؛ وطريقة الاستخلاص؛ وتاريخ التقطير؛ والحامل ونسبة النواتج الفعلية؛ والتخزين منذ ذلك الحين؛ ومرجع الدفعة؛ والوعاء، وهو مهم لأن المادة المتطايرة تتغير في قارورة نصف ممتلئة أسرع منها في ممتلئة.',
+          'اطلب الاسم النباتي وطريقة الاستخلاص وتاريخ التقطير وظروف التخزين. إذا كان الدهن مخفّفاً، فاطلب اسم الزيت الحامل ونسبة الدهن، واستفسر عمّا إذا كانت النسبة بالوزن أو بالحجم.',
           'وفي جانب المعايير، انظر ما هو نطاقها فعلاً. فتذكر IFRA أنها لا تصدر هي شهادات ولا تنشئها ولا تفوّض أي جهة بالتصديق نيابةً عنها، وأن شهادات IFRA لا تُصدر عادةً للمواد الخام. فالتقطير المعروض كمادة خام يقع خارج آلية الشهادة بحكم بنائه. وما تصل إليه المعايير هو المنتج الاستهلاكي المنتهي الذي يضع فيه المشتري الزيت، والحدود فيه تُحدَّد في ذلك المنتج المنتهي لا في الخصلة.',
         ],
       },
@@ -293,7 +293,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'اطلب عينة من الدفعة المتاحة واسأل عن نسبة دهن العود ونوع الزيت الحامل إن وُجد. قارن تاريخ التقطير وظروف التخزين والمنشأ، ثم تأكد من الوزن الصافي للتولة لدى كل بائع قبل مقارنة السعرين.',
-          'وداخل العائلة، ينتج النحاس والبخار زيوتاً مختلفة جوهرياً من الخشب نفسه، والزيت المستحدث والزيت المعتّق منتجان مختلفان أيضاً. ولا شيء من هذا التمييز يظهر في الملصق.',
+          'عند مقارنة دفعتين، سجّل طريقة التقطير وتاريخه لكل عينة. قد تختلف الرائحة لأكثر من سبب، فلا تنسب الفرق إلى معدن الوعاء وحده.',
         ],
       },
       {
@@ -304,7 +304,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'اسأل أربعة أشياء فتصير البقية أسهل في الحكم: ما نسبة النواتج الفعلية، وبماذا خُفِّف، ومتى قُطّر، وكيف حُفظ منذ ذلك الحين. فالحرارة والضوء يغيّران النواتج، والزيت الذي حُفظ سيئاً لا يمكن مقارنته بتسليم طازج.',
-          'ثم اسأل إن كان السعر لوطاً بعينه. فعرض السعر المرتبط لوطاً ينبغي أن يسير معه، والسعر الذي هو مستوى سوق فقط سيقوله المورد التالي بصيغة أخرى.',
+          'اسأل إن كان السعر يخص الدفعة التي جربتها. إذا تغيّر رقمها عند الطلب، فاطلب عينة من الدفعة الجديدة قبل اعتماد الشراء.',
         ],
       },
       {
@@ -588,7 +588,7 @@ export const productFamilyArticles: Article[] = [
           'The standards attach to the finished product here in the clearest way. IFRA states that the applicable product category is determined from the product\'s intended use, that the standards do not exempt a company from applicable national or local regulation, that the final decision and responsibility for the finished product lies with the consumer product manufacturer, and that IFRA does not itself certify products. A Certificate of Conformity for a fragrance mixture is evidence about the mixture, not about the bottle in the buyer\'s hand.',
         ],
         bodyAr: [
-          'الحقول هي: فئة التركيز والأساس الذي يُدّعَى عليه؛ والعائلة التي ينتمي إليها العطر ونوتات طابعه المميزة؛ والاستخدام المقصود، وهو وضع الجلد لرشّة عطر ولغرفة لمنتج منزلي؛ والصانع وبلد التصنيع؛ ووسم الدفعة أو اللوط؛ وكمية الملء ومادة التغليف؛ والعمر المُدَّعى للتخزين وظروف الحفظ؛ وإقرار المواد الحساسة بالنسبة لسوق الوجهة.',
+          'الحقول هي: فئة التركيز والأساس الذي يُدّعَى عليه؛ والعائلة التي ينتمي إليها العطر ونوتات طابعه المميزة؛ والاستخدام المقصود، وهو وضع الجلد لرشّة عطر ولغرفة لمنتج منزلي؛ والصانع وبلد التصنيع؛ ووسم الدفعة؛ وكمية الملء ومادة التغليف؛ والعمر المُدَّعى للتخزين وظروف الحفظ؛ وإقرار المواد الحساسة بالنسبة لسوق الوجهة.',
           'وتتعلق المعايير بالمنتج المنتهي هنا أوضح ما تكون. فتذكر IFRA أن فئة المنتج المنطبقة تُحدَّد من الاستخدام المقصود، وأن المعايير لا تعفي الشركة من الأنظمة الوطنية أو المحلية المنطبقة، وأن القرار النهائي والمسؤولية عن المنتج المنتهي تقعان على الشركة المصنّعة للمنتج الاستهلاكي، وأن IFRA لا تصدّق المنتجات. وشهادة المطابقة لخلصة عطرية دليل على الخصلة لا على القارورة التي في يد المشتري.',
         ],
       },
@@ -927,7 +927,7 @@ export const productFamilyArticles: Article[] = [
           'The directory separates wood processors, who cut and mill, from raw-material suppliers, who move material without processing it. A processor who will name the lot the powder came from is the useful contact, because the answer is in their records rather than in the bag.',
         ],
         bodyAr: [
-          'يفصل الدليل مشغّلي الخشب الذين يقطعون ويطحنون عن موردي المواد الخام الذين ينقلون المادة دون معالجتها. والمشغّل الذي يسمّي اللوط الذي جاء منه المسحوق هو جهة الاتصال المفيدة، لأن الجواب في سجلاته لا في الكيس.',
+          'اسأل الجهة التي طحنت الخشب عن رقم الدفعة الأصلية. إذا اختلطت عدة دفعات، فاطلب سجلّاً يربط المسحوق بمصادره.',
         ],
       },
       {
@@ -962,7 +962,7 @@ export const productFamilyArticles: Article[] = [
     summary:
       'Turned beads and prayer-bead strands made from agarwood, and the fields that describe the piece rather than the lot.',
     summaryAr:
-      'خرز منقار ومسبحة من خشب العود، والحقول التي تصف القطعة لا اللوط.',
+      'ما الذي ينبغي التحقق منه عند شراء خرز أو مسبحة من خشب العود؟',
     directAnswer:
       'Agarwood beads are a worked product: beads turned and strung from agarwood, sold as loose beads, as strands, or as prayer-bead sets. They are usually bought as objects, so the fields are about the piece rather than the material — the dimensions, the bore, the finish, the stringing and the fit to the wearer. The material question is still real, because a strand can be made from wood with resin in it and from wood with none, and the two are not the same object.',
     directAnswerAr:
@@ -999,7 +999,7 @@ export const productFamilyArticles: Article[] = [
           'No fragrance-mixture standard applies to a turned wooden bead. What does apply is the botanical and conservation treatment, and here the species matters more than anywhere else in this section: all members of Aquilaria and Gyrinops are listed in CITES Appendix II, and a strand assembled across several sources has to be documented from each of them. The internal uniformity of the strand is a workmanship question, and the source is a documentation question, and they are separate.',
         ],
         bodyAr: [
-          'الحقول هي: النوع ومصدر الخشب؛ وأبعاد الخرزة ودرجة التسامح بين خرزات النظّام الواحد؛ وحجم الفتحة وهل الخيط عُقد أم مطاطي؛ والتشطيب، مزيوت أو مشمّع أو متروك على حاله؛ وطول النظّام وعدد الخرزات، وهو ما يقرر إن كان سواراً أم عقداً أم طقم مسبحة؛ والصانع ومكان التصنيع؛ ومرجع الدفعة أو اللوط.',
+          'الحقول هي: النوع ومصدر الخشب؛ وأبعاد الخرزة ودرجة التسامح بين خرزات النظّام الواحد؛ وحجم الفتحة وهل الخيط عُقد أم مطاطي؛ والتشطيب، مزيوت أو مشمّع أو متروك على حاله؛ وطول النظّام وعدد الخرزات، وهو ما يقرر إن كان سواراً أم عقداً أم طقم مسبحة؛ والصانع ومكان التصنيع؛ ومرجع الدفعة.',
           'ولا ينطبق أي معيار للخلاصات العطرية على خرز خشبي منقار. وإنما تنطبق المعالجة النباتية والحفظية، وهنا يهم النوع أكثر من أي موضع آخر في هذا القسم: فجميع أعضاء جنسَي Aquilaria وGyrinops مشمولون في ملحق سايتس الثاني، ونظّام جُمِع من مصادر متعددة يجب توثيقه من كل منها. واتساق النظّام الداخلي مسألة إتقان عمل، والمصدر مسألة توثيق، وهما منفصلتان.',
         ],
       },
@@ -1011,7 +1011,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'يقف الخرز مقابل المنحوتات، ويقفان معاً مقابل المادة الخام: المشتري يختار قطعة في الحالات الثلاث، لكن بتسامح مختلف مع ما يُهدر في التصنيع.',
-          'وداخل العائلة، نظّام منقور من لوط واحد ونظّام مجمّع من عدة لوطات يبدو واحداً وسلوكهما مختلف، والثانية وحدها تثير السؤال: هل تغطي الوثائق كل خرزة فيه؟',
+          'قد تتشابه مسبحتان رغم أن خرز الأولى صُنع من دفعة واحدة وخرز الثانية من دفعات مختلفة. اطلب من البائع توضيح مصدر الخرز وما تغطّيه الوثائق المرفقة.',
         ],
       },
       {
@@ -1103,7 +1103,7 @@ export const productFamilyArticles: Article[] = [
           'No fragrance-mixture standard applies to a carved wooden object. The botanical and conservation treatment does: all members of Aquilaria and Gyrinops are listed in CITES Appendix II, so the species of the block decides the documentation. A single carving from a single block is straightforward to document; a workshop buying from several sources carries the paperwork for each.',
         ],
         bodyAr: [
-          'الحقول هي: النوع والكتلة التي قُطع منها المنحوت؛ والأبعاد والوزن؛ والتشطيب، وهو أكثر ما يكشفه الصانع وأكثرها ذاتية؛ والصانع ومكان الورشة؛ والتاريخ، وهو مهم لأن مخرجات الورشة تتغير بتغيّر مورديها؛ ومرجع الدفعة أو اللوط حيث وُجد.',
+          'الحقول هي: النوع والكتلة التي قُطع منها المنحوت؛ والأبعاد والوزن؛ والتشطيب، وهو أكثر ما يكشفه الصانع وأكثرها ذاتية؛ والصانع ومكان الورشة؛ والتاريخ، وهو مهم لأن مخرجات الورشة تتغير بتغيّر مورديها؛ ومرجع الدفعة حيث وُجد.',
           'ولا ينطبق أي معيار للخلاصات العطرية على منحوت خشبي. أما المعالجة النباتية والحفظية فتنطبق: فجميع أعضاء جنسَي Aquilaria وGyrinops مشمولون في ملحق سايتس الثاني، فنوع الكتلة يحدد الوثائق. والمنحوت الواحد من كتلة واحدة سهل التوثيق، أما الورشة التي تشتري من مصادر متعددة فتحمل أوراق كل مصدر.',
         ],
       },
@@ -1421,7 +1421,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'تُقارن المستلزمات بالمهمة: وعاء لجزء، ووعاء لكأس من الرقائق، وحامل لملفوف، ولوح جمر للفحم، وصينية للرماد — خمسة مشتريات مختلفة. وداخل الأوعية، المعدن والطين والخشب يفشلون بصور مختلفة: فالمعدن يوصل الحرارة، والطين يعزل وهو هش، والخشب خفيف ويحترق على سطحه.',
-          'والمقارنة التيوقع فيها المشترون هي المستعملة. فالوعاء الذي حمل مادة راتنجية يحمل الرائحة إلى الجلسة التالية، وهو ما يريده بعضهم ولا يتحمله بعضهم.',
+          'والمقارنة التي يقع فيها المشترون هي المستعملة. فالوعاء الذي حمل مادة راتنجية يحمل الرائحة إلى الجلسة التالية، وهو ما يريده بعضهم ولا يتحمله بعضهم.',
         ],
       },
       {
@@ -2305,7 +2305,7 @@ export const productFamilyArticles: Article[] = [
           'The material inside a sample can be anything in this encyclopedia: wood chips, an oil, an accord, a base, a finished perfume. What makes the set a sample is the purpose and the labelling, not the contents.',
         ],
         bodyAr: [
-          'تغطي العائلة طقم العيّنات الذي يرسله المورد إلى مشترٍ محتمل، وعيّنة لوط بعينه، والطقم المختلط المقدَّم تعريفاً عاماً، وطقم التطبيق المرسل إلى صاحب صياغة، والعيّنات الصغيرة المقدَّمة للتقييم في المعارض. كما تغطّي ترتيب تقديم العينات مجاناً مقابل التزام، والترتيب الذي تُدفع ثمنه وتُخصم من الطلب الأول.',
+          'قد يرسل المورد مجموعة للتعريف بمنتجاته أو عينة من دفعة محددة أو عينات لاختبارها في تركيبة عطرية. حدّد هدفك عند الطلب. إذا كنت تستعد لشراء كمية بالجملة، فاطلب عينة مرتبطة برقم الدفعة المتاحة.',
           'والمادة داخل العيّنة قد تكون أي شيء في هذه الموسوعة: رقائق خشب، أو زيتاً، أو أكورداً، أو قاعدة، أو عطراً منتهياً. وما يجعل المجموعة عيّنة هو الغرض والتسمية لا المحتوى.',
         ],
       },
@@ -2339,7 +2339,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'تُقارن العيّنة بالطلب الصغير بحسب الغرض، وتلك المقارنة تحسم السعر والتسمية والشحنة. وتُقارن مجموعة العينات بطقم الهدية بحسب مخاطَبها: أحدهما لمشترٍ لم يحسم، والآخر لمشترٍ حسم.',
-          'وتُقارن العيّنة بتسليم الجملة الذي يفترض أنها تمثله. وهذه هي المقارنة التيوقع فيها المشترون، لأن عيّنة مسحوبة من الجزء الجيد من لوط، أو زيت قسِّم في لحظة كان فيها في أفضل حاله، ستُضخّم من شأن الدفعة.',
+          'قارن العينة بالكمية التي يُفترض أن تمثّلها. إذا اختيرت أفضل القطع وحدها، فقد تعطيك انطباعاً مبالغاً فيه عن جودة الكيس بأكمله. اطلب عينة تشمل أحجاماً متفاوتة.',
         ],
       },
       {
@@ -2350,7 +2350,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'اسأل ما هي كل عبوة وكم فيها، واحتفظ بالملصقات، فطقم لا يمكن تمييزه بعد ثلاثة أشهر لا يصلح للطلب.',
-          'ثم حسم الشروط قبل أن تُرسل العينات: السعر، وهل يُخصم، ولأي مدة يبقى سارياً، وماذا يحدث إن لم تُقبل المادة. واطلب أن تُسحب العيّنة من اللوط الذي سيُورَّد لا من عيّنة بيت، فتلك هي النسخة الوحيدة من العيّنة التي تجيب عن السؤال الذي يسأله المشتري.',
+          'اتفق على سعر العينة ومدة صلاحية العرض، واسأل إن كانت تكلفة العينة تُخصم من طلب الجملة. اطلب سحبها من الدفعة التي سيوردها البائع فعلاً، وحدّد ما سيحدث إذا لم تطابقها البضاعة.',
         ],
       },
       {
