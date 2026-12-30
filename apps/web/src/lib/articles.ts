@@ -1,3 +1,4 @@
+import {inArabicRelease,arabicReleaseDate} from './arabic-release.ts';
 import {reviewStatus} from './destination-review.ts';
 import articleDecisions from '../data/article-reviews.json' with {type:'json'};
 import {resolveSources} from '../data/articles/sources.ts';
@@ -270,11 +271,17 @@ export function arabicDecision(article:Article){
     article,sections,search:searchCopy[article.slug],original:englishArticleEditions[article.slug],
     sources:resolveSources(article.sourceIds)
   },row??null);
-  return {...status,date:status.approved?row?.date:undefined,reviewer:status.approved?row?.reviewer:undefined};
+  const aiReleased=!status.approved && !row && inArabicRelease('article:'+article.slug,status.digest);
+  return {...status,aiReleased,date:status.approved?row?.date:aiReleased?arabicReleaseDate:undefined,reviewer:status.approved?row?.reviewer:undefined};
 }
 export function isIndexableInLocale(article: Article | null, locale: string): boolean {
   if (!isIndexable(article)) return false;
-  if (locale === 'ar') return ARABIC_HUMAN_REVIEW_COMPLETE && (!pendingArabicReviewSlugs.has(article!.slug) || arabicDecision(article!)?.approved === true);
+  if (locale === 'ar'){
+    if(!ARABIC_HUMAN_REVIEW_COMPLETE)return false;
+    if(!pendingArabicReviewSlugs.has(article!.slug))return true;
+    const decision=arabicDecision(article!);
+    return Boolean(decision?.approved || decision?.aiReleased);
+  }
   return true;
 }
 

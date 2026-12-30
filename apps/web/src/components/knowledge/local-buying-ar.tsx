@@ -52,7 +52,7 @@ export function LocalBuyingAr({guide:g}:{guide:LocalGuideRecord}){
       <a href={g.href} hrefLang="en" lang="en">English</a></nav>
     <h1>{g.titleAr}</h1>
     <p className="meta">دليل العود · بحث مكتبي · <time dateTime={compiledOn}>17 ديسمبر 2026</time> · <bdi>{g.iso}</bdi></p>
-    {!g.review.approved&&<p className="meta">الترجمة العربية بانتظار مراجعة محرّر ناطق بالعربية.</p>}
+    {g.aiReleased?<p className="meta">تُرجمت هذه الصفحة وروجعت بمساعدة الذكاء الاصطناعي. لم يراجعها محرّر بشري مستقل.</p>:!g.review.approved&&<p className="meta">الترجمة العربية بانتظار مراجعة محرّر ناطق بالعربية.</p>}
     <section id="answer" className="direct-answer-box">
       <h2>{isolate(g.questionAr)}</h2><p>{isolate(g.answerAr)}</p>
     </section>

@@ -1,3 +1,4 @@
+import {inArabicRelease} from './arabic-release.ts';
 import {reviewStatus} from './destination-review.ts';
 import labels from '../data/destination-labels-ar.json' with {type:'json'};
 import guidance from '../data/destination-ar.json' with {type:'json'};
@@ -79,8 +80,9 @@ export const localGuides = registry.flatMap(c=>{
   const retail=note.product!=='hold';
   const indexable=retail && sources.length>0 && Boolean(rows.length||note.example);
   const review=reviewStatus(iso,{note,ar,titleAr,sourcesAr,rows,partners:rows.flatMap(r=>r.partners.map(([p])=>labelAr(p)))});
-  const indexableAr=indexable && review.approved;
-  return [{...note,iso,review,indexableAr,answerAr,questionAr,exampleAr,titleAr,hrefAr,sourcesAr,name,nameAr:c.arabic_seed,slug,href,sources,rows,retail,indexable,
+  const aiReleased=!review.approved && inArabicRelease('destination:'+iso,review.digest);
+  const indexableAr=indexable && (review.approved || aiReleased);
+  return [{...note,iso,review,aiReleased,indexableAr,answerAr,questionAr,exampleAr,titleAr,hrefAr,sourcesAr,name,nameAr:c.arabic_seed,slug,href,sources,rows,retail,indexable,
     title:subjects[note.product]+(retail?' buying guide for ':' in ')+name}];
 });
 export type LocalGuideRecord = typeof localGuides[number];

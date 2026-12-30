@@ -1,3 +1,4 @@
+import {arabicReleaseDate} from '../lib/arabic-release.ts';
 import {localGuides,compiledOn} from '../lib/local-buying.ts';
 import { answerUpdated } from '../lib/search-copy.ts';
 import { SITE_URL } from '@/lib/metadata';
@@ -5,6 +6,7 @@ import { MetadataRoute } from 'next';
 import { publishableBusinesses, seed } from '@/lib/data';
 import {
   ARABIC_HUMAN_REVIEW_COMPLETE,
+  arabicDecision,
   articlePath,
   listReviewedArticles,
   isIndexableInLocale,
@@ -152,13 +154,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const note of localGuides) if(note.indexable) {
     const modified = answerUpdated(note.slug, 'en') || compiledOn;
     push(note.href,modified > compiledOn ? modified : compiledOn);
-    if(ARABIC_HUMAN_REVIEW_COMPLETE && note.indexableAr) push(note.hrefAr,[compiledOn,answerUpdated(note.slug,'ar') || ''].sort().at(-1));
+    if(ARABIC_HUMAN_REVIEW_COMPLETE && note.indexableAr) push(note.hrefAr,[note.aiReleased?arabicReleaseDate:compiledOn,answerUpdated(note.slug,'ar') || ''].sort().at(-1));
   }
   const articles = listReviewedArticles();
   const businesses = publishableBusinesses.filter((business) => business.publishable && business.isDirectoryRecord);
   for (const locale of locales) {
     for (const article of articles) {
-      if (isIndexableInLocale(article, locale)) push(articlePath(locale, article.slug), answerUpdated(article.slug, locale) ?? article.reviewedOn);
+      if (isIndexableInLocale(article, locale)) push(articlePath(locale, article.slug), [answerUpdated(article.slug, locale) || article.reviewedOn,locale==='ar' ? arabicDecision(article)?.date || '' : ''].sort().at(-1));
     }
     for (const business of businesses) {
       push(`/${locale}/directory/${business.slug}`);

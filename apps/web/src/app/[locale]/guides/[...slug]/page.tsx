@@ -339,7 +339,7 @@ function ReviewedArticle({
           ) : (
             <span className="badge badge-emerald">
               <CheckCircle2 size={11} />
-              {pendingArabic ? 'خضعت النسخة الإنجليزية للمراجعة' : isAr ? 'مقال تحريري مُراجَع' : 'Reviewed Editorial Guide'}
+              {pendingArabic ? 'خضعت النسخة الإنجليزية للمراجعة' : decision?.aiReleased ? 'ترجمة ومراجعة بمساعدة الذكاء الاصطناعي' : isAr ? 'مقال تحريري مُراجَع' : 'Reviewed Editorial Guide'}
             </span>
           )}
           <span className="badge badge-locked">
@@ -678,9 +678,9 @@ function ReviewedArticle({
               {pendingArabic ? 'سجل مراجعة النسخة الإنجليزية' : isAr ? 'سجل المراجعة' : 'Review record'}
             </span>
             <p className="text-body" style={{ margin: 0, fontSize: '0.93rem' }}>
-              <strong>{decision?.reviewer ?? articleReviewer(article, pendingArabic ? 'en' : locale)}</strong> · {decision?.date ?? article.reviewedOn}
+              <strong>{decision?.aiReleased ? 'مراجعة آلية للنسخة العربية' : decision?.reviewer ?? articleReviewer(article, pendingArabic ? 'en' : locale)}</strong> · {decision?.date ?? article.reviewedOn}
               <br />
-              {decision?.approved ? 'مراجعة تحريرية للنص العربي ومقارنته بالأصل الإنجليزي.' : articleReviewMethod(article, locale)}
+              {decision?.aiReleased ? 'قورنت النسخة العربية بالأصل الإنجليزي آليًا للتحقق من العنوان والمحتوى والمراجع. لم يراجعها محرّر بشري مستقل.' : decision?.approved ? 'مراجعة تحريرية للنص العربي ومقارنته بالأصل الإنجليزي.' : articleReviewMethod(article, locale)}
               <br />
               <Link href={`/${locale}/editorial-policy`}>{isAr ? 'سياسة التحرير' : 'Editorial policy'}</Link>
               {' · '}
