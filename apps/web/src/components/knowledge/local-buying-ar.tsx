@@ -45,7 +45,7 @@ export function LocalBuyingAr({guide:g}:{guide:LocalGuideRecord}){
     translationOfWork:{'@type':'Article',url:SITE_URL+g.href,inLanguage:'en'},
     author:{'@type':'Organization',name:'دليل العود',url:SITE_URL+'/ar/about'},
     spatialCoverage:{'@type':'Place',name:g.nameAr},citation:[...g.sourcesAr.map(s=>s[1]),...g.rows.map(r=>r.url)]};
-  return <article lang="ar" dir="rtl" data-destination={g.iso} className="container og-work" style={{maxWidth:860,paddingBlock:24}}>
+  return <article lang="ar" dir="rtl" data-review-digest={g.review.digest} data-destination={g.iso} className="container og-work" style={{maxWidth:860,paddingBlock:24}}>
     {g.indexableAr&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(schema)}}/>}
     <nav className="cluster" aria-label="مسار التصفّح"><a href="/ar">دليل العود</a>
       <a href="/ar/world#buying">الوجهات</a><span>{g.nameAr}</span>

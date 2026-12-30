@@ -1,3 +1,6 @@
+import {reviewStatus} from './destination-review.ts';
+import articleDecisions from '../data/article-reviews.json' with {type:'json'};
+import {resolveSources} from '../data/articles/sources.ts';
 import {hasReaderEdition,translatedSections} from '../data/articles/arabic-editions.ts';
 import { searchCopy } from './search-copy.ts';
 /**
@@ -253,9 +256,25 @@ const BRIEFABLE_FAMILIES = new Set([
 // New translations awaiting editorial clearance stay out of discovery feeds.
 export const ARABIC_HUMAN_REVIEW_COMPLETE = true;
 
+type Approval={digest:string;date:string;reviewer:string;evidence:string};
+const decisions:Record<string,Approval>=articleDecisions;
+
+// Bind the editor's decision to the specific edition, including search copy.
+export function arabicDecision(article:Article){
+  if(!pendingArabicReviewSlugs.has(article.slug)||!hasReaderEdition(article.slug))return;
+  const sections=articleSections(article,'ar');
+  if(!article.titleAr?.trim()||!article.directAnswerAr?.trim()||!article.summaryAr?.trim()||
+    !sections.length||sections.some(s=>!s.headingAr?.trim()||!s.bodyAr?.length||s.bodyAr.some(p=>!p.trim())))return;
+  const row=Object.hasOwn(decisions,article.slug)?decisions[article.slug]:undefined;
+  const status=reviewStatus('article:'+article.slug,{
+    article,sections,search:searchCopy[article.slug],original:englishArticleEditions[article.slug],
+    sources:resolveSources(article.sourceIds)
+  },row??null);
+  return {...status,date:status.approved?row?.date:undefined,reviewer:status.approved?row?.reviewer:undefined};
+}
 export function isIndexableInLocale(article: Article | null, locale: string): boolean {
   if (!isIndexable(article)) return false;
-  if (locale === 'ar') return ARABIC_HUMAN_REVIEW_COMPLETE && !pendingArabicReviewSlugs.has(article!.slug);
+  if (locale === 'ar') return ARABIC_HUMAN_REVIEW_COMPLETE && (!pendingArabicReviewSlugs.has(article!.slug) || arabicDecision(article!)?.approved === true);
   return true;
 }
 

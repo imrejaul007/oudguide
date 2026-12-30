@@ -27,6 +27,7 @@ import {
   articleLimitations,
   articlePath,
   articleReviewer,
+  arabicDecision,
   articleReviewMethod,
   articleSections,
   articleSummary,
@@ -274,6 +275,7 @@ function ReviewedArticle({
 }) {
   const routes = destinationLinks(article.slug, locale);
   const comparison = isAr && hasReaderEdition(article.slug) ? arabicReading({...article,titleAr:undefined}) : undefined;
+  const decision = isAr ? arabicDecision(article) : undefined;
   const pendingArabic = isAr && !isIndexableInLocale(article, locale);
   const relatedBrands = oudBrands.filter((brand) => brand.guide === article.slug);
   const sources = resolveSources(article.sourceIds);
@@ -293,7 +295,7 @@ function ReviewedArticle({
   const faqItems = articleFaq(article, isAr) ?? [];
 
   return (
-    <article data-translation={pendingArabic && hasReaderEdition(article.slug)?article.slug:undefined} className="container container-narrow" style={{ paddingTop: 40, paddingBottom: 60 }}>
+    <article data-review-digest={decision?.digest} data-translation={pendingArabic && hasReaderEdition(article.slug)?article.slug:undefined} className="container container-narrow" style={{ paddingTop: 40, paddingBottom: 60 }}>
       {/* STRUCTURED DATA — built from the same record the page renders from */}
       {!pendingArabic && <ArticleJsonLd article={article} locale={locale} />}
 
@@ -342,7 +344,7 @@ function ReviewedArticle({
           )}
           <span className="badge badge-locked">
             <Clock size={11} />
-            {pendingArabic ? `تاريخ مراجعة النص الإنجليزي ${article.reviewedOn}` : isAr ? `آخر تدقيق ${article.reviewedOn}` : `Reviewed ${article.reviewedOn}`}
+            {pendingArabic ? `تاريخ مراجعة النص الإنجليزي ${article.reviewedOn}` : isAr ? `آخر تدقيق ${decision?.date ?? article.reviewedOn}` : `Reviewed ${article.reviewedOn}`}
           </span>
         </div>
 
@@ -676,9 +678,9 @@ function ReviewedArticle({
               {pendingArabic ? 'سجل مراجعة النسخة الإنجليزية' : isAr ? 'سجل المراجعة' : 'Review record'}
             </span>
             <p className="text-body" style={{ margin: 0, fontSize: '0.93rem' }}>
-              <strong>{articleReviewer(article, locale)}</strong> · {article.reviewedOn}
+              <strong>{decision?.reviewer ?? articleReviewer(article, pendingArabic ? 'en' : locale)}</strong> · {decision?.date ?? article.reviewedOn}
               <br />
-              {articleReviewMethod(article, locale)}
+              {decision?.approved ? 'مراجعة تحريرية للنص العربي ومقارنته بالأصل الإنجليزي.' : articleReviewMethod(article, locale)}
               <br />
               <Link href={`/${locale}/editorial-policy`}>{isAr ? 'سياسة التحرير' : 'Editorial policy'}</Link>
               {' · '}

@@ -15,7 +15,7 @@ export async function sendReceipt(r:Receipt,allow:Allow,transport:typeof fetch=f
     const reference=r.id.slice(-6).toUpperCase();
     const subject=ar?'دليل العود | استلمنا طلب عرض السعر':'Oud Guide | Quote request received';
     const text=ar?
-      'استلمنا طلبك للمراجعة. ينتهي رقم الطلب بـ '+reference+' . هذه رسالة استلام فقط. لم يُعتمد أي سعر أو طلب شراء. إذا لم ترسل الطلب، فتجاهل الرسالة.':
+      'استلمنا طلبك للمراجعة. آخر ست خانات من رقم الطلب هي ⁦'+reference+'⁩. هذه رسالة استلام فقط. لم يُعتمد أي سعر أو طلب شراء. إذا لم ترسل الطلب، فتجاهل الرسالة.':
       'We received your quote request for review. Your reference ends in '+reference+'. This receipt does not confirm a price or place an order. If you did not submit this request, please ignore this email.';
     const response=await transport('https://api.resend.com/emails',{
       method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json',
