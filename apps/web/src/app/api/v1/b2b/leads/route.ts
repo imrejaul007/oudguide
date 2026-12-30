@@ -1,3 +1,6 @@
+import { after } from 'next/server';
+import { sendReceipt } from '@/lib/rfq-email';
+import { allowSharedAttempt } from '@/lib/shared-rate-limit';
 import { supplierReference } from '@/lib/quote-selection';
 import { initialBusinesses } from '@/lib/data';
 import { isRfqIntakeConfigured } from '@/lib/rfq-availability';
@@ -91,7 +94,16 @@ export async function POST(request: Request) {
     status: result.status,
   }, { status: 201, headers: { 'Cache-Control': 'private, no-store' } });
   response.headers.append('Set-Cookie', leadReceiptCookie(result.lead_id));
-  return response;
+  if (process.env.NODE_ENV === 'production') {
+      after(async () => {
+        const status = await sendReceipt({
+          kind:'quick',id:result.lead_id,locale:values.locale,email:rawEmail,
+          ip:request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for')?.split(',')[0] || 'unknown'
+        },allowSharedAttempt);
+        console.info('[rfq-email]',status);
+      });
+    }
+    return response;
 
   } catch (error) { return apiErrorResponse(error); }
 }

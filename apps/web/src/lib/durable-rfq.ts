@@ -1,3 +1,5 @@
+import { after } from 'next/server';
+import { sendReceipt } from '@/lib/rfq-email';
 import { supplierReference } from '@/lib/quote-selection';
 import { initialBusinesses } from '@/lib/data';
 import { intakeAnswers } from './rfq-review';
@@ -90,6 +92,14 @@ export async function submitManualRfq(request: Request) {
       { status: 201, headers: { 'Cache-Control': 'private, no-store' } },
     );
     response.headers.append('Set-Cookie', await intakeReceiptCookie('rfq', id));
+    if (process.env.NODE_ENV === 'production' && channel === 'email') {
+      after(async () => {
+        const status = await sendReceipt({
+          kind:'detailed',id,locale,email:contact,ip:clientIp
+        },allowSharedAttempt);
+        console.info('[rfq-email]',status);
+      });
+    }
     return response;
   } catch (error) {
     return apiErrorResponse(error);
