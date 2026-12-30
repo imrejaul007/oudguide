@@ -16,3 +16,9 @@ test('Supplier citations, repeated words and original names',()=>{
     assert.equal(reviseArabicCopy(name),name);
   }
 });
+
+test('Catalogue availability is phrased as a product question',()=>{
+ for(const brand of ['Al Mutalib','المطالب']){
+   assert.match(reviseArabicCopy('هل مجموعة '+brand+' المخالات المخصصة مأهولة بالسكان؟'),/هل كانت هناك منتجات معروضة/);
+ }
+});
