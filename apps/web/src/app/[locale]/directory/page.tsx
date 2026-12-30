@@ -78,9 +78,10 @@ export default async function DirectoryPage({
   const { locale } = await params;
   const sp = await searchParams;
   const country = queryText(sp.country);
-  const role = queryText(sp.role);
+  const privateLabel = queryText(sp.family) === 'private-label';
+  const role = privateLabel ? 'private-label-manufacturers' : queryText(sp.role);
   const search = queryText(sp.search) || queryText(sp.q);
-  const family = queryText(sp.family) || 'all';
+  const family = privateLabel ? 'all' : queryText(sp.family) || 'all';
   const origin = queryText(sp.origin);
   const destination = queryText(sp.destination);
   const city = queryText(sp.city);
