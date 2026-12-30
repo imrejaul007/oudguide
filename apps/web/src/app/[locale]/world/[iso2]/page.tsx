@@ -100,15 +100,16 @@ export default async function CountryDetailPage({
   const relatedRoutes = (seed.routes as any[])
     .filter(
       (r: any) =>
-        r.path.includes(`/${country.proposed_slug}/`) ||
-        r.title_brief.toLowerCase().includes(country.english_seed.toLowerCase()),
+        r.path.split('/').includes(country.proposed_slug) && !r.path.endsWith('/world/'+code),
     )
     .slice(0, 12)
     .map((r: any) => {
       const target = resolvePublishedPath(r.path, locale);
       if (!target) return null;
       if (target.startsWith('/ar/guides/') && !isIndexableInLocale(getArticle(target.slice('/ar/guides/'.length)), 'ar')) return null;
-      return { href: target, label: publishedLabel(r.path, locale) };
+      const label = publishedLabel(r.path, locale);
+      if (target === '/'+locale+'/world/'+code || (isAr && !/[\u0621-\u064a]/.test(label || ''))) return null;
+      return { href: target, label };
     })
     .filter((r: any): r is { href: string; label: string } => Boolean(r && r.label));
 
@@ -175,12 +176,12 @@ export default async function CountryDetailPage({
     {
       path: `/${locale}/directory/wholesalers/by-origin/${countrySlug}`,
       en: `Wholesalers handling ${country.english_seed} material`,
-      ar: `موردو الجملة الذين يتعاملون بمادة ${country.arabic_seed}`,
+      ar: `تجّار الجملة الذين يوردون العود من ${country.arabic_seed}`,
     },
     {
       path: `/${locale}/directory/wholesalers/serving/${countrySlug}`,
       en: `Wholesalers serving ${country.english_seed}`,
-      ar: `موردو الجملة الذين يخدمون ${country.arabic_seed}`,
+      ar: `تجّار الجملة الذين يشحنون إلى ${country.arabic_seed}`,
     },
   ];
 
@@ -249,7 +250,7 @@ export default async function CountryDetailPage({
             <div className="masthead-actions">
               <Link
                 href={`/${locale}/rfq?country=${encodeURIComponent(country.english_seed)}`}
-                className="btn btn-primary btn-sm"
+                className="btn btn-primary btn-sm territory-request"
               >
                 <FileText size={13} />
                 {isAr ? `طلب توريد إلى ${country.arabic_seed}` : `Submit RFQ for ${country.english_seed}`}
@@ -498,7 +499,7 @@ export default async function CountryDetailPage({
           </p>
           <Link
             href={`/${locale}/rfq?country=${encodeURIComponent(country.english_seed)}`}
-            className="btn btn-primary btn-lg"
+            className="btn btn-primary btn-lg territory-request"
             style={{ background: '#ffffff', color: 'var(--green-900)', borderColor: '#ffffff' }}
           >
             {isAr ? `تقديم طلب توريد إلى ${country.arabic_seed}` : `Submit RFQ for ${country.english_seed}`}

@@ -5713,3 +5713,13 @@ article .text-body { overflow-wrap: anywhere; }
  .home-quick-links a{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .85rem;min-height:44px;border:1px solid var(--line);border-radius:12px;background:white;color:#164e40}
  .home-quick-links a:hover{background:#e6f1eb}
 }
+
+.btn.territory-request {
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.btn.territory-request svg { flex-shrink: 0; }
