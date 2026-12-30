@@ -11,6 +11,16 @@ type Translation=Pick<Article,'titleAr'|'h1Ar'|'summaryAr'|'directAnswerAr'|'lim
 // section alignment and independent publication decisions intact.
 export function reviseArabicCopy(text:string):string {
   return text
+    .replaceAll('الاستفسار بالجملة عن المطالب','طلب عرض سعر بالجملة من Al Mutalib')
+    .replaceAll('صفحة طلب وثيقة المطالب','طلب مستندات من Al Mutalib')
+    .replaceAll('المطالب، مجموعة زيت عطر للرجال','Al Mutalib، مجموعة زيوت العطور الرجالية')
+    .replaceAll('المطالب، مجموعة للجنسين','Al Mutalib، مجموعة للجنسين')
+    .replaceAll('زيت عطر عطر أبسط','زيت عطري أبسط')
+    .replaceAll('زيت عطر عطري','زيت عطري')
+    .replaceAll('وعطر عطر Al Mutalib','وعطر من Al Mutalib')
+    .replaceAll('يمكن للمشتري نيروبي جعل استفساره','يمكن للمشتري في نيروبي أن يجعل استفساره')
+    .replaceAll('والسعر عرض تسليم الجزيرة','وطلب عرض سعر للتوصيل إلى الجزيرة')
+    .replaceAll('العرض الدقيق الذي سيتم توفيره','مواصفات العبوة التي سيتسلّمها')
     .replaceAll('تصريح تصريح المنشأة','إصدار تصريح المنشأة')
     .replaceAll('التقليدية التقليدية','التقليدية')
     .replaceAll('دليل تعبئة تعبئة مملوء','نموذجًا مكتملًا لبيانات التعبئة')
@@ -27,7 +37,7 @@ export function reviseArabicCopy(text:string):string {
     .replaceAll('شراء العطور العطور الزيوت للاستخدام المقصود','شراء زيوت العطور بحسب الاستخدام المقصود')
     .replaceAll('قد تواجهين الباخور والبخور والبخور وغيرها من التهجئة','قد تُكتب كلمة بخور بالحروف اللاتينية بصيغ مختلفة مثل Bakhoor وBakhour')
     .replaceAll('انظر OudGuide العطور العطور الزيت دليل شراء','راجع دليل شراء زيوت العطور في OudGuide')
-    .replaceAll('أروما سوق سوق ذ.م.م.','أروما سوق ذ.م.م.')
+    .replaceAll('أروما سوق سوق ذ.م.م.','Aroma Souq Marketplace LLC')
     .replaceAll('لعينة عطر عطر فادا','لعينة عطر فادا')
     .replaceAll('المطالب للزيوت','Al Mutalib Oils')
     .replaceAll('للمطليب','لدى Al Mutalib')
