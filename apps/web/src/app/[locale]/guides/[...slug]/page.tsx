@@ -1,3 +1,4 @@
+import { BuyerSteps } from '@/components/knowledge/BuyerSteps';
 import { ArticleContents } from '@/components/knowledge/ArticleContents';
 import { ReadingLinks } from '@/components/knowledge/ReadingLinks';
 import {arabicReading} from '@/lib/arabic-reading';
@@ -367,6 +368,7 @@ function ReviewedArticle({
 
       {sources.length > 0 && <a href="#references">{isAr ? "عرض المصادر" : "See sources and what they cover"}</a>}
       <AnswerContext slug={article.slug} locale={locale}/>
+      {!pendingArabic && <BuyerSteps locale={locale} slug={article.slug} />}
       <ArticleContents ar={isAr} sections={articleSections(article, locale)} sources={sources.length>0} />
       {article.slug === 'comparisons/attar-oud-oil-fragrance-oil' && <MaterialComparison locale={locale} />}
       <ComparisonGuide locale={locale} slug={article.slug}/>

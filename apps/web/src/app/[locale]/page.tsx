@@ -203,6 +203,11 @@ export default async function HomePage({
                   : 'Start with a wood or oil, explore where it comes from and check what evidence to ask for before ordering a sample.'}
               </p>
 
+              <p style={{maxWidth:'54ch'}}>
+                <a style={{textDecoration:'underline'}} href={`/${locale}/guides/oud-basics/what-is-agarwood`}>{isAr ? 'ما هو خشب العود؟' : 'What is agarwood?'}</a>
+                {' · '}
+                <a style={{textDecoration:'underline'}} href={`/${locale}/guides/quality/oud-authenticity-protocol`}>{isAr ? 'كيف أتحقق من أصالة العود؟' : 'How do I check oud authenticity?'}</a>
+              </p>
               <div className="home-directory-search">
                 <HeroSearch locale={locale} />
               </div>

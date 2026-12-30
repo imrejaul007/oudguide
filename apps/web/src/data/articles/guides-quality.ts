@@ -491,8 +491,8 @@ export const qualityBuyingArticles: Article[] = [
   simpleGuide({
     slug: 'buying/choosing-oud-wood',
     parent: 'buying',
-    title: 'Choosing an oud wood purchase',
-    titleAr: 'اختيار شراء خشب عود',
+    title: 'How to choose agarwood chips for burning',
+    titleAr: 'كيف تختار خشب العود للتبخير؟',
     summary:
       'What to settle before you buy wood, which claims to press on, and how to think about the price.',
     summaryAr: 'ما الذي يُحسم قبل شراء الخشب، وأي الادعاءات ينبغي الضغط عليها، وكيف تفكر في السعر.',
@@ -544,15 +544,15 @@ export const qualityBuyingArticles: Article[] = [
   simpleGuide({
     slug: 'buying/choosing-oud-oil',
     parent: 'buying',
-    title: 'Choosing an oud oil purchase',
-    titleAr: 'اختيار شراء دهن عود',
+    title: 'How to choose oud oil and check what’s in the bottle',
+    titleAr: 'كيف تختار دهن العود قبل الشراء؟',
     summary:
       'Concentration, carrier, ageing and provenance — the four questions that separate two oils that cost the same.',
     summaryAr: 'التركيز والحامل والتعتيق والمنشأ — الأسئلة الأربعة التي تفصل بين زيتين بسعر واحد.',
     directAnswer:
       'Two oils quoted at the same price per tola can be entirely different products, and the differences fall into four groups. Concentration: how much is actual distilled oil and how much is carrier. Carrier: what it is thinned with, because a carrier affects the scent, the behaviour in a formula and the regulatory position. Ageing: when it was distilled and how it has been stored, since oud oil changes over years. And origin: which plant it came from and by what method, which is what gives the oil its character and much of its price.',
     directAnswerAr:
-      'قد يكون زيتان معروضان بالسعر نفسه لكل تولا منتجين مختلفين تماماً، وتعود الفروق إلى أربعة مجموعات. التركيز: كم هو زيت مقطّر فعلي وكم هو حامل. الحامل: ما الذي خُفِّف به، لأن الحامل يؤثر في الرائحة وفي السلوك في التركيبة وفي الوضع التنظيمي. التعتيق: متى قُطّر وكيف حُفظ، فالزيت يتغير عبر السنين. والمنشأ: من أي نبات جاء وبأي طريقة، وهو ما يمنحه طابعه وجزئاً كبيراً من سعره.',
+      'اطلب عينة من الدفعة المتاحة واسأل عن نسبة دهن العود ونوع الزيت الحامل إن وُجد. قارن تاريخ التقطير وظروف التخزين والمنشأ، ثم تأكد من الوزن الصافي للتولة لدى كل بائع قبل مقارنة السعرين.',
     sections: [
       {
         heading: 'Concentration and carrier',
@@ -614,7 +614,7 @@ export const qualityBuyingArticles: Article[] = [
           'Two quotations that agree on all of these are comparable, and the cheaper is the better buy. Two that differ anywhere are not comparable on price at all — the price difference is measuring two different things, and the comparison has to be redone in terms of what each actually delivers.',
         ],
         bodyAr: [
-          'لكل عرض، املأ: النوع؛ الشكل (زيت خالص، مخفف، أو أوز)؛ الحامل ونسبة الزيت الفعلي؛ طريقة التقطير؛ تاريخ التقطير؛ التخزين منذ ذلك الحين؛ مرجع الدفعة؛ أساس الحجم والوعاء؛ والسعر للوحدة على ذلك الأساس.',
+          'لكل عرض، املأ: النوع؛ الشكل (زيت خالص، مخفف، أو أكورد)؛ الحامل ونسبة الزيت الفعلي؛ طريقة التقطير؛ تاريخ التقطير؛ التخزين منذ ذلك الحين؛ مرجع الدفعة؛ أساس الحجم والوعاء؛ والسعر للوحدة على ذلك الأساس.',
           'عرضان يتطابقان في كل ذلك قابلان للمقارنة، والأخصم هو الأفضل. وأي عرضان يختلفان في أي موضع ليسا قابلين للمقارنة بالسعر أصلاً — ففرق السعر يقيس شيئين مختلفين، وتُعاد المقارنة بعبارة ما يقدّمه كل منهما فعلاً.',
         ],
         callout: {
@@ -636,7 +636,7 @@ export const qualityBuyingArticles: Article[] = [
     related: [
       { slug: 'sourcing/reading-a-quotation', label: 'Read a wholesale fragrance quotation' },
       { slug: 'sourcing/comparing-supplier-quotes', label: 'Compare supplier quotations without assuming equivalence' },
-      { slug: 'buying/choosing-oud-oil', label: 'Choosing an oud oil purchase' },
+      { slug: 'buying/choosing-oud-oil', label: 'How to choose oud oil and check what’s in the bottle' },
     ],
   }),
 
@@ -794,7 +794,7 @@ export const qualityBuyingArticles: Article[] = [
     directAnswer:
       'Bakhoor is wood infused with oil rather than distilled, so its quality depends on two things at once: the wood and the oil, and the ratio between them. Because the oil may be a genuine distillation, a blend, or an accord, and because the infusion ratio is not standardised, two products described identically can differ enormously. A buyer should therefore ask about the oil, ask about the wood, and ask how the two are combined — and accept a supplier who says the oil is an accord as a supplier who has answered honestly.',
     directAnswerAr:
-      'البخور خشب مُشبَّع بالزيت لا مقطَّر، فجودته تعتمد على شيئين معاً: الخشب والزيت والنسبة بينهما. ولأن الزيت قد يكون تقطيراً حقيقياً أو مزيجاً أو أوزاً، ولأن نسبة النقع غير موحّدة، فإن منتجين موصوفين بالطريقة نفسها قد يختلفان اختلافاً كبيراً. فعلى المشتري أن يسأل عن الزيت، وعن الخشب، وعن طريقة جمعهما — ويقبل البائع الذي يقول إن الزيت أوز على أنه أجاب بصدق.',
+      'البخور خشب مُشبَّع بالزيت لا مقطَّر، فجودته تعتمد على شيئين معاً: الخشب والزيت والنسبة بينهما. ولأن الزيت قد يكون تقطيراً حقيقياً أو مزيجاً أو أكورداً، ولأن نسبة النقع غير موحّدة، فإن منتجين موصوفين بالطريقة نفسها قد يختلفان اختلافاً كبيراً. فعلى المشتري أن يسأل عن الزيت، وعن الخشب، وعن طريقة جمعهما — ويقبل البائع الذي يقول إن الزيت أكورد على أنه أجاب بصدق.',
     sections: [
       {
         heading: 'Three things to establish',
@@ -805,7 +805,7 @@ export const qualityBuyingArticles: Article[] = [
           'The combination: how much oil per unit of wood, and by what method. A heavy infusion in a strong oil reads as powerful and burns differently from a lighter one.',
         ],
         bodyAr: [
-          'الزيت: أهو تقطير حقيقي أم مزيج أم أوز؟ والبائع الذي يحدد أيها أفضل ممن يلمّح، لأن «دهن العود» في سياق البخور قد يكون أيًّا من الثلاثة.',
+          'الزيت: أهو تقطير حقيقي أم مزيج أم أكورد؟ والبائع الذي يحدد أيها أفضل ممن يلمّح، لأن «دهن العود» في سياق البخور قد يكون أيًّا من الثلاثة.',
           'الخشب: أي نوع، وهل هو الخشب نفسه الذي تشتريه للتقطير؟ فالبخور المصنوع من رقائق تقطير جيدة وآخر من رقائق رديئة مشبَّعة بزيت ثقيل منتجان مختلفان قد يبانان متشابهين.',
           'الجمع: كم زيتاً لكل وحدة خشب، وبأي طريقة. فالنقع الغزير في زيت قوي يبدو قوياً ويحترق بطريقة مختلفة عن الخفيف.',
         ],
@@ -817,7 +817,7 @@ export const qualityBuyingArticles: Article[] = [
     limitationsAr:
       'تصف هذه الصفحة ما يحدد منتج البخور. ولا تقيّم أي بخور بعينه، ولا تثبت نسبة نقع تُعدّ جودة.',
     nextSteps: ['Read bakhoor against raw wood', 'Read what an oud accord is', 'Read how to evaluate an offer'],
-    nextStepsAr: ['اقرأ البخور مقابل الخشب الخام', 'اقرأ ما هو أوز العود', 'اقرأ كيف تقيّم عرضاً'],
+    nextStepsAr: ['اقرأ البخور مقابل الخشب الخام', 'اقرأ ما هو أكورد العود', 'اقرأ كيف تقيّم عرضاً'],
     related: [
       { slug: 'fragrance/bakhoor-versus-raw-wood', label: 'Bakhoor and raw oud wood' },
       { slug: 'fragrance/oud-accords', label: 'Oud accords in fragrance composition' },

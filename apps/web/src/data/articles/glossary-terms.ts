@@ -124,7 +124,7 @@ export const glossaryTermArticles: Article[] = [
   termEntry({
     slug: 'glossary/mori',
     title: 'Mori',
-    titleAr: 'موري',
+    titleAr: 'موري (Mori)',
     summary:
       'A wood-type name in Gulf and South Asian trade vocabulary; the referent is general, the attribution is local.',
     summaryAr:
@@ -1432,7 +1432,7 @@ termEntry({
   termEntry({
     slug: 'glossary/muri',
     title: 'Muri',
-    titleAr: 'موري',
+    titleAr: 'موري (Muri)',
     summary:
       'A trade name in the recorded wood-type vocabulary, and the near-spellings and qualified forms that sit alongside it in the same lists.',
     summaryAr:

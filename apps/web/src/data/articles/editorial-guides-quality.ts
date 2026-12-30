@@ -134,15 +134,15 @@ export const editorialGuideQuality: Article[] = [
     slug: 'quality/natural-oil-blends-and-accords',
     parent: 'quality',
     title: 'Natural oil, blends and oud accords',
-    titleAr: 'الزيت الطبيعي والمزيجات وأوز العود',
+    titleAr: 'الزيت الطبيعي والمزيجات وأكورد العود',
     summary:
       'What separates a distilled oud oil, a blend and an oud accord: three different products, and the label rules that say what a finished product must state about which one it is.',
     summaryAr:
-      'ما الذي يفرق بين زيت عود مقطر ومزيج وأوز العود: ثلاثة منتجات مختلفة، وقواعد التسمية التي تقول ما يجب أن يصرح به المنتج المنتهى عن أيها هو.',
+      'ما الذي يفرق بين زيت عود مقطر ومزيج وأكورد العود: ثلاثة منتجات مختلفة، وقواعد التسمية التي تقول ما يجب أن يصرح به المنتج المنتهى عن أيها هو.',
     directAnswer:
       'The three are different products, not three names for one. A distilled oud oil is the substance obtained from the resinous wood; a blend is the oil cut with other materials, natural or not; and an oud accord is a composition made to carry the oud character, which may contain no oud at all. The distinction matters because a figure or a claim stated for one does not transfer to another, and the recorded standards govern the label side: a finished fragrance product must state what it is and what it contains within the recorded limits, and the product type and the conditions are what the label carries. The market study records that the fragrance market carries these forms, and the buyer’s move is to ask which of the three they are holding, and to read the label for the statement, not to assume it.',
     directAnswerAr:
-      'الثلاثة منتجات مختلفة، ليست ثلاثة أسماء لشيء واحد. فالزيت المقطر هو المادة المستحصلة من الخشب الراتنجي، والمزيج هو الزيت المضاف إليه مواد أخرى طبيعية كانت أو غير طبيعية، وأوز العود تركيبة مصنوعة لتحمل شخصية العود، وقد لا تحوي عودا على الإطلاق. والفرق مهم لأن رقما أو ادعاء قيل عن واحد لا ينتقل إلى الآخر، والأطر المسجلة تحكم جانب التسمية: فالمنتج المنتهى يجب أن يصرح بما هو وما يحوي ضمن الحدود المسجلة، ونوع المنتج والشروط هما ما يحمله الملصق. ودراسة السوق تسجل أن سوق العطور يحمل هذه الأشكال، وحركة المشتري أن يسأل أي الثلاثة بيده، وأن يقرأ الملصق عن البيان، لا أن يفترضه.',
+      'الثلاثة منتجات مختلفة، ليست ثلاثة أسماء لشيء واحد. فالزيت المقطر هو المادة المستحصلة من الخشب الراتنجي، والمزيج هو الزيت المضاف إليه مواد أخرى طبيعية كانت أو غير طبيعية، وأكورد العود تركيبة مصنوعة لتحمل شخصية العود، وقد لا تحوي عودا على الإطلاق. والفرق مهم لأن رقما أو ادعاء قيل عن واحد لا ينتقل إلى الآخر، والأطر المسجلة تحكم جانب التسمية: فالمنتج المنتهى يجب أن يصرح بما هو وما يحوي ضمن الحدود المسجلة، ونوع المنتج والشروط هما ما يحمله الملصق. ودراسة السوق تسجل أن سوق العطور يحمل هذه الأشكال، وحركة المشتري أن يسأل أي الثلاثة بيده، وأن يقرأ الملصق عن البيان، لا أن يفترضه.',
     sections: [
       {
         heading: 'What each of the three is',
@@ -151,7 +151,7 @@ export const editorialGuideQuality: Article[] = [
           'The first move is to define the three, because the confusion is between products, not within one. The distilled oud oil is the substance obtained from the resinous wood by distillation, and it is a material with its own handling and its own uses. The blend is that oil cut with other materials, and the cut changes what the product is: a blend is stated by its ingredients, and the blend the seller offers is what the seller’s statement says it is. The oud accord is a composition built to carry the oud character, and the related page on accords carries the recorded position: an accord is a perfumery product that simulates a material, and the word “oud” on an accord does not establish that the accord contains oud. The three definitions are the whole of what the buyer needs before a figure or a claim can be read against them.',
         ],
         bodyAr: [
-          'الحركة الأولى أن تعرّف الثلاثة، لأن اللبس بين منتجات لا داخل منتج واحد. فزيت العود المقطر هو المادة المستحصلة من الخشب الراتنجي بالتقطير، وهي مادة بقواعد تعاملها واستخداماتها الخاصة. والمزيج هو ذلك الزيت المقطوع بمواد أخرى، والقطف يغيّر ما هو المنتج: فمزيج يصرح بمكوناته، والمزيج الذي يعرضه البائع هو ما تقوله عبارته. وأوز العود تركيبة مبنية لتحمل شخصية العود، وصفحة الأوز المرتبطة تحمل الموقف الموثق: الأوز منتج عطاري يحاكي مادة، وكلمة “عود” على أوز لا تثبت أن الأوز يحوي عودا. وهذه التعاريف الثلاثة هي كل ما يحتاجه المشتري قبل قراءة رقم أو ادعاء ضدهما.',
+          'الحركة الأولى أن تعرّف الثلاثة، لأن اللبس بين منتجات لا داخل منتج واحد. فزيت العود المقطر هو المادة المستحصلة من الخشب الراتنجي بالتقطير، وهي مادة بقواعد تعاملها واستخداماتها الخاصة. والمزيج هو ذلك الزيت المقطوع بمواد أخرى، والقطف يغيّر ما هو المنتج: فمزيج يصرح بمكوناته، والمزيج الذي يعرضه البائع هو ما تقوله عبارته. وأكورد العود تركيبة مبنية لتحمل شخصية العود، وصفحة الأكورد المرتبطة تحمل الموقف الموثق: الأكورد منتج عطاري يحاكي مادة، وكلمة “عود” على أكورد لا تثبت أن الأكورد يحوي عودا. وهذه التعاريف الثلاثة هي كل ما يحتاجه المشتري قبل قراءة رقم أو ادعاء ضدهما.',
         ],
       },
       {
@@ -161,7 +161,7 @@ export const editorialGuideQuality: Article[] = [
           'The label is where the distinction gets enforced. The recorded standards set how a finished fragrance product states what it is: the product type, the conditions on materials, and the limits, expressed as upper concentrations in the finished product rather than in the mixture. The point for the buyer is that the label is a statement the maker owes the buyer, and a statement that names the product type is what separates “oud oil” from “an oud accord” on a shelf. The market study records the forms in the market, and the standards record what a finished product must say about itself, and the two meet at the label. A bottle that states which of the three it is is a bottle the buyer can price and handle correctly, and a bottle that does not is a bottle the buyer reads as the maker’s statement rather than as the product’s fact.',
         ],
         bodyAr: [
-          'الملصق هو موضع تنفيذ التمييز. فالأطر المسجلة تقدر كيف يصرح منتج العطر المنتهى بما هو: نوع المنتج، والشروط على المواد، والحدود معبرة عن تركيزها القصوى في المنتج المنتهى لا في المخالطة. وما يهم المشتري أن الملصق عبارة يدين بها الصانع للمشتري، وأن عبارة تسمي نوع المنتج هي ما تفصل “زيت العود” عن “أوز العود” على الرف. ودراسة السوق تسجل الأشكال في السوق، والأطر تسجل ما يجب أن يقوله منتج منتهٍ عن نفسه، وبينهما يلتقيان عند الملصق. فزجاجة تسمي أي الثلاثة هي هي زجاجة يستطيع المشتري أن يسعرها ويتعامل معها صحيحاً، وزجاجة لا تسميه زجاجة يقرؤها المشتري عبارة صانعها لا حقيقة منتجها.',
+          'الملصق هو موضع تنفيذ التمييز. فالأطر المسجلة تقدر كيف يصرح منتج العطر المنتهى بما هو: نوع المنتج، والشروط على المواد، والحدود معبرة عن تركيزها القصوى في المنتج المنتهى لا في المخالطة. وما يهم المشتري أن الملصق عبارة يدين بها الصانع للمشتري، وأن عبارة تسمي نوع المنتج هي ما تفصل “زيت العود” عن “أكورد العود” على الرف. ودراسة السوق تسجل الأشكال في السوق، والأطر تسجل ما يجب أن يقوله منتج منتهٍ عن نفسه، وبينهما يلتقيان عند الملصق. فزجاجة تسمي أي الثلاثة هي هي زجاجة يستطيع المشتري أن يسعرها ويتعامل معها صحيحاً، وزجاجة لا تسميه زجاجة يقرؤها المشتري عبارة صانعها لا حقيقة منتجها.',
         ],
       },
       {
@@ -171,7 +171,7 @@ export const editorialGuideQuality: Article[] = [
           'The practical consequence is that a figure stated for one of the three is not a figure for the other two. The market study records a price for the distilled oil, and that price is a price for the oil, which is not a price for a blend and not a price for an accord. The buyer who quotes an accord against the oil is quoting a perfumery composition against a material, and the comparison only looks clean because both are in a bottle. The move is to state the product first and then read the figure: is this a material price, a blend price or a finished fragrance price, because the three move in three markets and the recorded ranges are recorded within the forms, not across them. And the check that keeps the reading honest is the label: does the bottle say which of the three it is, and does that statement match the figure the seller gave.',
         ],
         bodyAr: [
-          'النتيجة العملية أن رقما قيل عن واحد من الثلاثة ليس رقما عن الآخرين. فدراسة السوق تسجل سعرا للزيت المقطر، وسعر ذلك سعر الزيت، ليس سعر مزيج وليس سعر أوز. والمشتري الذي يضع أوز مقابل الزيت يضع تركيبا عطاريا مقابل مادة، والمقارنة تبدو نضرة فقط لأن الاثنين في زجاجة. والحركة أن تقرر المنتج أول ثم تقر الرقم: أهذا سعر مادة أم مزيج أم عطر منتهى، لأن الثلاثة تسير في ثلاثة أسواق والنطاقات المسجلة تسجل داخل الأشكال لا عبرها. والفحص الذي يحافظ على صحة القراءة هو الملصق: هل الزجاجة تقول أي الثلاثة هي، وهل هذه العبارة تطابق الرقم الذي أعطاه البائع.',
+          'النتيجة العملية أن رقما قيل عن واحد من الثلاثة ليس رقما عن الآخرين. فدراسة السوق تسجل سعرا للزيت المقطر، وسعر ذلك سعر الزيت، ليس سعر مزيج وليس سعر أكورد. والمشتري الذي يضع أكورد مقابل الزيت يضع تركيبا عطاريا مقابل مادة، والمقارنة تبدو نضرة فقط لأن الاثنين في زجاجة. والحركة أن تقرر المنتج أول ثم تقر الرقم: أهذا سعر مادة أم مزيج أم عطر منتهى، لأن الثلاثة تسير في ثلاثة أسواق والنطاقات المسجلة تسجل داخل الأشكال لا عبرها. والفحص الذي يحافظ على صحة القراءة هو الملصق: هل الزجاجة تقول أي الثلاثة هي، وهل هذه العبارة تطابق الرقم الذي أعطاه البائع.',
         ],
         list: [
           'State the product before the figure: material, blend or finished fragrance.',
@@ -181,7 +181,7 @@ export const editorialGuideQuality: Article[] = [
         listAr: [
           'قّر المنتج قبل الرقم: مادة، مزيج، أو عطر منتهى.',
           'اقرأ الملصق عن بيان المنتج نفسه، لا عن وصف البائع له.',
-          'سعر الأوز سعر تركيب لا سعر المادة التي يحاكيها.',
+          'سعر الأكورد سعر تركيب لا سعر المادة التي يحاكيها.',
         ],
       },
     ],
@@ -218,7 +218,7 @@ export const editorialGuideQuality: Article[] = [
       'Read the page on testing attar quality',
     ],
     nextStepsAr: [
-      'اقرأ صفحة ما هو الأوز',
+      'اقرأ صفحة ما هو الأكورد',
       'اقرأ صفحة ما هو الزيت المقطر',
       'اقرأ صفحة اختبار جودة الإتر',
     ],

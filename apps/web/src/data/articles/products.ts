@@ -173,7 +173,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'خشب العود ليس دهن العود. فالدهن هو ما يخرج من الخشب عند تقطيره، والخشب هو ما يدخل. ومن يحتاج كمية دهن فليشترِ الدهن، لأن التقطير يستعيد جزءاً من وزن الخشب، والمِقطَّر والوقود والوقت كلها على حساب المشتري.',
-          'وليس بخوراً، وهو خشب شُبِّع بالزيت مسبقاً ويُباع جاهزاً للحرق. وليس أوز عود، وهو مادة عطرية مصنّعة. وليس درجة غطاس ولا شارة سوبر، وكلاهما مفردات تجارية لا تقوم خلفها معايير منشورة.',
+          'وليس بخوراً، وهو خشب شُبِّع بالزيت مسبقاً ويُباع جاهزاً للحرق. وليس أكورد عود، وهو مادة عطرية مصنّعة. وليس درجة غطاس ولا شارة سوبر، وكلاهما مفردات تجارية لا تقوم خلفها معايير منشورة.',
         ],
       },
       {
@@ -217,10 +217,10 @@ export const productFamilyArticles: Article[] = [
       {
         ...HEADINGS.guides,
         body: [
-          'Choosing an oud wood purchase sets out the questions to press on before a quotation arrives. Wood versus oil: choose a format explains when wood is the wrong purchase altogether. Conservation and trade documentation covers the papers a species-listed shipment has to carry.',
+          'How to choose agarwood chips for burning sets out the questions to press on before a quotation arrives. Wood versus oil: choose a format explains when wood is the wrong purchase altogether. Conservation and trade documentation covers the papers a species-listed shipment has to carry.',
         ],
         bodyAr: [
-          'صفحة اختيار شراء خشب عود تضع الأسئلة التي ينبغي الضغط عليها قبل وصول عرض السعر. وصفحة الخشب مقابل الزيت تشرح متى يكون الخشب شراءً خاطئاً أصلاً. وصفحة وثائق الحماية والتجارة تغطّي الأوراق التي يجب أن تحملها الشحنة المشمولة بنوع نباتي.',
+          'صفحة كيف تختار خشب العود للتبخير؟ تضع الأسئلة التي ينبغي الضغط عليها قبل وصول عرض السعر. وصفحة الخشب مقابل الزيت تشرح متى يكون الخشب شراءً خاطئاً أصلاً. وصفحة وثائق الحماية والتجارة تغطّي الأوراق التي يجب أن تحملها الشحنة المشمولة بنوع نباتي.',
         ],
       },
     ],
@@ -231,9 +231,9 @@ export const productFamilyArticles: Article[] = [
     limitationsAr:
       'تحدد هذه الصفحة العائلة والحقول التي ينبغي للمشتري أن يملأها. ولا تقيّم أي لوط، ولا تذكر نسبة راتنج ولا مردوداً، ولا تثبت الوضع القانوني لشحنة بعينها.',
     nextSteps: ['Search the supplier directory', 'Start a request for quote', 'Read choosing an oud wood purchase'],
-    nextStepsAr: ['ابحث في دليل الموردين', 'ابدأ طلب عرض سعر', 'اقرأ صفحة اختيار شراء خشب عود'],
+    nextStepsAr: ['ابحث في دليل الموردين', 'ابدأ طلب عرض سعر', 'اقرأ صفحة كيف تختار خشب العود للتبخير؟'],
     related: [
-      { slug: 'buying/choosing-oud-wood', label: 'Choosing an oud wood purchase' },
+      { slug: 'buying/choosing-oud-wood', label: 'How to choose agarwood chips for burning' },
       { slug: 'using-oud/wood-versus-oil', label: 'Wood versus oil: choose a format' },
       { slug: 'trade/agarwood-documentation', label: 'Conservation and trade documentation' },
     ],
@@ -242,7 +242,7 @@ export const productFamilyArticles: Article[] = [
   productFamily({
     slug: 'products/oud-oil',
     title: 'Oud Oil',
-    titleAr: 'دهن العود',
+    titleAr: 'أنواع دهن العود وتركيزه',
     summary:
       'The distilled family, sold as a concentrate or a carrier dilution, and the fields that separate one oil from another.',
     summaryAr:
@@ -270,7 +270,7 @@ export const productFamilyArticles: Article[] = [
           'It is also not a perfume. Oil is a concentrate without a finished formulation around it, and it is not a blend sold under a fragrance brand name. A label that says "oud oil" tells the buyer the source category and nothing about what is in the bottle.',
         ],
         bodyAr: [
-          'دهن العود ليس خشب العود؛ فالدهن ما ينتجه الخشب لا الخشب نفسه. وليس بخوراً، وهو خشب حامل للزيت. وليس أوز عود، وهو مادة مصنّعة تحاكي العود ولا يحتوي منه شيئاً.',
+          'دهن العود ليس خشب العود؛ فالدهن ما ينتجه الخشب لا الخشب نفسه. وليس بخوراً، وهو خشب حامل للزيت. وليس أكورد عود، وهو مادة مصنّعة تحاكي العود ولا يحتوي منه شيئاً.',
           'وليس عطراً أيضاً. فالدهن مركّز بلا تركيبة منتهية حوله، وليس مزيجاً يُباع تحت اسم علامة عطرية. والملصق الذي يقول «دهن عود» يخبر المشتري بمصدر المادة فقط لا بما في القارورة.',
         ],
       },
@@ -292,7 +292,7 @@ export const productFamilyArticles: Article[] = [
           'Within the family, copper and steam produce materially different oils from the same wood, and a newly distilled oil and an aged one are different products as well. Neither distinction is visible on the label.',
         ],
         bodyAr: [
-          'قد يكون زيتان معروضان بالسعر نفسه لكل تولا منتجين مختلفين، لأن الوحدة نفسها قد تحمل مركّزاً أو تخفيفاً. والمقارنة المهمة هي كمية النواتج الفعلية مقابل السعر، لا السعر لكل قارورة.',
+          'اطلب عينة من الدفعة المتاحة واسأل عن نسبة دهن العود ونوع الزيت الحامل إن وُجد. قارن تاريخ التقطير وظروف التخزين والمنشأ، ثم تأكد من الوزن الصافي للتولة لدى كل بائع قبل مقارنة السعرين.',
           'وداخل العائلة، ينتج النحاس والبخار زيوتاً مختلفة جوهرياً من الخشب نفسه، والزيت المستحدث والزيت المعتّق منتجان مختلفان أيضاً. ولا شيء من هذا التمييز يظهر في الملصق.',
         ],
       },
@@ -319,10 +319,10 @@ export const productFamilyArticles: Article[] = [
       {
         ...HEADINGS.guides,
         body: [
-          'Choosing an oud oil purchase sets out the four questions that separate two oils quoted alike. Comparing oud oil offers shows how to expand two quotations into the same fields before looking at price. Distillation and extraction comparisons explains why the method changes the oil.',
+          'How to choose oud oil and check what’s in the bottle sets out the four questions that separate two oils quoted alike. Comparing oud oil offers shows how to expand two quotations into the same fields before looking at price. Distillation and extraction comparisons explains why the method changes the oil.',
         ],
         bodyAr: [
-          'صفحة اختيار شراء دهن عود تضع الأسئلة الأربعة التي تفصل زيتين معروضين بالطريقة نفسها. وصفحة مقارنة عروض دهن العود تبيّن كيف توسّع عرضَي سعر إلى الحقول نفسها قبل النظر في السعر. وصفحة مقارنات التقطير والاستخلاص تشرح لماذا تغيّر الطريقة الزيت.',
+          'صفحة كيف تختار دهن العود قبل الشراء؟ تضع الأسئلة الأربعة التي تفصل زيتين معروضين بالطريقة نفسها. وصفحة مقارنة عروض دهن العود تبيّن كيف توسّع عرضَي سعر إلى الحقول نفسها قبل النظر في السعر. وصفحة مقارنات التقطير والاستخلاص تشرح لماذا تغيّر الطريقة الزيت.',
         ],
       },
     ],
@@ -333,9 +333,9 @@ export const productFamilyArticles: Article[] = [
     limitationsAr:
       'تحدد هذه الصفحة العائلة والحقول التي ينبغي للمشتري أن يملأها. ولا تذكر تركيزاً ولا نسبة ولا مردوداً ولا سعراً ولا عمراً، ولا تثبت أن أي مورد مذكور يحمل شهادة.',
     nextSteps: ['Search the supplier directory', 'Start a request for quote', 'Read choosing an oud oil purchase'],
-    nextStepsAr: ['ابحث في دليل الموردين', 'ابدأ طلب عرض سعر', 'اقرأ صفحة اختيار شراء دهن عود'],
+    nextStepsAr: ['ابحث في دليل الموردين', 'ابدأ طلب عرض سعر', 'اقرأ صفحة كيف تختار دهن العود قبل الشراء؟'],
     related: [
-      { slug: 'buying/choosing-oud-oil', label: 'Choosing an oud oil purchase' },
+      { slug: 'buying/choosing-oud-oil', label: 'How to choose oud oil and check what’s in the bottle' },
       { slug: 'buying/comparing-oud-oil-offers', label: 'Comparing oud oil offers' },
       { slug: 'production/oud-extraction-methods', label: 'Distillation and extraction comparisons' },
     ],
@@ -455,7 +455,7 @@ export const productFamilyArticles: Article[] = [
     directAnswer:
       'Attar is a family of concentrated fragrance preparations sold in small quantities and applied by dabbing rather than spraying, traditionally in an oil-type base. The word describes a format and a tradition of use, not a formula: it does not establish what the base is, whether any alcohol is present, whether the material is natural or an accord, or how strong the preparation is. Those are the fields a buyer fills in from the label and from the supplier.',
     directAnswerAr:
-      'العطر الشرقي عائلة مستحضرات عطرية مركّزة تُباع بكميات صغيرة وتُلطَّم على البشرة لا تُرش، وتقليدياً في قاعدة زيتية. والكلمة تصف شكلاً وتقليد استعمال لا تركيبة: فهي لا تثبت ما هي القاعدة، ولا وجود الكحول، ولا هل المادة طبيعية أم أوز، ولا مدى القوة. وهذه هي الحقول التي يملؤها المشتري من الملصق ومن المورد.',
+      'العطر الشرقي عائلة مستحضرات عطرية مركّزة تُباع بكميات صغيرة وتُلطَّم على البشرة لا تُرش، وتقليدياً في قاعدة زيتية. والكلمة تصف شكلاً وتقليد استعمال لا تركيبة: فهي لا تثبت ما هي القاعدة، ولا وجود الكحول، ولا هل المادة طبيعية أم أكورد، ولا مدى القوة. وهذه هي الحقول التي يملؤها المشتري من الملصق ومن المورد.',
     sections: [
       {
         ...HEADINGS.includes,
@@ -465,7 +465,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'تغطي العائلة المستحضرات التقليدية ذات القاعدة الزيتية والخالية من الكحول، وزيوت الجسد المعطرة المباعة على النمط نفسه، والعيّنات الصغيرة والقوارير المعنونة من الأشياء نفسها. كما تغطي الحالات التي يُستعمل فيها اللفظ فضفاضة لأي زيت عطر مركّز يُباع للّطم.',
-          'ولأن الشكل يُعرَّف بالاستعمال لا بالمادة، فإن العائلة تمتد على التقطيرات الحقيقية والأوزات المصنّعة معاً. ومن ظن أن اللفظ يحسم مسألة المحتوى فقد لم يحسم شيئاً.',
+          'ولأن الشكل يُعرَّف بالاستعمال لا بالمادة، فإن العائلة تمتد على التقطيرات الحقيقية والأكوردات المصنّعة معاً. ومن ظن أن اللفظ يحسم مسألة المحتوى فقد لم يحسم شيئاً.',
         ],
       },
       {
@@ -486,7 +486,7 @@ export const productFamilyArticles: Article[] = [
           'On the standards, note the boundary carefully. A Certificate of Conformity applies to a fragrance mixture intended for incorporation into a finished consumer product and is generally not issued for raw materials, and conformity with the standards does not exempt a company from the national or local rules that govern the market it is sold into. A preparation sold for skin contact is governed by that market\'s rules on cosmetic products as well as by the fragrance-mixture limits.',
         ],
         bodyAr: [
-          'الحقول هي: القاعدة أو الحامل؛ وهل العطر طبيعي أم مزيج أم أوز، وبأي نسبة لكل منها؛ والتركيز كما يذكره البائع وأساس هذا الذكر؛ والاستخدام المقصود وهل المنتج مقيَّم للاستخدام على البشرة؛ ومرجع الدفعة والتاريخ؛ والوعاء، وهو في القارورة الصغيرة عادةً قطارة.',
+          'الحقول هي: القاعدة أو الحامل؛ وهل العطر طبيعي أم مزيج أم أكورد، وبأي نسبة لكل منها؛ والتركيز كما يذكره البائع وأساس هذا الذكر؛ والاستخدام المقصود وهل المنتج مقيَّم للاستخدام على البشرة؛ ومرجع الدفعة والتاريخ؛ والوعاء، وهو في القارورة الصغيرة عادةً قطارة.',
           'وفي المعايير، انتبه إلى الحدّ بعناية. فشهادة المطابقة تنطبق على خصلة عطرية مزمع إدخالها في منتج استهلاكي منتهٍ، ولا تُصدر عادةً للمواد الخام، والمطابقة مع المعايير لا تعفي الشركة من القواعد الوطنية أو المحلية التي تحكم السوق الذي يباع فيه المنتج. أما المستحضر المبيع للاستخدام على البشرة فيحكمه نظام مستحضرات التجميل في ذلك السوق إلى جانب حدود الخصلة العطرية.',
         ],
       },
@@ -498,7 +498,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'العطر الشرقي وزيت العطر يختلفان في الاستعمال وفي التوريد: أحدهما مستحضر منتهٍ لشخص، والآخر مركّز لصاحب صياغة. والعطر الشرقي والعطر المنتهي يختلفان في طريقة التطبيق لا في القوة وحدها، فرائحة تبدو قوية في أحدهما قد تبدو خفيفة في الآخر.',
-          'والعطر الشرقي المصنوع على أوز والمصنوع على تقطير منتجان مختلفان يتشاركان الاسم، ولهذا يجب أن يخرج التمييز من قائمة الحقول لا من الكلمة.',
+          'والعطر الشرقي المصنوع على أكورد والمصنوع على تقطير منتجان مختلفان يتشاركان الاسم، ولهذا يجب أن يخرج التمييز من قائمة الحقول لا من الكلمة.',
         ],
       },
       {
@@ -508,7 +508,7 @@ export const productFamilyArticles: Article[] = [
           'And buy a small quantity first. A concentrated preparation is easy to buy and hard to return, and the only way to know whether the scent suits the person is to open it.',
         ],
         bodyAr: [
-          'اسأل ما هي القاعدة وهل الكحول موجود، لأن ذلك يحدد كيف يُحفظ المستحضر، وكيف يتصرف على البشرة، وأي القواعد تحكمه في سوق الوجهة. ثم اسأل عن المواد التي بُني منها العطر، وهل يقبل المورد أن يقول صراحةً إنه أوز.',
+          'اسأل ما هي القاعدة وهل الكحول موجود، لأن ذلك يحدد كيف يُحفظ المستحضر، وكيف يتصرف على البشرة، وأي القواعد تحكمه في سوق الوجهة. ثم اسأل عن المواد التي بُني منها العطر، وهل يقبل المورد أن يقول صراحةً إنه أكورد.',
           'واشترِ كمية صغيرة أولاً. فالمستحضر المركّز سهل الشراء صعب الإرجاع، والطريقة الوحيدة لمعرفة أن الرائحة تناسب صاحبها هي فتح القارورة.',
         ],
       },
@@ -553,11 +553,11 @@ export const productFamilyArticles: Article[] = [
     summary:
       'Complete fragrance products in a spray or spray-dab bottle, and the fields that describe one without describing the accord.',
     summaryAr:
-      'منتجات عطرية كاملة في قارورة رش أو رش ولطم، والحقول التي تصف منتجاً دون وصف الأوز.',
+      'منتجات عطرية كاملة في قارورة رش أو رش ولطم، والحقول التي تصف منتجاً دون وصف الأكورد.',
     directAnswer:
       'Finished perfumes are complete fragrance products in a bottle: a formulation with a designed concentration, a base, a pack and a label, sold ready to apply. The family includes the spray format, the splash and dab formats, and the small decants sold as travel sizes. What the family does not do is establish the origin of the oud character in a fragrance: a finished perfume built on an oud accord is a finished perfume and should be described as such.',
     directAnswerAr:
-      'العطور المنتهية منتجات عطرية كاملة في قارورة: تركيبة لها تركيز مصمَّم وقاعدة وتغليف وملصق، تُباع جاهزة للاستعمال. وتضم العائلة شكل الرش، وشكل الرش والّطم، والعيّنات الصغيرة المباعة بحجم السفر. وما لا تفعله العائلة هو إثبات مصدر الطابع العودي في العطر: فالعطر المنتهي المبني على أوز عود هو عطر منتهٍ وينبغي أن يوصف كذلك.',
+      'العطور المنتهية منتجات عطرية كاملة في قارورة: تركيبة لها تركيز مصمَّم وقاعدة وتغليف وملصق، تُباع جاهزة للاستعمال. وتضم العائلة شكل الرش، وشكل الرش والّطم، والعيّنات الصغيرة المباعة بحجم السفر. وما لا تفعله العائلة هو إثبات مصدر الطابع العودي في العطر: فالعطر المنتهي المبني على أكورد عود هو عطر منتهٍ وينبغي أن يوصف كذلك.',
     sections: [
       {
         ...HEADINGS.includes,
@@ -567,7 +567,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'تغطي العائلة المنتج الكامل: القارورة، والغطاء، والبخاخ أو قطارة اللطم، والتركيبة في الداخل، والعلبة الخارجية، ووسم الدفعة على التغليف. كما تغطي الأشكال التي تختلف في طريقة وصول العطر إلى البشرة فقط، والعيّنات والحجم الصغير التي هي المنتج نفسه في وعاء أصغر.',
-          'والعطر المنتهي هو أيضاً النقطة التي ينتهي عندها سلسلة الإمداد. فالطابع العودي فيه قد يأتي من تقطير أو مزيج أو أوز أو مزيج من ذلك، وتُحسم هذه المسألة في مرحلة الصياغة لا عند القارورة.',
+          'والعطر المنتهي هو أيضاً النقطة التي ينتهي عندها سلسلة الإمداد. فالطابع العودي فيه قد يأتي من تقطير أو مزيج أو أكورد أو مزيج من ذلك، وتُحسم هذه المسألة في مرحلة الصياغة لا عند القارورة.',
         ],
       },
       {
@@ -578,7 +578,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'العطر المنتهي ليس زيت عطر. أحدهما منتج منتهٍ والآخر مركّز يأخذه المشتري ليستعمله في شيء آخر.',
-          'وليس عطراً شرقياً، وهو مستحضر للّطم في قاعدة زيتية. وليس منتج عطر منزلي يشترك معه في الاسم. و«عطر عود» ليس منتج عود: فقد لا يحتوي العطر على خشب عود، وحيث يُستعمل أوز وجب أن يذكر الوصف ذلك.',
+          'وليس عطراً شرقياً، وهو مستحضر للّطم في قاعدة زيتية. وليس منتج عطر منزلي يشترك معه في الاسم. و«عطر عود» ليس منتج عود: فقد لا يحتوي العطر على خشب عود، وحيث يُستعمل أكورد وجب أن يذكر الوصف ذلك.',
         ],
       },
       {
@@ -599,7 +599,7 @@ export const productFamilyArticles: Article[] = [
           'The comparison that decides a purchase is therefore not between bottles but between supply positions: what the seller can tell you about the formulation, and what they will not.',
         ],
         bodyAr: [
-          'العطر المنتهي وزيت العطر هما الرائحة نفسها في مرحلتين وبيدين. والعطر المنتهي والعطر الشرقي هما الموقع السوقي نفسه بل طريق مختلف. وعطران منتهيان بنوتة عودية واحدة قد لا يشتركان في شيء آخر، لأن تلك النوتة قد تكون تقطيراً في أحدهما وأوزاً في الآخر.',
+          'العطر المنتهي وزيت العطر هما الرائحة نفسها في مرحلتين وبيدين. والعطر المنتهي والعطر الشرقي هما الموقع السوقي نفسه بل طريق مختلف. وعطران منتهيان بنوتة عودية واحدة قد لا يشتركان في شيء آخر، لأن تلك النوتة قد تكون تقطيراً في أحدهما وأكورداً في الآخر.',
           'والمقارنة التي تحسم الشراء ليست بين قوارير بل بين مواقف توريد: ما الذي يستطيع البائع أن يخبرك به عن التركيبة، وما الذي يرفض أن يخبرك به.',
         ],
       },
@@ -629,7 +629,7 @@ export const productFamilyArticles: Article[] = [
           'Brand identity versus manufacturing origin explains why the name on the bottle is not the place the product was made. Understanding perfume concentration labels covers the labelling convention on the front. Oud accords in fragrance composition covers the material behind the oud note.',
         ],
         bodyAr: [
-          'صفحة هوية العلامة مقابل منشأ التصنيع تشرح لماذا ليس الاسم على القارورة هو المكان الذي صنع فيه المنتج. وصفحة ملصقات تركيز العطر تغطي العرف التسميقي على الواجهة. وصفحة أوزات العود في تركيب العطور تغطي المادة وراء النوتة العودية.',
+          'صفحة هوية العلامة مقابل منشأ التصنيع تشرح لماذا ليس الاسم على القارورة هو المكان الذي صنع فيه المنتج. وصفحة ملصقات تركيز العطر تغطي العرف التسميقي على الواجهة. وصفحة أكوردات العود في تركيب العطور تغطي المادة وراء النوتة العودية.',
         ],
       },
     ],
@@ -650,7 +650,7 @@ export const productFamilyArticles: Article[] = [
 
   productFamily({
     slug: 'products/bakhoor',
-    title: 'Bakhoor',
+    title: 'Bakhoor products and ingredients',
     titleAr: 'البخور',
     summary:
       'Wood infused with oil rather than distilled, and the fields that establish what is actually in the jar.',
@@ -659,7 +659,7 @@ export const productFamilyArticles: Article[] = [
     directAnswer:
       'Bakhoor is agarwood — usually chips, offcuts or sawdust — that has been infused with oil so that it carries scent without being distilled. The word establishes the process and nothing else. It does not establish the composition of the oil, how much oil there is per unit of wood, whether the oil is a genuine distillation or a manufactured accord, or what proportion of the material is wood. Those four are the fields, and a buyer who takes the word as an answer will buy a product twice without knowing it.',
     directAnswerAr:
-      'البخور خشب عود — رقائق عادةً أو قطع متبقية أو نشارة — أُشبِع بالزيت ليحمل رائحة دون تقطير. والكلمة تثبت العملية ولا شيء غيرها. فهي لا تثبت تركيب الزيت، ولا مقدار الزيت لكل وحدة خشب، ولا أهو تقطير حقيقي أم أوز مصنّع، ولا نسبة الخشب في المادة. هذه أربعة هي الحقول، ومن أخذ الكلمة جواباً سيشتري المنتج مرتين دون أن يعرف.',
+      'البخور خشب عود — رقائق عادةً أو قطع متبقية أو نشارة — أُشبِع بالزيت ليحمل رائحة دون تقطير. والكلمة تثبت العملية ولا شيء غيرها. فهي لا تثبت تركيب الزيت، ولا مقدار الزيت لكل وحدة خشب، ولا أهو تقطير حقيقي أم أكورد مصنّع، ولا نسبة الخشب في المادة. هذه أربعة هي الحقول، ومن أخذ الكلمة جواباً سيشتري المنتج مرتين دون أن يعرف.',
     sections: [
       {
         ...HEADINGS.includes,
@@ -669,7 +669,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'تغطي العائلة المادة المُشبَّعة بالأشكال التي تُباع بها: رقائق أو قطع متبقية مشبَّعة بالزيت وتُباع رطبة، والمادة نفسها بعد تجفيفها، والغبار والناعم من خط قطع مُشبَّع، والبخور المركَّب المباع جاهزاً للحرق. كما تغطي المنتجات المبنية على الفكرة نفسها من أخشاب أخرى، وهي تُباع على نطاق واسع بالكلمة نفسها.',
-          'والتمييز المهم داخل العائلة هو بين مادة شُبِّعت بتقطير حقيقي ومادة شُبِّعت بأوز. فكلاهما يحترق وكلاهما يفوح برائحة العود، وهما منتجان مختلفان بتكاليف مختلفة وسلوك مختلف في المجمر.',
+          'والتمييز المهم داخل العائلة هو بين مادة شُبِّعت بتقطير حقيقي ومادة شُبِّعت بأكورد. فكلاهما يحترق وكلاهما يفوح برائحة العود، وهما منتجان مختلفان بتكاليف مختلفة وسلوك مختلف في المجمر.',
         ],
       },
       {
@@ -680,7 +680,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'البخور ليس خشب عود خاماً. فالخشب يحمل رائحته خفيفة وغير متساوية، والبخور أُضيف إليه الزيت فصارت الرائحة قوية ومتساوية. وهو أثقل وزناً للوزن نفسه، لأنه يحمل الزيت إضافة إلى الراتنج.',
-          'وليس دهن العود، وهو الناتج المقطر نفسه. وليس أوز العود، وهو مادة عطرية يمكن بها صنع البخور دون وجود خشب عود أصلاً. وليس بخوراً معرّفاً: فالبخور الشرقي منتج مشكَّل على عود أو خيط، والبخور مادة سائبة.',
+          'وليس دهن العود، وهو الناتج المقطر نفسه. وليس أكورد العود، وهو مادة عطرية يمكن بها صنع البخور دون وجود خشب عود أصلاً. وليس بخوراً معرّفاً: فالبخور الشرقي منتج مشكَّل على عود أو خيط، والبخور مادة سائبة.',
         ],
       },
       {
@@ -690,8 +690,8 @@ export const productFamilyArticles: Article[] = [
           'On the standards, the position is worth stating plainly. A bakhoor is a wood-and-oil preparation, not a fragrance mixture in the sense the standards use. A Certificate of Conformity applies to a fragrance mixture intended for incorporation into a finished consumer product, and IFRA certificates are generally not issued for raw materials. Where a bakhoor is made with an accord, the buyer should ask for the accord\'s own conformity documentation rather than assume it.',
         ],
         bodyAr: [
-          'الحقول هي: الزيت — أهو تقطير حقيقي أم مزيج أم أوز، وهل يقبل المورد أن يذكر ذلك صراحةً؛ ونسبة الزيت إلى الخشب وطريقة الجمع بينهما؛ والخشب نفسه، بما فيه النوع وهل هو رقائق بجودة التقطير؛ ومرجع الدفعة والتاريخ؛ والوزن الصافي وحالة الرطوبة، فالمادة المشبَّعة تصل رطبة والوزن وحده لا يصفها؛ والاستخدام المقصود، أهي للحرق أم للتقديم على البخور أم للاثنين.',
-          'وفي المعايير، يجدر بالقول الصريح. فالبخور مستحضر من خشب وزيت، لا خصلة عطرية بالمعنى الذي تستعمله المعايير. وشهادة المطابقة تنطبق على خصلة عطرية مزمع إدخالها في منتج استهلاكي منتهٍ، وشهادات IFRA لا تُصدر عادةً للمواد الخام. وحيث صُنع البخور بأوز، ينبغي للمشتري أن يطلب وثائق مطابقة الأوز نفسه لا أن يفترضها.',
+          'الحقول هي: الزيت — أهو تقطير حقيقي أم مزيج أم أكورد، وهل يقبل المورد أن يذكر ذلك صراحةً؛ ونسبة الزيت إلى الخشب وطريقة الجمع بينهما؛ والخشب نفسه، بما فيه النوع وهل هو رقائق بجودة التقطير؛ ومرجع الدفعة والتاريخ؛ والوزن الصافي وحالة الرطوبة، فالمادة المشبَّعة تصل رطبة والوزن وحده لا يصفها؛ والاستخدام المقصود، أهي للحرق أم للتقديم على البخور أم للاثنين.',
+          'وفي المعايير، يجدر بالقول الصريح. فالبخور مستحضر من خشب وزيت، لا خصلة عطرية بالمعنى الذي تستعمله المعايير. وشهادة المطابقة تنطبق على خصلة عطرية مزمع إدخالها في منتج استهلاكي منتهٍ، وشهادات IFRA لا تُصدر عادةً للمواد الخام. وحيث صُنع البخور بأكورد، ينبغي للمشتري أن يطلب وثائق مطابقة الأكورد نفسه لا أن يفترضها.',
         ],
       },
       {
@@ -702,7 +702,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'مقابل الخشب الخام، البخور أقوى وأمتنى وأغلى للكيلو، وهو جاهز للحرق حيث الخشب الخام جاهز للتقطير. ومقابل دهن العود، هو شكل حامل: فالرائحة تصل عبر الخشب، والزيت موجود في القطعة أصلاً.',
-          'وداخل البخور، المقارنة العملية بين المادة المُشبَّعة والمادة المركَّبة، لأن الفرق بينهما هو الفرق بين التقطير والأوز وليس ظاهراً في العبوة.',
+          'وداخل البخور، المقارنة العملية بين المادة المُشبَّعة والمادة المركَّبة، لأن الفرق بينهما هو الفرق بين التقطير والأكورد وليس ظاهراً في العبوة.',
         ],
       },
       {
@@ -713,7 +713,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'اسأل سؤال الزيت أولاً، فالبائع الذي يجيب عنه مباشرة قد أخبرك بشيء حاسم. ثم اسأل عن الخشب، ثم عن طريقة الجمع، ثم عن أساس الوزن بما فيه الرطوبة، ثم هل المادة للحرق أم للتقديم.',
-          'والبائع الذي يقول إن الزيت أوز قد أجاب بصدق ولا ينبغي أن يُعامل كأنه قدّم منتجاً أضعف. وما لا ينبغي للمشتري قبوله بائع يجيب عن كل هذه الأسئلة بالكلمة «بخور».',
+          'والبائع الذي يقول إن الزيت أكورد قد أجاب بصدق ولا ينبغي أن يُعامل كأنه قدّم منتجاً أضعف. وما لا ينبغي للمشتري قبوله بائع يجيب عن كل هذه الأسئلة بالكلمة «بخور».',
         ],
       },
       {
@@ -731,7 +731,7 @@ export const productFamilyArticles: Article[] = [
           'Buying bakhoor with clear composition information sets out the three things to establish. Bakhoor and raw oud wood explains how to tell the two apart in the hand. Oud accords in fragrance composition explains the material that a bakhoor may be built on without containing agarwood.',
         ],
         bodyAr: [
-          'صفحة شراء البخور بمعلومات تركيب واضحة تضع الأمور الثلاثة التي ينبغي حسمها. وصفحة البخور وخشب العود الخام تشرح كيف تفرّق بينهما باليد. وصفحة أوزات العود في تركيب العطور تشرح المادة التي قد يُبنى عليها البخور دون أن يحتوي خشب عود.',
+          'صفحة شراء البخور بمعلومات تركيب واضحة تضع الأمور الثلاثة التي ينبغي حسمها. وصفحة البخور وخشب العود الخام تشرح كيف تفرّق بينهما باليد. وصفحة أكوردات العود في تركيب العطور تشرح المادة التي قد يُبنى عليها البخور دون أن يحتوي خشب عود.',
         ],
       },
     ],
@@ -762,7 +762,7 @@ export const productFamilyArticles: Article[] = [
     directAnswer:
       'Incense is the formed family: fragrance and a binder formed into sticks, cones, coils and blocks, usually with a bamboo core on a stick. It is a finished product rather than a raw material, and the material inside it may be agarwood, sandalwood, other woods, a resin, or a fragrance compound. The family therefore splits into two quite different things: incense with a natural base and incense built on an accord, and the label does not always tell the buyer which is which.',
     directAnswerAr:
-      'البخور المصلّب هو العائلة المشكَّلة: خليط عطري ومادة رابطة يُشكَّل أعواد ومخاريق وملفات وكتل، ويكون عادةً بعصا من الخيزران. وهو منتج منتهٍ لا مادة خام، والمادة في داخله قد تكون خشب عود أو صندل أو خشباً آخر أو راتنجاً أو مركّباً عطرياً. ولهذا تنقسم العائلة إلى شيئين مختلفين تماماً: بخور بقاعدة طبيعية وبخور مبني على أوز، والملصق لا يخبر المشتري دائماً أيّهما هو.',
+      'البخور المصلّب هو العائلة المشكَّلة: خليط عطري ومادة رابطة يُشكَّل أعواد ومخاريق وملفات وكتل، ويكون عادةً بعصا من الخيزران. وهو منتج منتهٍ لا مادة خام، والمادة في داخله قد تكون خشب عود أو صندل أو خشباً آخر أو راتنجاً أو مركّباً عطرياً. ولهذا تنقسم العائلة إلى شيئين مختلفين تماماً: بخور بقاعدة طبيعية وبخور مبني على أكورد، والملصق لا يخبر المشتري دائماً أيّهما هو.',
     sections: [
       {
         ...HEADINGS.includes,
@@ -783,7 +783,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'البخور المصلّب ليس البخور (بخور). فأحدهما مشكَّل على عصا أو في قالب، والآخر مادة سائبة مشبَّعة للّطم في مجمر. وليس ناشر أعواد، الذي يعمل بالتبخر عبر أعواد لا بالاحتراق. وليس زيتاً معطراً ولا رذاذ غرفة.',
-          'و«بخور عود» ليس بخور عود حقيقي. فالعود الذي يحمل طابعاً عودياً قد يحمل أوزاً، وينبغي أن يُقال للمشتري أيّهما هو. وقطعة تشتعل برائحة عود قوية ليست دليلاً على أنها تحتوي خشب عود.',
+          'و«بخور عود» ليس بخور عود حقيقي. فالعود الذي يحمل طابعاً عودياً قد يحمل أكورداً، وينبغي أن يُقال للمشتري أيّهما هو. وقطعة تشتعل برائحة عود قوية ليست دليلاً على أنها تحتوي خشب عود.',
         ],
       },
       {
@@ -805,7 +805,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'البخور المصلّب والبخور (بخور) يختلفان في الشكل وفي الاستعمال. والبخور المصلّب وناشر الأعواد يختلفان في الآلية تماماً، أحدهما يحترق والآخر يتبخر. وداخل البخور المصلّب، القطعة على عصا خيزران والقطعة بلا عصو يختلفان في السلوك، لأن العصا تغيّر كيف تصل الحرارة إلى المادة.',
-          'وأهم مقارنة هي بين قطعة بقاعدة طبيعية وأخرى على أساس أوز، وهي لا تُجرى من صورة على العلبة.',
+          'وأهم مقارنة هي بين قطعة بقاعدة طبيعية وأخرى على أساس أكورد، وهي لا تُجرى من صورة على العلبة.',
         ],
       },
       {
@@ -834,7 +834,7 @@ export const productFamilyArticles: Article[] = [
           'Using oud wood with suitable equipment covers the heat sources and why they change the result. Reading intended-use instructions shows where the conditions sit on a scented product. Oud accords in fragrance composition explains the material behind an oud note on a stick.',
         ],
         bodyAr: [
-          'صفحة استخدام خشب العود بمعدات مناسبة تغطي مصادر الحرارة ولماذا تغيّر النتيجة. وصفحة قراءة تعليمات الاستخدام المقصود تبيّن أين تقع الشروط على منتج معطر. وصفحة أوزات العود تشرح المادة وراء نوتة عودية على عود بخور.',
+          'صفحة استخدام خشب العود بمعدات مناسبة تغطي مصادر الحرارة ولماذا تغيّر النتيجة. وصفحة قراءة تعليمات الاستخدام المقصود تبيّن أين تقع الشروط على منتج معطر. وصفحة أكوردات العود تشرح المادة وراء نوتة عودية على عود بخور.',
         ],
       },
     ],
@@ -933,10 +933,10 @@ export const productFamilyArticles: Article[] = [
       {
         ...HEADINGS.guides,
         body: [
-          'Choosing an oud wood purchase covers the questions that apply to any oud material bought by weight. Using oud wood with suitable equipment covers how the cut affects the burn. Label and organize samples covers keeping a powder sample usable for comparison.',
+          'How to choose agarwood chips for burning covers the questions that apply to any oud material bought by weight. Using oud wood with suitable equipment covers how the cut affects the burn. Label and organize samples covers keeping a powder sample usable for comparison.',
         ],
         bodyAr: [
-          'صفحة اختيار شراء خشب عود تغطي الأسئلة التي تنطبق على أي مادة عود تُشترى بالوزن. وصفحة استخدام خشب العود بمعدات مناسبة تغطي أثر شكل القطع في الاحتراق. وصفحة تسمية العينات وتنظيمها تغطي إبقاء عيّنة المسحوق صالحة للمقارنة.',
+          'صفحة كيف تختار خشب العود للتبخير؟ تغطي الأسئلة التي تنطبق على أي مادة عود تُشترى بالوزن. وصفحة استخدام خشب العود بمعدات مناسبة تغطي أثر شكل القطع في الاحتراق. وصفحة تسمية العينات وتنظيمها تغطي إبقاء عيّنة المسحوق صالحة للمقارنة.',
         ],
       },
     ],
@@ -947,9 +947,9 @@ export const productFamilyArticles: Article[] = [
     limitationsAr:
       'تحدد هذه الصفحة العائلة والحقول التي ينبغي للمشتري أن يملأها. ولا تذكر درجة نعومة ولا نسبة راتنج ولا مردوداً ولا سعراً، ولا تقيّم أي مسحوق.',
     nextSteps: ['Search the supplier directory', 'Start a request for quote', 'Read choosing an oud wood purchase'],
-    nextStepsAr: ['ابحث في دليل الموردين', 'ابدأ طلب عرض سعر', 'اقرأ صفحة اختيار شراء خشب عود'],
+    nextStepsAr: ['ابحث في دليل الموردين', 'ابدأ طلب عرض سعر', 'اقرأ صفحة كيف تختار خشب العود للتبخير؟'],
     related: [
-      { slug: 'buying/choosing-oud-wood', label: 'Choosing an oud wood purchase' },
+      { slug: 'buying/choosing-oud-wood', label: 'How to choose agarwood chips for burning' },
       { slug: 'using-oud/using-oud-wood', label: 'Using oud wood with suitable equipment' },
       { slug: 'using-oud/label-and-store-samples', label: 'Label and organize samples' },
     ],
@@ -1243,10 +1243,10 @@ export const productFamilyArticles: Article[] = [
       {
         ...HEADINGS.guides,
         body: [
-          'Using oud wood with suitable equipment covers the heat sources and why the equipment changes the result. Choosing an oud wood purchase covers what to ask before buying the material itself. Reading intended-use instructions applies to anything scented that will be put on the burner.',
+          'Using oud wood with suitable equipment covers the heat sources and why the equipment changes the result. How to choose agarwood chips for burning covers what to ask before buying the material itself. Reading intended-use instructions applies to anything scented that will be put on the burner.',
         ],
         bodyAr: [
-          'صفحة استخدام خشب العود بمعدات مناسبة تغطي مصادر الحرارة ولماذا تغيّر المعدات النتيجة. وصفحة اختيار شراء خشب عود تغطي ما ينبغي سؤاله قبل شراء المادة نفسها. وصفحة قراءة تعليمات الاستخدام المقصود تنطبق على كل مادة معطرة ستوضع على السخّان.',
+          'صفحة استخدام خشب العود بمعدات مناسبة تغطي مصادر الحرارة ولماذا تغيّر المعدات النتيجة. وصفحة كيف تختار خشب العود للتبخير؟ تغطي ما ينبغي سؤاله قبل شراء المادة نفسها. وصفحة قراءة تعليمات الاستخدام المقصود تنطبق على كل مادة معطرة ستوضع على السخّان.',
         ],
       },
     ],
@@ -1260,7 +1260,7 @@ export const productFamilyArticles: Article[] = [
     nextStepsAr: ['ابحث في دليل الموردين', 'ابدأ طلب عرض سعر', 'اقرأ صفحة استخدام خشب العود بمعدات مناسبة'],
     related: [
       { slug: 'using-oud/using-oud-wood', label: 'Using oud wood with suitable equipment' },
-      { slug: 'buying/choosing-oud-wood', label: 'Choosing an oud wood purchase' },
+      { slug: 'buying/choosing-oud-wood', label: 'How to choose agarwood chips for burning' },
       { slug: 'using-oud/reading-product-instructions', label: 'Reading intended-use instructions' },
     ],
   }),
@@ -1888,7 +1888,7 @@ export const productFamilyArticles: Article[] = [
     directAnswer:
       'Musk fragrances cover the musky family: fragrance materials with a musky character, the accord built from them, and the finished products that use them. The word describes an olfactory character rather than a substance, which is the whole difficulty. Synthetic musks, white musks, musky ambers and chypre-leaning materials are all described by it, and a buyer who asks for "musk" has named a family of character rather than a material with a composition.',
     directAnswerAr:
-      'العطور المسكية تغطي العائلة المسكية: مواد عطرية ذات طابع مسكي، والأوز المبني منها، والمنتجات المنتهية التي تستعملها. والكلمة تصف طابعاً شمياً لا مادة، وهذا هو مصدر كل الصعوبة. فالمسك الصناعي والمسك الأبيض والأمبر المسكي والمواد المنحدرة نحو الشبري توصف كلها بها، ومن طلب «مسك» يكون قد سمّى عائلة طابع لا مادة لها تركيب.',
+      'العطور المسكية تغطي العائلة المسكية: مواد عطرية ذات طابع مسكي، والأكورد المبني منها، والمنتجات المنتهية التي تستعملها. والكلمة تصف طابعاً شمياً لا مادة، وهذا هو مصدر كل الصعوبة. فالمسك الصناعي والمسك الأبيض والأمبر المسكي والمواد المنحدرة نحو الشبري توصف كلها بها، ومن طلب «مسك» يكون قد سمّى عائلة طابع لا مادة لها تركيب.',
     sections: [
       {
         ...HEADINGS.includes,
@@ -1897,7 +1897,7 @@ export const productFamilyArticles: Article[] = [
           'It does not cover one thing that the word suggests: a natural substance called musk. The material sold in this trade as a musky base is a manufactured chemical, not an animal secretion, and the naming history is the reason the two are confused.',
         ],
         bodyAr: [
-          'تغطي العائلة مواد العطور المسكية والأوزات المستعملة في التركيب، والقواعد المسكية المباعة إلى دور العطور التي تبني عليها، والعطور المنتهية والمنتجات المنزلية التي توصف طابعها بالمسكي. كما تغطي المواد المفردة المباعة بأسمائها الخاصة، وهي أكثر تحديداً من كلمة العائلة.',
+          'تغطي العائلة مواد العطور المسكية والأكوردات المستعملة في التركيب، والقواعد المسكية المباعة إلى دور العطور التي تبني عليها، والعطور المنتهية والمنتجات المنزلية التي توصف طابعها بالمسكي. كما تغطي المواد المفردة المباعة بأسمائها الخاصة، وهي أكثر تحديداً من كلمة العائلة.',
           'ولا تغطي شيئاً واحداً توحي به الكلمة: مادة طبيعية اسمها المسك. فالمادة المباعة في هذه التجارة كقاعدة مسكية مادة كيميائية مصنّعة لا إفراز حيواني، وتاريخ التسمية هو سبب الخلط بينهما.',
         ],
       },
@@ -1908,7 +1908,7 @@ export const productFamilyArticles: Article[] = [
           'It is not an oud product, whatever the marketing says. And it is not a natural material: a buyer who has been told the musk in a product is natural has been told something that does not hold for the material sold under that name.',
         ],
         bodyAr: [
-          'العطر المسكي ليس أوز مسك مباعاً كمادة، وليس واحد منهما هو نفسه عطر يقرأه المشتري مسكياً. فالأوز مادة واحدة محددة بتركيب، والمنتج المنتهٍ تركيبة، والوصف انطباع.',
+          'العطر المسكي ليس أكورد مسك مباعاً كمادة، وليس واحد منهما هو نفسه عطر يقرأه المشتري مسكياً. فالأكورد مادة واحدة محددة بتركيب، والمنتج المنتهٍ تركيبة، والوصف انطباع.',
           'وليس منتج عود مهما قال التسويق. وليس مادة طبيعية: ومن أُخبر بأن المسك في المنتج طبيعي أُخبر بشيء لا يصح على المادة المباعة بهذا الاسم.',
         ],
       },
@@ -1919,7 +1919,7 @@ export const productFamilyArticles: Article[] = [
           'On the standards, a musky material used in a finished consumer product is subject to the fragrance-mixture regime in the ordinary way. IFRA states that the applicable category is determined from the intended use, that limits are expressed in the finished consumer product rather than in the mixture, that conformity for a mixture is established by the formulator or supplier for that stated use, and that certificates are generally not issued for raw materials. The materials themselves are found in the searchable standards library by control type, and that is where a specific limit is looked up.',
         ],
         bodyAr: [
-          'الحقول هي: المادة أو الأوز المحدد وتركيبه كما يوثّقه المورد؛ والتركيز والأساس الذي يُذكر عليه؛ والاستخدام المقصود والفئة التي يضع فيها ذلك الاستخدام المنتج؛ والحامل؛ وإقرار المواد الحساسة؛ ومرجع الدفعة والتاريخ؛ والوثائق الخاصة بالسوق المعني.',
+          'الحقول هي: المادة أو الأكورد المحدد وتركيبه كما يوثّقه المورد؛ والتركيز والأساس الذي يُذكر عليه؛ والاستخدام المقصود والفئة التي يضع فيها ذلك الاستخدام المنتج؛ والحامل؛ وإقرار المواد الحساسة؛ ومرجع الدفعة والتاريخ؛ والوثائق الخاصة بالسوق المعني.',
           'وفي المعايير، المادة المسكية المستعملة في منتج استهلاكي منتهٍ تخضع لنظام الخصلة العطرية كأي مادة أخرى. فتذكر IFRA أن الفئة المنطبقة تُحدَّد من الاستخدام المقصود، وأن الحدود تُحدَّد في المنتج الاستهلاكي المنتهي لا في الخصلة، وأن مطابقة الخصلة يثبتها مُركِّبها أو مورّدها لذلك الاستخدام، وأن الشهادات لا تُصدر عادةً للمواد الخام. والمواد نفسها موجودة في مكتبة المعايير القابلة للبحث بنوع التحكم، وهناك يُبحث عن حدّ بعينه.',
         ],
       },
@@ -1931,7 +1931,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'يقف المسك مقابل عائلات الطابع الأخرى المستعملة في التجارة — الخشبي والكهرماني والحيواني والشبري — والحدود بينها إدراكية لا كيميائية. فمادة قد تقع في أكثر من واحدة منها، والتسمية تتحسب بالأثر الذي تتركه لا بما فيها.',
-          'ومقارنة أوز مسكي بمادة كيميائية بعينها تكون بالتطابق والتوثيق لا بمدى «مسكيته»، فمادتان قد تتركان انطباعاً متقارباً وتتصرفان في التركيبة على نحو مختلف تماماً.',
+          'ومقارنة أكورد مسكي بمادة كيميائية بعينها تكون بالتطابق والتوثيق لا بمدى «مسكيته»، فمادتان قد تتركان انطباعاً متقارباً وتتصرفان في التركيبة على نحو مختلف تماماً.',
         ],
       },
       {
@@ -1942,7 +1942,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'اسأل عن المادة بعينها لا عن الطابع، لأن «المسك» كلمة لها مراجع كثيرة والمورد يعرف أيّها يبيع. ثم اسأل عن الاستخدام المقصود، وعن أساس التركيز، وعن موقف المطابقة، واطلب الوثيقة التي تغطي هذه المادة في هذا الاستخدام.',
-          'وإن كان المقصود مادة أوز عود، فاطلب ذلك الأوز بعينه. فالقاعدة المسكية والأوز العودي مادتان مختلفتان تُستعملان معاً، وشراء إحداهما مكان الأخرى خطأ سهل بنتيجة باهظة.',
+          'وإن كان المقصود مادة أكورد عود، فاطلب ذلك الأكورد بعينه. فالقاعدة المسكية والأكورد العودي مادتان مختلفتان تُستعملان معاً، وشراء إحداهما مكان الأخرى خطأ سهل بنتيجة باهظة.',
         ],
       },
       {
@@ -1960,7 +1960,7 @@ export const productFamilyArticles: Article[] = [
           'Oud accords in fragrance composition explains what an accord is and why the distinction between an accord and oud matters. How oud is described in perfumery covers the character vocabulary a brief is written in. Reading intended-use instructions covers the conditions attached to a material in use.',
         ],
         bodyAr: [
-          'صفحة أوزات العود في تركيب العطور تشرح ما هو الأوز ولماذا يهم التمييز بين الأوز والعود. وصفحة كيف يوصف العود في العطور تغطي مفردات الطابع التي يُكتب بها الموجز. وصفحة قراءة تعليمات الاستخدام المقصود تغطي الشروط الملحقة بمادة في الاستعمال.',
+          'صفحة أكوردات العود في تركيب العطور تشرح ما هو الأكورد ولماذا يهم التمييز بين الأكورد والعود. وصفحة كيف يوصف العود في العطور تغطي مفردات الطابع التي يُكتب بها الموجز. وصفحة قراءة تعليمات الاستخدام المقصود تغطي الشروط الملحقة بمادة في الاستعمال.',
         ],
       },
     ],
@@ -1971,7 +1971,7 @@ export const productFamilyArticles: Article[] = [
     limitationsAr:
       'تحدد هذه الصفحة العائلة والحقول التي ينبغي للمشتري أن يملأها. ولا تذكر تركيباً ولا تركيزاً ولا سعراً ولا مدة ثبات، ولا تسمّي مادة بعينها على أنها مطابقة لأي معيار.',
     nextSteps: ['Search the supplier directory', 'Start a request for quote', 'Read oud accords in fragrance composition'],
-    nextStepsAr: ['ابحث في دليل الموردين', 'ابدأ طلب عرض سعر', 'اقرأ صفحة أوزات العود في تركيب العطور'],
+    nextStepsAr: ['ابحث في دليل الموردين', 'ابدأ طلب عرض سعر', 'اقرأ صفحة أكوردات العود في تركيب العطور'],
     related: [
       { slug: 'fragrance/oud-accords', label: 'Oud accords in fragrance composition' },
       { slug: 'fragrance/oud-in-perfumery', label: 'How oud is described in perfumery' },
@@ -2011,7 +2011,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'الصندل ليس العود. فجنس Santalum جنس غير Aquilaria وGyrinops، وكيمياؤه مختلفة، ومعاملته الحفظية منفصلة، والزيتان ليسا بديلين لبعضهما. ومن يقارن سعر التولا من زيت الصندل بسعر التولا من دهن العود يقارن مادتين مختلفتين.',
-          'وزيت الصندل ليس زيت عطر للبشرة وليس عطراً شرقياً. وأوز الصندل ليس صندلاً أصلاً: فهو مادة عطرية مصنّعة، ووصفه بأنه صندل تحريف من وصف أوز العود بأنه عود.',
+          'وزيت الصندل ليس زيت عطر للبشرة وليس عطراً شرقياً. وأكورد الصندل ليس صندلاً أصلاً: فهو مادة عطرية مصنّعة، ووصفه بأنه صندل تحريف من وصف أكورد العود بأنه عود.',
         ],
       },
       {
@@ -2135,7 +2135,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'يُقارن التقطير بالمستخلص بالطريقة لا بالسعر، فمن يعرف أنهما مصنوعان بطريقتين يكف عن مقارنة أسعارهما. ويُقارن ماء الورد بالزيت الذي ينشأ عنه، وتُقارن البتلات المجففة بالزيت بوصفه مادة خام لا منافساً.',
-          'وتُقارن العائلة كلها بالمركّبات، لأن الدار التي تريد طابع الورد أمامها طريقان: أن تشتري المادة الطبيعية، وهي باهظة ومحدودة بالحِصاد، أو تشتري أوزاً، وهو ليس أفضل ولا أسوأ بل شيء مختلف تماماً.',
+          'وتُقارن العائلة كلها بالمركّبات، لأن الدار التي تريد طابع الورد أمامها طريقان: أن تشتري المادة الطبيعية، وهي باهظة ومحدودة بالحِصاد، أو تشتري أكورداً، وهو ليس أفضل ولا أسوأ بل شيء مختلف تماماً.',
         ],
       },
       {
@@ -2215,7 +2215,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'العطر بعلامة خاصة ليس نوعاً خاصاً من العطور. إنه ترتيب توريد، والترتيب نفسه قد ينتج تركيبة بسيطة أو معقدة.',
-          'وليس منتج عود. فـ«عطر عود» بعلامة خاصة قد يُبنى كلياً على أوز، وليس على العلامة أي التزام بأن تختلف عن غيرها في السوق. وليس إعادة وضع علامة: شراء مخزون جاهز ووضع ملصق جديد عليه ليس علامة خاصة، والفرق مهم لأن الوثائق تسير مع المنتج.',
+          'وليس منتج عود. فـ«عطر عود» بعلامة خاصة قد يُبنى كلياً على أكورد، وليس على العلامة أي التزام بأن تختلف عن غيرها في السوق. وليس إعادة وضع علامة: شراء مخزون جاهز ووضع ملصق جديد عليه ليس علامة خاصة، والفرق مهم لأن الوثائق تسير مع المنتج.',
         ],
       },
       {
@@ -2306,7 +2306,7 @@ export const productFamilyArticles: Article[] = [
         ],
         bodyAr: [
           'تغطي العائلة طقم العيّنات الذي يرسله المورد إلى مشترٍ محتمل، وعيّنة لوط بعينه، والطقم المختلط المقدَّم تعريفاً عاماً، وطقم التطبيق المرسل إلى صاحب صياغة، والعيّنات الصغيرة المقدَّمة للتقييم في المعارض. كما تغطّي ترتيب تقديم العينات مجاناً مقابل التزام، والترتيب الذي تُدفع ثمنه وتُخصم من الطلب الأول.',
-          'والمادة داخل العيّنة قد تكون أي شيء في هذه الموسوعة: رقائق خشب، أو زيتاً، أو أوزاً، أو قاعدة، أو عطراً منتهياً. وما يجعل المجموعة عيّنة هو الغرض والتسمية لا المحتوى.',
+          'والمادة داخل العيّنة قد تكون أي شيء في هذه الموسوعة: رقائق خشب، أو زيتاً، أو أكورداً، أو قاعدة، أو عطراً منتهياً. وما يجعل المجموعة عيّنة هو الغرض والتسمية لا المحتوى.',
         ],
       },
       {

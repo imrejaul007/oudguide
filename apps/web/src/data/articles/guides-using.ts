@@ -46,8 +46,8 @@ export const usingFragranceArticles: Article[] = [
     nextSteps: ['Read how to choose a wood purchase', 'Read how to choose an oil purchase', 'Read how to use oud wood'],
     nextStepsAr: ['اقرأ كيف تختار شراء خشب', 'اقرأ كيف تختار شراء زيت', 'اقرأ كيف تستخدم خشب العود'],
     related: [
-      { slug: 'buying/choosing-oud-wood', label: 'Choosing an oud wood purchase' },
-      { slug: 'buying/choosing-oud-oil', label: 'Choosing an oud oil purchase' },
+      { slug: 'buying/choosing-oud-wood', label: 'How to choose agarwood chips for burning' },
+      { slug: 'buying/choosing-oud-oil', label: 'How to choose oud oil and check what’s in the bottle' },
       { slug: 'using-oud/using-oud-wood', label: 'Using oud wood with suitable equipment' },
     ],
   }),
@@ -149,7 +149,7 @@ export const usingFragranceArticles: Article[] = [
     limitationsAr:
       'تشرح هذه الصفحة كيف تقرأ بيان الاستخدام المقصود وإشارة المطابقة. ولا توثّق أي منتج، ولا تضع نسب تخفيف ولا حدود سلامة.',
     nextSteps: ['Read how perfumers and accords are documented', 'Read the concentration labels page', 'Read intended-use instructions'],
-    nextStepsAr: ['اقرأ كيف توثَّق أسماء العطارين والأوزات', 'اقرأ صفحة ملصقات التركيز', 'اقرأ تعليمات الاستخدام المقصود'],
+    nextStepsAr: ['اقرأ كيف توثَّق أسماء العطارين والأكوردات', 'اقرأ صفحة ملصقات التركيز', 'اقرأ تعليمات الاستخدام المقصود'],
     related: [
       { slug: 'products/perfume-oils', label: 'Fragrance oil buying guide' },
       { slug: 'products/sample-sets', label: 'Request and compare fragrance oil samples' },
@@ -287,7 +287,7 @@ export const usingFragranceArticles: Article[] = [
     limitationsAr:
       'تشرح هذه الصفحة كيف تميّز بين الإرشاد والشرط وأين تجده. ولا تذكر شروط أي منتج، ولا توثّق أي منتج.',
     nextSteps: ['Read about skin-intended oils', 'Read the concentration labels page', 'Read how accords are documented'],
-    nextStepsAr: ['اقرأ عن الزيوت المخصصة للبشرة', 'اقرأ صفحة ملصقات التركيز', 'اقرأ كيف توثَّق الأوزات'],
+    nextStepsAr: ['اقرأ عن الزيوت المخصصة للبشرة', 'اقرأ صفحة ملصقات التركيز', 'اقرأ كيف توثَّق الأكوردات'],
     related: [
       { slug: 'using-oud/skin-intended-fragrance-oils', label: 'Choosing and using skin-intended oils' },
       { slug: 'fragrance/concentration-labels', label: 'Understanding perfume concentration labels' },
@@ -316,7 +316,7 @@ export const usingFragranceArticles: Article[] = [
           'A brief that says "leather, animalic, woody, amber" is therefore a description of a direction, not a specification. To make it a specification, it needs the material and the concentration and the carrier — which is what the sourcing pages in this encyclopedia are for.',
         ],
         bodyAr: [
-          'كلمات الطابع هي طريقة العطارين في التواصل بكفاءة، وتستحق التعلم. لكنها تصف الأثر لا المادة: فالنوتة الجلدية قد تأتي من تقطير حقيقي، أو من مزيج، أو من أوز مبني على مواد اصطناعية.',
+          'كلمات الطابع هي طريقة العطارين في التواصل بكفاءة، وتستحق التعلم. لكنها تصف الأثر لا المادة: فالنوتة الجلدية قد تأتي من تقطير حقيقي، أو من مزيج، أو من أكورد مبني على مواد اصطناعية.',
           'فالموجز الذي يقول «جلد، حيواني، خشبي، كهرماني» هو وصف لاتجاه لا مواصفة. ولجعله مواصفة يحتاج إلى المادة والتركيز والحامل — وهو ما لصفحات التوريد في هذه الموسوعة.',
         ],
       },
@@ -327,7 +327,7 @@ export const usingFragranceArticles: Article[] = [
     limitationsAr:
       'تصف هذه الصفحة مفردات العطور في وصف العود. ولا تعرّف جودة ولا أسلوب دار ولا تركيباً، والكلمات التي تذكرها انطباعية بطبيعتها.',
     nextSteps: ['Read notes against ingredients', 'Read what an oud accord is', 'Read the concentration labels page'],
-    nextStepsAr: ['اقرأ النوتات مقابل المكونات', 'اقرأ ما هو أوز العود', 'اقرأ صفحة ملصقات التركيز'],
+    nextStepsAr: ['اقرأ النوتات مقابل المكونات', 'اقرأ ما هو أكورد العود', 'اقرأ صفحة ملصقات التركيز'],
     related: [
       { slug: 'fragrance/notes-versus-ingredients', label: 'Fragrance notes versus ingredients' },
       { slug: 'fragrance/oud-accords', label: 'Oud accords in fragrance composition' },
@@ -358,7 +358,7 @@ export const usingFragranceArticles: Article[] = [
         ],
         bodyAr: [
           'تخبرك تقريباً بكم من المادة العطرية في القارورة، ومن ثم عن مدة الثبات والانتشار إلى حد كبير. وهي مرشّح أول معقول عند مقارنة عطرين.',
-          'ولا تخبرك بجودة المواد، ولا بأصالة التركيب، ولا بأداء أي مادة على حدة في القاعدة، ولا بما إذا كان المنتج مع مخصص للبشرة. فـ«بارفان» قد يُبنى على أوزات وحدها، وماء تويليت جيد الصنع قد يدوم أطول من بارفان سيئ الصنع.',
+          'ولا تخبرك بجودة المواد، ولا بأصالة التركيب، ولا بأداء أي مادة على حدة في القاعدة، ولا بما إذا كان المنتج مع مخصص للبشرة. فـ«بارفان» قد يُبنى على أكوردات وحدها، وماء تويليت جيد الصنع قد يدوم أطول من بارفان سيئ الصنع.',
           'والملصق ليس ادعاء مطابقة. فهو يصف فئة التركيز، ونظام المعايير حول منتج عطري شيء منفصل عنه.',
         ],
       },
@@ -369,7 +369,7 @@ export const usingFragranceArticles: Article[] = [
     limitationsAr:
       'تشرح هذه الصفحة ما تصفه ملصقات التركيز. ولا تذكر نسب النسب التي يوحي بها الملصق، ولا تقيّم أي منتج.',
     nextSteps: ['Read about skin-intended oils', 'Read notes against ingredients', 'Read what an oud accord is'],
-    nextStepsAr: ['اقرأ عن الزيوت المخصصة للبشرة', 'اقرأ النوتات مقابل المكونات', 'اقرأ ما هو أوز العود'],
+    nextStepsAr: ['اقرأ عن الزيوت المخصصة للبشرة', 'اقرأ النوتات مقابل المكونات', 'اقرأ ما هو أكورد العود'],
     related: [
       { slug: 'using-oud/skin-intended-fragrance-oils', label: 'Choosing and using skin-intended oils' },
       { slug: 'fragrance/notes-versus-ingredients', label: 'Fragrance notes versus ingredients' },
@@ -399,7 +399,7 @@ export const usingFragranceArticles: Article[] = [
         ],
         bodyAr: [
           'وهذا أهم شيء في العود تحديداً، لأن «العود» يُستعمل كثيراًكنوتة — أي انطباع — بينما السؤال المطروح قد يكون هل يحتوي المنتج خشب عود أصلاً. فهما سؤالان مختلفان يحتاجان إجابتين مختلفتين: النوتة تصف الأثر، أما السؤال عن المحتوى فيحتاج بيان مكونات أو إقرار المورد.',
-          'وح حيث يوصف منتج بأنه يحتوي دهن عود، فاسأل أيّهما يُقصد: تقطير، أم مزيج تقطيرات، أم أوز. فالثلاثة تتصرفان وتُسعّر وتُوثَّق بصورة مختلفة.',
+          'وح حيث يوصف منتج بأنه يحتوي دهن عود، فاسأل أيّهما يُقصد: تقطير، أم مزيج تقطيرات، أم أكورد. فالثلاثة تتصرفان وتُسعّر وتُوثَّق بصورة مختلفة.',
         ],
       },
     ],
@@ -409,7 +409,7 @@ export const usingFragranceArticles: Article[] = [
     limitationsAr:
       'تشرح هذه الصفحة كيف قائمة إلى محتوى المنتج. ولا تثبت محتوى أي منتج، وقائمة النوتات ليست بيان مكونات.',
     nextSteps: ['Read how oud is described in perfumery', 'Read what an oud accord is', 'Read about brand versus manufacturing origin'],
-    nextStepsAr: ['اقرأ كيف يوصف العود في العطور', 'اقرأ ما هو أوز العود', 'اقرأ عن هوية العلامة مقابل منشأ التصنيع'],
+    nextStepsAr: ['اقرأ كيف يوصف العود في العطور', 'اقرأ ما هو أكورد العود', 'اقرأ عن هوية العلامة مقابل منشأ التصنيع'],
     related: [
       { slug: 'fragrance/oud-in-perfumery', label: 'How oud is described in perfumery' },
       { slug: 'fragrance/oud-accords', label: 'Oud accords in fragrance composition' },
@@ -421,14 +421,14 @@ export const usingFragranceArticles: Article[] = [
     slug: 'fragrance/oud-accords',
     parent: 'fragrance',
     title: 'Oud accords in fragrance composition',
-    titleAr: 'أوزات العود في تركيب العطور',
+    titleAr: 'أكوردات العود في تركيب العطور',
     summary:
       'What an accord is, why it exists, and why describing one as oud is a misrepresentation.',
-    summaryAr: 'ما هو أوز، ولماذا وُجد، ولماذا وصفه بالعود تحريف.',
+    summaryAr: 'ما هو أكورد، ولماذا وُجد، ولماذا وصفه بالعود تحريف.',
     directAnswer:
       'An oud accord is a fragrance material composed to reproduce the character of oud from defined chemical materials. It exists because a genuine distillation is expensive, constrained in supply and partly unstable, and perfumers need the tonal character available reliably. It is a legitimate and widely used ingredient, and a fragrance built on one is a real product rather than a substitute sold fraudulently. What it is not is oud: it contains no agarwood, and describing it as oud is a misrepresentation rather than a matter of taste or marketing latitude.',
     directAnswerAr:
-      'أوز العود مادة عطرية مركّبة لتقليد طابع العود من مواد كيميائية محددة. وقد وُجد لأن التقطير الحقيقي غالٍ ومحدود التوريد وجزء منه غير مستقر، والعطارون يحتاجون الطابع متاحاً بثبات. وهو مكوّن مشروع مستعمل على نطاق واسع، والعطر المبني عليه منتج حقيقي لا بديل يُباع احتيالاً. لكنه ليس عوداً: لا يحتوي خشب عود، ووصفه بالعود تحريف لا مسألة ذوق أو هوامش تسويقية.',
+      'يصمّم العطّار أكورد العود بمزج مواد عطرية للحصول على رائحة محددة يمكن تكرارها. لمعرفة ما تشتريه، اطلب وصف التركيبة واسأل إن كانت تحتوي على دهن عود مقطّر وبأي نسبة. لا يمكن استنتاج ذلك من الرائحة وحدها.',
     sections: [
       {
         heading: 'Why the distinction is enforced',
@@ -439,8 +439,8 @@ export const usingFragranceArticles: Article[] = [
           'And the conformity regime is separate again. IFRA does not itself issue certificates, does not create them, and does not authorise any organisation to certify on its behalf; conformity is assessed for a specific product and a stated intended use, by an independent third party.',
         ],
         bodyAr: [
-          'المشتري الذي يظن أنه يشتري عوداً بأسعار العود بينما المنتج أوز قد أُضلّ في جملة تهمّ مالياً وفي طريقة أداء المنتج. فالأوز لا يتصرف كالتقطير: لا يتطور كما، ولا يتعتيق كما، ولا شمّه عند الجلد كما.',
-          'والوصف الصحيح مادة عطرية أو أوز. وحيث يحتوي المنتج على الاثنين، فالأمانة هي القول بذلك وإعطاء النسبة — وهو أمر مشروع أن يقدّمه المورد، ومشروعي أن يطلبه المشتري.',
+          'المشتري الذي يظن أنه يشتري عوداً بأسعار العود بينما المنتج أكورد قد أُضلّ في جملة تهمّ مالياً وفي طريقة أداء المنتج. فالأكورد لا يتصرف كالتقطير: لا يتطور كما، ولا يتعتيق كما، ولا شمّه عند الجلد كما.',
+          'والوصف الصحيح مادة عطرية أو أكورد. وحيث يحتوي المنتج على الاثنين، فالأمانة هي القول بذلك وإعطاء النسبة — وهو أمر مشروع أن يقدّمه المورد، ومشروعي أن يطلبه المشتري.',
           'ونظام المطابقة منفصل عن ذلك. فـIFRA لا تصدر هي شهادات ولا تنشئها ولا تفوّض جهة بالتصديق نيابةً عنها؛ فالمطابقة تُقيَّم لمنتج بعينه واستخدام مقصود محدد، من طرف ثالث مستقل.',
         ],
         callout: {
@@ -448,7 +448,7 @@ export const usingFragranceArticles: Article[] = [
           body:
             'Using an oud accord is normal perfumery practice and does not make a fragrance a lesser product. Describing that accord as oud does. The distinction is about what the buyer is told, not about the quality of what they are buying.',
           bodyAr:
-            'استعمال أوز عود ممارسة عطرية طبيعية ولا يجعل العطر أقل قيمة. لكن وصف ذلك أوز بأنه عود يفعل. والتمييز متعلق بما أُخبر به المشتري، لا بقيمة ما يشتريه.',
+            'استعمال أكورد عود ممارسة عطرية طبيعية ولا يجعل العطر أقل قيمة. لكن وصف ذلك أكورد بأنه عود يفعل. والتمييز متعلق بما أُخبر به المشتري، لا بقيمة ما يشتريه.',
         },
       },
     ],
@@ -456,7 +456,7 @@ export const usingFragranceArticles: Article[] = [
     limitations:
       'This page explains what an accord is and why the distinction matters. It does not assess any product\'s composition, and it does not set a threshold above which a blend may be described in a particular way.',
     limitationsAr:
-      'تشرح هذه الصفحة ما هو أوز ولماذا يهم التمييز. ولا تقيّم تركيب أي منتج، ولا تضع عتبة يُسمح عندها بوصف مزيج بطريقة معينة.',
+      'تشرح هذه الصفحة ما هو أكورد ولماذا يهم التمييز. ولا تقيّم تركيب أي منتج، ولا تضع عتبة يُسمح عندها بوصف مزيج بطريقة معينة.',
     nextSteps: ['Read notes against ingredients', 'Read the brand and origin page', 'Read how oud is described in perfumery'],
     nextStepsAr: ['اقرأ النوتات مقابل المكونات', 'اقرأ صفحة العلامة والمنشأ', 'اقرأ كيف يوصف العود في العطور'],
     related: [
@@ -490,7 +490,7 @@ export const usingFragranceArticles: Article[] = [
         bodyAr: [
           'البخور أثقل وزناً للوزن نفسه، لأنه يحمل الزيت إضافة إلى الراتنج. فالقطعة التي تغرق وتشمّ بقوة أرجح أن تكون بوراً من خشب غطاس خام.',
           'والرائحة تكمل الفرق: فالبخور يفوح برائحة متساوية عند الكسر الطازج، لأن الزيت انتشر في الخشب. أما الخشب الخام فيحمل الرائحة في أجزاء الراتنج فقط.',
-          'وفرق السعر ليس زيادة لى سعر الخشب الخام — بل هو سعر الزيت المضاف، ولهذا يختلف سعر بور مصنوع بأوز عن سعر آخر مصنوع بتقطير حقيقي اختلافاً كبيراً.',
+          'وفرق السعر ليس زيادة لى سعر الخشب الخام — بل هو سعر الزيت المضاف، ولهذا يختلف سعر بور مصنوع بأكورد عن سعر آخر مصنوع بتقطير حقيقي اختلافاً كبيراً.',
         ],
       },
     ],
@@ -500,11 +500,11 @@ export const usingFragranceArticles: Article[] = [
     limitationsAr:
       'تفصل هذه الصفحة بين المنتجين وتشرح كيف تفرّق بينهما. ولا تقيّم أي قطعة بعينها، وكلما زاد وزن القطعة زادت موثوقية المقارنة.',
     nextSteps: ['Read about buying bakhoor', 'Read what an oud accord is', 'Read how to choose a wood purchase'],
-    nextStepsAr: ['اقرأ عن شراء البخور', 'اقرأ ما هو أوز العود', 'اقرأ كيف تختار شراء خشب'],
+    nextStepsAr: ['اقرأ عن شراء البخور', 'اقرأ ما هو أكورد العود', 'اقرأ كيف تختار شراء خشب'],
     related: [
       { slug: 'buying/buying-bakhoor', label: 'Buying bakhoor with clear composition information' },
       { slug: 'fragrance/oud-accords', label: 'Oud accords in fragrance composition' },
-      { slug: 'buying/choosing-oud-wood', label: 'Choosing an oud wood purchase' },
+      { slug: 'buying/choosing-oud-wood', label: 'How to choose agarwood chips for burning' },
     ],
   }),
 

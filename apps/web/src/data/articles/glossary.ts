@@ -142,13 +142,13 @@ export const glossaryArticles: Article[] = [
   glossaryEntry({
     slug: 'glossary/dehn-al-oud',
     title: 'Dehn Al Oud',
-    titleAr: 'دهن العود',
+    titleAr: 'أنواع دهن العود وتركيزه',
     summary: 'The oil itself, as distinct from the wood it comes from and the accords made to imitate it.',
-    summaryAr: 'الزيت نفسه، المختلف عن الخشب الذي يأتي منه والأوزات المصنوعة لتقليده.',
+    summaryAr: 'الزيت نفسه، المختلف عن الخشب الذي يأتي منه والأكوردات المصنوعة لتقليده.',
     directAnswer:
-      'Dehn Al Oud is the oil distilled from agarwood — the direct translation of the name means "the blood of oud", which is a description of concentration rather than a claim about composition. It is a distinct product from agarwood wood and equally distinct from an oud accord, which is a manufactured fragrance material.',
+      'Dehn al oud means oud oil. It refers to oil distilled from resinous agarwood. The name alone does not establish purity. Ask whether the bottle contains only distillate, a dilution in a carrier, or a perfume composed to smell like oud.',
     directAnswerAr:
-      'دهن العود هو الزيت المقطَّر من خشب العود؛ ومعناه الحرفي «دم العود»، وهو وصف بالتركيز لا ادعاء عن التركيب. وهو منتج متميز عن خشب العود، ومتميز تماماً عن أوز العود، وهو مادة عطرية مصنّعة.',
+      'دهن العود هو الزيت المستخلص بالتقطير من خشب العود الغني بالراتنج. لا يكفي الاسم لإثبات النقاء. اسأل البائع هل العبوة تحتوي على الدهن المقطّر وحده، أم على دهن مخفف بزيت حامل، أم على تركيبة عطرية تحاكي رائحة العود.',
     whatItRefersTo:
       'The name refers to the distillation product, and the term is used specifically for oil obtained from agarwood as opposed to oil from sandalwood or other distillates. The distillation method materially changes the character of the resulting oil, so two oils sold under this name can be quite different.',
     whatItRefersToAr:
@@ -156,7 +156,7 @@ export const glossaryArticles: Article[] = [
     whatItDoesNotProve:
       'The name does not establish the species distilled, the method used, the yield, the age of the material, or the absence of an accord. A seller who writes "Dehn Al Oud" on a label has not thereby answered any of those questions.',
     whatItDoesNotProveAr:
-      'لا يثبت الاسم النوع المقطَّر ولا الطريقة المستعملة ولا المردود ولا عمر المادة ولا غياب الأوز. فالبائع الذي يكتب «دهن العود» على الملصق لم يجب بذلك عن أيٍّ من تلك الأسئلة.',
+      'لا يثبت الاسم النوع المقطَّر ولا الطريقة المستعملة ولا المردود ولا عمر المادة ولا غياب الأكورد. فالبائع الذي يكتب «دهن العود» على الملصق لم يجب بذلك عن أيٍّ من تلك الأسئلة.',
     related: [
       { slug: 'oud-basics/what-is-agarwood', label: 'Agarwood: names, material and uses' },
       { slug: 'production/oud-extraction-methods', label: 'Distillation and extraction comparisons' },
@@ -167,7 +167,7 @@ export const glossaryArticles: Article[] = [
 
   glossaryEntry({
     slug: 'glossary/bakhoor',
-    title: 'Bakhoor',
+    title: 'Bakhoor products and ingredients',
     titleAr: 'بخور',
     summary: 'Chips infused with oil, and why its composition varies so widely.',
     summaryAr: 'رقائق مُشبَّعة بالزيت، ولماذا يختلف تركيبها اختلافاً واسعاً.',
@@ -178,7 +178,7 @@ export const glossaryArticles: Article[] = [
     whatItRefersTo:
       'The practice is old and widespread across the Gulf and South Asia, and the word covers both the finished material and the act of making it. Because the oil used may itself be a blend, an accord or a genuine distillation, a bakhoor product can vary far more than its name suggests.',
     whatItRefersToAr:
-      'الممارسة قديمة ومنتشرة في الخليج وجنوب آسيا، والكلمة تغطي المادة المصنوعة والفعل الذي أنتجها معاً. ولأن الزيت المستعمل قد يكون مزيجاً أو أوزاً أو تقطيراً حقيقياً، فقد يختلف منتج البخور اختلافاً أكبر بكثير مما يوحي به اسمه.',
+      'الممارسة قديمة ومنتشرة في الخليج وجنوب آسيا، والكلمة تغطي المادة المصنوعة والفعل الذي أنتجها معاً. ولأن الزيت المستعمل قد يكون مزيجاً أو أكورداً أو تقطيراً حقيقياً، فقد يختلف منتج البخور اختلافاً أكبر بكثير مما يوحي به اسمه.',
     whatItDoesNotProve:
       'The word does not establish that the wood is agarwood, that the oil is a true distillation, or the ratio of oil to wood. It is also used for products made from other woods and for entirely synthetic fragrance materials.',
     whatItDoesNotProveAr:
@@ -219,17 +219,17 @@ export const glossaryArticles: Article[] = [
   glossaryEntry({
     slug: 'glossary/oud-accord',
     title: 'Oud Accord',
-    titleAr: 'أوز العود',
+    titleAr: 'أكورد العود',
     summary: 'A manufactured fragrance material, and why it must not be described as oud.',
     summaryAr: 'مادة عطرية مصنّعة، ولماذا لا يجوز وصفها بأنها عود.',
     directAnswer:
       'An oud accord is a fragrance material composed to reproduce the character of oud, made from a defined set of chemical materials. It is a legitimate and widely used perfumery ingredient. It is not oud, and describing an accord as oud is a misrepresentation rather than a matter of taste.',
     directAnswerAr:
-      'أوز العود مادة عطرية مركّبة لتقليد طابع العود، تُصنع من مجموعة محددة من المواد الكيميائية. وهو مكوّن عطري مشروع ومستعمل على نطاق واسع. وهو ليس عوداً، ووصف الأوز بأنه عود تحريف لا مسألة ذوق.',
+      'أكورد العود مزيج من مواد عطرية يُصمَّم لمحاكاة رائحة العود. قد يضم مواد طبيعية أو صناعية. إذا أردت دهن العود المقطّر فاطلب من البائع توضيح المكوّنات ونسبة الدهن في المنتج.',
     whatItRefersTo:
       'Accords are built by perfumers to give a fragrance the tonal character of a natural material without its cost, supply constraint or instability. An oud accord is used in fine fragrance, in attar bases and in bakhoor production, and it is a normal part of the industry rather than a substitute sold fraudulently.',
     whatItRefersToAr:
-      'يبني العطارون الأوزات لتمنح العطر الطابع النغمي لمادة طبيعية بلا كلفتها ولا قيد توريدها ولا عدم استقرارها. ويُستعمل أوز العود في العطور الفاخرة وفي قواعد العطور الشرقية وفي صناعة البخور، وهو جزء طبيعي من الصناعة لا بديل يُباع احتيالاً.',
+      'يبني العطارون الأكوردات لتمنح العطر الطابع النغمي لمادة طبيعية بلا كلفتها ولا قيد توريدها ولا عدم استقرارها. ويُستعمل أكورد العود في العطور الفاخرة وفي قواعد العطور الشرقية وفي صناعة البخور، وهو جزء طبيعي من الصناعة لا بديل يُباع احتيالاً.',
     whatItDoesNotProve:
       'The term does not indicate any natural agarwood content, and it does not indicate any grade of it. It is also not a certification: conformity with a fragrance standard is a separate question, settled for a specific product and intended use rather than for a category name.',
     whatItDoesNotProveAr:

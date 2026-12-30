@@ -1,3 +1,4 @@
+import { BuyerSteps } from '@/components/knowledge/BuyerSteps';
 import { buildMetadata, SITE_URL } from '@/lib/metadata';
 import { jsonLdScript } from '@/lib/jsonld';
 import type { Props } from '@/lib/guide-search';
@@ -246,6 +247,7 @@ export default async function Guides(props: Props) {
                 .sort((a,b)=>articleTitle(a,'ar').localeCompare(articleTitle(b,'ar'),'ar'))
                 .map(a=><li key={a.slug}><a href={articlePath('ar',a.slug)}>{articleTitle(a,'ar')}</a></li>)}</ul>
             </details>}
+            <BuyerSteps locale={locale} />
             <h2>{ar ? 'أحدث المراجعات' : 'Recently reviewed'}</h2>
             <div className={styles.cards}>
               {[...rows]
