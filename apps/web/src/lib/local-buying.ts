@@ -81,7 +81,9 @@ export const localGuides = registry.flatMap(c=>{
   const indexable=retail && sources.length>0 && Boolean(rows.length||note.example);
   const review=reviewStatus(iso,{note,ar,titleAr,sourcesAr,rows,partners:rows.flatMap(r=>r.partners.map(([p])=>labelAr(p)))});
   const aiReleased=!review.approved && inArabicRelease('destination:'+iso,review.digest);
-  const indexableAr=indexable && (review.approved || aiReleased);
+  // A sourced access advisory can be read independently of retail eligibility.
+  const advisory=!retail && sourcesAr.length>0 && questionAr.trim().length>0 && answerAr.trim().length>0;
+  const indexableAr=(indexable || advisory) && (review.approved || aiReleased);
   return [{...note,iso,review,aiReleased,indexableAr,answerAr,questionAr,exampleAr,titleAr,hrefAr,sourcesAr,name,nameAr:c.arabic_seed,slug,href,sources,rows,retail,indexable,
     title:subjects[note.product]+(retail?' buying guide for ':' in ')+name}];
 });

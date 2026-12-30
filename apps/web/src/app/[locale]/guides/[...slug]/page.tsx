@@ -97,9 +97,9 @@ export async function generateMetadata({
 
   const note = localGuide(fullSlug);
   if(note && locale==='ar') return buildMetadata({path:note.hrefAr,locale,type:'article',title:note.titleAr,
-    description:note.questionAr,noindex:!note.indexableAr,alternateLocalePath:note.indexableAr?note.href:undefined});
+    description:note.questionAr,noindex:!note.indexableAr,alternateLocalePath:note.indexable && note.indexableAr?note.href:undefined});
   if(note) return buildMetadata({path:note.href,locale,type:'article',title:note.title,
-    description:note.question,noindex:!note.indexable,alternateLocalePath:note.indexableAr?note.hrefAr:undefined});
+    description:note.question,noindex:!note.indexable,alternateLocalePath:note.indexable && note.indexableAr?note.hrefAr:undefined});
   const article = getArticle(fullSlug);
 
   if (article) {

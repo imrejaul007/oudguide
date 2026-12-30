@@ -151,9 +151,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   STATIC_PAGES.forEach((path) => push(path));
   if (ARABIC_HUMAN_REVIEW_COMPLETE) ARABIC_STATIC_PAGES.forEach((path) => push(path));
 
-  for (const note of localGuides) if(note.indexable) {
+  for (const note of localGuides) {
     const modified = answerUpdated(note.slug, 'en') || compiledOn;
-    push(note.href,modified > compiledOn ? modified : compiledOn);
+    if(note.indexable) push(note.href,modified > compiledOn ? modified : compiledOn);
     if(ARABIC_HUMAN_REVIEW_COMPLETE && note.indexableAr) push(note.hrefAr,[note.aiReleased?arabicReleaseDate:compiledOn,answerUpdated(note.slug,'ar') || ''].sort().at(-1));
   }
   const articles = listReviewedArticles();
