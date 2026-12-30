@@ -1,3 +1,4 @@
+import { ReadingLinks } from '@/components/knowledge/ReadingLinks';
 import { AnswerContext } from '@/components/answer-context';
 import { searchCopy } from '@/lib/search-copy';
 import Link from 'next/link';
@@ -13,7 +14,6 @@ import {
   articleTitle,
   getArticle,
   isIndexableInLocale,
-  listReviewedArticles,
   resolvedRelated,
 } from '@/lib/articles';
 import { buildMetadata, SITE_URL } from '@/lib/metadata';
@@ -70,9 +70,7 @@ export default async function GlossaryTermPage({
 
   const sources = resolveSources(article.sourceIds);
   const related = resolvedRelated(article, locale);
-  const otherTerms = listReviewedArticles()
-    .filter((a) => a.kind === 'glossary' && a.slug !== article.slug)
-    .slice(0, 6);
+
 
   return (
     <article className="container container-narrow" style={{ paddingTop: 40, paddingBottom: 60 }}>
@@ -93,6 +91,7 @@ export default async function GlossaryTermPage({
                 title: articleTitle(article, locale),
                 description: articleSummary(article, locale),
                 definedTerm: {
+                  sources: sources.map(source=>source.url),
                   name: articleTitle(article, locale),
                   description:
                     (isAr && article.directAnswerAr) || article.directAnswer
@@ -140,6 +139,7 @@ export default async function GlossaryTermPage({
           </p>
         )}
         <p id="answer" className="lede">{articleDirectAnswer(article, locale)}</p>
+        {sources.length>0 && <a href="#references">{isAr?'راجع المصادر':'View sources'}</a>}
         <AnswerContext slug={article.slug} locale={locale}/>
       </header>
 
@@ -202,7 +202,7 @@ export default async function GlossaryTermPage({
       </section>
 
       {sources.length > 0 && (
-        <section style={{ marginTop: 32 }}>
+        <section id="references" style={{ marginTop: 32 }}>
           <span className="eyebrow" style={{ display: 'block', marginBottom: 10 }}>
             {isAr ? 'المصادر' : 'Sources'}
           </span>
@@ -259,20 +259,7 @@ export default async function GlossaryTermPage({
         </section>
       )}
 
-      {otherTerms.length > 0 && (
-        <section style={{ marginTop: 32 }}>
-          <span className="eyebrow" style={{ display: 'block', marginBottom: 12 }}>
-            {isAr ? 'مصطلحات أخرى' : 'Other terms'}
-          </span>
-          <div className="cluster" style={{ gap: 8 }}>
-            {otherTerms.map((term) => (
-              <Link key={term.slug} href={`/${locale}/${term.slug}`} className="chip">
-                {articleTitle(term, locale)}
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      <ReadingLinks locale={locale} slug={article.slug} />
     </article>
   );
 }

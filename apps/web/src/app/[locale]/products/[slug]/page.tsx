@@ -1,3 +1,4 @@
+import { ReadingLinks } from '@/components/knowledge/ReadingLinks';
 import { EditorialFigure } from '@/components/editorial-figure';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -12,7 +13,6 @@ import {
   articleTitle,
   getArticle,
   isIndexableInLocale,
-  listReviewedArticles,
   resolvedRelated,
 } from '@/lib/articles';
 import { buildMetadata, SITE_URL } from '@/lib/metadata';
@@ -75,9 +75,7 @@ export default async function ProductFamilyPage({
   const sources = resolveSources(article.sourceIds);
   const related = resolvedRelated(article, locale);
   const breadcrumbs = articleBreadcrumbs(article, locale);
-  const otherFamilies = listReviewedArticles()
-    .filter((a) => a.kind === 'product' && a.slug !== article.slug)
-    .slice(0, 8);
+
 
   return (
     <article className="container container-narrow" style={{ paddingTop: 40, paddingBottom: 60 }}>
@@ -131,7 +129,8 @@ export default async function ProductFamilyPage({
           {isAr ? 'فئة منتجات' : 'Product family'}
         </span>
         <h1 style={{ marginBottom: 16, maxWidth: '100%' }}>{articleTitle(article, locale)}</h1>
-        <p className="lede">{articleDirectAnswer(article, locale)}</p>
+        <p id="answer" className="lede">{articleDirectAnswer(article, locale)}</p>
+        {sources.length>0 && <a href="#references">{isAr?'راجع المصادر':'View sources'}</a>}
       </header>
       <EditorialFigure slug={article.slug} ar={isAr} />
 
@@ -225,7 +224,7 @@ export default async function ProductFamilyPage({
       </section>
 
       {sources.length > 0 && (
-        <section style={{ marginTop: 32 }}>
+        <section id="references" style={{ marginTop: 32 }}>
           <span className="eyebrow" style={{ display: 'block', marginBottom: 10 }}>
             {isAr ? 'المصادر' : 'Sources'}
           </span>
@@ -282,24 +281,7 @@ export default async function ProductFamilyPage({
         </section>
       )}
 
-      {otherFamilies.length > 0 && (
-        <section style={{ marginTop: 36 }}>
-          <span className="eyebrow" style={{ display: 'block', marginBottom: 12 }}>
-            {isAr ? 'أصناف أخرى' : 'Other families'}
-          </span>
-          <div className="cluster" style={{ gap: 8 }}>
-            {otherFamilies.map((family) => (
-              <Link
-                key={family.slug}
-                href={`/${locale}/products/${family.slug.replace('products/', '')}`}
-                className="chip"
-              >
-                {isAr && family.titleAr ? family.titleAr : family.title}
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      <ReadingLinks locale={locale} slug={article.slug} />
     </article>
   );
 }

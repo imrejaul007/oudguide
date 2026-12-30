@@ -77,7 +77,8 @@ for (const locale of ['en','ar']) {
   for (const suffix of ['/guides/origins/bhutan','/guides/buying/in/italy']) {
     const path = prefix+suffix;
     assert.ok(pages.get(path)>=release,path);
-    assert.match(await read(path),/<nav\b[^>]*data-reading="true"/,path);
+    const mode = suffix.includes('/buying/') ? 'true' : 'topic';
+    assert.ok((await read(path)).includes('data-reading="'+mode+'"'),path);
   }
 }
 console.log('Verified both indexes against',pages.size,'sitemap entries.');

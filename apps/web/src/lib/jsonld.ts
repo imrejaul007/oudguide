@@ -79,6 +79,7 @@ export interface JsonLdOptions {
    * schema: a page should not claim to be both an article and a term.
    */
   definedTerm?: {
+    sources?: string[];
     name: string;
     description: string;
   } | null;
@@ -231,11 +232,16 @@ function definedTermSchema(
   return {
     '@context': 'https://schema.org',
     '@type': 'DefinedTerm',
+    '@id': siteUrl + options.path + '#term',
+    url: siteUrl + options.path,
     name: term.name,
     description: term.description,
     inDefinedTermSet: `${siteUrl}/${language === 'ar' ? 'ar' : 'en'}/glossary`,
     inLanguage: language === 'ar' ? 'ar' : 'en',
-    mainEntityOfPage: { '@type': 'WebPage', url: `${siteUrl}${options.path}` },
+    mainEntityOfPage: {
+      '@type': 'WebPage', url: siteUrl + options.path,
+      ...(term.sources?.length ? {citation: term.sources.map(url=>({'@type':'CreativeWork',url}))} : {}),
+    },
   };
 }
 

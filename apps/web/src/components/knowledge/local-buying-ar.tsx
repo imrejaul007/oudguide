@@ -79,6 +79,11 @@ export function LocalBuyingAr({guide:g}:{guide:LocalGuideRecord}){
       <div className="cluster">{check&&<a href={'/ar/world/'+g.iso+'#cost'}>مصادر بيانات الجغرافيا والعملات</a>}
         <a href="/ar/research#destinations">منهجية البحث</a><a href="/ar/faq">أسئلة المشترين</a><a href="/ar/corrections">اقتراح تصحيح</a></div>
     </section>
+  {!g.retail && <nav aria-label="مراجع الوصول" className="cluster">
+    <a href="/ar/world">سجل البلدان والأقاليم</a>
+    <a href="/ar/editorial-policy">كيف نراجع المعلومات</a>
+    <a href="#sources">مصادر هذه الصفحة</a>
+  </nav>}
   {g.retail && <ReadingLinks locale="ar" slug={g.slug} />}
     </article>
 }

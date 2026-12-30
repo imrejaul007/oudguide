@@ -1,3 +1,4 @@
+import { topicReading } from '@/lib/topic-reading';
 import { guideIndex } from '@/lib/guide-search';
 import { localGuides } from '@/lib/local-buying';
 
@@ -75,19 +76,29 @@ function shelf(locale:string, slug:string) {
 }
 
 export function ReadingLinks({locale,slug}:{locale:string;slug:string}) {
+  if (!slug.startsWith('buying/in/')) {
+    const matches=topicReading(locale,slug);
+    if (!matches.length) return null;
+    const label=locale==='ar'?'قراءات مرتبطة بالموضوع':'Explore this topic';
+    return <nav data-reading="topic" aria-label={label} style={{marginBlock:'2rem',overflowWrap:'anywhere'}}>
+      <h2>{label}</h2>
+      <ul style={{paddingInlineStart:'1.2rem'}}>
+        {matches.map(row=><li key={row.href} style={{marginBlock:'1rem'}}>
+          <a style={{fontWeight:600}} href={row.href}>{row.title}</a>
+          {row.summary && row.summary!==row.title && row.summary.length<=240 &&
+            (locale!=='ar'||/[\u0600-\u06ff]/.test(row.summary)) &&
+            <p style={{marginBlock:'0.25rem'}}>{row.summary}</p>}
+        </li>)}
+      </ul>
+    </nav>;
+  }
   const rows = shelf(locale,slug);
   const i = rows.findIndex(row=>row.slug===slug);
   if (i < 0 || rows.length < 2) return null;
   const ar = locale === 'ar';
-  const destination = slug.startsWith('buying/in/');
-  const {nearby,area} = destination
-    ? compareDestinations(rows,slug)
-    : {nearby:[rows[i-1],rows[i+1]].filter(Boolean),area:null};
-  let label = ar ? 'تابع القراءة في الموسوعة' : 'Continue reading in the encyclopedia';
-  if (destination) {
-    label = ar ? 'أدلة شراء في وجهات أخرى' : 'Buying guides for other destinations';
-    if (area) label = ar ? 'أدلة شراء أخرى في '+area.regionAr : 'More buying guides in '+area.region;
-  }
+  const {nearby,area} = compareDestinations(rows,slug);
+  let label = ar ? 'أدلة شراء في وجهات أخرى' : 'Buying guides for other destinations';
+  if (area) label = ar ? 'أدلة شراء أخرى في '+area.regionAr : 'More buying guides in '+area.region;
   return <nav data-reading="true" data-region={area?.region} aria-label={label} style={{marginBlock:'2rem',borderBlockStart:'1px solid #b4a184',overflowWrap:'anywhere'}}>
     <h2>{label}</h2>
     <ul>{nearby.map(row=><li key={row.href}><a style={{display:'block',paddingBlock:10}} href={row.href}>{row.title}</a></li>)}</ul>
