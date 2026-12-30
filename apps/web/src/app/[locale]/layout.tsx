@@ -51,6 +51,9 @@ export default async function LocaleLayout({
             .map(a => articlePath('ar', a.slug))
             .filter(path => path.startsWith('/ar/guides/')).concat(localGuides.filter(g => g.indexableAr).map(g => g.hrefAr))} />
           <main style={{ minHeight: '80vh' }}>{children}</main>
+          <div style={{textAlign:'center',padding:'1rem'}}>
+            <a href={'/'+locale+'/site-index'}>{isAr ? 'فهرس الموقع حسب الموضوع' : 'Browse all pages by topic'}</a>
+          </div>
           <Footer locale={locale} />
         </ToasterProvider>
       </body>

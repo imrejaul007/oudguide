@@ -1,3 +1,4 @@
+import { ReadingLinks } from '@/components/knowledge/ReadingLinks';
 import { fieldCheck } from '@/lib/field-checks';
 import { AnswerContext } from '@/components/answer-context';
 import {compiledOn, type LocalGuideRecord} from '@/lib/local-buying';
@@ -76,5 +77,6 @@ export function LocalBuying({guide:g}:{guide:LocalGuideRecord}){
       <div className="cluster">{check&&<a href={'/en/world/'+g.iso+'#cost'}>Geography and currency sources</a>}
         <a href="/en/research#destinations">Research method</a><a href="/en/faq">Buyer FAQs</a><a href="/en/corrections">Report a correction</a></div>
     </section>
-  </article>
+  {g.retail && <ReadingLinks locale="en" slug={g.slug} />}
+    </article>
 }

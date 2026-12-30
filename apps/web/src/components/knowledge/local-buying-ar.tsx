@@ -1,3 +1,4 @@
+import { ReadingLinks } from '@/components/knowledge/ReadingLinks';
 import { fieldCheck } from '@/lib/field-checks';
 import { AnswerContext } from '@/components/answer-context';
 import {SITE_URL} from '@/lib/metadata';
@@ -78,5 +79,6 @@ export function LocalBuyingAr({guide:g}:{guide:LocalGuideRecord}){
       <div className="cluster">{check&&<a href={'/ar/world/'+g.iso+'#cost'}>مصادر بيانات الجغرافيا والعملات</a>}
         <a href="/ar/research#destinations">منهجية البحث</a><a href="/ar/faq">أسئلة المشترين</a><a href="/ar/corrections">اقتراح تصحيح</a></div>
     </section>
-  </article>
+  {g.retail && <ReadingLinks locale="ar" slug={g.slug} />}
+    </article>
 }

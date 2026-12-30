@@ -39,6 +39,7 @@ import { isPublishedPath, normalizePath } from '@/lib/route-resolver';
 const STATIC_PAGES: string[] = [
   '/en',
   '/en/guides',
+  '/en/site-index',
   '/en/glossary',
   '/en/products',
   '/en/directory',
@@ -91,6 +92,7 @@ const STATIC_PAGES: string[] = [
 const ARABIC_STATIC_PAGES: string[] = [
   '/ar',
   '/ar/guides',
+  '/ar/site-index',
   '/ar/glossary',
   '/ar/products',
   '/ar/directory',

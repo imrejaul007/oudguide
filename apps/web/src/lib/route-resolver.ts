@@ -281,7 +281,7 @@ export function isPublishedPath(path: string): boolean {
     'directory',
     'directory/map',
     'directory/brands',
-    'world', 'research', 'faq', 'services',
+    'world', 'research', 'faq', 'services', 'site-index',
     'brands',
     'guides',
     'glossary',

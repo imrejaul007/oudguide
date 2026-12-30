@@ -1,3 +1,4 @@
+import { ReadingLinks } from '@/components/knowledge/ReadingLinks';
 import {arabicReading} from '@/lib/arabic-reading';
 import {OfferCost} from '@/components/offer-cost';
 import {hasReaderEdition, reviseArabicCopy} from '@/data/articles/arabic-editions';
@@ -809,6 +810,7 @@ function ReviewedArticle({
           </Link>
         </div>
       </section>
+    <ReadingLinks locale={locale} slug={article.slug} />
     </article>
   );
 }
