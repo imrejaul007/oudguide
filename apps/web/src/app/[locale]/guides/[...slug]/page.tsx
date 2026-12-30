@@ -1,6 +1,6 @@
 import {arabicReading} from '@/lib/arabic-reading';
 import {OfferCost} from '@/components/offer-cost';
-import {hasReaderEdition} from '@/data/articles/arabic-editions';
+import {hasReaderEdition, reviseArabicCopy} from '@/data/articles/arabic-editions';
 import {LocalBuyingAr} from '@/components/knowledge/local-buying-ar';
 import {localGuide} from '@/lib/local-buying';
 import {LocalBuying} from '@/components/knowledge/local-buying';
@@ -426,7 +426,7 @@ function ReviewedArticle({
       {article.sourceIds.some(id => id.startsWith('AROMA_SOUQ') || id.startsWith('AL_MUTALIB')) && (
         <aside className="card-frame" style={{ padding: 16, marginBottom: 24 }}>
           {isAr
-            ? 'لدليل العود علاقة تجارية مع المطالب. توضح أمثلة أروما سوق ما يُعرض للبيع فقط، ولا تثبت منشأ الدفعة أو جودتها. '
+            ? 'تربط دليل العود علاقة تجارية بشركة Al Mutalib. توضح أمثلة أروما سوق ما يُعرض للبيع فقط، ولا تثبت منشأ الدفعة أو جودتها. '
             : 'OudGuide has a commercial relationship with Al Mutalib. Aroma Souq catalogue examples show what is offered for sale. They do not establish a lot’s origin or quality. '}
           <Link href={`/${locale}/about/ownership`}>{isAr ? 'تفاصيل العلاقة' : 'Read the disclosure'}</Link>
         </aside>
@@ -640,14 +640,14 @@ function ReviewedArticle({
               <div key={source.id} className="citation-card">
                 <div>
                   <a href={source.url} target="_blank" rel={source.id.startsWith('AFFILIATED_') ? 'noopener noreferrer sponsored nofollow' : 'noopener noreferrer'}>
-                    <span>{isAr && source.labelAr ? source.labelAr : source.label}</span>
+                    <span>{isAr && source.labelAr ? reviseArabicCopy(source.labelAr) : source.label}</span>
                     <ExternalLink size={12} style={{ flexShrink: 0 }} />
                   </a>
                   <span className="meta" style={{ display: 'block', margin: '6px 0', textTransform: 'none', fontSize: '0.78rem' }}>
-                    {isAr && source.publisherAr ? source.publisherAr : source.publisher} · {isAr ? 'اطلاع' : 'Retrieved'} {source.retrievedOn}
+                    {isAr && source.publisherAr ? reviseArabicCopy(source.publisherAr) : source.publisher} · {isAr ? 'اطلاع' : 'Retrieved'} {source.retrievedOn}
                   </span>
                   <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--ink-muted)', lineHeight: 1.5 }}>
-                    {isAr && source.scopeAr ? source.scopeAr : source.scope}
+                    {isAr && source.scopeAr ? reviseArabicCopy(source.scopeAr) : source.scope}
                     {source.url.endsWith('/E-PC27-25.pdf') && (
                       <a style={{display:'block'}} href="https://cites.org/eng/pc/27/agenda-documents" rel="noopener noreferrer" target="_blank">
                         {isAr ? 'فهرس الاجتماع السابع والعشرين، الوثيقة ٢٥' : 'Meeting index · PC27 document 25'}
