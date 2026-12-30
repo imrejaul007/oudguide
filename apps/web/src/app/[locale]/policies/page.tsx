@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import { Scale } from 'lucide-react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -90,6 +91,7 @@ export default async function PoliciesPage({
 
   return (
     <div className="section">
+      <SearchPage locale={locale} metadata={await generateMetadata({params})} kind="CollectionPage" />
       <div className="container" style={{ maxWidth: 920 }}>
         <section className="masthead">
           <div className="masthead-inner">

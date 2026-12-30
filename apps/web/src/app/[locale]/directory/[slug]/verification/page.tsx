@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { businessRecordBySlug, domain } from '@/lib/data';
@@ -117,6 +118,7 @@ export default async function BusinessVerificationPage({
 
   return (
     <div className="section">
+      <SearchPage locale={locale} metadata={await generateMetadata({params})} kind="WebPage" />
       <div className="container container-narrow">
         {/* BREADCRUMB */}
         <nav className="meta" style={{ marginBottom: 28, textTransform: 'none', letterSpacing: '0.02em' }}>

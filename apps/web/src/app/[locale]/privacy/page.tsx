@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import { Lock } from 'lucide-react';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/metadata';
@@ -103,6 +104,7 @@ export default async function PrivacyPage({
 
   return (
     <div className="section">
+      <SearchPage locale={locale} metadata={await generateMetadata({params})} kind="WebPage" />
       <div className="container" style={{ maxWidth: 1000 }}>
         <section className="masthead">
           <div className="masthead-inner">

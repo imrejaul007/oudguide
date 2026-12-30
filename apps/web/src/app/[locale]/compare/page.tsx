@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import {OfferCost} from '@/components/offer-cost';
 import { ComparisonIndex } from '@/components/tools/comparison-guides';
 import Link from 'next/link';
@@ -48,6 +49,7 @@ export default async function Compare({
   const unknown = t('Confirm with supplier', 'اسأل المورد');
   return (
     <BuyerShell locale={locale} section="compare">
+      <SearchPage locale={locale} metadata={await generateMetadata({params})} kind="WebPage" />
       <nav className="cluster">
         <a href="#suppliers">{t('Compare suppliers', 'قارن الموردين')}</a>
         <a href="#guides">{t('Search all guides', 'ابحث في الأدلة')}</a>

@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import { isRfqIntakeConfigured } from '@/lib/rfq-availability';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/metadata';
@@ -65,6 +66,7 @@ export default async function B2bQuotePage({
 
   return (
     <div className="section">
+      <SearchPage locale={locale} metadata={await generateMetadata({params})} kind="WebPage" />
       <div className="container" style={{ maxWidth: 720 }}>
         <section className="masthead">
           <div className="masthead-inner">
@@ -77,6 +79,11 @@ export default async function B2bQuotePage({
             <p className="hero-lead">{pick(locale, quickLeadCopy.subtitle)}</p>
           </div>
         </section>
+        <details style={{marginBlock:16,lineHeight:1.7}}>
+          <summary style={{cursor:'pointer',fontWeight:600}}>{locale==='ar'?'ماذا أذكر في طلب عرض السعر السريع؟':'What should I include in a quick quote?'}</summary>
+          <p>{locale==='ar'?'اذكر المادة والكمية ووحدة القياس ومدينة التسليم. يمكنك مثلًا طلب ٣٠ غرامًا من رقائق العود مع التوصيل إلى دبي وتحديد ما إذا كان السعر يشمل عيّنة. استخدم النموذج المفصّل لمواصفات أو دفعة بعينها.':'Name the material, quantity, unit and delivery city. For example, ask for 30 g of oud chips delivered to Dubai and specify whether the price should include a sample. Use the detailed form for a particular lot or specification.'}</p>
+          <a href={'/'+locale+'/rfq'}>{locale==='ar'?'طلب توريد مفصّل':'Detailed sourcing request'}</a>
+        </details>
 
         {publishedSupplier && (
           <div className="card-frame" style={{ marginBottom: 20, padding: 16 }}>

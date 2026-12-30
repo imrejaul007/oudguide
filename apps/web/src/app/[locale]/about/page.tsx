@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/metadata';
@@ -44,6 +45,7 @@ export default async function Page({
   const page = policyPageFor('about');
 
   return <>
+      <SearchPage locale={locale} metadata={await generateMetadata({params})} kind="AboutPage" />
     <PolicyPageView page={page} locale={locale} />
     <nav className="container cluster" style={{gap:16,paddingBottom:36}} aria-label={locale==='ar'?'روابط ذات صلة':'Related pages'}>
       <Link className="btn btn-primary" href={`/${locale}/services`}>{locale==='ar'?'جميع الخدمات':'Explore services'}</Link>

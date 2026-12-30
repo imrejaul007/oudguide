@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import { destinationGuideArticles } from '@/data/articles/destination-guides';
 import { destinationFragranceSections } from '@/data/articles/destination-fragrance-sections';
 import Link from 'next/link';
@@ -34,6 +35,7 @@ export default async function OudBrandsPage({ params }: Props) {
   const isAr = locale === 'ar';
   return (
     <div className="section">
+      <SearchPage locale={locale} metadata={await generateMetadata({params})} kind="CollectionPage" />
       <div className="container">
         <Link href={`/${locale}/directory`}>{isAr ? 'دليل الموردين' : 'Supplier directory'}</Link>
         <h1 className="h2">{isAr ? 'دليل علامات العود والزيوت العطرية' : 'Oud and fragrance oil brands'}</h1>

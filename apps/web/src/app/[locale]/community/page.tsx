@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import Link from 'next/link';
 import { BuyerShell, buyerMeta } from '@/components/tools/buyer-shell';
 import { publishedCommunity } from '@/lib/community';
@@ -20,6 +21,7 @@ export default async function Community({
   );
   return (
     <BuyerShell locale={locale} section="community">
+      <SearchPage locale={locale} metadata={await generateMetadata({params})} kind="CollectionPage" />
       <p>
         {t(
           'For a useful review, identify the batch, how you obtained it and how the aroma changed. For a question, explain what you are comparing. Leave out names and contact details. Opinions describe individual experiences.',

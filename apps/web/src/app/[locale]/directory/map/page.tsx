@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Map as MapIcon, ArrowLeft, Compass } from 'lucide-react';
@@ -97,6 +98,7 @@ export default async function ProducerMapPage({
 
   return (
     <div className="section">
+      <SearchPage locale={locale} metadata={await generateMetadata({params})} kind="WebPage" />
       <div className="container">
         {/* HERO */}
         <section className="masthead">
@@ -124,6 +126,11 @@ export default async function ProducerMapPage({
             </div>
           </div>
         </section>
+        <details style={{marginBlock:16,lineHeight:1.7}}>
+          <summary style={{cursor:'pointer',fontWeight:600}}>{locale==='ar'?'هل يثبت الموقع على الخريطة منشأ العود؟':'Does a map location prove the origin of oud?'}</summary>
+          <p>{locale==='ar'?'قد يبعد مركز التجارة كثيرًا عن موقع الحصاد. اسأل عن بلد الحصاد ومكان المعالجة وعنوان الشحن كلًّا على حدة، وطابق رقم الدفعة في المستندات.':'A trading hub can be far from the harvest site. Ask for the harvest country, processing location and dispatch address separately, and match the lot reference across the records.'}</p>
+          <a href={'/'+locale+'/guides/trade/agarwood-documentation'}>{locale==='ar'?'راجع مستندات التجارة':'Check trade documents'}</a>
+        </details>
 
         {/* MAP */}
         <div style={{ marginTop: 40 }}>

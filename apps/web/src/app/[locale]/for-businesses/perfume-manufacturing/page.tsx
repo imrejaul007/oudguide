@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { buildMetadata } from '@/lib/metadata';
@@ -33,7 +34,8 @@ const checklist=[
 export default async function Manufacturing({params}:Props){
   const {locale}=await params;
   const ar=locale==='ar';
-  return <div className="section"><div className="container" style={{maxWidth:960}}>
+  return <div className="section">
+      <SearchPage locale={locale} metadata={await generateMetadata({params})} kind="WebPage" /><div className="container" style={{maxWidth:960}}>
     <span className="eyebrow">{ar?'الإمارات ودول الخليج':'UAE and GCC'}</span>
     <h1 className="h1">{ar?'تجهيز طلب تصنيع عطر بعلامتك الخاصة':'Plan your private-label perfume order'}</h1>
     <p className="lede">{ar?'حدّد أولاً من يوفّر التركيبة والعبوات ومن ينفّذ التعبئة. يحيلك هذا الدليل إلى نموذج للمراجعة اليدوية. توافر المصانع وشروط التنفيذ بحاجة إلى تأكيد.':'Decide who supplies the formula, who buys the packaging and who fills the bottles. Use this guide to prepare a request for manual review. Confirm facility availability and terms directly.'}</p>

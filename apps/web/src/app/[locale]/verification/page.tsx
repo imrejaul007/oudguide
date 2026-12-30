@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/metadata';
 import { policyPageFor } from '@/lib/copy/policy-pages';
@@ -42,5 +43,5 @@ export default async function Page({
   const { locale } = await params;
   const page = policyPageFor('verification');
 
-  return <PolicyPageView page={page} locale={locale} />;
+  return <><SearchPage locale={locale} metadata={await generateMetadata({params})} kind="WebPage" /><PolicyPageView page={page} locale={locale} /></>;
 }

@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import { isRfqIntakeConfigured } from '@/lib/rfq-availability';
 import Link from 'next/link';
 import { ShieldCheck, Sparkles, Clock, CheckCircle2, Target } from 'lucide-react';
@@ -71,6 +72,7 @@ export default async function RfqPage({
 
   return (
     <div className="section">
+      <SearchPage locale={locale} metadata={await generateMetadata({params})} kind="WebPage" />
       <div className="container" style={{ maxWidth: 980 }}>
         <section className="masthead">
           <div className="masthead-inner">
@@ -102,6 +104,11 @@ export default async function RfqPage({
             </div>
           </div>
         </section>
+        <details style={{marginBlock:16,lineHeight:1.7}}>
+          <summary style={{cursor:'pointer',fontWeight:600}}>{locale==='ar'?'كيف أقارن ردود المورّدين؟':'How can I compare supplier responses?'}</summary>
+          <p>{locale==='ar'?'اطلب من كل مورّد تسعير الكمية الصافية نفسها للوجهة وشروط التسليم نفسها. افصل ثمن العيّنة عن التعبئة والشحن. عند مقارنة دهن العود لا تحوّل بين الغرام والملليلتر من دون معرفة الكثافة المقاسة للدفعة.':'Ask each supplier to quote the same net quantity, destination and delivery terms. Separate the sample price, packing and freight. For oud oil, keep grams and millilitres separate unless you have a measured density for that batch.'}</p>
+          <a href={'/'+locale+'/compare'}>{locale==='ar'?'قارن العروض':'Compare offers'}</a>
+        </details>
 
         {/* A REQUEST ADDRESSED TO A NAMED SUPPLIER */}
         {supplierSlug ? (

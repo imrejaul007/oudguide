@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import Link from 'next/link';
 import { Building2, Check, ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -84,6 +85,7 @@ export default async function ForBusinessesPage({
 
   return (
     <div className="section">
+      <SearchPage locale={locale} metadata={await generateMetadata({params})} kind="CollectionPage" />
       <div className="container" style={{ maxWidth: 1100 }}>
         <section className="masthead">
           <div className="masthead-inner">

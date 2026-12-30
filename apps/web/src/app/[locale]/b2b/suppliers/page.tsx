@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Building2, ArrowRight, PackageOpen } from 'lucide-react';
@@ -43,6 +44,7 @@ export default async function B2bSuppliersPage({
 
   return (
     <div className="section">
+      <SearchPage locale={locale} metadata={await generateMetadata({params})} kind="CollectionPage" />
       <div className="container" style={{ maxWidth: 980 }}>
         <section className="masthead">
           <div className="masthead-inner">

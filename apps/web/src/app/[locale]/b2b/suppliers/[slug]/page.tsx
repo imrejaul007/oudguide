@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import { supplierText, materialLabel } from '@/lib/supplier-localization';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -66,6 +67,7 @@ export default async function B2bSupplierStorefrontPage({
 
   return (
     <div className="section">
+      <SearchPage locale={locale} metadata={await generateMetadata({params})} kind="WebPage" />
       <div className="container" style={{ maxWidth: 980 }}>
         <Link
           href={`/${locale}/b2b/suppliers`}

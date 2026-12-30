@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import {localGuide} from '@/lib/local-buying';
 import countries from '@/data/country_registry.json';
 import { MarketBrief } from '@/components/sourcing/market-brief';
@@ -58,6 +59,7 @@ export default async function SourcingPage({
 
   return (
     <div className="section">
+      <SearchPage locale={locale} metadata={await generateMetadata({params})} kind="WebPage" />
       <div className="container container-narrow">
         <section className="masthead">
           <div className="masthead-inner">

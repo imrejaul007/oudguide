@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import { FileEdit } from 'lucide-react';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/metadata';
@@ -45,6 +46,7 @@ export default async function CorrectionsPage({
 
   return (
     <div className="section">
+      <SearchPage locale={locale} metadata={await generateMetadata({params})} kind="ContactPage" />
       <div className="container" style={{ maxWidth: 760 }}>
         <section className="masthead">
           <div className="masthead-inner">
@@ -63,6 +65,11 @@ export default async function CorrectionsPage({
             </p>
           </div>
         </section>
+        <details style={{marginBlock:16,lineHeight:1.7}}>
+          <summary style={{cursor:'pointer',fontWeight:600}}>{locale==='ar'?'ما المعلومات التي تساعد على التحقّق من التصحيح؟':'What makes a correction verifiable?'}</summary>
+          <p>{locale==='ar'?'أرفق رابط الصفحة والجملة المعنيّة ومصدرًا مؤرّخًا. إذا كان التصحيح يتعلّق بمورّد، فوضّح هل يخصّ الدليل الشركة أم منتجًا أم شحنة بعينها. احذف بيانات الاتصال الخاصة قبل مشاركة المستندات.':'Include the page URL, the exact sentence and a dated source. For a supplier claim, specify whether the evidence covers the business, a product or one shipment. Remove private contact details before sharing evidence.'}</p>
+          <a href={'/'+locale+'/editorial-policy'}>{locale==='ar'?'سياسة التحرير':'Editorial policy'}</a>
+        </details>
 
         {/* WHAT THE REGISTER PROMISES */}
         <div

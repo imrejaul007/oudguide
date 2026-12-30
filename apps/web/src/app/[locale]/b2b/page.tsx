@@ -1,3 +1,4 @@
+import { SearchPage } from '@/components/search-page';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
@@ -87,6 +88,7 @@ export default async function B2bPortalPage({
 
   return (
     <div className="section" style={{ paddingTop: 32 }}>
+      <SearchPage locale={locale} metadata={await generateMetadata({params})} kind="CollectionPage" />
       <div className="container" style={{ maxWidth: 1080 }}>
         {/* COMMAND MASTHEAD & QUICK RFQ ENGINE */}
         <div className="hero-split-layout" style={{ marginBottom: 44 }}>
