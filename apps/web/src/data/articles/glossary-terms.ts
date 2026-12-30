@@ -176,9 +176,9 @@ export const glossaryTermArticles: Article[] = [
     summaryAr:
       'صورة مزيَّنة بالمقاس من اسم نوع الخشب «موري»، والسؤال الذي يتركه المؤهل مفتوحاً.',
     directAnswer:
-      'Mini Muri is the size-qualified form of the wood-type name Mori, recorded in the same trade usage. The qualifier in such names is a comparative term of the trade: it places material below what the unqualified name denotes, on some scale the seller has in mind. What that scale measures is not fixed anywhere, and this entry does not assign one. The general referent is therefore a qualified category of agarwood wood, and the fine attribution remains a question for the counterparty.',
+      'Mini Muri describes size. Request the length range in millimetres and a photograph of several pieces with a ruler before comparing an unsized Muri offer.',
     directAnswerAr:
-      '«ميني موري» هي الصورة المزوّنة بالمقاس من اسم نوع الخشب «موري»، وهي مسجَّلة في الاستعمال التجاري نفسه. والمؤهل في هذه الأسماء اسمٌ وصفيٌّ نسبي: يَضع المادة دون ما يدل عليه الاسم المجرَّد، على مقياس في ذهن البائع. ولا يثبَّت هذا المقياس في أي مكان، ولا تخصّص هذه المدخلة مقياساً بعينه. فالمرجع العام إذن فئة من خشب العود موصوفة بمؤهل، ويبقى الإسناد الدقيق سؤالاً للطرف الآخر.',
+      'ميني موري وصف للحجم. اطلب نطاق أطوال القطع بالملليمتر وصورة لعدة قطع بجانب مسطرة قبل مقارنتها بعرض موري لا يحدد الحجم.',
     spelling:
       'The name is written with an English qualifier in front of the wood-type term: Mini Muri, mini muri, Mini-Muri. This is worth noting because the qualifier is not transliterated into Arabic script, which is unusual for this vocabulary; in Gulf usage the wood-type term is carried in Arabic script with the English word left in Latin letters in front of it. The English word is doing a job in the term that no other part of the name does, and it is doing it by comparison rather than by measurement.',
     spellingAr:
@@ -314,9 +314,9 @@ export const glossaryTermArticles: Article[] = [
     summaryAr:
       'صورة مزيَّنة بالمقاس من اسم نوع الخشب «سلة»، والمقياس الذي تتركه غير محدد.',
     directAnswer:
-      'Baby Salla is the size-qualified form of the wood-type name Salla, recorded in Gulf trade usage. As with the other qualified forms in this vocabulary, the qualifier is a comparative term of the trade rather than a measurement: it places material below what the unqualified name denotes, on a scale the seller has in mind and does not publish. The general referent is a qualified category of agarwood wood. The scale itself has to be asked for.',
+      'Baby Salla is a size label within Salla. Ask how many pieces typically make up a stated weight. A single photograph cannot show the size distribution across a bag.',
     directAnswerAr:
-      '«بيبي سلة» هي الصورة المزوّنة بالمقاس من اسم نوع الخشب «سلة»، وهي مسجَّلة في الاستعمال الخليجي. ومثل سائر الصور المزوّنة في هذه المفردات، المؤهل اسمٌ وصفيٌّ نسبي لا قياس: يَضع المادة دون ما يدل عليه الاسم المجرَّد، على مقياس في ذهن البائع لا ينشره. فالمرجع العام فئة من خشب العود موصوفة بمؤهل. أما المقياس نفسه فينبغي أن يُطلب.',
+      'بيبي سلة تسمية لحجم ضمن فئة سلة. اسأل عن العدد المعتاد للقطع في وزن محدد، فصورة قطعة صغيرة واحدة لا تُظهر تفاوت الأحجام داخل الكيس.',
     spelling:
       'The name is written with the English qualifier in front of the wood-type term: Baby Salla, baby salla, Baby-Salla. The qualifier is not transliterated, which is the pattern in this vocabulary for words borrowed from commercial English, and in Gulf usage the English word is left in Latin letters in front of the term in Arabic script. Baby and mini are used interchangeably by some sellers and not by others; the choice between them is not recorded anywhere and is not treated here as meaningful.',
     spellingAr:
@@ -451,9 +451,9 @@ export const glossaryTermArticles: Article[] = [
     summaryAr:
       'اسم لنوع من الخشب مسجَّل في الاستعمال الخليجي، وإملاء قريب في السجلات نفسها.',
     directAnswer:
-      'Girmi is a wood-type name recorded in Gulf trade usage for a category of agarwood. Its general referent can be stated. Its attribution cannot: the term is used by different sellers for different material, and a near-spelling, Girmit, is recorded alongside it. This entry does not assert that the two are the same word, that they are different products, or that one is a form of the other.',
+      'Girmi is a wood name in Gulf trade. If the packing list says Girmit, request a written cross-reference to the order code before accepting the change.',
     directAnswerAr:
-      '«جيرمي» اسم لنوع من الخشب مسجَّل في الاستعمال التجاري الخليجي لفئة من العود. ويمكن قول مرجعه العام. ولا يمكن قول إسناده: فالمصطلح يستعمله بائعون مختلفون لمادة مختلفة، وإملاء قريب هو «جيرميت» مسجَّل إلى جانبه. وهذه المدخلة لا تقرّر أن الكلمة واحدة ولا أن المنتجين مختلفان ولا أن أحدهما صورة من الآخر.',
+      'جيرمي اسم للخشب في بعض قوائم تجارة العود الخليجية. إذا ظهر اسم Girmit في قائمة التعبئة فاطلب توضيحاً يربطه برمز الصنف المطلوب.',
     spelling:
       'The name is written in Latin script in Gulf invoices and lists, as Girmi, and the Gulf usage carries the same letters in Arabic script. The near-spelling differs in the ending consonant, and in a vocabulary transmitted largely through writing rather than speech, such a difference is worth as much attention as a difference in the middle of a word — and no more, since nothing in the trade records settles which is which.',
     spellingAr:
@@ -541,9 +541,9 @@ export const glossaryTermArticles: Article[] = [
     summaryAr:
       'اسم لنوع من الخشب له إملاء قريب مسجَّل في الاستعمال الخليجي نفسه.',
     directAnswer:
-      'Zura is a wood-type name recorded in Gulf trade usage for a category of agarwood. The general referent can be stated; the attribution is local, and a near-spelling, Zora, is recorded alongside it. This entry does not assert that the two spellings are synonyms, does not assert that they are different products, and does not assign either a shape, a place or a grade.',
+      'A dealer may use Zura for a wood category. If the quote also lists a grade, ask which features define Zura and which determine the grade.',
     directAnswerAr:
-      '«زورة» اسم لنوع من الخشب مسجَّل في الاستعمال التجاري الخليجي لفئة من العود. ويمكن قول المرجع العام؛ أما الإسناد فمحلي، وإملاء قريب هو «زورا» مسجَّل إلى جانبه. وهذه المدخلة لا تقرّر أن الإملاءين مترادفان، ولا تقرّر أنهما منتجان مختلفان، ولا تنسب إلى أيّ منهما شكلاً ولا موضعاً ولا درجة.',
+      'قد يستعمل التاجر اسم زورة لفئة من الخشب. إذا ذكر درجة أيضاً فاسأل عن صفات الفئة ومعايير الدرجة وسجّل كلّاً منهما في خانة مستقلة.',
     spelling:
       'The name is written in Latin script in Gulf trade records, as Zura, and the Gulf usage carries the same letters in Arabic script. The near-spelling differs in the second vowel. Whether the difference reflects two names, one name written two ways, or a market-level difference is a question the records do not answer.',
     spellingAr:
@@ -586,9 +586,9 @@ export const glossaryTermArticles: Article[] = [
     summaryAr:
       'الإملاء القريب المسجَّل مع «زورة»، والوثائق التي تحسم الصلة بينهما.',
     directAnswer:
-      'Zora is a near-spelling recorded in the same Gulf trade usage as Zura, differing in the second vowel. Its general referent is the same order of thing: a category of agarwood wood as sellers using this vocabulary describe it. Whether the two are variant spellings of one name or two names is not established here, and the entry leaves the question open rather than deciding it by assertion.',
+      'Zora is a spelling found alongside Zura in Gulf listings. Ask for the original Arabic name and product code before assuming they refer to the same wood.',
     directAnswerAr:
-      '«زورا» إملاء قريب مسجَّل في الاستعمال التجاري الخليجي نفسه الذي فيه «زورة»، ويختلف في حركة الحرف الثاني. ومرجعه العام من المرجع نفسه: فئة من خشب العود كما يصفها البائعون المستعملون لهذه المفردات. وأمّا إن كان الإملاءان صورتين لاسم واحد أم اسمين، فليس مثبتاً هنا، وتترك المدخلة السؤال مفتوحاً لا تُحسمه بالجزم.',
+      'ترد كتابة Zora بجوار Zura في قوائم العود الخليجية. اطلب الاسم العربي ورمز الصنف، فالتهجئة اللاتينية وحدها لا تحسم ما إذا كان المقصود خشباً واحداً.',
     spelling:
       'The name is written in Latin script as Zora, and the Gulf usage carries the same letters in Arabic script. The difference from Zura is one vowel, and a single-vowel difference in a transposed vocabulary can be a naming distinction or a spelling habit. The Gulf trade records carry both forms, and they carry them without a note explaining which is which.',
     spellingAr:
@@ -676,9 +676,9 @@ termEntry({
     summaryAr:
       'اسم من مفردات المواد في تجارة العود الخليجية، وله صورة مزوّنة بالمقاس مسجَّلة معه.',
     directAnswer:
-      'Bisa is a name used in Gulf and South Asian agarwood trade. The general referent can be stated: it is used to name a category of material, and it appears in the same lists as the wood-type names. The fine attribution is local and varies between sellers. A size-qualified form, Mini Bisa, is recorded in the same usage, and whether that is a subdivision of this name or a separate name is not established here.',
+      'Bisa is a trade name that can appear alongside Mini Bisa. Compare size ranges, the fraction of broken pieces and the price for the same net weight.',
     directAnswerAr:
-      '«بيسا» اسم تستعمله تجارة العود في الخليج وجنوب آسيا. ويمكن قول المرجع العام: يسمّي فئة من المواد، ويُدرَج في القوائم نفسها التي تُدرَج فيها أسماء أنواع الخشب. أما الإسناد الدقيق فمحلي ويختلف بين البائعين. وقد سُجِّلت في الاستعمال نفسه صورة مزوّنة بالمقاس هي «ميني بيسا»، وأمّا إن كانت تلك تقسيماً لاسم «بيسا» أم اسماً مستقلاً، فليس مثبتاً هنا.',
+      'بيسا اسم تجاري قد يرد معه صنف أصغر يُسمى ميني بيسا. قارن أحجام القطع ونسبة الكسور والسعر للوزن الصافي نفسه.',
     spelling:
       'The name is written in Latin script in Gulf invoices and sale listings, as Bisa, and the Gulf usage carries the same letters in Arabic script. No trade body fixes an orthography for it, and the letters are written in more than one form by different sellers. A written form is evidence of the writer rather than of the material. The vocabulary circulates between South Asian suppliers and Gulf buyers, and its terms travel with quotations rather than with specifications.',
     spellingAr:
@@ -721,9 +721,9 @@ termEntry({
     summaryAr:
       'صورة مزوّنة بالمقاس مسجَّلة في الاستعمال نفسه الذي فيه «بيسا»، والسؤال الذي يتركه المؤهل مفتوحاً.',
     directAnswer:
-      'Mini Bisa is the size-qualified form recorded in the same trade usage as Bisa. The qualifier in these names is a comparative and relative one: it places the material below the unqualified name on some scale the seller holds in mind, and that scale is fixed nowhere. This entry does not assign a size, a form or a weight to it. The general referent is a category of material described with a size qualifier, and the precise attribution is a question for the counterparty.',
+      'Mini Bisa describes a smaller selection within Bisa. Ask whether fine fragments are included in the weight used to calculate the price.',
     directAnswerAr:
-      '«ميني بيسا» هي الصورة المزوّنة بالمقاس المسجَّلة في الاستعمال التجاري نفسه الذي فيه «بيسا». والمؤهل في هذه الأسماء اسمٌ وصفيٌّ نسبي: يَضع المادة دون الاسم المجرَّد على مقياس في ذهن البائع، وذلك المقياس غير مثبَّت في أي مكان. ولا تنسب هذه المدخلة حجماً ولا شكلاً ولا وزناً. فالمرجع العام فئة من مواد موصوفة بمؤهل مقاس، ويبقى الإسناد الدقيق سؤالاً للطرف الآخر.',
+      'ميني بيسا وصف لقطع أصغر ضمن فئة بيسا لدى البائع. اسأل عن وزن الكسور في العبوة وهل يدخل الفتات الناعم في الوزن المحسوب بالسعر المعلن.',
     spelling:
       'The name is written in Latin script with an English qualifier in front of the base name, and its spellings vary between sellers. The qualifier is not transliterated into Arabic script in the Gulf usage, which is unusual in this vocabulary: there the English word is left in Latin letters in front of the base name in Arabic script. The English qualifier does a job no other part of the name does, and it does it by comparison rather than by measurement.',
     spellingAr:
@@ -766,9 +766,9 @@ termEntry({
     summaryAr:
       'اسم في مفردات تجارة الخليج وجنوب آسيا، وإملاء قريب مسجَّل في الاستعمال نفسه.',
     directAnswer:
-      'Seufi is a name in Gulf and South Asian trade vocabulary for a category of material. The general referent can be stated: it is used to name a material that sellers in this trade sell and describe, alongside the wood-type and resin-type names. The fine attribution is not fixed by this entry, and a near-spelling, Seyufi, is recorded in the same usage. This entry does not assert that the two are the same word, and does not assert that they are different products.',
+      'On a Seufi offer, clarify whether the name indicates a sorting category or an individual product line. Keep the original label with the written description for repeat orders.',
     directAnswerAr:
-      '«سويفي» اسم في مفردات تجارة الخليج وجنوب آسيا لفئة من المواد. ويمكن قول المرجع العام: يسمّي مادةً يبيعها البائعون في هذه التجارة ويصفونها، إلى جانب أسماء أنواع الخشب وأنواع الراتنج. أما الإسناد الدقيق فلا تُثبّته هذه المدخلة، وقد سُجِّل في الاستعمال نفسه إملاء قريب هو «سيوفي». وهذه المدخلة لا تقرّر أن الكلمة واحدة، ولا تقرّر أنهما منتجان مختلفان.',
+      'عند شراء السويفي اسأل هل يشير الاسم إلى فئة فرز أم إلى خط منتجات لدى المورّد. احتفظ بصورة الملصق والوصف المكتوب لمقارنة الطلب التالي.',
     spelling:
       'The name is written in Latin script in trade documents, as Seufi, and the Gulf usage carries the same letters in Arabic script. The near-spelling differs in the vowel before the final consonant. Because a large part of this vocabulary travels in writing rather than in speech, a difference of that kind can arise from a scribe, from a transliteration habit, or from one house\'s usage, and the records do not say which it is here.',
     spellingAr:
@@ -811,9 +811,9 @@ termEntry({
     summaryAr:
       'الإملاء القريب المسجَّل مع «سويفي»، والوثائق التي تحسم الصلة بينهما.',
     directAnswer:
-      'Seyufi is a near-spelling recorded in the same Gulf and South Asian trade usage as Seufi, differing in one vowel. Its general referent is of the same order: a category of material named by sellers in this trade. Whether the two spellings are variants of one name or two names is not established here, and this entry leaves the question open rather than deciding it by assertion.',
+      'Seyufi may appear beside Seufi on a quote. Ask the supplier to explain the distinction and to mark the approved sample with the exact spelling used on the invoice.',
     directAnswerAr:
-      '«سيوفي» إملاء قريب مسجَّل في الاستعمال التجاري الخليجي وجنوب آسيوي نفسه الذي فيه «سويفي»، ويختلف بحركة واحدة. ومرجعه العام من المرجع نفسه: فئة من المواد يسمّيها البائعون في هذه التجارة. وأمّا إن كان الإملاءان صورتين لاسم واحد أم اسمين، فليس مثبتاً هنا، وتترك المدخلة السؤال مفتوحاً لا تُحسمه بالجزم.',
+      'قد يظهر اسم سيوفي إلى جانب سويفي في عرض واحد. اسأل عن معيار التفريق بينهما واطلب تدوين الاسم الوارد في الفاتورة على العينة المعتمدة.',
     spelling:
       'The name is written in Latin script as Seyufi, and the Gulf usage carries the same letters in Arabic script. The difference from Seufi is a single vowel, and in a transposed vocabulary a difference of that size can be a naming distinction or simply a spelling habit. The trade records carry both forms, and they carry them without a note explaining which is which.',
     spellingAr:
@@ -856,9 +856,9 @@ termEntry({
     summaryAr:
       'اسم تجاري في استعمال العود الخليجي وجنوب الآسيوي، وإملاء قريب مسجَّل إلى جانبه.',
     directAnswer:
-      'Digga is a name used in Gulf and South Asian agarwood trade. The general referent can be stated: it is used to name a category of material, listed among the other material and wood-type names. The precise attribution is local, and a near-spelling, Dugga, is recorded in the same usage. This entry does not assert that the two names are the same and does not assert that they are different.',
+      'Digga is a trade label for agarwood material. To see what it covers, ask for the smallest and largest pieces photographed together beside a ruler.',
     directAnswerAr:
-      '«ديغا» اسم تستعمله تجارة العود في الخليج وجنوب آسيا. ويمكن قول المرجع العام: يسمّي فئة من المواد، ويُدرَج بين سائر أسماء المواد وأسماء أنواع الخشب. أما الإسناد الدقيق فمحلي، وقد سُجِّل في الاستعمال نفسه إملاء قريب هو «دغا». وهذه المدخلة لا تقرّر أن الاسمين واحد ولا تقرّر أنهما مختلفان.',
+      'ديغا تسمية تجارية لمادة من العود. لمعرفة ما يدخل تحتها لدى التاجر، اطلب صورة تجمع أصغر قطعة وأكبر قطعة بجانب مسطرة.',
     spelling:
       'The name is written in Latin script in trade documents, as Digga, and the Gulf usage carries the same letters in Arabic script. A near-spelling, Dugga, is written with a different vowel in the second letter. The two forms appear in the same lists and the records carry them without a note saying which is meant where. No trade body fixes an orthography, so a written form is evidence of the writer rather than of the material.',
     spellingAr:
@@ -901,9 +901,9 @@ termEntry({
     summaryAr:
       'الإملاء القريب المسجَّل مع «ديغا»، والوثائق التي تحسم الصلة بينهما.',
     directAnswer:
-      'Dugga is a near-spelling recorded in the same Gulf and South Asian trade usage as Digga, differing in the second letter. Its general referent is of the same order: a category of material named by sellers in this trade, listed among the other material names. Whether the two spellings are variants of one name or two names is not established here, and the entry leaves that open rather than deciding it by assertion.',
+      'Dugga differs from Digga by one vowel. Ask the dealer to show both names on the same stock list. Compare the lot codes and sorting criteria before reordering.',
     directAnswerAr:
-      '«دغا» إملاء قريب مسجَّل في الاستعمال التجاري الخليجي وجنوب الآسيوي نفسه الذي فيه «ديغا»، ويختلف في الحرف الثاني. ومرجعه العام من المرجع نفسه: فئة من المواد يسمّيها البائعون في هذه التجارة، مُدرجةً بين سائر أسماء المواد. وأمّا إن كان الإملاءان صورتين لاسم واحد أم اسمين، فليس مثبتاً هنا، وتترك المدخلة ذلك مفتوحاً لا تُحسمه بالجزم.',
+      'تختلف كتابة Dugga عن Digga بحرف واحد. اطلب من التاجر تحديد الصنفين في قائمة المخزون نفسها وقارن أرقام الدفعات وطريقة الفرز قبل إعادة الطلب.',
     spelling:
       'The name is written in Latin script as Dugga, and the Gulf usage carries the same letters in Arabic script. The difference from Digga is one letter, and in a vocabulary that travels largely in writing, a difference of that size can carry a distinction or simply record a scribe\'s habit. The trade documents carry both forms, and they carry them without a note explaining which is which.',
     spellingAr:
@@ -1081,9 +1081,9 @@ termEntry({
     summaryAr:
       'إملاء مجاور في استعمال العود الخليجي وجنوب الآسيوي، والسجلات التي تحسم الصلة.',
     directAnswer:
-      'Seylani is a spelling recorded in the same Gulf and South Asian trade usage as Silani, with a different vowel. Its general referent is of the same order: a category of material named by sellers in this trade, listed among the other material names. Whether it is a variant of Silani, a separate name, or a spelling used by one market is not established here, and the entry records the spelling rather than resolving it.',
+      'Seylani is a spelling buyers may encounter when looking for Silani oud. If the quote implies Sri Lankan origin, ask which harvest record ties the wood to that location.',
     directAnswerAr:
-      '«سييلاني» إملاء مسجَّل في الاستعمال التجاري الخليجي وجنوب الآسيوي نفسه الذي فيه «سيلاني»، ويختلف بحركة. ومرجعه العام من المرجع نفسه: فئة من مواد يسمّيها البائعون في هذه التجارة، مُدرجةً بين سائر أسماء المواد. وأمّا إن كان صورةً لـ«سيلاني» أم اسماً متبايناً أم إملاءً تستعمله سوق بعينها، فليس مثبتاً هنا، وتسجّل المدخلة الإملاء ولا تحسمه.',
+      'قد يصادف الباحث عن العود السيلاني تهجئة Seylani. إذا نُسب الخشب إلى سريلانكا فاسأل عن مكان جمعه والوثيقة التي تربطه بالشحنة.',
     spelling:
       'The name is written in Latin script as Seylani, and the Gulf usage carries the same letters in Arabic script. The difference from Silani is one vowel, and a single vowel in a transposed vocabulary is small enough to carry a real distinction or small enough to be a habit. The trade documents carry both forms in the same lists, and they carry them without a note explaining which is which.',
     spellingAr:
@@ -1126,9 +1126,9 @@ termEntry({
     summaryAr:
       'إملاء مسجَّل في استعمال العود في جنوب آسيا والخليج، وإملاء قريب في القوائم نفسها.',
     directAnswer:
-      'Kynam is a spelling recorded in South Asian and Gulf agarwood trade. The general referent can be stated: it is used to name a category of material, and it appears in the same lists as the wood-type names. A near-spelling, Kinam, is recorded in the same usage. This entry does not assert that the two are the same word, and does not assert that they are different products.',
+      'Kynam appears in agarwood listings alongside spellings such as Kinam. Before paying a premium, ask for classification criteria, origin evidence and a photograph of the actual piece offered.',
     directAnswerAr:
-      '«كينام» إملاء مسجَّل في تجارة العود في جنوب آسيا والخليج. ويمكن قول المرجع العام: يسمّي فئة من مواد، ويُدرَج في القوائم نفسها التي تُدرَج فيها أسماء أنواع الخشب. وقد سُجِّل في الاستعمال نفسه إملاء قريب هو «كيمام». وهذه المدخلة لا تقرّر أن الكلمتين واحدة ولا تقرّر أنهما منتجان مختلفان.',
+      'يرد اسم كينام بتهجئات منها Kynam وKinam. عند طلب سعر مرتفع اسأل عن معايير التصنيف ودليل المنشأ وصورة القطعة التي يخصّها السعر.',
     spelling:
       'The name is written in Latin script in trade documents, as Kynam, and the Gulf usage carries the same letters in Arabic script. The near-spelling Kinam differs in one letter, at a position where South Asian transliteration is not consistent. Because a large part of this vocabulary travels in writing, the difference can be a naming distinction, a scribe\'s habit, or a different house\'s usage, and the records do not say which it is here.',
     spellingAr:
