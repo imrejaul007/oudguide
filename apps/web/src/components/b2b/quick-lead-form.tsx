@@ -1,4 +1,5 @@
 'use client';
+import { Brief } from '../rfq/brief';
 
 import { quoteDestinations } from '@/data/quote-destinations';
 import { useState } from 'react';
@@ -284,6 +285,14 @@ export function QuickLeadForm({
 
       {error && <p className="quick-lead-error" role="alert">{error}</p>}
 
+      <Brief ar={isAr} rows={[
+        [pick(locale,quickLeadCopy.material),family],
+        [pick(locale,quickLeadCopy.quantity),quantity],
+        [pick(locale,quickLeadCopy.destination),destination],
+        [pick(locale,quickLeadCopy.timeline),timeline],
+        [isAr ? 'عينة' : 'Sample',samples ? (isAr ? 'نعم' : 'Yes') : ''],
+        [isAr ? 'المورد' : 'Supplier',initialSupplierSlug],
+      ]} />
       <button
         type="submit"
         className="btn btn-primary btn-lg quick-lead-submit"

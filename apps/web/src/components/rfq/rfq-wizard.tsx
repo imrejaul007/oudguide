@@ -1,4 +1,5 @@
 'use client';
+import { Brief } from './brief';
 
 import { useState, useMemo, useRef } from 'react';
 import {
@@ -226,6 +227,8 @@ export function RfqWizard({
 
   return (
     <form className="rfq-wizard" ref={formRef} onSubmit={handleSubmit}>
+      <Brief ar={isAr} rows={['product_family','product_trade_name','quantity','destination_country','samples_requested','sample_questions'].map((key): [string, string] =>
+        [key === "sample_questions" ? questionLabel : publicLabel(key,isAr), answers[key] == null ? '' : publicOptionLabel(key,String(answers[key]),isAr)])} />
       {/* PROGRESS */}
       <div className="rfq-progress">
         <div className="row-between" style={{ marginBottom: 12 }}>

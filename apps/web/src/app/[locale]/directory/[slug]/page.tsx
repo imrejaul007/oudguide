@@ -280,6 +280,12 @@ export default async function BusinessProfilePage({
               }}>
                 {biz.name}
               </h1>
+              {biz.slug === 'al-mutalib-perfumes' && <p style={{color:'white'}}>
+                {isAr ? 'ترتبط منصة دليل العود بشركة Al Mutalib Perfumes. ' : 'Oud Guide is related to Al Mutalib Perfumes. '}
+                <a style={{color:'inherit', textDecoration:'underline'}} href={'/'+locale+'/about/ownership'}>
+                  {isAr ? 'الملكية والإحالات' : 'Ownership and referrals'}
+                </a>
+              </p>
               <p style={{ fontSize: '0.95rem', color: 'rgba(233,243,239,0.72)', margin: 0, fontFamily: 'var(--font-sans)' }}>
                 {biz.city ? `${biz.city}, ` : ''}{biz.country_name || biz.country_id}
                 {biz.established_year &&

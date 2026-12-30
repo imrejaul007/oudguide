@@ -38,6 +38,7 @@ export default async function Tools({
           ? 'نجمع السعر والمصاريف ونضرب في سعر الصرف ثم نقسم على الوزن الصافي بالغرام. مثلاً، ١٢٠٠ درهم مع ٥٠ درهماً للشحن مقابل ١٠٠ غرام تعادل ١٢٫٥٠ درهماً للغرام.'
           : 'Add price and expenses, multiply by the exchange rate and divide by net grams. For example, AED 1,200 plus AED 50 shipping for 100 g works out to AED 12.50/g. A sample may cost more per gram than the bulk lot.'}
       </p>
+      <p><a href={'/'+locale+'/glossary/tola#buyer-check'}>{ar ? 'كم غراماً في أوقية العود؟' : 'Compare an oud uqiyah with an ounce'}</a></p>
       <OudUnitConverter locale={locale} />
       <MaterialFinder
         locale={locale}

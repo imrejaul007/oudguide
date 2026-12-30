@@ -354,10 +354,10 @@ function ReviewedArticle({
 
       {/* THE DIRECT ANSWER — clear authoritative summary */}
       <div id="answer" className="direct-answer-box">
-        <h3>
+        <h2 style={{fontSize:"1.1rem", marginTop:0}}>
           <CheckCircle2 size={17} style={{ color: 'var(--green-700)' }} />
           <span>{isAr ? 'الجواب المختصر' : 'Short answer'}</span>
-        </h3>
+        </h2>
         <p>{articleDirectAnswer(article, locale)}</p>
       </div>
 

@@ -1,3 +1,4 @@
+import { fieldCheck } from '@/lib/field-checks';
 import { answerUpdated } from '@/lib/search-copy';
 import { gramsPerUnit } from '@/lib/buyer-math';
 import { OudUnitConverter } from './tools/oud-unit-converter';
@@ -10,15 +11,27 @@ export function AnswerContext({
   locale: string;
 }) {
   const date = answerUpdated(slug, locale);
-  if (!date) return null;
+  const check = fieldCheck(slug);
+  if (!date && !check) return null;
   const ar = locale === 'ar';
   const fmt = new Intl.NumberFormat(locale, { maximumFractionDigits: 4 });
   return (
     <aside style={{ marginBlock: '1.5rem' }}>
-      <small>
+      {date && <small>
         {ar ? 'تحديث الإجابة' : 'Answer updated'}{' '}
         <time dateTime={date}>{date}</time>
-      </small>
+      </small>}
+      {check && <section id="buyer-check" style={{marginBlock:18,overflowWrap:'anywhere'}}>
+        <h2>{check.title[ar ? 1 : 0]}</h2>
+        <ul>{check.steps.map(([en,arabic])=><li key={en} style={{marginBlock:8}}>{ar ? arabic : en}</li>)}</ul>
+        <p>
+          {check.source && <><a href={check.source[0]}>{check.source[1]}</a> · </>}
+          <a href={'/'+locale+'/'+check.next}>{check.label[ar ? 1 : 0]}</a>
+          {check.market && <> · <a href={'/'+locale+'/rfq?market='+check.market+'&family=oud%20oil&samples=yes'}>
+            {ar ? 'جهّز طلب عينة دهن من هذا السوق' : 'Prepare an oil sample brief for this market'}</a></>}
+        </p>
+
+      </section>}
       {slug.startsWith('buying/in/') ? (
         <nav aria-label={ar ? 'أدوات الشراء' : 'Buying resources'}>
           {slug === 'buying/in/saudi-arabia' && <>
@@ -73,7 +86,7 @@ export function AnswerContext({
             {ar ? 'التحقق من وثائق الدفعة' : 'Check lot documents'}
           </a>
         </p>
-      ) : slug.startsWith('using-oud/') ? (
+      ) : slug === 'using-oud/how-to-burn-oud-and-bakhoor' ? null : slug.startsWith('using-oud/') ? (
         <p>
           {ar
             ? 'سجّل تاريخ الفتح وحالة العبوة والرائحة لتقارنها لاحقاً.'

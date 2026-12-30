@@ -49,7 +49,8 @@ export async function generateMetadata({
     description: articleSummary(article, locale),
     locale,
     type: 'article',
-    alternateLocalePath: `/${locale === 'ar' ? 'en' : 'ar'}/glossary/${slug}`,
+    alternateLocalePath: isIndexableInLocale(article, locale === 'ar' ? 'en' : 'ar')
+      ? `/${locale === 'ar' ? 'en' : 'ar'}/glossary/${slug}` : undefined,
     noindex: !isIndexableInLocale(article, locale),
   });
 }
