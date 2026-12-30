@@ -4,6 +4,35 @@ import { getArticle, resolvedRelated } from './articles.ts';
 type Row = ReturnType<typeof guideIndex>['rows'][number];
 const cache = new Map<string,Map<string,Row[]>>();
 
+// Editorial comparison sets use route names, not assertions that two trade
+// terms, materials or quality grades are interchangeable.
+const comparisons = [
+  'tola traditional-oud-measurements-and-units gulf-price-baseline buying-oud-by-weight',
+  'mori muri mini-muri hindi-muri ball-muri muri-ball-muri-kodumuri',
+  'mini-bisa bisa salla baby-salla salla-and-baby-salla-slivers',
+  'jura zura zora jura-zura-agarwood-cuts',
+  'seyufi seufi suyufi-seufi-sword-slivers',
+  'char girmi girmit char-girmit-natural-formations',
+  'digga dugga bakhoor digga-duqqa-incense-cuts',
+  'kynam kinam kyara vietnam-crassna-and-kinam-traditions',
+  'chenxiang jinko gaharu what-is-agarwood',
+  'silani seylani sailani-sri-lanka-terroir sri-lanka',
+  'qadeem moattaq aged-vintage-dehn-al-oud age-claims',
+  'boya boya-and-fat-oud-grades treatment-disclosures',
+  'attar dehn-al-oud oud-accord oud-oil-vs-attar natural-oil-blends-and-accords',
+  'oud-authenticity-protocol fraud-identification oud-misdescription-warning-signs lab-report-reading assessment-and-testing-limits photo-evidence-limits',
+  'assam hojai-assam-distillation-hub bodoland-nagaland-terroirs nagaland',
+  'koh-kong pursat kampot pursat-and-koh-kong-cambodia cambodia',
+  'malino merauke merauke-malino-terroirs jayapura-papua-terroir papua',
+].map(line=>new Set(line.split(' ')));
+
+function affinity(slug:string) {
+  const parts=slug.split('/');
+  const tags=comparisons.flatMap((group,i)=>group.has(parts.at(-1)!)?[String(i)]:[]);
+  if(parts[0]==='origins' && parts[1]) tags.push('origin/'+parts[1]);
+  return tags;
+}
+
 // Count each term once per document. Shared specialist terms carry more
 // weight than general words repeated across the entire publication.
 function build(locale:string) {
@@ -24,7 +53,7 @@ function build(locale:string) {
     for (const t of terms.keys()) freq.set(t,(freq.get(t)||0)+1);
     const links:Row[]=[];
     output.set(row.slug,links);
-    return {row,terms,curated,links,topic:row.slug.split('/')[0]};
+    return {row,terms,curated,links,tags:affinity(row.slug),topic:row.slug.split('/')[0]};
   });
   const pairs:{a:number;b:number;score:number}[]=[];
   for(let a=0;a<docs.length;a++){
@@ -32,7 +61,7 @@ function build(locale:string) {
     for(let b=a+1;b<docs.length;b++){
       const right=docs[b];
       if(left.curated.has(right.row.href)||right.curated.has(left.row.href)) continue;
-      let score=0;
+      let score=left.tags.some(tag=>right.tags.includes(tag)) ? 180 : 0;
       for(const [word,weight] of left.terms){
         const other=right.terms.get(word);
         if(!other || (weight===1 && other===1)) continue;
