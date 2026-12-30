@@ -25,9 +25,9 @@ export function AnswerContext({
         <h2>{check.title[ar ? 1 : 0]}</h2>
         <ul>{check.steps.map(([en,arabic])=><li key={en} style={{marginBlock:8}}>{ar ? arabic : en}</li>)}</ul>
         <p>
-          {check.source && <><a href={check.source[0]}>{check.source[1]}</a> · </>}
-          <a href={'/'+locale+'/'+check.next}>{check.label[ar ? 1 : 0]}</a>
-          {check.market && <> · <a href={'/'+locale+'/rfq?market='+check.market+'&family=oud%20oil&samples=yes'}>
+          {check.source && <a href={check.source[0]}>{check.source[1]}</a>}
+          {!slug.startsWith('buying/in/') && <a href={'/'+locale+'/'+check.next}>{check.label[ar ? 1 : 0]}</a>}
+          {check.market && <>{check.source && " · "}<a href={'/'+locale+'/rfq?market='+check.market+'&family=oud%20oil&samples=yes'}>
             {ar ? 'جهّز طلب عينة دهن من هذا السوق' : 'Prepare an oil sample brief for this market'}</a></>}
         </p>
 

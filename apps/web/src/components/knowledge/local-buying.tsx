@@ -1,3 +1,5 @@
+import { fieldCheck } from '@/lib/field-checks';
+import { AnswerContext } from '@/components/answer-context';
 import {compiledOn, type LocalGuideRecord} from '@/lib/local-buying';
 import references from '@/data/delivery-reference.json';
 import {SITE_URL} from '@/lib/metadata';
@@ -60,6 +62,7 @@ export function LocalBuying({guide:g}:{guide:LocalGuideRecord}){
     {check&&<section id="compare"><h2>{check[0]}</h2>
       {g.example&&<p>{g.example}</p>}<p>{check[1]}</p>
       <a href={'/en/guides/'+check[2]}>{check[3]}</a></section>}
+    {g.retail && fieldCheck(g.slug) && <AnswerContext slug={g.slug} locale="en"/>}
     <Trade guide={g}/>
     {check&&<p><a href={'/en/faq#destination-'+g.iso.toLowerCase()}>Find this question in the FAQ Center</a> · <a href={'/en/research#market-'+g.iso.toLowerCase()}>View the evidence for {g.name}</a></p>}
     {check&&<section className="og-panel" id="cost">

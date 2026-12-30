@@ -1,3 +1,5 @@
+import { fieldCheck } from '@/lib/field-checks';
+import { AnswerContext } from '@/components/answer-context';
 import {SITE_URL} from '@/lib/metadata';
 import {serializeJsonLd} from '@/lib/jsonld';
 import {compiledOn,labelAr,type LocalGuideRecord} from '@/lib/local-buying';
@@ -61,6 +63,7 @@ export function LocalBuyingAr({guide:g}:{guide:LocalGuideRecord}){
     {check&&<section id="compare"><h2>{check[0]}</h2>
       {g.exampleAr&&<p>{isolate(g.exampleAr)}</p>}<p>{check[1]}</p>
       <a href={'/ar/guides/'+check[2]} hrefLang="ar">{check[3]}</a></section>}
+    {g.retail && fieldCheck(g.slug) && <AnswerContext slug={g.slug} locale="ar"/>}
     <Trade guide={g}/>
     {check&&<p><a href={'/ar/faq#destination-'+code}>السؤال في مركز الأسئلة الشائعة</a> · <a href={'/ar/research#market-'+code}>بيانات {g.nameAr} ومصادرها</a></p>}
     {check&&<section className="og-panel" id="cost">

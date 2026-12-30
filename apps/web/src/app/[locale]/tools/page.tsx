@@ -1,3 +1,5 @@
+import { SITE_URL } from '@/lib/metadata';
+import { serializeJsonLd } from '@/lib/jsonld';
 import { MaterialFinder } from '@/components/tools/material-finder';
 import { buyerComparisons } from '@/data/buyer-comparisons';
 import { articlePath } from '@/lib/articles';
@@ -16,6 +18,13 @@ export default async function Tools({
     ar = locale === 'ar';
   return (
     <BuyerShell locale={locale} section="tools">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd({
+        '@context':'https://schema.org','@type':'WebApplication',
+        name: ar ? 'حاسبة تكلفة العود وتحويل الأوزان' : 'Oud cost and weight calculator',
+        url: SITE_URL+'/'+locale+'/tools',inLanguage:locale,
+        applicationCategory:'UtilitiesApplication',operatingSystem:'Web',
+        featureList: ar ? ['مقارنة تكلفة الغرام','تحويل الأوزان'] : ['Compare delivered cost per gram','Convert weights']
+      })}} />
       <a className="og-action" href="#finder">
         {ar
           ? 'اختيار نوع العود والتحقق من الدرجة'

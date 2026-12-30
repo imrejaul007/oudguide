@@ -26,7 +26,7 @@ for(const language of ['en','ar']){
   const heat=await read(prefix+'/guides/using-oud/how-to-burn-oud-and-bakhoor');
   assert.ok(heat.includes(language==='en'?'Never burn charcoal indoors':'لا تشعل الفحم داخل المنزل'));
 }
-for(const path of ['buying/in/thailand','buying/in/singapore','trade/agarwood-documentation']){
+for(const path of ['buying/in/thailand','buying/in/singapore','buying/in/cambodia','buying/in/sri-lanka','trade/agarwood-documentation']){
   const html=await read('/en/guides/'+path);
   assert.ok(html.includes('id="buyer-check"'),path);
   if(path.endsWith('thailand')) assert.match(html,/rfq\?market=TH&amp;family=oud%20oil&amp;samples=yes/);
