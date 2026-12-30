@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { domain, directoryCounts } from '@/lib/data';
 import {
@@ -26,27 +27,36 @@ import {
   ScrollText,
   FileText,
   AlertTriangle,
-  Compass,
   ShieldCheck,
   ArrowRight,
   Sparkles,
   Award,
-  CheckCircle2,
   MapPin,
-  Flame,
-  FlaskConical,
-  TreePine,
-  Building2,
 } from 'lucide-react';
 import type { Metadata } from 'next';
 import { buildMetadata, SITE_URL } from '@/lib/metadata';
 import { websiteSchema, organizationSchema, serializeJsonLd } from '@/lib/jsonld';
 import { homeArticlePreviews } from '@/lib/article-preview';
 
+function materialGuides(locale: string) {
+  const ar = locale === 'ar';
+  return [
+    [`/${locale}/products/oud-wood`, ar ? 'خشب العود ورقائقه' : 'Wood & chips'],
+    [`/${locale}/products/oud-oil`, ar ? 'دهن العود' : 'Oud oil'],
+    [`/${locale}/products/attars`, ar ? 'العطور الزيتية' : 'Attars'],
+    [`/${locale}/products/private-label-perfumes`, ar ? 'تصنيع بعلامتك' : 'Private label'],
+  ];
+}
+
 function homeSchemaScript(locale: string): string {
   return serializeJsonLd({
     '@context': 'https://schema.org',
-    '@graph': [websiteSchema(SITE_URL, locale), organizationSchema(SITE_URL)],
+    '@graph': [websiteSchema(SITE_URL, locale), organizationSchema(SITE_URL), {
+      '@type': 'ItemList',
+      itemListElement: materialGuides(locale).map(([path, name], i) => ({
+        '@type': 'ListItem', position: i + 1, name, url: new URL(path, SITE_URL).href,
+      })),
+    }],
   });
 }
 
@@ -60,8 +70,8 @@ export async function generateMetadata({
   return buildMetadata({
     path: `/${locale}`,
     title: isAr
-      ? 'دليل العود — العود الطبيعي وتوريد العطور بالجملة'
-      : 'OudGuide — The natural oud & wholesale fragrance reference',
+      ? 'دليل العود | خشب العود ودهنه والأسعار والموردون'
+      : 'Oud Guide | Agarwood, Oud Oil, Prices & Suppliers',
     description: isAr
       ? 'تعرّف على مصادر العود الطبيعي ودهن العود والعطور الشرقية، وقارن بيانات الموردين واطلب عرض سعر للجملة.'
       : 'Explore natural agarwood, oud oil and attars. Compare supplier records, check evidence of origin and request wholesale quotes.',
@@ -174,40 +184,41 @@ export default async function HomePage({
         dangerouslySetInnerHTML={{ __html: homeSchemaScript(locale) }}
       />
 
-      {/* ==============================================================
-          1. ASYMMETRIC B2B PORTAL HERO — Command Masthead & Live Dossier
-          ============================================================== */}
-      <section className="hero" style={{ padding: 'clamp(24px, 6vw, 76px) 0' }}>
+      <section className="field-intro" aria-labelledby="field-heading">
         <div className="container">
-          <div className="hero-split-layout">
-            {/* Left Column: Command Editorial Masthead */}
-            <div className="hero-main-column">
-              <div className="hero-tag" style={{ marginBottom: 12, alignSelf: 'flex-start' }}>
-                <Compass size={12} />
-                <span>
-                  {isAr
-                    ? 'دليل العود · الأنواع والأسعار والموردون'
-                    : 'Oud Guide · Materials, prices and suppliers'}
-                </span>
+          <div className="field-spread">
+            <div>
+              <span className="field-kicker">{isAr ? 'دليل العود الطبيعي' : 'The agarwood field guide'}</span>
+              <h1 id="field-heading">{isAr ? 'من خشب العود إلى دهنه' : 'Oud, from wood to oil'}</h1>
+              <p>{isAr
+                ? 'العود خشب عطري غني بالراتنج. تُستخدم رقائقه للتبخير، ويُستخلص دهن العود بالتقطير. أما عطر العود فقد يحاكي رائحته من دون أن يحتوي على دهن العود الطبيعي.'
+                : 'Oud is the fragrant, resin-rich wood of agarwood trees. Chips are used as incense, and distillation yields oud oil. An oud perfume can recreate the scent without containing natural oud oil.'}</p>
+              <div className="field-actions">
+                <Link className="btn btn-primary" href={`/${locale}/guides`}>{isAr ? 'تصفّح الأدلة' : 'Explore guides'} <ArrowRight size={16} className="icon-dir-flip" /></Link>
+                <Link className="btn btn-outline" href={`/${locale}/market`}>{isAr ? 'أسعار السوق' : 'Check market prices'}</Link>
               </div>
-
-              <h1 className="hero-title" style={{ fontSize: 'clamp(1.85rem, 4vw, 3.2rem)', lineHeight: 1.15, marginBottom: 18 }}>
-                {isAr
-                  ? 'اكتشف أنواع العود وقارن الأسعار وتعرّف على الموردين'
-                  : 'Explore oud, compare prices and find suppliers'}
-              </h1>
-
-              <p className="hero-lead" style={{ maxWidth: '54ch' }}>
-                {isAr
-                  ? 'تعرّف على خشب العود ودهنه ومناشئه، واعرف ما تطلبه من المورد قبل اختيار العينة.'
-                  : 'Start with a wood or oil, explore where it comes from and check what evidence to ask for before ordering a sample.'}
-              </p>
-
-              <div className="home-directory-search">
-                <HeroSearch locale={locale} />
-              </div>
-
-              <nav className="home-quick-links" aria-label={isAr ? 'أقسام دليل العود' : 'Explore OudGuide'}>
+            </div>
+            <Image src="/images/oud-study.png" width={1536} height={1024} priority sizes="(max-width: 900px) 100vw, (max-width: 1400px) 49vw, 680px"
+              alt={isAr ? 'صورة توضيحية لرقائق العود بجانب قارورة دهن العود' : 'Illustration of agarwood chips beside a vial of oud oil'} />
+          </div>
+          <nav className="field-index" aria-label={isAr ? 'أدلة المنتجات' : 'Material guides'}>
+            {materialGuides(locale).map(([path, label], i) => (
+              <Link href={path} key={path}><span aria-hidden="true">0{i+1}</span>{label}<ArrowRight size={16} className="icon-dir-flip" /></Link>
+            ))}
+          </nav>
+        </div>
+      </section>
+      <section className="container field-directory" aria-labelledby="supplier-heading">
+        <h2 id="supplier-heading">{isAr ? 'ابحث عن مورّد' : 'Find a supplier'}</h2>
+        <HeroSearch locale={locale} />
+        <p>{isAr ? 'الإدراج لا يضمن أصالة الدفعة. للموقع علاقة تجارية مع المطالب.' : 'A listing does not certify a batch. Oud Guide has a commercial relationship with Al Mutalib.'} <Link style={{textDecoration:'underline'}} href={`/${locale}/about/ownership`}>{isAr?'الإفصاح':'Read the disclosure'}</Link></p>
+        <details>
+          <summary>{isAr ? 'اطلب عرض سعر للجملة' : 'Request a wholesale quote'}</summary>
+          <HeroQuickRfq locale={locale} isAr={isAr} />
+        </details>
+        <details>
+          <summary>{isAr ? 'أدوات الشراء والخدمات' : 'Buyer tools and services'}</summary>
+          <nav className="home-quick-links" aria-label={isAr ? 'أقسام دليل العود' : 'Explore OudGuide'}>
                 <Link href={`/${locale}/services`}>{isAr ? 'جميع الخدمات' : 'All services'}</Link>
                 <Link href={`/${locale}/tools`}>{isAr ? 'حاسبة الأسعار' : 'Price calculator'}</Link>
                 <Link href={`/${locale}/compare`}>{isAr ? 'المقارنة' : 'Compare'}</Link>
@@ -219,78 +230,7 @@ export default async function HomePage({
                 <Link href={`/${locale}/market`}><BarChart3 size={18} />{isAr ? 'أسعار السوق' : 'Market prices'}</Link>
                 <Link href={`/${locale}/rfq`}><FileText size={18} />{isAr ? 'طلب توريد' : 'Request a quote'}</Link>
               </nav>
-
-              {/* Product categories */}
-              <div className="qogita-category-strip">
-                <Link href={`/${locale}/products/oud-wood`} className="qogita-category-pill">
-                  <TreePine size={14} style={{ color: "var(--green-700)" }} />
-                  <span>{isAr ? 'خشب وغطاس' : 'Raw Heartwood'}</span>
-                </Link>
-                <Link href={`/${locale}/products/oud-oil`} className="qogita-category-pill">
-                  <FlaskConical size={14} style={{ color: "var(--green-700)" }} />
-                  <span>{isAr ? 'دهن عود نقي' : 'Pure Dehn Al Oud'}</span>
-                </Link>
-                <Link href={`/${locale}/products/oud-wood`} className="qogita-category-pill">
-                  <Flame size={14} style={{ color: "var(--brass)" }} />
-                  <span>{isAr ? 'رقائق بخور بري' : 'Incense Chips'}</span>
-                </Link>
-                <Link href={`/${locale}/products/attars`} className="qogita-category-pill">
-                  <Sparkles size={14} style={{ color: "var(--brass)" }} />
-                  <span>{isAr ? 'عطور تراثية' : 'Heritage Attars'}</span>
-                </Link>
-                <Link href={`/${locale}/products/private-label-perfumes`} className="qogita-category-pill">
-                  <Package size={14} style={{ color: "var(--green-700)" }} />
-                  <span>{isAr ? 'تصنيع خاص' : 'Private Label'}</span>
-                </Link>
-                <Link href={`/${locale}/directory`} className="qogita-category-pill">
-                  <Building2 size={14} style={{ color: "var(--green-700)" }} />
-                  <span>{isAr ? 'الموردون المدرجون' : 'Listed suppliers'}</span>
-                </Link>
-              </div>
-              {/* Fast 1-Minute RFQ Dock (Tradeling Pattern) */}
-              <div className="fast-rfq-hero-dock home-rfq-dock">
-                <div className="cluster" style={{ gap: 10 }}>
-                  <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--green-50)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--green-700)' }}>
-                    <FileText size={16} />
-                  </div>
-                  <div>
-                    <span style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--green-950)', display: 'block' }}>
-                      {isAr ? 'هل تحتاج كميات تجارية أو عينات مخصصة؟' : 'Need wholesale volume or custom distillation?'}
-                    </span>
-                    <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
-                      {isAr ? 'أرسل مواصفات طلبك لمراجعتها مع فريق التوريد' : 'Share your specifications for a sourcing review'}
-                    </span>
-                  </div>
-                </div>
-                <Link href={`/${locale}/rfq`} className="btn btn-outline btn-sm" style={{ whiteSpace: 'nowrap', gap: 5 }}>
-                  <span>{isAr ? 'تقديم طلب توريد' : 'Post Bulk RFQ'}</span>
-                  <ArrowRight size={12} className="icon-dir-flip" />
-                </Link>
-              </div>
-
-              <p>{isAr ? 'الإدراج لا يضمن أصالة الدفعة. للموقع علاقة تجارية مع المطالب.' : 'A listing does not certify a batch. Oud Guide has a commercial relationship with Al Mutalib.'} <Link style={{textDecoration:'underline'}} href={`/${locale}/about/ownership`}>{isAr?'الإفصاح':'Read the disclosure'}</Link></p>
-              <div className="cluster" style={{ gap: 18, color: 'var(--ink-muted)', fontSize: '0.84rem' }}>
-                <span className="cluster" style={{ gap: 6 }}>
-                  <CheckCircle2 size={15} style={{ color: 'var(--green-700)' }} />
-                  <span>{isAr ? 'أدلة المنشأ' : 'Origin guides'}</span>
-                </span>
-                <span className="cluster" style={{ gap: 6 }}>
-                  <CheckCircle2 size={15} style={{ color: 'var(--green-700)' }} />
-                  <span>{isAr ? 'فهم تقارير المختبر' : 'Reading lab reports'}</span>
-                </span>
-                <span className="cluster" style={{ gap: 6 }}>
-                  <CheckCircle2 size={15} style={{ color: 'var(--green-700)' }} />
-                  <span>{isAr ? 'حجب الاتصال حتى الموافقة' : 'Private quote requests'}</span>
-                </span>
-              </div>
-            </div>
-
-            {/* Right Column: Tradeling-Style Quick RFQ Engine */}
-            <div className="home-quick-rfq-form">
-              <HeroQuickRfq locale={locale} isAr={isAr} />
-            </div>
-          </div>
-        </div>
+        </details>
       </section>
 
       {/* ==============================================================

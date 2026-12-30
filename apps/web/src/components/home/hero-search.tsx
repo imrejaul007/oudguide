@@ -92,11 +92,11 @@ export function HeroSearch({ locale }: HeroSearchProps) {
   };
 
   return (
-    <form onSubmit={handleSearch} className="hero-search">
+    <form role="search" action={`/${locale}/directory`} method="get" onSubmit={handleSearch} className="hero-search">
       <div className="search-field">
         <Search size={18} />
         <input
-          type="search"
+          type="search" name="search"
           aria-label={isAr ? 'ابحث في دليل الموردين' : 'Search the supplier directory'}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
@@ -106,7 +106,7 @@ export function HeroSearch({ locale }: HeroSearchProps) {
         />
       </div>
 
-      <select
+      <select name="family"
         value={category}
         onChange={(e) => setCategory(e.target.value)}
         aria-label={isAr ? 'الصنف' : 'Category'}

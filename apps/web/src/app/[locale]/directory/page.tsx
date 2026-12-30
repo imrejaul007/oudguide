@@ -78,9 +78,10 @@ export default async function DirectoryPage({
   const { locale } = await params;
   const sp = await searchParams;
   const country = queryText(sp.country);
-  const role = queryText(sp.role);
+  const privateLabel = queryText(sp.family) === 'private-label';
+  const role = privateLabel ? 'private-label-manufacturers' : queryText(sp.role);
   const search = queryText(sp.search) || queryText(sp.q);
-  const family = queryText(sp.family) || 'all';
+  const family = privateLabel ? 'all' : queryText(sp.family) || 'all';
   const origin = queryText(sp.origin);
   const destination = queryText(sp.destination);
   const city = queryText(sp.city);
@@ -221,28 +222,28 @@ export default async function DirectoryPage({
     {
       question: isAr ? 'هل يستطيع مورد شراء موقع أفضل في الدليل؟' : 'Can a supplier buy a better position in the directory?',
       answer: isAr
-        ? 'لا. الدليل لا يعمل ترتيباً مدفوعاً ولا توجد خانة مرعّاة ولا كتلة «مورد مميّز». داخل السجلات المطابقة للمرشِّحات، الترتيب هو ترتيب السجل نفسه. العضوية المدفوعة تنشر بيانات اتصال المورد على ملفه ولا ترفع السجل ولا تُقرأ عاملاً في الترتيب.'
+        ? 'لا يمكن شراء ترتيب أعلى أو حجز مكان مميّز. تتيح العضوية المدفوعة نشر بيانات اتصال المورّد في ملفّه، ولا تؤثر في ترتيب النتائج.'
         : 'No. The directory runs no paid ranking and has no sponsored slot or "featured supplier" block. Within the records that match your filters, the order is the order the register holds them in. A paid membership publishes the supplier\'s own contact details; it does not move the record up and is not read as a ranking factor.',
       href: `/${locale}/directory/ranking-policy`,
     },
     {
-      question: isAr ? 'كيف تُفصَح عن العلاقة التجارية؟' : 'How is a commercial relationship disclosed?',
+      question: isAr ? 'أين يوضّح الموقع علاقاته التجارية؟' : 'How is a commercial relationship disclosed?',
       answer: isAr
-        ? 'توضح صفحة الملكية علاقة الموقع بالمتالب وإحالات كتالوج أروما سوق. ولا يحدد إدراج العلامة ترتيب نتائج الموردين.'
+        ? 'توضح صفحة الملكية علاقة الموقع بالمطالب وإحالات كتالوج أروما سوق. ولا يحدد إدراج العلامة ترتيب نتائج الموردين.'
         : 'Our ownership page describes the Al Mutalib relationship and Aroma Souq catalog referrals. Brand catalog inclusion does not determine supplier search order.',
-      href: `/${locale}/directory/ranking-policy`,
+      href: `/${locale}/about/ownership`,
     },
     {
-      question: isAr ? 'ما الفرق بين مرشِّحات الدليل الخمس؟' : 'What are the directory\'s five independent filters?',
+      question: isAr ? 'كيف أميّز بين موقع المورّد ومنشأ العود ووجهة الشحن؟' : 'What are the directory\'s five independent filters?',
       answer: isAr
-        ? 'صنف المادة، ودور العمل، وموقعه، والمنشأ الذي يتعامل معه، والوجهات التي هو موثَّق بالشحن إليها، خمسة أسئلة مستقلة ولكلٍّ منها رابط خاص. دمجها في مرشِّح واحد هو ما جعل الدليل مضللاً سابقاً؛ فالشركة في دبي المتعاملة مع عود كمبودي لم تعد تظهر تحت إنتاج كمبوديا.'
-        : 'Material family, business role, location, origin handled and destination served are five independent questions, and each has its own URL. Combining them into a single filter is what made the directory misleading before: a Dubai company handling Cambodian agarwood no longer appears under Cambodian production.',
+        ? 'يمكنك تحديد نوع المنتج ودور الشركة وموقعها ومنشأ العود ووجهة الشحن بصورة مستقلة. مثلاً، قد يبيع مورّد مقره دبي عوداً من كمبوديا ويشحنه إلى عُمان.'
+        : 'Filter by material, business role, supplier location, origin and destination. For example, a company based in Dubai might supply Cambodian oud to buyers in Oman.',
       href: `/${locale}/directory/how-it-works`,
     },
     {
-      question: isAr ? 'ماذا يُنشئ طلب الجملة وما لا يُنشئ؟' : 'What does a wholesale request create, and what does it not?',
+      question: isAr ? 'هل يلزمني طلب تسعير الجملة بالشراء؟' : 'What does a wholesale request create, and what does it not?',
       answer: isAr
-        ? 'الطلب يذكر متطلّبا؛ ليس أمراً ولا عرضاً ولا ينشئ عقداً مع أي مورد. تُحدَّد بياناتك لمورد فقط بعد أن تعتمده بالاسم لهذا الطلب وللحقول والقناة التي وافقت عليها، ويمكنك سحب الموافقة، أما التقديم الذي أُرسل فلا يمكن سحبه.'
+        ? 'لا. يوضّح الطلب احتياجاتك ولا يُعدّ أمراً بالشراء أو عرضاً أو عقداً. لا نشارك بياناتك إلا بموافقتك على اسم المورّد والبيانات وقناة التواصل لهذا الطلب. يمكنك سحب الموافقة، لكن لا يمكن استرداد ما أُرسل بالفعل.'
         : 'A request states a requirement. It is not an order, not an offer, and it does not create a contract with any supplier. Your details are released to a supplier only after you approve that supplier by name for that request and for the fields and channel you approved; you can withdraw the approval, but an introduction already sent cannot be recalled.',
       href: `/${locale}/how-supplier-matching-works`,
     },
@@ -306,8 +307,8 @@ export default async function DirectoryPage({
             </h1>
             <p className="hero-lead">
               {isAr
-                ? 'ينما الدليل سجلاً حقيقياً في كل مرة يُوثَّق فيه مورد. يُستبعد من العرض أي سجل لم يجتز المراجعة، ويذكر العدد ما هو منشور وما هو قيد المراجعة.'
-                : 'The directory grows by one record each time a supplier is documented. A record that has not been through review is not shown, and the count states what is published against what is still in review.'}
+                ? 'ابحث عن المورّدين حسب نوع المنتج وموقع الشركة ومنشأ العود ووجهة الشحن. لا يظهر في الدليل إلا ما اجتاز المراجعة.'
+                : 'Find suppliers by material, business location, origin and shipping destination. Only reviewed records appear here.'}
             </p>
 
             <div className="cluster" style={{ marginTop: 24, gap: 10 }}>
@@ -332,7 +333,7 @@ export default async function DirectoryPage({
             <div className="privacy-shield" style={{ marginTop: 28 }}>
               <ShieldCheck size={24} className="privacy-shield-icon" />
               <div className="privacy-shield-body">
-                <h4>{isAr ? 'ما يظهر في الملفات الأساسية' : 'What a basic profile shows'}</h4>
+                <h2>{isAr ? 'ما يظهر في الملفات الأساسية' : 'What a basic profile shows'}</h2>
                 <p>{pick(contactPolicyCopy.basicProfile, locale)}</p>
               </div>
             </div>
@@ -372,9 +373,9 @@ export default async function DirectoryPage({
         <section
           style={{ marginTop: 56, borderTop: '1px solid var(--line)', paddingTop: 40 }}
         >
-          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 500, margin: '0 0 6px' }}>
-            {isAr ? 'سئلة يَطرحها المشترون' : 'Questions buyers ask'}
-          </h3>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 500, margin: '0 0 6px' }}>
+            {isAr ? 'أسئلة المشترين' : 'Questions buyers ask'}
+          </h2>
           <p style={{ color: 'var(--ink-soft)', fontSize: '0.92rem', margin: '0 0 22px' }}>
             {isAr
               ? 'إجابات موجزة، مع الربط إلى الصفحات التي تحمل النص الكامل. لا يطرح هنا سؤال بلا جواب موثَّق.'
@@ -382,8 +383,8 @@ export default async function DirectoryPage({
           </p>
           <div style={{ display: 'grid', gap: 26, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))' }}>
             {faqItems.map((item) => (
-              <div key={item.href}>
-                <h4
+              <div key={item.question}>
+                <h3
                   style={{
                     fontFamily: 'var(--font-display)',
                     fontSize: '1rem',
@@ -392,7 +393,7 @@ export default async function DirectoryPage({
                   }}
                 >
                   {item.question}
-                </h4>
+                </h3>
                 <p style={{ color: 'var(--ink-soft)', fontSize: '0.92rem', lineHeight: 1.65, margin: 0 }}>
                   {item.answer}{' '}
                   <Link

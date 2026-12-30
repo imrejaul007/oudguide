@@ -49,7 +49,7 @@ export function HeroQuickRfq({ locale, isAr }: HeroQuickRfqProps) {
           : 'Provide the material, quantity and destination. OudGuide reviews your request before supplier matching.'}
       </p>
 
-      <form onSubmit={handleSubmit} className="tradeling-rfq-form">
+      <form action={`/${locale}/b2b/quote`} method="get" onSubmit={handleSubmit} className="tradeling-rfq-form">
         <div className="tradeling-rfq-input-group">
           <label className="tradeling-rfq-label" htmlFor={`${formId}-material`}>
             {isAr ? 'المادة أو الصنف المطلوب' : 'Material or Product Family'}
@@ -58,7 +58,7 @@ export function HeroQuickRfq({ locale, isAr }: HeroQuickRfqProps) {
             type="text"
             maxLength={60}
             id={`${formId}-material`}
-              value={material}
+              name="family" value={material}
             onChange={(e) => setMaterial(e.target.value)}
             placeholder={isAr ? 'مثال: دهن عود هندي معتق، خشب غطاس...' : 'e.g., Aged Assam Oud Oil, Wild Sinking Wood...'}
             className="form-input"
@@ -73,7 +73,7 @@ export function HeroQuickRfq({ locale, isAr }: HeroQuickRfqProps) {
             </label>
             <input
               id={`${formId}-quantity`}
-              value={quantity}
+              name="volume" value={quantity}
               onChange={(e) => setQuantity(e.target.value)}
               maxLength={60}
               placeholder={isAr ? 'مثال: 100 مل' : 'e.g., 100 ml'}
@@ -88,7 +88,7 @@ export function HeroQuickRfq({ locale, isAr }: HeroQuickRfqProps) {
             <select
               id={`${formId}-destination`}
               required
-              value={destination}
+              name="country" value={destination}
               onChange={(e) => setDestination(e.target.value)}
               className="form-select"
             >

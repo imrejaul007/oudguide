@@ -1,3 +1,4 @@
+import './field-guide.css';
 import { notFound } from 'next/navigation';
 import {hasReaderEdition} from '@/data/articles/arabic-editions';
 import {localGuide, localGuides} from '@/lib/local-buying';
@@ -42,6 +43,7 @@ export default async function LocaleLayout({
     <html lang={locale} dir={isAr ? 'rtl' : 'ltr'}>
       <body>
         <ToasterProvider>
+          <a className="skip-content" href="#portal-main">{isAr ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
           <Header locale={locale} arabicGuides={isAr ? [] : listReviewedArticles()
             // The destination renderer takes precedence over overlapping article records.
             // Reader editions must not bypass its destination-specific review gate.
@@ -50,7 +52,7 @@ export default async function LocaleLayout({
                 (!/^buying\/in\/[^/]+$/.test(a.slug) && hasReaderEdition(a.slug))))
             .map(a => articlePath('ar', a.slug))
             .filter(path => path.startsWith('/ar/guides/')).concat(localGuides.filter(g => g.indexableAr).map(g => g.hrefAr))} />
-          <main style={{ minHeight: '80vh' }}>{children}</main>
+          <main id="portal-main" tabIndex={-1} style={{ minHeight: '80vh' }}>{children}</main>
           <Footer locale={locale} />
         </ToasterProvider>
       </body>

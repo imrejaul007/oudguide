@@ -1,0 +1,44 @@
+/* Shared keyboard navigation and the bilingual field guide */
+.skip-content { position:fixed; inset:8px auto auto 8px; z-index:9999; background:white; padding:14px; transform:translateY(-160%); }
+.skip-content:focus { transform:none; }
+#portal-main, main :is(h2,h3)[id] { scroll-margin-top:100px; }
+:is(.site-header,main,footer) :is(a,summary,button,input,select,textarea):focus-visible {
+  outline:3px solid #ac6418; outline-offset:3px; box-shadow:0 0 0 3px white;
+}
+.field-intro { background:#f6f3ec; color:#103d32; }
+.field-spread { display:grid; grid-template-columns:1fr 1.1fr; align-items:center; gap:5%; padding-block:clamp(28px,4vw,64px); }
+.field-spread img { width:100%; height:auto; border-radius:16px; display:block; }
+.field-kicker { display:flex; align-items:center; gap:12px; font-size:.78rem; font-weight:700; color:#785022; }
+.field-kicker:before { content:''; width:35px; height:1px; background:currentColor; }
+.field-kicker:lang(en) { text-transform:uppercase; letter-spacing:.14em; }
+#field-heading { margin:16px 0; color:inherit; font-size:clamp(2.35rem,5.2vw,5rem); line-height:1.2; text-wrap:balance; }
+#field-heading:lang(en) { font-family:Georgia,'Times New Roman',serif; font-weight:400; letter-spacing:-.045em; line-height:1.04; }
+.field-spread p { font-size:clamp(1rem,1.23vw,1.16rem); line-height:1.7; color:#40544b; margin:0; }
+.field-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+.field-actions .btn { min-height:46px; padding:12px 18px; }
+.field-actions .btn-primary, .field-directory .btn-primary { background:#104c3e; color:white; }
+.field-index { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid #d7d3c6; }
+.field-index a { display:flex; align-items:center; gap:12px; min-height:72px; font-weight:600; padding-inline:10px; }
+.field-index span { color:#815a2d; font:italic 1rem Georgia,serif; }
+.field-index svg { margin-inline-start:auto; flex-shrink:0; }
+.field-index a:hover { background:#ece8dc; }
+.field-directory { padding-block:clamp(24px,3vw,44px); }
+.field-directory h2 { font-size:1.55rem; margin:0 0 16px; }
+.field-directory .hero-search { max-width:none; }
+.field-directory .location-trigger { max-width:100%; overflow-wrap:anywhere; }
+.field-directory > p { font-size:.87rem; color:#43584e; margin:16px 0 22px; }
+.field-directory details { border-top:1px solid var(--line); }
+.field-directory summary { padding:16px 0; cursor:pointer; font-weight:600; }
+.field-directory .tradeling-rfq-widget { max-width:640px; margin-bottom:16px; }
+@media(max-width:900px) {
+  .field-spread { grid-template-columns:1fr; gap:24px; }
+  .field-spread img { aspect-ratio:2.3; object-fit:cover; }
+  .field-index { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .field-index a { font-size:.9rem; padding-inline:4px; gap:8px; min-height:56px; }
+}
+@media(max-width:480px) {
+  .field-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .field-actions .btn { padding:10px 6px; font-size:.83rem; white-space:normal; text-align:center; }
+  .field-index svg { display:none; }
+  .field-spread img { aspect-ratio:1.85; }
+}
