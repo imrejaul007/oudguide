@@ -9,7 +9,7 @@ const blank = {
   tolaGrams: String(gramsPerUnit.tola),
   price: '',
   extras: '0',
-  rate: '1',
+  rate: '',
   currency: 'AED',
 };
 const fmt = (v: number) =>
@@ -72,7 +72,12 @@ function Offer({
           >
             {[...Object.keys(gramsPerUnit), 'ml'].map((u) => (
               <option key={u} value={u}>
-                {u === 'tola' ? t('Tola', 'تولة') : u}
+                {u === 'tola' ? t('Tola', 'تولة')
+                  : u === 'oz' ? t('Ounce (28.35 g)', 'أونصة وزنية (٢٨٫٣٥ غ)')
+                  : u === '30g' ? t('30 g pack', 'عبوة ٣٠ غراماً')
+                  : u === 'g' ? t('Gram (g)', 'غرام')
+                  : u === 'kg' ? t('Kilogram (kg)', 'كيلوغرام')
+                  : t('Millilitre (ml)', 'ملليلتر')}
               </option>
             ))}
           </select>

@@ -51,7 +51,16 @@ export default async function Tools({
           ? 'نجمع السعر والمصاريف ونضرب في سعر الصرف ثم نقسم على الوزن الصافي بالغرام. مثلاً، ١٢٠٠ درهم مع ٥٠ درهماً للشحن مقابل ١٠٠ غرام تعادل ١٢٫٥٠ درهماً للغرام.'
           : 'Add price and expenses, multiply by the exchange rate and divide by net grams. For example, AED 1,200 plus AED 50 shipping for 100 g works out to AED 12.50/g. A sample may cost more per gram than the bulk lot.'}
       </p>
-      <p><a href={'/'+locale+'/glossary/tola#buyer-check'}>{ar ? 'كم غراماً في أوقية العود؟' : 'Compare an oud uqiyah with an ounce'}</a></p>
+      <section id="oud-ounce" style={{ scrollMarginTop: '7rem' }}>
+        <h2>{ar ? 'أوقية العود كم جرام؟' : 'How many grams are in an ounce of oud?'}</h2>
+        <p>{ar
+          ? 'إذا كانت العبوة تحمل عبارة «أوقية العود» ووزنها الصافي ٣٠ غراماً، فنصفها ١٥ غراماً وربعها ٧٫٥ غرامات. أما الأونصة الوزنية (oz) فتساوي نحو ٢٨٫٣٥ غراماً. اختر الوحدة بحسب الوزن المكتوب على العبوة بعد استبعاد وزن القارورة.'
+          : 'One standard weight ounce (oz) is about 28.35 g. If a seller labels a 30 g pack as an uqiyah, half that pack is 15 g and a quarter is 7.5 g. Choose the unit by net weight, excluding the container.'}</p>
+        <p>{ar
+          ? 'إذا كان سعر كل عبوة ٣٠٠ درهم، فتكلفة الغرام ١٠ دراهم في عبوة ٣٠ غراماً ونحو ١٠٫٥٨ درهم في عبوة الأونصة الواحدة.'
+          : 'At AED 300 per pack, a 30 g pack costs AED 10 per gram. A one-ounce pack at the same price costs about AED 10.58 per gram.'}</p>
+        <a href={'/'+locale+'/glossary/tola#buyer-check'}>{ar ? 'قارن وزن التولة والأوقية' : 'Compare tola and ounce weights'}</a>
+      </section>
       <OudUnitConverter locale={locale} />
       <MaterialFinder
         locale={locale}
