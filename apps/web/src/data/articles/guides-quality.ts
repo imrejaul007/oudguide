@@ -21,19 +21,19 @@ export const qualityBuyingArticles: Article[] = [
     summaryAr:
       'ما النباتات التي تنتج قلباً راتنجياً، وكيف تختلف الأجناس، ولماذا يحدد النوع اللوائح المنطبقة.',
     directAnswer:
-      'Resinous heartwood occurs in three principal genera of the family Thymelaeaceae: Aquilaria, Gyrinops and, in a different sense, Santalum. Within Aquilaria the commercially important species are A. crassna in mainland Southeast Asia, A. malaccensis across the Malay archipelago, A. agallocha in the Indian subcontinent and A. sinensis in China. Gyrinops covers New Guinea and parts of the Malay archipelago. They are different plants with different chemistry, and the species name is what determines the regulatory list a shipment falls under.',
+      'Aquilaria and Gyrinops are agarwood-producing genera in the family Thymelaeaceae. Indian sandalwood (Santalum album) belongs to Santalaceae. Ask for the scientific name and the record tying that name to the batch before comparing material prices.',
     directAnswerAr:
-      'يوجد القلب الراتنجي في ثلاثة أجناس رئيسية من الفصيلة الزهرية Thymelaeaceae: Aquilaria وGyrinops، وفي معنى آخر Santalum. وداخل جنس Aquilaria، الأنواع المهمة تجارياً هي A. crassna في جنوب شرق آسيا البرية، وA. malaccensis في أرخبيل الملايو، وA. agallocha في شبه القارة الهندية، وA. sinensis في الصين. أما Gyrinops فيغطي غينيا الجديدة وأجزاء من أرخبيل الملايو. وهي نباتات مختلفة كيميائياً، واسم النوع هو ما يحدد القائمة التنظيمية التي تندرج تحتها الشحنة.',
+      'ينتمي الجنسان المنتجان للعود Aquilaria وGyrinops إلى فصيلة Thymelaeaceae. أما الصندل الهندي Santalum album فينتمي إلى فصيلة أخرى هي Santalaceae. عند مقارنة عرضين، اطلب الاسم العلمي للنبات والوثيقة التي تربطه برقم الدفعة. لا يكفي الاسم وحده لإثبات بلد المنشأ أو درجة الخشب.',
     sections: [
       {
         heading: 'Why the genus matters before the species',
         headingAr: 'لماذا الجنس يسبق النوع في الأهمية',
         body: [
-          'The families and genera are worth separating before the individual species, because the conservation treatment differs across them. Some members of the sandalwood family are listed; some are not. Within a listed genus, the treatment is usually uniform, but it is the listing that carries the permit requirement.',
+          'Start with the botanical name on the invoice. Check that the genus and species match the batch record. For trade requirements, consult the current listing, its annotations and the authorities for the planned route.',
           'The practical consequence is that "oud" is not a regulatory category. An oil, a wood chip or a finished perfume made from oud materials sits under different rules depending on the species and the form, which is why a buyer who cannot name the species cannot know what paperwork the shipment needs.',
         ],
         bodyAr: [
-          'تجدر التمييز بين الفصيلات والأجناس قبل الأنواع، لأن المعالجة تختلف من فصيلة إلى أخرى. فبعض أفراد فصيلة الصندل مشمولون وبعضهم لا. وداخل جنس مشمول، تكون المعالجة عادةً متساوية، لكن الإدراج هو ما يحمل شرط التصريح.',
+          'ابدأ بالاسم العلمي الوارد في الفاتورة. طابق اسم الجنس والنوع مع سجل الدفعة. وللتحقق من متطلبات التجارة راجع القوائم السارية وملاحظاتها والجهات المختصة في بلدي الإرسال والوصول.',
           'والنتيجة العملية أن «العود» ليست فئة تنظيمية. فزيت أو رقاق خشب أو عطر منتهٍ من مواد عود يخضع لقواعد مختلفة بحسب النوع والشكل، ولهذا لا يعرف المشتري الذي لا يستطيع تسمية النوع ما هي الأوراق التي تحتاجها الشحنة.',
         ],
       },
@@ -41,11 +41,11 @@ export const qualityBuyingArticles: Article[] = [
         heading: 'Sandalwood is not agarwood',
         headingAr: 'الصندل ليس العود',
         body: [
-          'Santalum album is a different genus, valued for its heartwood oil, and it is listed under CITES in its own right. It is a source of confusion in this trade because both are fragrant heartwoods sold as "wood", both are distilled into oils, and both appear in attar production, where a sandalwood base is the standard carrier.',
+          'Santalum album is a species of sandalwood. An attar can contain sandalwood oil as a base and an oud ingredient as well. Ask for both materials to be described separately on the specification.',
           'They are not interchangeable. The species determine the listing, the documentation and the oil chemistry, and a buyer comparing prices between an agarwood oil and a sandalwood oil is comparing two different materials.',
         ],
         bodyAr: [
-          'Santalum album جنس مختلف، ثمين بزيت قلب خشبه، ومشمول في سايتس بذاته. وهو مصدر خلط في هذه التجارة لأن الخشبين معاً عطران يُباعان «خشباً»، ويُقطَّران زيوتاً، ويظهران معاً في صناعة العطر الشرقي حيث قاعدة الصندل هي الحامل المعتاد.',
+          'الصندل الهندي Santalum album نوع من الصندل. قد يستخدم العطّار زيت الصندل قاعدةً لعطر يحتوي أيضاً على دهن العود. اطلب توضيح كل مادة على حدة في مواصفة المنتج.',
           'وليسا قابلين للتبادل. فالنوعان يحددان الإدراج والأوراق وكيمياء الزيت، والمشتري الذي يقارن سعر زيت عود بزيت صندل يقارن مادتين مختلفتين.',
         ],
       },
