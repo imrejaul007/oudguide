@@ -142,7 +142,7 @@ export const glossaryArticles: Article[] = [
   glossaryEntry({
     slug: 'glossary/dehn-al-oud',
     title: 'Dehn Al Oud',
-    titleAr: 'أنواع دهن العود وتركيزه',
+    titleAr: 'دهن العود',
     summary: 'The oil itself, as distinct from the wood it comes from and the accords made to imitate it.',
     summaryAr: 'الزيت نفسه، المختلف عن الخشب الذي يأتي منه والأكوردات المصنوعة لتقليده.',
     directAnswer:
@@ -167,7 +167,7 @@ export const glossaryArticles: Article[] = [
 
   glossaryEntry({
     slug: 'glossary/bakhoor',
-    title: 'Bakhoor products and ingredients',
+    title: 'Bakhoor',
     titleAr: 'بخور',
     summary: 'Chips infused with oil, and why its composition varies so widely.',
     summaryAr: 'رقائق مُشبَّعة بالزيت، ولماذا يختلف تركيبها اختلافاً واسعاً.',

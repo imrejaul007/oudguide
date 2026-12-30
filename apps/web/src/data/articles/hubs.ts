@@ -241,7 +241,7 @@ const SPECS: HubSpec[] = [
       {
         slug: 'quality/natural-oil-blends-and-accords',
         label: 'Natural oil, blends and oud accords',
-        labelAr: 'الزيت الطبيعي والمزيجات وأوز العود',
+        labelAr: 'الزيت الطبيعي والمزيجات وأكورد العود',
         blurb: 'What separates the three product types, and the label rules that say what a finished product must state.',
         blurbAr: 'ما يفرق بين أنواع المنتجات الثلاثة، وقواعد التسمية التي تقول ما يجب أن يصرح به المنتج المنتهى.',
       },
@@ -1000,7 +1000,7 @@ const SPECS: HubSpec[] = [
     title: 'Fragrance',
     titleAr: 'العطور',
     summary: 'Oud in perfumery: notes, concentrations, accords and credits.',
-    summaryAr: 'العود في العطور: النوتات، والتركيزات، والأوزات، والإسناد.',
+    summaryAr: 'العود في العطور: النوتات، والتركيزات، والأكوردات، والإسناد.',
     directAnswer:
       'This section is about oud as a perfumery material rather than as a botanical one. It covers how oud is described in a fragrance brief, what the concentration labels on a bottle mean, what an oud accord is and how it differs from the natural material, and how perfumer credits are documented.',
     directAnswerAr:
@@ -1008,7 +1008,7 @@ const SPECS: HubSpec[] = [
     scope:
       'This section concerns how fragrance is described and composed. It makes no claim that any particular material or accord meets any standard, and it does not certify any product.',
     scopeAr:
-      'يتعلق هذا القسم بكيفية وصف العطور وتركيبها. ولا يدّعي أن مادة أو أوزاً بعينها يستوفي معياراً، ولا يوثّق أي منتج.',
+      'يتعلق هذا القسم بكيفية وصف العطور وتركيبها. ولا يدّعي أن مادة أو أكورداً بعينها يستوفي معياراً، ولا يوثّق أي منتج.',
     children: [
       {
         slug: 'fragrance/oud-in-perfumery',
@@ -1041,9 +1041,9 @@ const SPECS: HubSpec[] = [
       {
         slug: 'fragrance/oud-accords',
         label: 'Oud accords in fragrance composition',
-        labelAr: 'أوزات العود في تركيب العطور',
+        labelAr: 'أكوردات العود في تركيب العطور',
         blurb: 'What an accord is, and why it is not the natural material.',
-        blurbAr: 'ما هو الأوز ولماذا ليس المادة الطبيعية.',
+        blurbAr: 'ما هو الأكورد ولماذا ليس المادة الطبيعية.',
       },
       {
         slug: 'fragrance/oud-oil-vs-attar',
@@ -1089,7 +1089,7 @@ const SPECS: HubSpec[] = [
       },
     ],
     nextSteps: ['Learn the perfumery vocabulary', 'Understand concentration labels', 'Learn what an accord is'],
-    nextStepsAr: ['تعلّم مفردات العطور', 'افهم ملصقات التركيز', 'اعرف ما هو الأوز'],
+    nextStepsAr: ['تعلّم مفردات العطور', 'افهم ملصقات التركيز', 'اعرف ما هو الأكورد'],
     sourceIds: ['IFRA_CERT', 'IFRA_STANDARDS', 'IFRA_APPLYING'],
   },
   {

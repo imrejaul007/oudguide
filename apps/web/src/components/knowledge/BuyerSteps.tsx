@@ -2,6 +2,24 @@ import { guideIndex } from '@/lib/guide-search';
 
 const decisions = [
   {
+    pages: ['using-oud/oud-shelf-life-and-longevity','using-oud/cellaring-and-long-term-storage','using-oud/storage-and-batch-records'],
+    heading: ['How can I track changes in an oud sample?', 'كيف أتابع تغيّر رائحة عينة العود؟'],
+    example: ['Keep a short sample log. Record the lot code, date opened, storage location and first impression. At the next comparison use the same kind of scent strip and the same elapsed time. Keep wear time on skin in a separate column.', 'سجّل رقم الدفعة وتاريخ فتح العبوة ومكان حفظها وانطباعك الأول. عند المقارنة التالية استخدم النوع نفسه من شرائط الاختبار وانتظر المدة نفسها قبل التقييم. خصّص خانة منفصلة لمدة الثبات على الجلد.'],
+    links: ['using-oud/label-and-store-samples','using-oud/reading-product-instructions','quality/aged-vintage-dehn-al-oud']
+  },
+  {
+    pages: ['using-oud/how-to-burn-oud-and-bakhoor','using-oud/heater-and-charcoal-comparison','using-oud/using-oud-wood'],
+    heading: ['What material is the burner designed for?', 'لأي نوع من البخور صُمّمت المبخرة؟'],
+    example: ['Check the model number and the materials listed in the manufacturer’s instructions. If the instructions name wood chips only, ask the manufacturer about perfumed mixtures before buying a refill.', 'راجع رقم طراز المبخرة والمواد المذكورة في تعليمات الشركة المصنّعة. إذا اقتصرت التعليمات على رقائق الخشب، فاسأل الشركة عن ملاءمة الخلطات المعطّرة قبل شرائها.'],
+    links: ['using-oud/reading-product-instructions','buying/buying-bakhoor','quality/treatment-disclosures']
+  },
+  {
+    pages: ['buying/in/thailand','trade/agarwood-documentation','trade/shipping-wood-oil-perfume','trade/personal-travel-versus-commercial','trade/agarwood-business-samples-and-gifts','trade/cites-import-by-market'],
+    heading: ['What should I ask a Thai oud supplier for?', 'ماذا أطلب من مورّد العود في تايلاند؟'],
+    example: ['Example enquiry for a Thai oil sample. “Please identify the distillery, wood source, product form, net amount, batch and shipping route. Which document supports each claim? If you mention CITES, which authority issued the document and which shipment does it cover?”', 'مثال لطلب عينة من تايلاند «أرجو تحديد جهة التقطير ومصدر الخشب وشكل المنتج والكمية الصافية ورقم الدفعة ومسار الشحنة. ما المستند الذي يؤيد كل معلومة؟ إذا ذكرتم سايتس، فما الجهة التي أصدرت الوثيقة وأي شحنة تشملها؟»'],
+    links: ['origins/thailand','trade/document-review-limits','sourcing/supplier-origin-destination']
+  },
+  {
     pages: ['oud-basics/getting-started','oud-basics/what-is-agarwood','buying/how-to-buy-oud','comparisons/attar-oud-oil-fragrance-oil','buying/choosing-oud-oil','buying/choosing-oud-wood','buying/buying-bakhoor'],
     heading: ['Which kind of oud should I try?', 'أي نوع من العود أجرّب أولاً؟'],
     example: ['For a burner, ask for a small wood sample and a treatment disclosure. For a bottle, ask for the ingredients and dilution. Record the batch code before you reorder.', 'للتبخير، اطلب عينة خشب صغيرة واسأل عن أي معالجة خضع لها الخشب. وللدهن، اسأل عن المكوّنات ونسبة التخفيف. سجّل رقم الدفعة لتطلب منها مرة أخرى.'],
