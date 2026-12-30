@@ -195,7 +195,7 @@ export default async function Guides(props: Props) {
                 </h3>
                 <p>{r.answer}</p>
                 <small>
-                  {r.group==='destinations'?(ar?'بحث مكتبي':'Desk research'):ar ? 'تاريخ المراجعة' : 'Reviewed'} {r.reviewed}
+                  {r.group==='advisories'?'ملاحظات الوصول · لا تتضمن عرض شحن أو بيع':r.group==='destinations'?(ar?'بحث مكتبي':'Desk research'):ar ? 'تاريخ المراجعة' : 'Reviewed'} {r.reviewed}
                 </small>
               </article>
             ))}
@@ -249,7 +249,7 @@ export default async function Guides(props: Props) {
             <h2>{ar ? 'أحدث المراجعات' : 'Recently reviewed'}</h2>
             <div className={styles.cards}>
               {[...rows]
-                .filter((r) => r.slug !== r.group && r.group!=='destinations')
+                .filter((r) => r.slug !== r.group && r.group!=='destinations' && r.group!=='advisories')
                 .sort((a, b) => b.reviewed.localeCompare(a.reviewed))
                 .slice(0, 4)
                 .map((r) => (
@@ -265,6 +265,7 @@ export default async function Guides(props: Props) {
                 <summary>
                   {g.label} <small>({g.items.length})</small>
                 </summary>
+                {g.id==='advisories' && <p>توضح هذه الملاحظات قيود الوصول إلى الوجهة. ولا تعني إمكانية الشراء أو الشحن إليها.</p>}
                 {g.hub && (
                   <p>
                     <a href={g.hub.href}>

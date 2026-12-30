@@ -111,3 +111,23 @@ for (const language of ['en','ar']) {
   }
   console.log(language,seen.size,'published answers');
 }
+
+const arabicGuides = await read('/ar/guides');
+const group = arabicGuides.match(/<details[^>]*id="topic-advisories"[^>]*>([\s\S]*?)<\/details>/)?.[1];
+assert.ok(group,'Missing Arabic access notes');
+const notes = [...group.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+const arabicFeed = await (await fetch(home+'/data/answers-ar.json')).json();
+const expected = arabicFeed.answers.filter(x=>x.evidenceType==='access-advisory').map(x=>new URL(x.url).pathname);
+assert.ok(expected.length);
+assert.deepEqual(notes.sort(),expected.sort());
+for(const path of notes) assert.ok(pages.has(path),path);
+for (const lang of ['ar','en']) {
+  for (const name of ['terms','cookies','advertising']) {
+    const path='/'+lang+'/'+name;
+    const policy=(await read(path)).match(/<nav[^>]*data-policy-links="true"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(policy,path);
+    const targets=[...policy.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+    assert.ok(targets.length>=3,path);
+    for(const target of targets) assert.ok(target!==path&&target.startsWith('/'+lang+'/')&&pages.has(target),target);
+  }
+}

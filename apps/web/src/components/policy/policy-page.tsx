@@ -1,5 +1,5 @@
 import { Scale } from 'lucide-react';
-import type { PolicyPage } from '@/lib/copy/policy-pages';
+import { POLICY_PAGES, type PolicyPage } from '@/lib/copy/policy-pages';
 import { directoryCounts } from '@/lib/data';
 import { REVIEWER_REGISTER } from '@/lib/reviewer-register';
 
@@ -18,6 +18,13 @@ import { REVIEWER_REGISTER } from '@/lib/reviewer-register';
  * introduction — the page names the constraint instead of publishing a
  * policy that does not exist.
  */
+const policyTopics = [
+  ['about','about/ownership','editorial-policy','advertising'],
+  ['verification','directory/how-it-works','directory/ranking-policy','how-supplier-matching-works'],
+  ['terms','cookies','accessibility'],
+  ['advertising','directory/ranking-policy','terms'],
+];
+
 export function PolicyPageView({
   page,
   locale,
@@ -26,6 +33,8 @@ export function PolicyPageView({
   locale: string;
 }) {
   const isAr = locale === 'ar';
+  const related = POLICY_PAGES.filter(other=>other.path!==page.path &&
+    policyTopics.some(group=>group.includes(page.path)&&group.includes(other.path)));
 
   return (
     <div className="section">
@@ -172,6 +181,13 @@ export function PolicyPageView({
             {isAr ? 'تاريخ آخر مراجعة' : 'Last reviewed'}: {page.reviewedOn}
           </span>
         </div>
+        <nav data-policy-links="true" aria-label={isAr?'سياسات ذات صلة':'Related policies'} style={{marginBlock:32}}>
+          <h2 className="h2">{isAr?'سياسات ذات صلة':'Related policies'}</h2>
+          <ul>{related.map(other=><li key={other.path}>
+            <a style={{display:'inline-block',paddingBlock:8}} href={'/'+locale+'/'+other.path}>{isAr?other.title.ar:other.title.en}</a>
+          </li>)}</ul>
+          <a href={'/'+locale+'/policies'}>{isAr?'جميع السياسات':'All policies'}</a>
+        </nav>
       </div>
     </div>
   );

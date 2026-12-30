@@ -1,3 +1,4 @@
+import { POLICY_PAGES } from '../lib/copy/policy-pages.ts';
 import {arabicReleaseDate} from '../lib/arabic-release.ts';
 import {localGuides,compiledOn} from '../lib/local-buying.ts';
 import { answerUpdated } from '../lib/search-copy.ts';
@@ -173,9 +174,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Fixed release of navigation, source anchors and destination breadcrumbs.
   const navigationReleased = '2026-12-30';
+  const linkedPolicies = new Set(POLICY_PAGES.map(page=>page.path));
   for (const row of urls) {
     const path = new URL(row.url).pathname;
-    if (!/^\/(en|ar)\/(site-index$|glossary(?:$|\/)|products(?:$|\/)|guides\/)/.test(path)) continue;
+    if (!linkedPolicies.has(path.slice(4)) && path !== '/ar/guides' &&
+        !/^\/(en|ar)\/(site-index$|glossary(?:$|\/)|products(?:$|\/)|guides\/)/.test(path)) continue;
     if (!row.lastModified || Date.parse(String(row.lastModified)) < Date.parse(navigationReleased)) {
       row.lastModified = navigationReleased;
     }

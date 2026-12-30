@@ -1,4 +1,4 @@
-import {buyingGuides,compiledOn} from './local-buying.ts';
+import {localGuides,compiledOn} from './local-buying.ts';
 import {
   articleDirectAnswer,
   articlePath,
@@ -123,9 +123,9 @@ function build(locale: string) {
       };
     });
   const ar=locale==='ar';
-  const local = buyingGuides.map(g=>{
-    const names=[g.name,g.nameAr,g.iso,g.titleAr,g.questionAr,g.title,g.question,g.slug.split('/').at(-1)!, 'buy oud fragrance delivery'];
-    return {slug:g.slug,title:ar?g.titleAr:g.title,href:ar?g.hrefAr:g.href,group:'destinations',summary:ar?g.questionAr:g.question,
+  const local = localGuides.filter(g=>ar ? g.indexableAr : g.indexable).map(g=>{
+    const names=[g.name,g.nameAr,g.iso,g.titleAr,g.questionAr,g.title,g.question,g.slug.split('/').at(-1)!, g.retail?'buy oud fragrance delivery':'access restrictions قيود الوصول'];
+    return {slug:g.slug,title:ar?g.titleAr:g.title,href:ar?g.hrefAr:g.href,group:g.retail?'destinations':'advisories',summary:ar?g.questionAr:g.question,
       answer:ar?g.answerAr:g.answer,reviewed:compiledOn,names:names.map(n=>words(n).join(' ')),
       head:new Set(words(names.join(' '))),body:new Set(words(g.answer+' '+g.answerAr+' '+(g.example??'')+' '+(g.exampleAr??'')))};
   });
@@ -147,7 +147,7 @@ export function guideIndex(language: string) {
       return {
         id,
         hub,
-        label: id==='destinations'?(locale==='ar'?'أدلة الشراء حسب الوجهة':'Destination buying guides'):hub?.title ?? (locale === 'ar' ? 'أدلة أخرى' : 'Other guides'),
+        label: id==='advisories'?'ملاحظات الوصول إلى الوجهات':id==='destinations'?(locale==='ar'?'أدلة الشراء حسب الوجهة':'Destination buying guides'):hub?.title ?? (locale === 'ar' ? 'أدلة أخرى' : 'Other guides'),
         items: rows.filter((r) => r.group === id),
       };
     })
