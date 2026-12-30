@@ -212,6 +212,7 @@ export function QuickLeadForm({
           </select>
         </div>
 
+        {submissionAvailable && <>
         <div className="quick-lead-field">
           <label htmlFor="ql-name">{pick(locale, quickLeadCopy.name)}</label>
           <input
@@ -262,6 +263,7 @@ export function QuickLeadForm({
             dir="ltr"
           />
         </div>
+        </>}
       </div>
 
       <label className="quick-lead-check">
@@ -273,7 +275,7 @@ export function QuickLeadForm({
         <span>{pick(locale, quickLeadCopy.samples)}</span>
       </label>
 
-      <label className="quick-lead-check quick-lead-consent">
+      {submissionAvailable && <label className="quick-lead-check quick-lead-consent">
         <input
           type="checkbox"
           checked={consent}
@@ -281,7 +283,7 @@ export function QuickLeadForm({
           required
         />
         <span>{pick(locale, quickLeadCopy.consent)}</span>
-      </label>
+      </label>}
 
       {error && <p className="quick-lead-error" role="alert">{error}</p>}
 
@@ -293,14 +295,14 @@ export function QuickLeadForm({
         [isAr ? 'عينة' : 'Sample',samples ? (isAr ? 'نعم' : 'Yes') : ''],
         [isAr ? 'المورد' : 'Supplier',initialSupplierSlug],
       ]} />
-      <button
+      {submissionAvailable && <button
         type="submit"
         className="btn btn-primary btn-lg quick-lead-submit"
         disabled={submitting || !submissionAvailable}
       >
         {submitting ? <Loader2 size={15} className="spin" /> : <Send size={15} />}
         <span>{pick(locale, quickLeadCopy.submit)}</span>
-      </button>
+      </button>}
 
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', justifyContent: 'center' }}>
         <Link

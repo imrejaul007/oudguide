@@ -12,7 +12,7 @@ export function Brief({ar, rows}: {ar: boolean; rows: Entry[]}) {
   const text = content || (ar ? 'المادة المطلوبة\nالكمية والوحدة\nبلد التسليم\nهل أحتاج إلى عينة؟' :
     'Material requested\nQuantity and unit\nDelivery country\nSample needed?');
   return (
-    <details style={{marginBlock:16}} data-nosnippet="">
+    <details data-request-brief="true" style={{marginBlock:16}} data-nosnippet="">
       <summary style={{cursor:'pointer'}}>{ar ? 'مراجعة موجز الطلب ونسخه' : 'Review and copy a request brief'}</summary>
       <p>{ar ? 'راجع النص واحذف أي بيانات شخصية قبل نسخه. أرسله بنفسك عبر البريد الإلكتروني. لا يُحفظ النص هنا.' :
         'Review the text and remove any personal information before copying. Send it yourself by email. This preview is not saved.'}</p>

@@ -120,10 +120,11 @@ export function RfqWizard({
   // Which stages have any visible field right now?
   const visibleStages = useMemo(() => {
     return BUYER_STAGES.filter((stage) => {
+      if (!submissionAvailable && ['Contact','Consent','Matching'].includes(stage)) return false;
       if (!CONDITIONAL_STAGES.has(stage)) return true;
       return FIELDS.some((f) => f.stage === stage && isFieldVisibleByKey(f.key, values as any));
     });
-  }, [values]);
+  }, [values, submissionAvailable]);
 
   const currentStage = visibleStages[Math.min(stageIndex, visibleStages.length - 1)];
 
@@ -133,10 +134,10 @@ export function RfqWizard({
   );
 
   const totalVisible = useMemo(
-    () => FIELDS.filter((f) => isFieldVisibleByKey(f.key, values as any)).length +
+    () => FIELDS.filter((f) => visibleStages.includes(f.stage) && isFieldVisibleByKey(f.key, values as any)).length +
       Number(values.samples_requested === 'yes') +
-      Number(values.request_mode === 'selected_supplier' && !selectedSupplier),
-    [values,selectedSupplier],
+      Number(submissionAvailable && values.request_mode === 'selected_supplier' && !selectedSupplier),
+    [values,selectedSupplier,visibleStages,submissionAvailable],
   );
 
   const setValue = (key: string, value: any) => {
@@ -227,8 +228,12 @@ export function RfqWizard({
 
   return (
     <form className="rfq-wizard" ref={formRef} onSubmit={handleSubmit}>
-      <Brief ar={isAr} rows={['product_family','product_trade_name','quantity','destination_country','samples_requested','sample_questions'].map((key): [string, string] =>
-        [key === "sample_questions" ? questionLabel : publicLabel(key,isAr), answers[key] == null ? '' : publicOptionLabel(key,String(answers[key]),isAr)])} />
+      <Brief ar={isAr} rows={[
+        ...FIELDS.filter(f => !['Contact','Consent','Matching'].includes(f.stage) && Object.hasOwn(answers,f.key))
+          .map((f): [string,string] => [publicLabel(f.key,isAr),publicOptionLabel(f.key,String(answers[f.key]),isAr)]),
+        [questionLabel,answers.sample_questions],
+        [supplierLabel,selectedName || selectedSupplier],
+      ]} />
       {/* PROGRESS */}
       <div className="rfq-progress">
         <div className="row-between" style={{ marginBottom: 12 }}>
@@ -360,7 +365,9 @@ export function RfqWizard({
         {isLast && (
           <div className="og-work">
             <p>
-              {isAr
+              {!submissionAvailable
+                ? (isAr ? 'انسخ الموجز من أعلى الصفحة وأرسله بالبريد الإلكتروني.' : 'Copy the brief above and send it by email.')
+                : isAr
                 ? 'راجع الإجابات قبل إرسالها لفريق دليل العود. الإرسال لا يؤكد الطلبية ولا يرسلها مباشرة إلى المورد.'
                 : 'Check your answers before sending them to Oud Guide for review. Submission does not place an order or send it directly to a supplier.'}
             </p>
@@ -466,7 +473,7 @@ export function RfqWizard({
           </span>
         </div>
 
-        {isLast ? (
+        {isLast && !submissionAvailable ? <button type="button" className="btn btn-outline" onClick={()=>{ const panel=formRef.current?.querySelector("details[data-request-brief]") as HTMLDetailsElement | null; if(panel){panel.open=true; panel.querySelector("textarea")?.focus();} }}>{isAr ? "عرض الموجز" : "View brief"}</button> : isLast ? (
           <button
             type="submit"
             disabled={submitting || !submissionAvailable}

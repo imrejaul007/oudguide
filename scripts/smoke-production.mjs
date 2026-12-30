@@ -197,7 +197,7 @@ try {
   let crawled = 0;
   if (process.argv.includes('--crawl')) {
     // The server must keep running while the independent rendered checks execute.
-    for (const script of ['check-arabic-readings.mjs','check-local-guides.mjs','check-knowledge.mjs','check-priority-routes.mjs','check-territory-planning.mjs','check-comparison-pages.mjs', 'check-answer-discovery.mjs', 'check-guide-discovery.mjs', 'audit-rendered.mjs']) {
+    for (const script of ['check-buyer-journey.mjs','check-arabic-readings.mjs','check-local-guides.mjs','check-knowledge.mjs','check-priority-routes.mjs','check-territory-planning.mjs','check-comparison-pages.mjs', 'check-answer-discovery.mjs', 'check-guide-discovery.mjs', 'audit-rendered.mjs']) {
       const child=spawn(process.execPath,[fileURLToPath(new URL(script,import.meta.url)),origin],{stdio:'inherit'});
       const [code]=await once(child,'exit');
       if (stopped()) throw new Error(`Next server exited during ${script} (${server.signalCode ?? server.exitCode}): ${logs}`);

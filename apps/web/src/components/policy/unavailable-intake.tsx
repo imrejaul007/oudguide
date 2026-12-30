@@ -3,7 +3,7 @@ import { siteSettings } from '@/lib/constants';
 /** Do not invite visitors to submit data to an unconnected intake handler. */
 export function UnavailableIntake({ isAr, subject, allowDraft = false }: { isAr: boolean; subject: string; allowDraft?: boolean }) {
   return (
-    <div className="privacy-shield" role="status" style={{ marginBottom: 20 }}>
+    <div data-intake="email-only" className="privacy-shield" role="status" style={{ marginBottom: 20 }}>
       <div className="privacy-shield-body">
         <p><strong>{isAr ? 'الإرسال عبر النموذج غير متاح حالياً' : 'Online submission is temporarily unavailable'}</strong></p>
         <p>{allowDraft
