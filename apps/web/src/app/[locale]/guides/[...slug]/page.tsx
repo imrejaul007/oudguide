@@ -337,12 +337,12 @@ function ReviewedArticle({
           ) : (
             <span className="badge badge-emerald">
               <CheckCircle2 size={11} />
-              {pendingArabic ? 'النسخة الإنجليزية مراجعة' : isAr ? 'مقال تحريري مُراجَع' : 'Reviewed Editorial Guide'}
+              {pendingArabic ? 'خضعت النسخة الإنجليزية للمراجعة' : isAr ? 'مقال تحريري مُراجَع' : 'Reviewed Editorial Guide'}
             </span>
           )}
           <span className="badge badge-locked">
             <Clock size={11} />
-            {pendingArabic ? `مراجعة الأصل الإنجليزي ${article.reviewedOn}` : isAr ? `آخر تدقيق ${article.reviewedOn}` : `Reviewed ${article.reviewedOn}`}
+            {pendingArabic ? `تاريخ مراجعة النص الإنجليزي ${article.reviewedOn}` : isAr ? `آخر تدقيق ${article.reviewedOn}` : `Reviewed ${article.reviewedOn}`}
           </span>
         </div>
 

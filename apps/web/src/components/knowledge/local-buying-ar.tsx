@@ -65,15 +65,15 @@ export function LocalBuyingAr({guide:g}:{guide:LocalGuideRecord}){
       <a href={'/ar/guides/'+check[2]} hrefLang="ar">{check[3]}</a></section>}
     {g.retail && fieldCheck(g.slug) && <AnswerContext slug={g.slug} locale="ar"/>}
     <Trade guide={g}/>
-    {check&&<p><a href={'/ar/faq#destination-'+code}>السؤال في مركز الأسئلة الشائعة</a> · <a href={'/ar/research#market-'+code}>بيانات {g.nameAr} ومصادرها</a></p>}
+    {check&&<p><a href={'/ar/faq#destination-'+code}>المزيد من الأسئلة عن الشراء في {g.nameAr}</a> · <a href={'/ar/research#market-'+code}>بيانات {g.nameAr} ومصادرها</a></p>}
     {check&&<section className="og-panel" id="cost">
-      <h2>قارن التكلفة شاملة التوصيل إلى {g.nameAr}</h2>
-      <p>استخدم عملة فاتورة البائع وتحقق مما إذا كان السعر يشمل المناولة أو التخليص. احسب كل عرض على حدة للكمية المطلوبة نفسها.</p>
+      <h2>قارن التكلفة الإجمالية مع التوصيل إلى {g.nameAr}</h2>
+      <p>اطلب من كل مورّد عرضًا للكمية نفسها إلى عنوان التسليم نفسه. سجّل السعر بعملة الفاتورة واسأل عن رسوم المناولة والتخليص قبل إضافتها، حتى لا تحسبها مرتين.</p>
       <QuoteCheck ar code={g.iso} name={g.nameAr} defaultCurrency={ref.currency[0]||''} initialUnit={g.product==='oil'||g.product==='perfume'?'ml':'g'}/>
     </section>}
     <section id="sources"><h2>المصادر المحلية وحدود البحث</h2>
       <ul>{g.sourcesAr.map(([label,link])=><li key={link}><a href={link}>{label}</a></li>)}</ul>
-      <p>تقتصر هذه المراجع على نماذج العناوين ومعلومات الوصول. تحقّق من قبول الشحنة حاليًا لدى الجهة المسؤولة. لم نتحقق لأي طلب بعينه من المتجر أو المخزون أو مسار النقل أو الرسوم أو التصاريح.</p>
+      <p>تشرح هذه المراجع كيفية كتابة العنوان والوصول إلى الوجهة. اسأل الناقل إن كان يقبل شحن المنتج إلى عنوانك. لم نتحقق من توافر المنتج لدى متجر بعينه أو من مسار شحنتك ورسومها والتصاريح المطلوبة لها.</p>
       <div className="cluster">{check&&<a href={'/ar/world/'+g.iso+'#cost'}>مصادر بيانات الجغرافيا والعملات</a>}
         <a href="/ar/research#destinations">منهجية البحث</a><a href="/ar/faq">أسئلة المشترين</a><a href="/ar/corrections">اقتراح تصحيح</a></div>
     </section>

@@ -5733,3 +5733,6 @@ article .text-body { overflow-wrap: anywhere; }
     text-wrap: balance;
   }
 }
+
+/* Stable Arabic shortcut rows while the web font loads. */
+@media (min-width:1200px){html[lang="ar"] .hero-main-column .home-quick-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}html[lang="ar"] .hero-main-column .home-quick-links a{justify-content:center;text-align:center;min-width:0;padding-inline:4px;font-size:14px}}
