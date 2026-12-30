@@ -3,7 +3,7 @@ import { getSessionSecret } from '../../../../packages/permissions/src/session-t
 /** Check the configuration needed to encrypt a request and sign its receipt. */
 export function isRfqIntakeConfigured(): boolean {
   if (process.env.NODE_ENV === 'production' &&
-      (!process.env.DATABASE_URL || Buffer.byteLength(process.env.PRIVATE_DATA_KEY ?? '') < 32)) {
+      (!process.env.DATABASE_URL || Buffer.byteLength(process.env.PRIVATE_DATA_KEY_V2 || process.env.PRIVATE_DATA_KEY || '') < 32)) {
     return false;
   }
 
