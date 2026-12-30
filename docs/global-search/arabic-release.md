@@ -22,3 +22,9 @@ node --experimental-strip-types scripts/check-local-guides.mjs https://www.oudgu
 ```
 
 Rebuild and deploy before running the last command. Changes to the signed destination record invalidate its approval. Re-review shared template changes separately. Check both canonical URLs, language links, robots, sitemap and answer feeds. The Arabic Research Center offers a localized 521-row CSV. The WITS values remain in thousands of US dollars.
+
+## Compare the bilingual text
+
+From the repository root run `node scripts/arabic-review-pairs.mjs > "$HOME/review-pairs.csv"` with a private output location outside the repository. Filter the worksheet by Arabic URL. Each row pairs English and Arabic text with its field name and a source URL where available. Compare the record digest with a fresh export before applying feedback. Missing counterparts and unusually short passages are prompts for inspection. An empty check column does not establish accuracy.
+
+Keep feedback and reviewer details private. This worksheet cannot approve pages. Use the separate destination decision sheet for the destination importer. Article corrections belong in the corresponding Arabic edition. Preserve the publication hold until the editorial decision has been independently confirmed.
