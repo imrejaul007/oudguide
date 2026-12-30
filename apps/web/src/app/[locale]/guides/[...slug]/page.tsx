@@ -479,7 +479,7 @@ function ReviewedArticle({
             </h2>
 
             {(isAr && section.bodyAr ? section.bodyAr : section.body ?? []).map((paragraph, pIndex) => (
-              <p key={pIndex}>{paragraph}</p>
+              <p key={pIndex} style={{overflowWrap:'anywhere'}}>{linkedParagraph(paragraph)}</p>
             ))}
 
             {section.list?.length ? (
@@ -1133,4 +1133,19 @@ function ArticleJsonLd({
 export const revalidate = 3600;
 export function generateStaticParams() {
   return [];
+}
+
+/** Only turn explicit HTTPS references into links. React escapes both text and labels. */
+function linkedParagraph(text:string) {
+  const parts=text.split(/(\[[^\]\n]+\]\(https:\/\/[^\s()]+\))/g);
+  return parts.map((part,i)=>{
+    const item=/^\[([^\]\n]+)\]\((https:\/\/[^\s()]+)\)$/.exec(part);
+    if (!item) return part;
+    try {
+      const url=new URL(item[2]);
+      if (url.username || url.password) return part;
+      const href=url.origin==='https://www.oudguide.com' ? url.pathname+url.search+url.hash : url.href;
+      return <a key={i} style={{textDecoration:'underline'}} href={href}>{item[1]}</a>;
+    } catch {return part}
+  });
 }

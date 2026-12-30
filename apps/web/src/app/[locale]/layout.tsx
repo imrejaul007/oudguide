@@ -1,3 +1,4 @@
+import { BuyerEvents } from '@/components/BuyerEvents';
 import { notFound } from 'next/navigation';
 import {hasReaderEdition} from '@/data/articles/arabic-editions';
 import {localGuide, localGuides} from '@/lib/local-buying';
@@ -42,6 +43,7 @@ export default async function LocaleLayout({
     <html lang={locale} dir={isAr ? 'rtl' : 'ltr'}>
       <body>
         <ToasterProvider>
+          <BuyerEvents />
           <Header locale={locale} arabicGuides={isAr ? [] : listReviewedArticles()
             // The destination renderer takes precedence over overlapping article records.
             // Reader editions must not bypass its destination-specific review gate.

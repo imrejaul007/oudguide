@@ -113,9 +113,9 @@ export default async function Compare({
             ];
             return (
               <section key={k} className="og-panel">
-                <label>
+                <label style={{display:"block",width:"100%",minWidth:0}}>
                   {t('Supplier', 'المورد')} {i + 1}
-                  <select name={k} defaultValue={b.slug}>
+                  <select style={{minWidth:0,width:'100%',maxWidth:'100%',boxSizing:'border-box',textOverflow:'ellipsis'}} name={k} defaultValue={b.slug}>
                     {suppliers.map((s) => (
                       <option key={s.slug} value={s.slug}>
                         {s.name}
@@ -149,7 +149,7 @@ export default async function Compare({
         <h2>{t('Compare reference guides', 'مقارنة الأدلة')}</h2>
         <form action="#guides">
           {keep(['a', 'b'])}
-          <label>
+          <label style={{display:"block",width:"100%",minWidth:0}}>
             {t(
               'Narrow both lists by topic or origin',
               'تصفية القائمتين حسب الموضوع أو المنشأ',
@@ -180,9 +180,9 @@ export default async function Compare({
                 if (!a) return null;
                 return (
                   <article key={k} className="og-panel">
-                    <label>
+                    <label style={{display:"block",width:"100%",minWidth:0}}>
                       {t('Guide', 'الدليل')} {i + 1}
-                      <select name={k} defaultValue={a.slug}>
+                      <select style={{minWidth:0,width:'100%',maxWidth:'100%',boxSizing:'border-box',textOverflow:'ellipsis'}} name={k} defaultValue={a.slug}>
                         {options.map((x) => (
                           <option key={x.slug} value={x.slug}>
                             {articleTitle(x, locale)}

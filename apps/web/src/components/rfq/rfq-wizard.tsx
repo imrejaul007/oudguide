@@ -1,4 +1,5 @@
 'use client';
+import { buyerEvent } from '../BuyerEvents';
 import { Brief } from './brief';
 
 import { useState, useMemo, useRef } from 'react';
@@ -208,6 +209,7 @@ export function RfqWizard({
         return;
       }
 
+      buyerEvent(data.manual_review ? 'manual_review' : 'quote_accepted');
       window.location.assign(
         data.manual_review
           ? `/${locale}/inquiries/received?submitted=${encodeURIComponent(data.inquiry_id)}`

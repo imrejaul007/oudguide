@@ -1,4 +1,5 @@
 'use client';
+import { buyerEvent } from '../BuyerEvents';
 import { useState } from 'react';
 
 export function LotCheck({ar}:{ar:boolean}) {
@@ -33,7 +34,7 @@ export function LotCheck({ar}:{ar:boolean}) {
       <button type="button" className="btn btn-primary" onClick={async e=>{
         const draft=e.currentTarget.closest('section')?.querySelector('textarea');
         if (!draft) return;
-        try {await navigator.clipboard.writeText(draft.value);setSaved(true)}
+        try {await navigator.clipboard.writeText(draft.value);setSaved(true);buyerEvent("draft_copied")}
         catch {draft.focus();draft.select()}
       }}>{saved?t('Copied','تم النسخ'):t('Copy request','نسخ الطلب')}</button>
       <button type="button" className="btn" onClick={e=>{const draft=e.currentTarget.closest('section')?.querySelector('textarea');if(draft)draft.value=draft.defaultValue;setFields(['','','']);setSaved(false)}}>{t('Clear','مسح')}</button>
