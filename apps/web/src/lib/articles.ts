@@ -1,4 +1,4 @@
-import {inArabicRelease,arabicReleaseDate} from './arabic-release.ts';
+import {inArabicRelease,arabicVersionDate} from './arabic-release.ts';
 import {reviewStatus} from './destination-review.ts';
 import articleDecisions from '../data/article-reviews.json' with {type:'json'};
 import {resolveSources} from '../data/articles/sources.ts';
@@ -272,7 +272,7 @@ export function arabicDecision(article:Article){
     sources:resolveSources(article.sourceIds)
   },row??null);
   const aiReleased=!status.approved && !row && inArabicRelease('article:'+article.slug,status.digest);
-  return {...status,aiReleased,date:status.approved?row?.date:aiReleased?arabicReleaseDate:undefined,reviewer:status.approved?row?.reviewer:undefined};
+  return {...status,aiReleased,date:status.approved?row?.date:aiReleased?arabicVersionDate(status.digest):undefined,reviewer:status.approved?row?.reviewer:undefined};
 }
 export function isIndexableInLocale(article: Article | null, locale: string): boolean {
   if (!isIndexable(article)) return false;
