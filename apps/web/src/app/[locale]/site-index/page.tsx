@@ -1,5 +1,5 @@
 import sitemap from '../../sitemap';
-import { buildMetadata } from '@/lib/metadata';
+import { buildMetadata, SITE_URL } from '@/lib/metadata';
 import { guideIndex } from '@/lib/guide-search';
 import { localGuides } from '@/lib/local-buying';
 import labels from './labels.json';
@@ -56,6 +56,15 @@ export default async function SiteIndex({params}:Props) {
     sections.get(label)!.push({path,name:names.get(path) || parts.at(-1)!.replace(/-/g,' ')});
   }
   return <div style={{maxWidth:1040,margin:'auto',padding:'2rem 5%',overflowWrap:'anywhere'}}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({
+      '@context':'https://schema.org','@type':'CollectionPage',url:SITE_URL+prefix+'/site-index',
+      name:title,description,inLanguage:locale,isPartOf:{'@type':'WebSite',url:SITE_URL},
+      breadcrumb:{'@type':'BreadcrumbList',itemListElement:[
+        {'@type':'ListItem',position:1,name:ar?'الرئيسية':'Home',item:SITE_URL+prefix},
+        {'@type':'ListItem',position:2,name:title,item:SITE_URL+prefix+'/site-index'}
+      ]}
+    }).replace(/</g,'\\u003c')}}/>
+    <a href={prefix}>{ar?'الرئيسية':'Home'}</a>
     <h1>{title}</h1><p>{description}</p>
     <p><a href={prefix+'/guides'}>{ar?'ابحث في الأدلة':'Search the guides'}</a></p>
     {[...sections].map(([label,items])=>
