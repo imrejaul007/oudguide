@@ -44,6 +44,19 @@ for (const locale of ['en','ar']) {
   const index = prefix+'/site-index';
   assert.ok(pages.get(index)>=release,index);
   const html = await read(index);
+  for (const service of ['', '/fragrance-oils']) {
+    const path = prefix+'/guides/buying/in/united-arab-emirates'+service;
+    const guide = await read(path);
+    const comparisons = guide.match(/<nav\b[^>]*data-reading="true"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(comparisons,path);
+    const destinations = [...comparisons.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+    assert.equal(new Set(destinations).size,2,path);
+    for (const target of destinations) {
+      assert.ok(pages.has(target),target);
+      assert.ok(['kuwait','oman','saudi-arabia','qatar','bahrain'].some(
+        country=>target===prefix+'/guides/buying/in/'+country+service),target);
+    }
+  }
   const footer = html.match(/<footer\b[^>]*class="site-footer"[^>]*>([\s\S]*?)<\/footer>/)?.[1];
   assert.ok(footer,'Missing site footer on '+index);
   for (const region of ['india/assam','cambodia/koh-kong']) {
