@@ -5723,3 +5723,13 @@ article .text-body { overflow-wrap: anywhere; }
   text-align: center;
 }
 .btn.territory-request svg { flex-shrink: 0; }
+
+/* Keep the Arabic homepage search controls stable during the font swap. */
+@media (min-width: 1024px) {
+  html[lang="ar"] .hero-main-column > h1.hero-title {
+    min-block-size: 3lh;
+    display: grid;
+    align-content: center;
+    text-wrap: balance;
+  }
+}
