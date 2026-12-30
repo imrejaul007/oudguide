@@ -332,7 +332,7 @@ export default async function DirectoryPage({
             <div className="privacy-shield" style={{ marginTop: 28 }}>
               <ShieldCheck size={24} className="privacy-shield-icon" />
               <div className="privacy-shield-body">
-                <h4>{isAr ? 'ما يظهر في الملفات الأساسية' : 'What a basic profile shows'}</h4>
+                <h2 className="h4">{isAr ? 'ما يظهر في الملفات الأساسية' : 'What a basic profile shows'}</h2>
                 <p>{pick(contactPolicyCopy.basicProfile, locale)}</p>
               </div>
             </div>
@@ -372,9 +372,9 @@ export default async function DirectoryPage({
         <section
           style={{ marginTop: 56, borderTop: '1px solid var(--line)', paddingTop: 40 }}
         >
-          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 500, margin: '0 0 6px' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 500, margin: '0 0 6px' }}>
             {isAr ? 'سئلة يَطرحها المشترون' : 'Questions buyers ask'}
-          </h3>
+          </h2>
           <p style={{ color: 'var(--ink-soft)', fontSize: '0.92rem', margin: '0 0 22px' }}>
             {isAr
               ? 'إجابات موجزة، مع الربط إلى الصفحات التي تحمل النص الكامل. لا يطرح هنا سؤال بلا جواب موثَّق.'
@@ -383,7 +383,7 @@ export default async function DirectoryPage({
           <div style={{ display: 'grid', gap: 26, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))' }}>
             {faqItems.map((item) => (
               <div key={item.href}>
-                <h4
+                <h3
                   style={{
                     fontFamily: 'var(--font-display)',
                     fontSize: '1rem',
@@ -392,7 +392,7 @@ export default async function DirectoryPage({
                   }}
                 >
                   {item.question}
-                </h4>
+                </h3>
                 <p style={{ color: 'var(--ink-soft)', fontSize: '0.92rem', lineHeight: 1.65, margin: 0 }}>
                   {item.answer}{' '}
                   <Link

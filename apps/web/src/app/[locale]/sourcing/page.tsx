@@ -97,7 +97,7 @@ export default async function SourcingPage({
         <div className="privacy-shield" style={{ marginTop: 32 }}>
           <ShieldCheck size={24} className="privacy-shield-icon" />
           <div className="privacy-shield-body">
-            <h4>{isAr ? 'ماذا يضمنه هذا فعلاً' : 'What this actually guarantees'}</h4>
+            <h3>{isAr ? 'ماذا يضمنه هذا فعلاً' : 'What this actually guarantees'}</h3>
             <p>{pick(securityClaimCopy.actualControls, locale)}</p>
             <p style={{ marginTop: 10, marginBottom: 0 }}>{pick(securityClaimCopy.notClaimed, locale)}</p>
           </div>
@@ -111,7 +111,7 @@ export default async function SourcingPage({
             borderTop: '1px solid var(--line)',
           }}
         >
-          <h4
+          <h3
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: '1rem',
@@ -121,7 +121,7 @@ export default async function SourcingPage({
             }}
           >
             {isAr ? 'مراجعة المستندات قبل الشراء' : 'Compliance before you buy'}
-          </h4>
+          </h3>
           <p
             style={{
               color: 'var(--ink-soft)',

@@ -15,3 +15,10 @@ const materials: Record<string, string> = {
 export function materialLabel(name: string, ar: boolean) {
   return ar ? materials[name] || name : name;
 }
+
+export function minimumLabel(value: string, ar: boolean) {
+  if (!ar) return value;
+  return value.replace(/\bwood\b/gi, 'خشب عود').replace(/\bchips\b/gi, 'رقائق عود')
+    .replace(/\boil\b/gi, 'دهن عود').replace(/\btolas?\b/gi, 'تولة')
+    .replace(/(\d)\s*kg\b/gi, '$1 كغ').replace(/(\d)\s*g\b/gi, '$1 غ');
+}

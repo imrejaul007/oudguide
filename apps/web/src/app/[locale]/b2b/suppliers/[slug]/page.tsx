@@ -1,5 +1,5 @@
 import { SearchPage } from '@/components/search-page';
-import { supplierText, materialLabel } from '@/lib/supplier-localization';
+import { supplierText, materialLabel, minimumLabel } from '@/lib/supplier-localization';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -116,12 +116,12 @@ export default async function B2bSupplierStorefrontPage({
                 <span className="badge">{isAr ? `تأسس ${raw.established_year}` : `Est. ${raw.established_year}`}</span>
               ) : null}
               {raw.minimum_order_quantity ? (
-                <span className="badge">{isAr ? 'حد أدنى' : 'MOQ'}: {raw.minimum_order_quantity}</span>
+                <span className="badge">{isAr ? 'حد أدنى' : 'MOQ'}: {minimumLabel(raw.minimum_order_quantity, isAr)}</span>
               ) : null}
               {raw.sample_availability ? (
                 <span className="badge badge-emerald">
                   <PackageOpen size={12} />
-                  {isAr ? 'عينات متوفرة' : 'samples available'}
+                  {isAr ? 'استفسر عن توفر العينات' : 'Confirm sample availability'}
                 </span>
               ) : null}
             </div>
@@ -130,7 +130,7 @@ export default async function B2bSupplierStorefrontPage({
 
         {/* Facts, gated on the verification record the way the directory does. */}
         <div className="card-frame supplier-facts" style={{ padding: 20, marginTop: 24 }}>
-          <h4 style={{ margin: '0 0 12px' }}>{isAr ? 'المواد والأسواق' : 'Materials & markets'}</h4>
+          <h2 style={{ margin: '0 0 12px' }}>{isAr ? 'المواد والأسواق' : 'Materials & markets'}</h2>
           <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
             <div>
               <p className="discipline-note">{isAr ? 'المواد' : 'Families'}</p>
@@ -142,7 +142,7 @@ export default async function B2bSupplierStorefrontPage({
             </div>
             {(raw.serves_destinations?.length ?? 0) > 0 ? (
               <div>
-                <p className="discipline-note">{isAr ? 'يشحن إلى' : 'Ships to'}</p>
+                <p className="discipline-note">{isAr ? 'الوجهات التي يذكرها المورد' : 'Reported destinations'}</p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                   {raw.serves_destinations!.map((code) => {
                     const names = countryNamesFor(code);
@@ -165,6 +165,13 @@ export default async function B2bSupplierStorefrontPage({
           </div>
         </div>
 
+        <section id="sample-check" style={{ marginTop: 24 }}>
+          <h2 className="h3">{isAr ? 'ماذا أطلب قبل شراء عينة؟' : 'What should I ask before paying for a sample?'}</h2>
+          <p>{isAr
+            ? 'اطلب من المورد كتابة رقم الدفعة على العينة وعرض السعر، وتحديد الوزن الصافي وتكلفة التوصيل ومدة حجز الكمية. إذا تغيّرت الدفعة، اطلب عينة جديدة قبل اعتماد الطلب.'
+            : 'Ask the supplier to put the same lot number on the sample and the quote. Confirm net weight, delivery cost and how long the bulk quantity can be held. If the lot changes, request a fresh sample before approving the order.'}</p>
+          <Link href={`/${locale}/guides/sourcing/sample-to-bulk-matching`}>{isAr ? 'مطابقة العينة مع دفعة التوريد' : 'Match a sample to a bulk order'}</Link>
+        </section>
         <div className="card-frame supplier-contact" style={{ padding: 20, marginTop: 16 }}>
           <p>{isAr ? 'أرسل متطلباتك عبر النموذج. يخضع توجيه الطلب للمراجعة ولا نضمن الرد.' : 'Use the requirement form for supplier enquiries. Routing is reviewed and a reply is not guaranteed.'}</p>
           <Link className="btn btn-outline" href={`/${locale}/rfq?supplier=${encodeURIComponent(slug)}`}>{isAr ? 'إرسال المتطلبات' : 'Submit requirements'}</Link>
@@ -190,7 +197,7 @@ export default async function B2bSupplierStorefrontPage({
               {listings.map((listing) => (
                 <div key={listing.id} className="card-frame" style={{ padding: 18 }}>
                   <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--ink-500)' }}>{listing.product_family}</p>
-                  <h3 style={{ margin: '4px 0 8px', fontSize: '1.05rem' }}>{listing.name}</h3>
+                  <h2 style={{ margin: '4px 0 8px', fontSize: '1.05rem' }}>{listing.name}</h2>
                   {listing.description ? (
                     <p className="discipline-body" style={{ margin: '0 0 10px' }}>{listing.description}</p>
                   ) : null}
@@ -202,7 +209,7 @@ export default async function B2bSupplierStorefrontPage({
                         </span>
                       ) : null}
                       {listing.sample_available ? (
-                        <span style={{ color: 'var(--green-700)' }}>{isAr ? 'عينات متوفرة' : 'samples available'}</span>
+                        <span style={{ color: 'var(--green-700)' }}>{isAr ? 'استفسر عن توفر العينات' : 'Confirm sample availability'}</span>
                       ) : null}
                     </div>
 
@@ -225,13 +232,13 @@ export default async function B2bSupplierStorefrontPage({
             pre-filled with the supplier and its first family. */}
         <div className="card-frame" style={{ padding: 24, marginTop: 28, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
           <div>
-            <h4 style={{ margin: 0 }}>
-              <Quote size={15} style={{ verticalAlign: '-2px' }} /> {isAr ? 'اطلب عرض سعر لهذا المورد' : 'Request this supplier quote'}
-            </h4>
+            <h2 style={{ fontSize: '1.1rem', margin: 0 }}>
+              <Quote size={15} style={{ verticalAlign: '-2px' }} /> {isAr ? 'اطلب عرض سعر لهذا المورد' : 'Request a quote from this supplier'}
+            </h2>
             <p className="discipline-note" style={{ margin: '6px 0 0' }}>
               {isAr
                 ? 'أقل من دقيقة. يبقى تواصل المشتري محجوباً حتى عتماده.'
-                : 'Under a minute. The buyer contact stays withheld until the supplier is approved.'}
+                : 'State your quantity, destination and preferred delivery date.'}
             </p>
           </div>
           <Link

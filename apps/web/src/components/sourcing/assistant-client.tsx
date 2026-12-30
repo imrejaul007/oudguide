@@ -132,7 +132,7 @@ export function SourcingAssistant({ locale }: { locale: string }) {
       <div className="chat-log" ref={logRef}>
         {messages.length === 0 && (
           <div className="chat-msg chat-msg-bot">
-            <h4>{isAr ? 'مرحباً' : 'Welcome'}</h4>
+            <h3>{isAr ? 'مرحباً' : 'Welcome'}</h3>
             <p>
               {isAr
                 ? 'اسألني عن أي صنف عود، أو إقليم، أو طريقة تقطير، أو متطلبات توريد بالجملة. سأبحث في السجل الموثق وأعرض النتائج دون كشف أي بيانات اتصال للموردين.'

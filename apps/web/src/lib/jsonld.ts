@@ -360,7 +360,7 @@ function businessSchema(
  * The FAQPage schema for pages rendering visible Q&As.
  */
 function faqSchema(
-  options: JsonLdOptions
+  options: JsonLdOptions, siteUrl: string
 ): Record<string, unknown> | null {
   const faq = options.faq;
   if (!faq || faq.length === 0) return null;
@@ -368,7 +368,11 @@ function faqSchema(
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faq.map((item) => ({
+    inLanguage: options.locale ?? localeOf(options.path),
+    mainEntity: faq.map((item, index) => ({
+      ...((options.path.startsWith('/en/guides/') || options.path.startsWith('/ar/guides/'))
+        ? { '@id': siteUrl + options.path + '#faq-' + (index + 1) }
+        : {}),
       '@type': 'Question',
       name: item.question,
       acceptedAnswer: {
@@ -551,7 +555,7 @@ export function buildJsonLd(
   }
 
   if (options.faq && options.faq.length > 0) {
-    const faq = faqSchema(options);
+    const faq = faqSchema(options, siteUrl);
     if (faq) graph.push(faq);
   }
 

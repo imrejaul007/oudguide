@@ -182,7 +182,7 @@ export default async function MembershipPage({
         <div className="privacy-shield" style={{ marginTop: 36 }}>
           <ShieldCheck size={24} className="privacy-shield-icon" />
           <div className="privacy-shield-body">
-            <h4>{isAr ? 'تذكير' : 'One thing to keep in mind'}</h4>
+            <h3>{isAr ? 'تذكير' : 'One thing to keep in mind'}</h3>
             <p>{pick(membershipCopy.notABenefit, locale)}</p>
           </div>
         </div>

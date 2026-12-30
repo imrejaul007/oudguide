@@ -369,7 +369,7 @@ function ReviewedArticle({
       {sources.length > 0 && <a href="#references">{isAr ? "عرض المصادر" : "See sources and what they cover"}</a>}
       <AnswerContext slug={article.slug} locale={locale}/>
       {!pendingArabic && <BuyerSteps locale={locale} slug={article.slug} />}
-      <ArticleContents ar={isAr} sections={articleSections(article, locale)} sources={sources.length>0} />
+      <ArticleContents ar={isAr} sections={articleSections(article, locale)} faq={faqItems.length > 0} sources={sources.length>0} />
       {article.slug === 'comparisons/attar-oud-oil-fragrance-oil' && <MaterialComparison locale={locale} />}
       <ComparisonGuide locale={locale} slug={article.slug}/>
 
@@ -582,14 +582,14 @@ function ReviewedArticle({
           and an answer engine needs the Q&A in crawlable HTML, not in
           collapsed content. A guide without standing Q&As carries none. */}
       {faqItems.length > 0 && (
-        <section style={{ marginTop: 44 }}>
-          <span className="eyebrow" style={{ display: 'block', marginBottom: 12 }}>
-            {isAr ? 'أسئلة متكررة' : 'Frequently asked'}
-          </span>
+        <section id="faq" aria-labelledby="faq-title" style={{ marginTop: 44, scrollMarginTop: '7rem' }}>
+          <h2 id="faq-title" className="eyebrow" style={{ display: 'block', marginBottom: 12 }}>
+            {isAr ? 'أسئلة شائعة' : 'Frequently asked questions'}
+          </h2>
           <div style={{ display: 'grid', gap: 24 }}>
             {faqItems.map((item, index) => (
-              <div key={index} style={{ borderBottom: '1px solid var(--line)', paddingBottom: 20 }}>
-                <h4
+              <div key={index} id={'faq-' + (index + 1)} style={{ scrollMarginTop: '7rem', borderBottom: '1px solid var(--line)', paddingBottom: 20 }}>
+                <h3
                   style={{
                     fontFamily: 'var(--font-display)',
                     fontSize: '1rem',
@@ -597,8 +597,8 @@ function ReviewedArticle({
                     margin: '0 0 8px',
                   }}
                 >
-                  {item.question}
-                </h4>
+                  <a href={'#faq-' + (index + 1)} style={{ color: 'inherit' }}>{item.question}</a>
+                </h3>
                 <p style={{ color: 'var(--ink-soft)', fontSize: '0.92rem', lineHeight: 1.65, margin: 0 }}>
                   {item.answer}
                 </p>

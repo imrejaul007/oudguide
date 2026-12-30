@@ -1,4 +1,4 @@
-import { supplierText, materialLabel } from '@/lib/supplier-localization';
+import { supplierText, materialLabel, minimumLabel } from '@/lib/supplier-localization';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { buildMetadata, SITE_URL } from '@/lib/metadata';
@@ -163,7 +163,7 @@ export default async function BusinessProfilePage({
 
   const faqItems = [
     {
-      question: isAr ? 'كيف أتحقق من مصداقية هذا المورد؟' : 'How do I verify this producer’s provenance?',
+      question: isAr ? 'كيف أتحقق من منشأ المادة؟' : 'How can I check the origin of the material?',
       answer: isAr
         ? 'تظهر مدخلات «الأقاليم التي يتعامل معها» بوصفها معلومات يقدّمها المورد ما لم يكن هناك سجل تحقق. الأصل الذي يقدّمه المورد يخبرك بما يقول المورد إنه يعمل معه، وهو ليس دليلاً على مكان نمو المادة أو تقطيرها.'
         : 'Entries under Origins Handled are supplier-declared unless the record carries a verification entry. A supplier-declared origin tells you what the business says it works with; it is not evidence of where the material was grown or distilled.',
@@ -177,15 +177,15 @@ export default async function BusinessProfilePage({
     {
       question: isAr ? 'كيف أطلب عينة؟' : 'How do I request a sample?',
       answer: isAr
-        ? 'أرسل طلب توريد عبر النموذج المحايد مع تفعيل خيار العينات. سيصل المورد الموثّق موجزاً فنياً مشفراً دون أي بيانات تعريفية عنك، وتتم الموافقة على الاتصال في ثلاث خطوات منفصلة.'
-        : 'Submit a wholesale RFQ with the samples option enabled. The matched producer receives a redacted technical brief containing no buyer identifying data, and contact introduction requires three separate approvals.',
+        ? 'حدّد المادة وكمية العينة ومدينة التسليم في طلب عرض السعر. اطلب رقم الدفعة وتكلفة الشحن وتأكيد أن الكمية المطلوبة متاحة من الدفعة نفسها.'
+        : 'Include the material, sample quantity and delivery city in your quote request. Ask for the lot number, shipping cost and confirmation that the bulk order can come from that lot.',
     },
     {
       question: isAr ? 'ما الحد الأدنى للطلب؟' : 'What is the minimum order quantity?',
       answer: biz.minimum_order_quantity
         ? isAr
-          ? `الحد الأدنى المعلن لهذا المورد هو ${biz.minimum_order_quantity}. يمكن تجاوزه في الطلبات الأولى التي تتضمن عينات فحوص مخبرية.`
-          : `The stated minimum for this producer is ${biz.minimum_order_quantity}. It can be waived on first orders that include laboratory sample testing.`
+          ? `يذكر المورد أن الحد الأدنى هو ${minimumLabel(biz.minimum_order_quantity, isAr)}. اطلب تأكيداً كتابياً للحد الأدنى لكل مادة ولشروط طلب العينة قبل الشراء.`
+          : `The supplier lists ${biz.minimum_order_quantity}. Ask for the minimum per material and separate sample terms in writing before ordering.`
         : (isAr
           ? 'يتم تحديد الحد الأدنى لكل مورد. يُنصح بطلب تسعير عبر نموذج طلب التوريد للحصول على المتطلبات الدقيقة.'
           : 'Minimum order quantities are set per producer. Request a quote through the RFQ form for exact requirements.'),
@@ -302,7 +302,7 @@ export default async function BusinessProfilePage({
               {biz.verification_state === 'owner_verified' && (
                 <span className="badge badge-emerald">
                   <CheckCircle2 size={12} />
-                  {isAr ? 'ملكية موثقة' : 'Verified Claim'}
+                  {isAr ? 'أكد المالك بيانات الملف' : 'Owner-confirmed profile'}
                 </span>
               )}
               {biz.sample_availability &&
@@ -365,7 +365,7 @@ export default async function BusinessProfilePage({
             <div className="privacy-shield" style={{ flexDirection: 'column' }}>
               <ShieldCheck size={24} className="privacy-shield-icon" />
               <div className="privacy-shield-body">
-                <h4>{isAr ? 'حماية بيانات الاتصال' : 'Contact Data Protection'}</h4>
+                <h3>{isAr ? 'حماية بيانات الاتصال' : 'Contact Data Protection'}</h3>
                 {biz.contact_unlocked ? (
                   <p>{isAr ? 'بيانات الاتصال الكاملة متاحة بعد موافقتك الصريحة برمز التحقق.' : 'Full contact details are available after your explicit OTP approval.'}</p>
                 ) : (
@@ -493,7 +493,7 @@ export default async function BusinessProfilePage({
                     {isAr ? 'الحد الأدنى للطلب' : 'Minimum Order'}
                   </span>
                   <span style={{ fontSize: '1.25rem', fontFamily: 'var(--font-display)', color: 'var(--green-700)', fontWeight: 500 }}>
-                    {biz.minimum_order_quantity}
+                    {minimumLabel(biz.minimum_order_quantity, isAr)}
                   </span>
                 </div>
               )}
@@ -591,9 +591,9 @@ export default async function BusinessProfilePage({
                   style={{ padding: 20 }}
                 >
                   <div className="row-between" style={{ gap: 10, marginBottom: 6 }}>
-                    <h4 className="biz-name" style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600 }}>
+                    <h3 className="biz-name" style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600 }}>
                       <Link href={`/${locale}/directory/${s.slug}`}>{s.name}</Link>
-                    </h4>
+                    </h3>
                     {s.contact_unlocked ? (
                       <span className="badge badge-emerald" style={{ fontSize: '0.68rem' }}>{isAr ? 'عضو مدرج' : 'Listed member'}</span>
                     ) : null}

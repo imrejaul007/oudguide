@@ -1,3 +1,4 @@
+import { materialLabel } from '@/lib/supplier-localization';
 import { SearchPage } from '@/components/search-page';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -17,7 +18,7 @@ export async function generateMetadata({
   const isAr = locale === 'ar';
   return buildMetadata({
     path: `/${locale}/b2b/suppliers`,
-    title: isAr ? 'مورّدو الجملة المدرجون' : 'Listed Wholesale Suppliers',
+    title: isAr ? 'مورّدو العود والزيوت العطرية بالجملة' : 'Wholesale Oud and Fragrance Oil Suppliers',
     description: isAr
       ? 'موردون مدرجون للعود ومواد العطور. الأسعار تُشارك عبر طلب عرض السعر.'
       : 'Listed suppliers of oud and fragrance materials. Pricing is shared through the quote request.',
@@ -63,6 +64,16 @@ export default async function B2bSuppliersPage({
           </div>
         </section>
 
+        <section id="compare-quotes" style={{ marginBlock: 24 }}>
+          <h2 className="h3">{isAr ? 'كيف أقارن عروض أسعار العود؟' : 'How do I compare wholesale oud quotes?'}</h2>
+          <p>{isAr
+            ? 'أرسل لكل مورد مواصفات المادة نفسها وحدّد الوزن الصافي ومدينة التسليم. اجمع سعر البضاعة والشحن والرسوم غير المشمولة، ثم اقسم المجموع على الوزن بالغرام. قارن الدهن بالدهن والرقائق بالرقائق.'
+            : 'Give each supplier the same material specification, net weight and delivery city. Add freight and any excluded charges to the goods price, then divide by net grams. Compare oil with oil and chips with chips.'}</p>
+          <nav className="cluster" aria-label={isAr ? 'مقارنة عروض الأسعار' : 'Quote comparison'}>
+            <Link href={`/${locale}/tools`}>{isAr ? 'احسب تكلفة الغرام' : 'Calculate cost per gram'}</Link>
+            <Link href={`/${locale}/guides/sourcing/comparing-supplier-quotes`}>{isAr ? 'دليل مقارنة العروض' : 'Compare supplier quotes'}</Link>
+          </nav>
+        </section>
         <div className="supplier-grid" style={{ marginTop: 24, display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))' }}>
           {suppliers.map((supplier) => (
             <Link
@@ -91,8 +102,8 @@ export default async function B2bSuppliersPage({
               {(supplier.product_families?.length ?? 0) > 0 ? (
                 <div style={{ marginBottom: 10 }}>
                   {(supplier.product_families ?? []).slice(0, 3).map((family) => (
-                    <span key={family} className="filter-chip" style={{ cursor: 'default', marginRight: 6 }}>
-                      {family}
+                    <span key={materialLabel(family, isAr)} className="filter-chip" style={{ cursor: 'default', marginRight: 6 }}>
+                      {materialLabel(family, isAr)}
                     </span>
                   ))}
                 </div>
@@ -101,7 +112,7 @@ export default async function B2bSuppliersPage({
               {supplier.sample_availability ? (
                 <p className="discipline-note" style={{ margin: 0, color: 'var(--green-700)' }}>
                   <PackageOpen size={12} style={{ verticalAlign: '-2px' }} />{' '}
-                  {isAr ? 'عينات متوفرة' : 'Samples available'}
+                  {isAr ? 'استفسر عن توفر العينات' : 'Confirm sample availability'}
                 </p>
               ) : null}
 

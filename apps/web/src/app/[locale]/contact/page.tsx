@@ -165,9 +165,9 @@ export default async function ContactPage({
                       >
                         <Icon size={18} />
                       </div>
-                      <h3 style={{ fontSize: '1.15rem', margin: 0, fontWeight: 600 }}>
+                      <h2 style={{ fontSize: '1.15rem', margin: 0, fontWeight: 600 }}>
                         {isAr ? ch.titleAr : ch.titleEn}
-                      </h3>
+                      </h2>
                     </div>
                     <p style={{ fontSize: '0.9rem', color: 'var(--ink-muted)', lineHeight: 1.6, marginBottom: 20 }}>
                       {isAr ? ch.descAr : ch.descEn}

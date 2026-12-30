@@ -42,6 +42,7 @@ export default async function Tools({
           {ar ? 'جهّز طلب عينة حسب السوق' : 'Prepare a sample request by market'}
         </a>
       </p>
+      <h2 className="h3">{ar ? 'مقارنة تكلفة الغرام بعد التوصيل' : 'Compare delivered cost per gram'}</h2>
       <Quotes ar={ar} />
       <LotCheck ar={ar} />
       <h2>{ar ? 'كيف نحسب السعر؟' : 'How is the price calculated?'}</h2>

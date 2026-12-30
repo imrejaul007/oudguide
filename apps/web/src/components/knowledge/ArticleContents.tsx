@@ -2,9 +2,10 @@ type Props = {
   ar: boolean;
   sections: ReadonlyArray<{heading: string; headingAr?: string}>;
   sources: boolean;
+  faq?: boolean;
 };
 
-export function ArticleContents({ar,sections,sources}: Props) {
+export function ArticleContents({ar,sections,sources,faq}: Props) {
   if (!sections.length) return null;
   const label=ar?'في هذه الصفحة':'On this page';
   return <nav data-contents="article" aria-label={label}
@@ -21,6 +22,7 @@ export function ArticleContents({ar,sections,sources}: Props) {
       </ol>
       <div className="cluster">
         <a href="#answer">{ar?'الإجابة المختصرة':'Short answer'}</a>
+        {faq && <a href="#faq">{ar?'أسئلة شائعة':'FAQs'}</a>}
         {sources && <a href="#references">{ar?'المصادر':'Sources'}</a>}
       </div>
     </details>
